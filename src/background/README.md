@@ -9,6 +9,9 @@ formal verification.
 * [Panics in Rust and in Asterinas](panics-in-rust.md) defines the property precisely:
   what a panic is, where panics come from, what Asterinas does when one occurs, and how
   many potential panic sites the kernel contains.
+* [Recover from Panics, or Prevent Them?](recover-or-prevent.md) answers the question a
+  kernel developer asks first: why not let the kernel recover from a panic by unwinding
+  the stack? It gives four reasons, each measured on the Asterinas kernel.
 * [Motivating Examples](motivating-examples.md) walks through real code from the core
   kernel and asks, for each panic site, *why it does not fire*. The answers fall into nine
   classes, which organise the rest of the design.

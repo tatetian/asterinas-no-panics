@@ -27,7 +27,7 @@ Concretely, a site is one of the following
 | S3 Library functions with a panicking path | `Call` to a function with a conditional or unknown panic effect | `unwrap`, `expect`, `&s[a..b]`, `RefCell::borrow_mut`, `Vec::remove`, `copy_from_slice` |
 | S4 Other crates | `Call` into OSTD or third-party code with a conditional or unknown effect | `VmReader::skip`, `Task::current().unwrap()` |
 | S5 Indirect calls | `Call` through `dyn`, `fn` pointer, or unresolved generic | `inode.read_at(..)`, a callback |
-| S6 Implicit calls | `Drop` terminators; coroutine resumption | scope exit of a value with a destructor |
+| S6 Implicit calls | `Drop` terminators (coroutines are forbidden) | scope exit of a value with a destructor |
 
 The classes describe the *mechanism* by which control reaches a sink, and a site has
 exactly one: the terminator's kind and callee decide it. Language-level origin

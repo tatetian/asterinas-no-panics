@@ -183,6 +183,35 @@ experiments ran on. The patched verifier is built with
 applied; the resulting `flux-driver` replaces the one in a copy of the Flux sysroot,
 selected with `FLUX_SYSROOT`.
 
+### The unwinding experiment
+
+Everything for [Appendix J](unwinding.md) is in `prototypes/unwind-recovery/`; its
+`README.md` lists the commands. In short:
+
+```sh
+cd no-panic/prototypes/unwind-recovery
+
+# Two copies of the kernel tree; the second gets bench/enable-unwinding.patch.
+# One build and one run of the getppid benchmark:
+bench/bench.sh <tree> <label>
+STACK=16 bench/bench.sh <unwinding-tree> <label>
+
+# Twelve interleaved rounds, then the table
+bench/series.sh && python3 bench/summarize.py
+
+# Stack reservations of every function in two kernel images
+python3 stack/frames.py <image-without-unwinding> <image-with-unwinding>
+
+# Fault injection: a third copy of the tree with fault-injection/kernel.patch
+fault-injection/pack.sh                  # test program into the initramfs
+fault-injection/run-fi.sh s_rename       # recovery as written
+fault-injection/run-fi.sh s_rename kill  # improved recovery
+fault-injection/run-fi.sh s_batch item   # improved, one catch per timer
+```
+
+The initramfs must contain LMbench (`make initramfs BENCHMARK=lmbench/process_getppid_lat`).
+The scripts contain the paths of the machine the experiments ran on.
+
 ## H.9 Ghost-context prototype
 
 ```sh

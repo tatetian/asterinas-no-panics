@@ -254,7 +254,7 @@ where and with what trusted pieces);
 | `Once`, lazy statics | invariant on the content; monotone `init` fact | reads that unwrap before initialisation on some path | `call_once`/`get` contracts | **D** — context prototype, about half of the readers discharged |
 | Stored callbacks (`Box<dyn Fn>`, work items) | declared bound on the field or parameter type that stores the callback; closure checked at the coercion | callbacks exceeding the bound | — | **S**; **G** in stock Flux for function pointers (E1); boxing a function with a refined parameter crashes the tool |
 | Destructors | drop glue is a call; `Arc` drop may run the destructor | destructors that panic; sleeping destructors reachable under a lock | — | **G** in stock Flux: panicking destructors are accepted (E1). **D** for the separate context analysis, which does follow drop glue. "Not the last reference" is **O** |
-| `async` / coroutines | body checked like a closure; resumption protocol by executor contract | — | executor contract (poll after completion) | **S**; **G** in stock Flux; the kernel has no `async` code |
+| `async` / coroutines | forbidden by R-NoAsync; Asterinas does not use `async` Rust | any coroutine in a checked crate | — | **G** in stock Flux until the check is added |
 | Lock-free protocols relating several objects | not supported by the invariant rule | anything relying on them for a panic condition | — | **O** — restructure or escalate |
 
 ## Summary of what is trusted here

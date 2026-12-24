@@ -1,0 +1,220 @@
+{
+ "abort": {
+  "functions": 9652,
+  "total_bytes": 1022423,
+  "ge_4k": 27,
+  "ge_8k": 15,
+  "ge_16k": 7,
+  "largest": 35448
+ },
+ "unwind": {
+  "functions": 10848,
+  "total_bytes": 1259840,
+  "ge_4k": 27,
+  "ge_8k": 14,
+  "ge_16k": 12,
+  "largest": 54120
+ },
+ "largest_growth": [
+  [
+   "aster_core::fs::initramfs::init_in_first_kthread",
+   10824,
+   54120
+  ],
+  [
+   "<aster_nvme::device::block_device::NvmeBlockDevice>::init",
+   8376,
+   28808
+  ],
+  [
+   "<spin::once::Once<ostd::boot::EarlyBootInfo>>::try_call_once_slow::<<spin::once::Once<ostd::boot::EarlyBootInfo>>::call_once<ostd::arch::boot::pvh::__pvh_entry::{closure#0}>::{closure#0}, !>",
+   12424,
+   24824
+  ],
+  [
+   "<spin::once::Once<ostd::boot::EarlyBootInfo>>::try_call_once_slow::<<spin::once::Once<ostd::boot::EarlyBootInfo>>::call_once<ostd::arch::boot::multiboot::__multiboot_entry::{closure#0}>::{closure#0}, !>",
+   12424,
+   24824
+  ],
+  [
+   "<spin::once::Once<ostd::boot::EarlyBootInfo>>::try_call_once_slow::<<spin::once::Once<ostd::boot::EarlyBootInfo>>::call_once<ostd::arch::boot::multiboot2::__multiboot2_entry::{closure#0}>::{closure#0}, !>",
+   12424,
+   24824
+  ],
+  [
+   "<spin::once::Once<ostd::boot::EarlyBootInfo>>::try_call_once_slow::<<spin::once::Once<ostd::boot::EarlyBootInfo>>::call_once<ostd::arch::boot::linux_boot::__linux_boot::{closure#0}>::{closure#0}, !>",
+   12424,
+   24824
+  ],
+  [
+   "aster_pci::register_function",
+   328,
+   3560
+  ],
+  [
+   "<aster_core::process::posix_thread::builder::PosixThreadBuilder>::build",
+   648,
+   3544
+  ],
+  [
+   "<aster_core::process::process::Process>::new",
+   824,
+   3640
+  ],
+  [
+   "aster_core::process::execve::do_execve_no_return",
+   4328,
+   6440
+  ],
+  [
+   "aster_core::process::clone::clone_child",
+   3672,
+   5736
+  ],
+  [
+   "aster_core::process::process::init_proc::spawn_init_process",
+   1576,
+   3496
+  ],
+  [
+   "aster_core::net::iface::init::new_loopback",
+   1912,
+   3352
+  ],
+  [
+   "aster_core::device::mem::add_device",
+   104,
+   1544
+  ],
+  [
+   "<aster_virtio::device::console::device::ConsoleDevice>::init",
+   1000,
+   2280
+  ],
+  [
+   "<unwinding::unwinder::frame::Frame>::from_context",
+   4184,
+   5256
+  ],
+  [
+   "<aster_core::fs::fs_impls::ext2::inode::Inode>::new",
+   312,
+   1336
+  ],
+  [
+   "aster_core::init::on_first_process_startup",
+   344,
+   1352
+  ],
+  [
+   "aster_core::init::main",
+   456,
+   1352
+  ],
+  [
+   "aster_core::init::first_kthread",
+   552,
+   1384
+  ],
+  [
+   "aster_core::device::tty::vt::manager::init_in_first_process",
+   2952,
+   3736
+  ],
+  [
+   "aster_simpledrm::init",
+   840,
+   1608
+  ],
+  [
+   "<aster_core::vm::vmar::vmar_impls::Vmar>::new",
+   360,
+   1032
+  ],
+  [
+   "<aster_core::fs::fs_impls::exfat::inode::ExfatInode>::build_from_dentry_set",
+   360,
+   1016
+  ],
+  [
+   "aster_core::device::pty::new_pty_pair",
+   184,
+   840
+  ],
+  [
+   "<aster_core::net::socket::unix::stream::connected::Connected>::new_pair",
+   1224,
+   1848
+  ],
+  [
+   "<xarray::cursor::CursorMut<ostd::mm::frame::Frame<aster_core::vm::page_cache::cache_page::CachePageMeta>, xarray::mark::NoneMark>>::store",
+   88,
+   680
+  ],
+  [
+   "aster_core::net::iface::init::new_virtio",
+   1912,
+   2488
+  ],
+  [
+   "<aster_core::fs::fs_impls::ext2::inode::InodePayload>::new_data_backed",
+   168,
+   744
+  ],
+  [
+   "<aster_virtio::device::network::device::NetworkDevice>::init",
+   1928,
+   2488
+  ],
+  [
+   "<aster_core::fs::fs_impls::ramfs::fs::RamInode as aster_core::fs::vfs::fs_apis::inode::Inode>::create_tmpfile",
+   104,
+   664
+  ],
+  [
+   "aster_virtio::transport::mmio::virtio_mmio_init",
+   8,
+   568
+  ],
+  [
+   "<aster_core::fs::fs_impls::sysfs::inode::SysFsInode as aster_core::fs::vfs::fs_apis::inode::Inode>::lookup",
+   200,
+   712
+  ],
+  [
+   "aster_pci::scan_bus",
+   1128,
+   1624
+  ],
+  [
+   "<aster_core::net::socket::unix::stream::socket::UnixStreamSocket>::new",
+   40,
+   520
+  ],
+  [
+   "<aster_core::fs::fs_impls::ramfs::fs::RamFs>::new_with_sb",
+   56,
+   520
+  ],
+  [
+   "<aster_core::vm::vmar::vmar_impls::Vmar>::handle_page_fault",
+   1208,
+   1640
+  ],
+  [
+   "<aster_core::net::socket::ip::datagram::DatagramSocket>::new",
+   40,
+   472
+  ],
+  [
+   "aster_bigtcp::socket::unbound::new_tcp_socket",
+   24,
+   456
+  ],
+  [
+   "<aster_virtio::transport::pci::device::VirtioPciModernTransport>::new",
+   712,
+   1128
+  ]
+ ]
+}

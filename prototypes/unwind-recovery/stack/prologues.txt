@@ -1,0 +1,48 @@
+## abort16: first instructions of aster_core::fs::initramfs::init_in_first_kthread
+ffffffff881b7c40:	push   %rbp
+ffffffff881b7c41:	push   %r15
+ffffffff881b7c43:	push   %r14
+ffffffff881b7c45:	push   %r13
+ffffffff881b7c47:	push   %r12
+ffffffff881b7c49:	push   %rbx
+ffffffff881b7c4a:	sub    $0x1000,%rsp
+ffffffff881b7c51:	movq   $0x0,(%rsp)
+ffffffff881b7c59:	sub    $0x1000,%rsp
+ffffffff881b7c60:	movq   $0x0,(%rsp)
+ffffffff881b7c68:	sub    $0xa18,%rsp
+ffffffff881b7c6f:	movzbl 0x43688a(%rip),%eax        # ffffffff885ee500 <ostd::boot::INFO+0x80>
+ffffffff881b7c76:	cmp    $0x2,%al
+ffffffff881b7c78:	jne    ffffffff881bb776 <aster_core::fs::initramfs::init_in_first_kthread+0x3b36>
+ffffffff881b7c7e:	mov    0x43686b(%rip),%rbp        # ffffffff885ee4f0 <ostd::boot::INFO+0x70>
+ffffffff881b7c85:	test   %rbp,%rbp
+ffffffff881b7c88:	je     ffffffff881b7cf5 <aster_core::fs::initramfs::init_in_first_kthread+0xb5>
+ffffffff881b7c8a:	mov    0x436867(%rip),%r14        # ffffffff885ee4f8 <ostd::boot::INFO+0x78>
+ffffffff881b7c91:	cmp    $0x3,%r14
+ffffffff881b7c95:	.byte 0xf
+ffffffff881b7c96:	xchg   %ah,%bh
+ffffffff881b7c98:	cmp    (%rax),%al
+
+## unwind16: first instructions of aster_core::fs::initramfs::init_in_first_kthread
+ffffffff883a84a0:	push   %rbp
+ffffffff883a84a1:	push   %r15
+ffffffff883a84a3:	push   %r14
+ffffffff883a84a5:	push   %r13
+ffffffff883a84a7:	push   %r12
+ffffffff883a84a9:	push   %rbx
+ffffffff883a84aa:	mov    %rsp,%r11
+ffffffff883a84ad:	sub    $0xd000,%r11
+ffffffff883a84b4:	sub    $0x1000,%rsp
+ffffffff883a84bb:	movq   $0x0,(%rsp)
+ffffffff883a84c3:	cmp    %r11,%rsp
+ffffffff883a84c6:	jne    ffffffff883a84b4 <aster_core::fs::initramfs::init_in_first_kthread+0x14>
+ffffffff883a84c8:	sub    $0x338,%rsp
+ffffffff883a84cf:	movzbl 0x376dba(%rip),%eax        # ffffffff8871f290 <ostd::boot::INFO+0x80>
+ffffffff883a84d6:	cmp    $0x2,%al
+ffffffff883a84d8:	jne    ffffffff883ac08c <aster_core::fs::initramfs::init_in_first_kthread+0x3bec>
+ffffffff883a84de:	mov    0x376d9b(%rip),%rbx        # ffffffff8871f280 <ostd::boot::INFO+0x70>
+ffffffff883a84e5:	test   %rbx,%rbx
+ffffffff883a84e8:	je     ffffffff883a9f7d <aster_core::fs::initramfs::init_in_first_kthread+0x1add>
+ffffffff883a84ee:	mov    0x376d93(%rip),%r14        # ffffffff8871f288 <ostd::boot::INFO+0x78>
+ffffffff883a84f5:	cmp    $0x3,%r14
+ffffffff883a84f9:	.byte 0xf
+

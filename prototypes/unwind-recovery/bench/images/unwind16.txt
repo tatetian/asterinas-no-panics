@@ -1,0 +1,40 @@
+# unwind16: release kernel image, 10356368 bytes, sha256 17f9856ad9f4b84474cc9f4ae7c29bcdc360f823cf50fa424717dc45ffab9029
+
+## readelf -SW (sections)
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .multiboot_header PROGBITS        ffffffff88000000 001000 00000c 00   A  0   0  8
+  [ 2] .multiboot2_header PROGBITS        ffffffff88000010 001010 000038 00   A  0   0  8
+  [ 3] .note.Xen         PROGBITS        ffffffff88000048 001048 000000 00   A  0   0  1
+  [ 4] .bsp_boot         PROGBITS        0000000008001000 002000 008026 00 WAX  0   0 4096
+  [ 5] .bsp_boot.stack   NOBITS          000000000800a000 00a026 040000 00  WA  0   0 4096
+  [ 6] .ap_boot          PROGBITS        0000000000008000 00b000 001000 00 WAX  0   0 16
+  [ 7] .text             PROGBITS        ffffffff8804b000 00c000 517a4d 00  AX  0   0 16
+  [ 8] .ex_table         PROGBITS        ffffffff88563000 524000 000040 00   A  0   0  8
+  [ 9] .ktest_array      PROGBITS        ffffffff88563040 524040 000000 00   A  0   0  1
+  [10] .init_array       INIT_ARRAY      ffffffff88563040 524040 000160 00  Ao  0   0  8
+  [11] .sensitive_io_ports PROGBITS        ffffffff885631a0 5241a0 000024 00  Ao  0   0  2
+  [12] .rodata           PROGBITS        ffffffff885631d0 5241d0 0afdb0 00 AMS  0   0 16
+  [13] .eh_frame_hdr     PROGBITS        ffffffff88612f80 5d3f80 01893c 00   A  0   0  4
+  [14] .eh_frame         PROGBITS        ffffffff8862b8c0 5ec8c0 09f0bc 00   A  0   0  8
+  [15] .gcc_except_table PROGBITS        ffffffff886ca97c 68b97c 04a154 00   A  0   0  4
+  [16] .data             PROGBITS        ffffffff88715000 6d6000 006c30 00  WA  0   0  8
+  [17] .cpu_local_tss    PROGBITS        ffffffff8871c000 6dd000 000068 00  WA  0   0  4
+  [18] .cpu_local        PROGBITS        ffffffff8871c068 6dd068 000739 00  WA  0   0  8
+  [19] .bss              NOBITS          ffffffff8871c7b0 6dd7a1 006f29 00  WA  0   0 16
+  [20] .comment          PROGBITS        0000000000000000 6dd7a1 000094 01  MS  0   0  1
+  [21] .symtab           SYMTAB          0000000000000000 6dd838 090990 18     23 22396  8
+  [22] .shstrtab         STRTAB          0000000000000000 76e1c8 00010a 00      0   0  1
+  [23] .strtab           STRTAB          0000000000000000 76e2d2 271db8 00      0   0  1
+## readelf -lW (segments)
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0xffffffff88000000 0x0000000008000000 0x000048 0x000048 R   0x1000
+  NOTE           0x001048 0xffffffff88000048 0x0000000008000048 0x000000 0x000000 R   0x1
+  LOAD           0x002000 0x0000000008001000 0x0000000008001000 0x008026 0x049000 RWE 0x1000
+  LOAD           0x00b000 0x0000000000008000 0x000000000804a000 0x001000 0x001000 RWE 0x1000
+  LOAD           0x00c000 0xffffffff8804b000 0x000000000804b000 0x517a4d 0x517a4d R E 0x1000
+  LOAD           0x524000 0xffffffff88563000 0x0000000008563000 0x1b1ad0 0x1b1ad0 R   0x1000
+  LOAD           0x6d6000 0xffffffff88715000 0x0000000008715000 0x0077a1 0x00e6d9 RW  0x1000
+

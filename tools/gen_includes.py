@@ -236,8 +236,19 @@ def census():
     (OUT / "census-agreement.md").write_text(f"{a['agree']} of {a['of']}")
 
 
+def unwind_recovery():
+    """The getppid table of the unwinding experiment, as its own script produced it."""
+    src = ROOT / "prototypes" / "unwind-recovery" / "bench" / "results.md"
+    if src.exists():
+        (OUT / "unwind-getppid.md").write_text(src.read_text())
+    src = ROOT / "prototypes" / "unwind-recovery" / "bench" / "results-same-directory.md"
+    if src.exists():
+        (OUT / "unwind-getppid-same-directory.md").write_text(src.read_text())
+
+
 if __name__ == "__main__":
     flux_census()
     flux_tables()
     census()
+    unwind_recovery()
     print("generated:", ", ".join(sorted(p.name for p in OUT.glob("*.md"))))

@@ -288,7 +288,7 @@ no proof of termination, no model of scheduling or of the memory allocator.
 | Part | Status |
 |---|---|
 | C1 coverage per monomorphic instance | The body inventory exists. The split into **V**, **S**, **T** is per function, not per instance, in the prototypes. |
-| C2 verification | Run on the whole core kernel; two subsystems have no diagnostics. Drop glue, function pointers, and `async` bodies are not checked by today's Flux. |
+| C2 verification | Run on the whole core kernel; two subsystems have no diagnostics. Drop glue and function pointers are not checked by today's Flux. |
 | C3 closure | Entry points are classified by the context prototype. Contracts of higher-order library functions exist for the ones the two subsystems use. |
 | C4 same program | Not checked. The experiments compared binaries built with and without annotations, with the same compiler. The verification runs used a different compiler and profile from the shipping build. |
 | C5 side conditions | Not checked. The four rules are specified in this revision; the prototypes' ledgers do not record these conditions. |

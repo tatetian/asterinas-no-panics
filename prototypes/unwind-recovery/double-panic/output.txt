@@ -1,0 +1,24 @@
+$ ./double_panic single
+
+thread 'main' (2144660) panicked at double_panic.rs:19:9:
+the original panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  dropping harmless
+  dropping first
+recovered: true
+exit status: 0
+
+$ ./double_panic double
+
+thread 'main' (2144661) panicked at double_panic.rs:19:9:
+the original panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  dropping second
+
+thread 'main' (2144661) panicked at double_panic.rs:9:13:
+panic inside a destructor
+
+thread 'main' (2144661) panicked at /rustc/87e5904f5eb6398af6b22eac2802c78934260c48/library/core/src/panicking.rs:233:5:
+panic in a destructor during cleanup
+thread caused non-unwinding panic. aborting.
+exit status: 134 (134 = aborted)

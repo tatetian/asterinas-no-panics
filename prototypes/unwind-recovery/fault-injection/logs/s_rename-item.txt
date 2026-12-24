@@ -1,0 +1,20 @@
+0000BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+WARNING: no console will be available to OS
+Spawn the first kernel thread
+[kernel] unpacking initramfs.cpio.gz to rootfs ...
+[kernel] initramfs is ready
+    .:-. Presented by the Asterinas developers
+    .. Released under Mozilla Public License v2.0
+[kernel] running /init as the init process
+SCENARIO s_rename, recovery improved, one catch per timer
+  before: a/data 1, b/data 0
+[     0.251] ERROR : Oops! injected: panic between the two steps of a rename at /root/no-panic-tools/aster-fi/kernel/core/src/fs/fs_impls/ramfs/fs.rs:1507
+[     0.252] ERROR : Oops victim: user thread, tid 19
+  process that called rename: reaped, killed by signal 9
+  after, looked up by name (stat):  a/data 1, b/data 0
+  after, in the directory listing:  a/data 0, b/data 0
+  creating a new file in the target directory: ok
+  sanity (fork, getppid, exit, wait): ok
+RESULT s_rename: the file is in neither directory listing, yet a lookup by name still finds it
+DONE

@@ -159,23 +159,30 @@ Flux's `no_panic`/`no_panic_if` is such an effect system, implemented outside th
 
 ## Alt-9. Tolerate panics: recovery instead of prevention
 
-*Idea.* Accept that panics happen and contain them: unwind to the system call boundary and
-kill the offending thread (Asterinas already has an oops mechanism, off by default),
-or restart the affected component.
+*Idea.* Accept that panics happen and contain them: unwind the stack, kill the offending
+thread or process, and keep the kernel running. Asterinas has an unfinished mechanism of
+this kind, which is switched off in the source.
 
-*Assessment.* Recovery is the pragmatic answer in general-purpose settings and is
-complementary. It is not a substitute for the target setting:
+*Assessment.* This is the alternative a kernel developer thinks of first, so it has its
+own chapter, [Recover from Panics, or Prevent Them?](../background/recover-or-prevent.md),
+and its own experiment ([Appendix J](../appendix/unwinding.md)). In short:
 
-* after a panic in the middle of a critical section, shared kernel state may be
-  inconsistent — locks released during unwinding expose half-updated data
-  (which is why lock poisoning exists) — so "continue" trades a stop for possible silent
-  corruption;
-* a panic while unwinding, or in a context that cannot unwind (interrupt handlers, the
-  scheduler), is fatal anyway;
-* for a vehicle, a thread that dies while holding a device is a failure even if the kernel
-  survives.
+* unwinding releases the locks of a function that panicked in the middle of an update,
+  and so exposes half-updated data. In the experiment a file ended up in neither of two
+  directories, and three processes slept past their deadline;
+* a panic that escapes a destructor during unwinding, or that reaches code which cannot
+  be unwound through, ends the kernel anyway;
+* when a panic in a system call is recovered, the process that made the request is
+  killed. That contains the failure and does not avoid it;
+* it is not free: in our builds the kernel image was 20% larger, a minimal system call
+  took several percent longer, and the kernel needed larger stacks to boot.
 
-*Role in Stoic.* The panic handler remains as defence in depth for violated assumptions.
+Recovery and prevention do not exclude each other, and a recovery limited to regions
+designed for it could have value while the proofs are incomplete. We did not build or
+evaluate one.
+
+*Role in Stoic.* None. Stoic does not rely on recovery. We recommend removing the
+unfinished mechanism, so that the kernel has one behaviour on panic: report and stop.
 
 ## Alt-10. Start from the binary
 
@@ -198,5 +205,5 @@ compilation path.
 | Alt-6 Proof-assistant translation | yes, foundational | no | low | functional subset | not used |
 | Alt-7 New tool | — | — | — | — | not justified |
 | Alt-8 Language effect | partial | yes | yes | unconditional only | does not exist |
-| Alt-9 Recovery | n/a | yes | yes | n/a | defence in depth |
+| Alt-9 Recovery | n/a | yes | yes | n/a | not a substitute; measured in Appendix J |
 | **Stoic** | modulo trust ledger | yes, modular | inference + agents | idiomatic Rust; limits stated | proposed |

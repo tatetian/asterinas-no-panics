@@ -23,16 +23,35 @@ Its behavior is, in essence:
 
 * if the kernel is configured to **panic on oops** (the default, `PANIC_ON_OOPS = true`),
   print a diagnostic and a stack trace, then power the machine off;
-* otherwise, unwind the current kernel thread, count an *oops*, and let other threads continue,
-  until 10 000 oopses have occurred.
+* otherwise, unwind the current kernel thread, count an *oops*, and let other threads continue.
+  After 10 000 oopses the next one stops the kernel.
 
 Neither outcome is acceptable in a mission-critical system.
 The first is a total loss of service.
 The second keeps the machine alive but abandons a kernel thread in the middle of whatever it was
 doing: locks are released by unwinding while the data they protect may be half-updated,
 reference counts and accounting may be skewed, and the user process loses its system call.
-Unwinding preserves *memory* safety; it does not preserve the kernel's *logical* invariants.
+Unwinding preserves *memory* safety, provided the unsafe code in OSTD stays sound when a
+panic passes through it; it does not preserve the kernel's *logical* invariants.
 The only robust position is that the panic handler is never reached.
+
+In the kernel as it is built today, only the first outcome can occur. (Even that is not
+guaranteed: the handler takes locks to print its report and has no guard against a panic
+inside itself, so it can fail to reach the power-off.) Nothing in the
+source ever turns `PANIC_ON_OOPS` off. The second outcome also needs the compiler to emit
+cleanup code for unwinding, and a normal build has none: the bare-metal target aborts on
+panic by default, and OSDK asks for unwinding only when it builds unit tests. A release
+image we built confirms it. Its section for unwinding cleanup tables
+(`.gcc_except_table`) is empty.
+
+The image does carry the tables that describe stack frames (`.eh_frame` and its index),
+because OSDK forces them so that the handler can print a stack trace. Together they take
+565 KB, about 12% of the size of the kernel's code. They are read only when a panic
+occurs. The second outcome is
+described here because the handler is written for it, and because recovery is the usual
+alternative to proving that no panic occurs. The next chapter,
+[Recover from Panics, or Prevent Them?](recover-or-prevent.md), examines that
+alternative with experiments on the kernel.
 
 ## The property
 
@@ -84,12 +103,13 @@ MIR makes the checks that the language inserts explicit as `Assert` terminators:
 | `DivisionByZero`, `RemainderByZero` | `x / y`, `x % y` on integers | **yes** |
 | `Overflow(Div)`, `Overflow(Rem)` | `iN::MIN / -1`, `iN::MIN % -1` | **yes** |
 | `Overflow(Add/Sub/Mul/Shl/Shr)`, `OverflowNeg` | `+ - * << >>`, unary `-` | no (wraps) — by assumption |
-| `ResumedAfterReturn`, `ResumedAfterPanic` | polling a finished `async fn` / coroutine | yes, if coroutines are used |
+| `ResumedAfterReturn`, `ResumedAfterPanic` | polling a finished `async fn` / coroutine | does not arise: Asterinas uses no `async` Rust |
 | `MisalignedPointerDereference`, `NullPointerDereference`, `InvalidEnumConstruction` | raw-pointer and transmute checks | no (debug only; also requires `unsafe`) |
 
 Under the assumptions of this project (release build, safe Rust), S1 reduces to
-**bounds checks and division checks**, plus coroutine resumption if `async` is used
-(`kernel/core/src` contains no `async` code today).
+**bounds checks and division checks**. Coroutine resumption does not arise: Asterinas
+does not use `async` Rust, and the design forbids it
+([R-NoAsync](../design/hardening.md#the-hardened-rule-set-effects)).
 
 A subtle point about the "release build" assumption deserves emphasis because it is easy to
 get wrong.
@@ -159,15 +179,14 @@ Code that is not visible as a call in the source but runs anyway:
 
 * **drop glue** — `Drop::drop` implementations run at scope exits and on assignment;
 * **coroutine resumption** — the body of an `async` block runs when it is polled.
+  Asterinas does not use `async` Rust, so this case is forbidden and not verified.
 
 Rust has more implicit calls than these — operator overloading (`Index::index`,
 `Add::add`, `Deref::deref`), `?` (`From::from`), `for` (`Iterator::next`), formatting
 (`Display::fmt`), `Clone::clone`, `PartialEq::eq` — but in MIR those are ordinary `Call`
 terminators and fall under S3–S5 according to what they resolve to.
-Drop glue and coroutine bodies are different in kind:
-
-drop glue appears in MIR as a `Drop` terminator, not as a `Call`, and a coroutine body is
-a separate MIR body reached through a state machine.
+Drop glue is different in kind:
+it appears in MIR as a `Drop` terminator, not as a `Call`.
 An analysis that looks only at calls silently misses panics in destructors.
 We found that the stock version of the tool we build on has exactly this gap
 (see [Soundness hardening](../design/hardening.md)).

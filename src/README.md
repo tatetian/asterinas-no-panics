@@ -16,6 +16,15 @@ Asterinas kernel reaches the panic handler, designed for a code base of hundreds
 thousands of lines that changes every day, and for a world in which most of the proof work
 is done by AI agents.
 
+An answer that looks cheaper exists: let the kernel *recover* from a panic by unwinding
+the stack and ending the thread that panicked. We built and measured such a kernel before
+proposing anything more. In our builds it added several percent to the time of a minimal
+system call and 20% to the size of the kernel image. More importantly, it does not
+replace prevention: it leaves half-finished updates behind, it cannot recover from every
+panic, and where it works it does so by killing the process that made the request.
+[Recover from Panics, or Prevent Them?](background/recover-or-prevent.md) has the
+argument.
+
 ## The proposal in brief
 
 * **One property, fixed in advance.** Every panic in Rust ends in one function.
@@ -163,6 +172,17 @@ where the remaining work is.
 
 Each entry gives the question, what was done, and the result. The letter refers to the
 appendix with the details.
+
+**Would it be enough to recover from panics?**
+We think not. We built the kernel with unwinding, wrote an improved recovery (catch the
+panic, kill the process properly, carry on), and made panics happen in nine situations
+that we constructed. In four, the improved recovery killed one process
+cleanly, and in two the test saw no effect. In the other three it did not help: a rename
+left a file in neither directory, a panic in one expired timer left three processes
+asleep past their deadline until they were killed, and a panic in a destructor powered
+the machine off. The unwinding kernel was also slower and larger, and it did not boot
+with the stack size that release builds use. A recovery limited to regions designed for
+it might do better; we did not build one. ([J](appendix/unwinding.md))
 
 **Why does kernel code not panic today?**
 We sampled 165 panic sites from the core kernel, out of about 1,300, and wrote down

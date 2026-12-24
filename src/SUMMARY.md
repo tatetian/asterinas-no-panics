@@ -9,6 +9,7 @@
 - [Background & Motivating Examples](background/README.md)
   - [A Formal-Verification Primer for Kernel Developers](background/verification-primer.md)
   - [Panics in Rust and in Asterinas](background/panics-in-rust.md)
+  - [Recover from Panics, or Prevent Them?](background/recover-or-prevent.md)
   - [Motivating Examples](background/motivating-examples.md)
   - [The Tool Landscape](background/tool-landscape.md)
   
@@ -49,3 +50,4 @@
   - [G. Findings](appendix/findings.md)
   - [H. Reproducing the Experiments](appendix/reproduce.md)
   - [I. Case Study: A Verified Crate](appendix/ring-buffer.md)
+  - [J. Experiment: Recovering from Panics by Unwinding](appendix/unwinding.md)

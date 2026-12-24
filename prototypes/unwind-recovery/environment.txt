@@ -1,0 +1,38 @@
+# Machine and tools the experiments ran on (recorded after the runs, on the same machine)
+
+## CPU
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) CPU E3-1270 v6 @ 3.80GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      87%
+Virtualization:                          VT-x
+
+## Host kernel
+Linux 6.8.0-149-generic
+
+## Memory
+               total        used        free      shared  buff/cache   available
+Mem:              31           2           2           0          27          28
+
+## QEMU
+QEMU emulator version 10.2.1
+
+## Rust tool chain of the kernel tree
+channel = "nightly-2026-11-16"
+
+## Kernel sources
+Asterinas commit b995536e3 (exported with git archive)
+
+## QEMU invocation
+The QEMU command line was not recorded. It is the one that
+`make run_kernel RELEASE=1 BENCHMARK=lmbench/process_getppid_lat` produces through
+`tools/qemu_args.sh normal` at the commit above, with the Makefile's defaults (KVM on,
+one virtual CPU). Guest CPUs were not pinned to host CPUs, and the host's frequency
+scaling was left as it was. Nothing else was run on the host during the benchmark
+series named abort8/abort16/unwind16 and sd-*.
+
+## Benchmark binary
+LMbench `lat_syscall -P 1 null`, from the initramfs built by
+`make initramfs BENCHMARK=lmbench/process_getppid_lat` at the commit above.

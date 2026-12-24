@@ -76,8 +76,9 @@ function of another crate, is involved.
 #### Gap 3: coroutines
 
 A `panic!` inside an `async` block is accepted, although a bounds check in the same block is
-rejected. The core kernel contains no `async` code today, so there is no exposure yet, but
-the rule set must be complete.
+rejected. This gap does not need to be closed. Asterinas does not use `async` Rust and its
+maintainers do not intend to, so the design forbids coroutines instead of verifying them
+(rule R-NoAsync below). The result is recorded for other users of the tool.
 
 ## Refinement-layer probes
 
@@ -173,7 +174,7 @@ the last column records the status of each rule in the version we tested.
 | **R-Drop** | `Drop(place)` and implicit drops on assignment | typed as a call `drop_in_place(&mut place)`: the place is folded at its declared type, and the drop glue of that type — recursively, the `Drop::drop` of the type and of its fields — is `WillNotPanic`; for generic or `dyn` types, the contract declared on the bound or on the trait | **missing** as an effect rule; the fold is already checked |
 | **R-Unsize** | coercion of a value to `dyn Trait` or `dyn Fn*`, of a function or closure to `fn` | the source is checked against the interface it is coerced to: its signature, its panic effect, its context summary, and its drop glue | **partial**: signatures are checked for `fn` pointers and trait implementations; the coercion to a boxed closure crashes the tool; effects and drop glue are not checked |
 | **R-FnPtr** | `Call` through an `fn` pointer; coercion of a function or closure to an `fn` pointer | the pointer *type* carries the panic effect; a coercion is allowed only from a function that is unconditionally `WillNotPanic` (or satisfies the contract attached to the pointer type) | **missing** |
-| **R-Coroutine** | bodies of `async` blocks and other coroutines; `ResumedAfter*` asserts | the coroutine body is checked like a closure body; resumption asserts are discharged by the executor's contract | **partial** |
+| **R-NoAsync** | any `async` function or block, or other coroutine, in a checked crate | rejected: Asterinas does not use `async` Rust, so the design forbids it instead of verifying it. A call that resumes a coroutine defined in another crate counts as a possible panic | **missing** (a small check: the compiler marks coroutine bodies) |
 | R-TailCall | `TailCall` | as R-Call | not exercised (unstable feature) |
 | R-Extern | call to a function without MIR (`extern`, intrinsic) | must have a contract in the trust ledger; default is "may panic" | implemented (default is pessimistic) |
 | **R-Intrinsic** | the table that classifies compiler intrinsics | each entry is a trust-ledger record with the same evidence as any library contract; intrinsics that are sinks (`abort`, `breakpoint`, the `assert_*_valid` family) are listed as sinks | **missing** (the table is extension E2) |

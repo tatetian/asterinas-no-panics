@@ -14,6 +14,7 @@ to run it again. All artefacts live next to the book, under `no-panic/prototypes
 | [G. Findings](findings.md) | Which possible panics, tool defects, and design errors did the work uncover? | `prototypes/flux-census/soundness-probes/`, `prototypes/refinement-probes/` |
 | [H. Reproducing the Experiments](reproduce.md) | How to rerun everything | — |
 | [I. Case Study: A Verified Crate](ring-buffer.md) | Can one crate be taken all the way, and is the verifier's answer right? | `prototypes/verified-ring-buffer/` |
+| [J. Experiment: Recovering from Panics by Unwinding](unwinding.md) | Would a kernel that recovers from panics be good enough? What does it cost? | `prototypes/unwind-recovery/` |
 
 ## How the experiments were conducted
 

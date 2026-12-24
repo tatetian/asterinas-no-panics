@@ -116,8 +116,8 @@ should be read with that in mind.
   in two sentences.
 * The evidence for it is therefore our own, and it is mixed. The mode processed the whole
   core kernel and rejected every panicking variant in the pattern suite. Our probes also
-  found cases it accepts wrongly: a panic in a destructor from another crate, a call
-  through a function pointer, a coroutine
+  found cases it accepts wrongly: a panic in a destructor from another crate and a call
+  through a function pointer
   ([Hardening](../design/hardening.md#effect-layer-probes)).
 * Later, the ring-buffer case study found a defect in the walk itself. With the kernel's
   build settings it ignored the compiler-inserted checks inside library functions, so a
@@ -253,7 +253,7 @@ We choose **Flux** as the verification engine, and extend it.
 
 | Requirement | Flux today | Planned |
 |---|---|---|
-| Q1 Sound | gaps in drop glue, function pointers, coroutines; built-in checks in library bodies ignored (patched, G.14) | closed by hardening (E1) |
+| Q1 Sound | gaps in drop glue and function pointers; built-in checks in library bodies ignored (patched, G.14) | closed by hardening (E1) |
 | Q2 Modular | yes | — |
 | Q3 Inference | yes | — |
 | Q4 Idiomatic Rust | accepts it; proofs often need rewrites for lack of contracts; some crashes | contract library (E2); robustness (E6); guards as places (E4) |

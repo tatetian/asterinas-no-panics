@@ -166,7 +166,7 @@ Items are ordered by how directly the theorem depends on them.
 
 | # | Extension | Why | Size |
 |---|---|---|---|
-| **E1** | **Soundness rules**: for effects, R-Drop, R-FnPtr, R-Unsize, R-Coroutine, R-Intrinsic, designation of additional fatal sinks, reporting of excluded items; for refinements, R-Param, R-Model, R-Fabricate, R-Index; for the build, R-Annot and R-Same. A generated probe suite is part of the deliverable | Without them the theorem does not hold ([Hardening](hardening.md)) | medium; call-graph construction, call checking, an analysis of library MIR for parametricity, and a MIR hash in the driver |
+| **E1** | **Soundness rules**: for effects, R-Drop, R-FnPtr, R-Unsize, R-NoAsync, R-Intrinsic, designation of additional fatal sinks, reporting of excluded items; for refinements, R-Param, R-Model, R-Fabricate, R-Index; for the build, R-Annot and R-Same. A generated probe suite is part of the deliverable | Without them the theorem does not hold ([Hardening](hardening.md)) | medium; call-graph construction, call checking, an analysis of library MIR for parametricity, and a MIR hash in the driver |
 | **E2** | **Contract-library infrastructure**: specification crates usable for `no_std` / `build-std` targets; a table for intrinsics; effect annotations on trait methods of external traits | Today's bundled specifications are built only for the host's `std`; on the kernel target every `Option::unwrap` is reported as an unknown call ([Contracts](contracts.md)) | medium; mostly packaging — prototyped as path-dependency crates |
 | **E3** | **Ghost context**: declared context components, inferred `needs`/`forbids` summaries on the call graph, hypotheses surfaced to the refinement checker | 22% of sites (class J6) ([Ghost Context](ghost-context.md)) | medium–large; the inference is prototyped outside Flux |
 | **E4** | **Guards as places**: let `*guard`, for designated guard types, be a place of reference kind, with the fold forced where the guard is moved, passed, or dropped | Without it each `*guard` is an unrelated value and lock-protected invariants need a manual rebinding | medium; adds typing rules |
@@ -196,8 +196,8 @@ The design degrades gracefully, which matters for an incremental rollout:
 
 Only E1 has no workaround, and without the unsizing part of E6 whole subsystems cannot be
 checked at all. The sizes in the table are estimates from reading Flux's
-source, not from implementing the extensions; E1 in particular touches drop elaboration,
-function-pointer types, and coroutine bodies, each of which crosses the boundary between
+source, not from implementing the extensions; E1 in particular touches drop elaboration
+and function-pointer types, each of which crosses the boundary between
 language and library.
 
 ## Diagnostics

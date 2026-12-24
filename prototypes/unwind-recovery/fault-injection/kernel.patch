@@ -1,0 +1,258 @@
+diff --git a/OSDK.toml b/OSDK.toml
+index 9f67545..510a2f2 100644
+--- a/OSDK.toml
++++ b/OSDK.toml
+@@ -23,6 +23,10 @@ kcmd_args = [
+ ]
+ init_args = ["sh", "-l"]
+ 
++# Experiment: build the kernel that runs with unwinding enabled
++[run.build]
++rustflags = "-C panic=unwind"
++
+ # Special options for testing
+ [test.boot]
+ kcmd_args = ["earlycon"]
+diff --git a/kernel/core/src/fs/fs_impls/ramfs/fs.rs b/kernel/core/src/fs/fs_impls/ramfs/fs.rs
+index 7effff2..d9d0a7e 100644
+--- a/kernel/core/src/fs/fs_impls/ramfs/fs.rs
++++ b/kernel/core/src/fs/fs_impls/ramfs/fs.rs
+@@ -1503,6 +1503,9 @@ impl Inode for RamInode {
+                 src_inode.metadata.lock().set_ctime(now);
+             } else {
+                 self_dir.remove_entry(src_idx);
++                if crate::inject::hit(crate::inject::RENAME) {
++                    panic!("injected: panic between the two steps of a rename");
++                }
+                 target_dir.append_entry(new_name, src_inode.clone());
+                 drop(self_dir);
+                 drop(target_dir);
+diff --git a/kernel/core/src/inject.rs b/kernel/core/src/inject.rs
+new file mode 100644
+index 0000000..5975943
+--- /dev/null
++++ b/kernel/core/src/inject.rs
+@@ -0,0 +1,59 @@
++// SPDX-License-Identifier: MPL-2.0
++
++//! Fault injection for the unwinding experiment. Not part of the kernel.
++//!
++//! A user program arms one or more injection points with `prctl(INJECT_MAGIC, bits)`.
++//! Each point fires at most once: the first time control reaches it while its bit is set.
++
++use core::sync::atomic::{AtomicU32, Ordering};
++
++pub(crate) const INJECT_MAGIC: i32 = 0x4153_5400;
++pub(crate) const MODE_MAGIC: i32 = 0x4153_5401;
++
++/// A panic in the body of a plain system call (`getppid`).
++pub(crate) const SYSCALL: u32 = 1 << 0;
++/// A panic between the two steps of a cross-directory rename in ramfs.
++pub(crate) const RENAME: u32 = 1 << 1;
++/// A panic in the timer softirq handler.
++pub(crate) const TIMER: u32 = 1 << 2;
++/// A panic in a destructor that runs while the stack is being unwound.
++pub(crate) const DESTRUCTOR: u32 = 1 << 3;
++/// A panic in the first of several timers that expire together.
++pub(crate) const BATCH: u32 = 1 << 4;
++
++static ARMED: AtomicU32 = AtomicU32::new(0);
++/// How much recovery the kernel attempts.
++///
++/// 0: what the kernel's source does today.
++/// 1: a panic in a system call kills the whole process through the normal exit path, and a
++///    panic in the timer softirq handler is caught there.
++/// 2: in addition, each expired timer is run under its own catch.
++static RECOVERY_LEVEL: AtomicU32 = AtomicU32::new(0);
++
++pub(crate) fn arm(bits: u32) {
++    ARMED.fetch_or(bits, Ordering::SeqCst);
++}
++
++/// Returns `true` exactly once after `bit` has been armed.
++pub(crate) fn hit(bit: u32) -> bool {
++    ARMED.fetch_and(!bit, Ordering::SeqCst) & bit != 0
++}
++
++pub(crate) fn set_recovery_level(level: u32) {
++    RECOVERY_LEVEL.store(level, Ordering::SeqCst);
++}
++
++pub(crate) fn recovery_level() -> u32 {
++    RECOVERY_LEVEL.load(Ordering::SeqCst)
++}
++
++/// A value whose destructor panics if the `DESTRUCTOR` point is armed.
++pub(crate) struct DropProbe;
++
++impl Drop for DropProbe {
++    fn drop(&mut self) {
++        if hit(DESTRUCTOR) {
++            panic!("injected: panic in a destructor");
++        }
++    }
++}
+diff --git a/kernel/core/src/lib.rs b/kernel/core/src/lib.rs
+index 9c99710..6977c0a 100644
+--- a/kernel/core/src/lib.rs
++++ b/kernel/core/src/lib.rs
+@@ -48,6 +48,7 @@ pub mod error;
+ pub mod events;
+ pub mod fs;
+ mod init;
++mod inject;
+ mod ipc;
+ mod net;
+ pub mod power;
+diff --git a/kernel/core/src/syscall/getppid.rs b/kernel/core/src/syscall/getppid.rs
+index c10f102..1a91f4e 100644
+--- a/kernel/core/src/syscall/getppid.rs
++++ b/kernel/core/src/syscall/getppid.rs
+@@ -4,5 +4,9 @@ use super::SyscallReturn;
+ use crate::prelude::*;
+ 
+ pub(super) fn sys_getppid(ctx: &Context) -> Result<SyscallReturn> {
++    let _probe = crate::inject::DropProbe;
++    if crate::inject::hit(crate::inject::SYSCALL) {
++        panic!("injected: panic in a system call");
++    }
+     Ok(SyscallReturn::Return(ctx.process.parent().pid() as _))
+ }
+diff --git a/kernel/core/src/syscall/prctl.rs b/kernel/core/src/syscall/prctl.rs
+index 68307d5..0eff439 100644
+--- a/kernel/core/src/syscall/prctl.rs
++++ b/kernel/core/src/syscall/prctl.rs
+@@ -20,6 +20,14 @@ pub(super) fn sys_prctl(
+     arg5: u64,
+     ctx: &Context,
+ ) -> Result<SyscallReturn> {
++    if option == crate::inject::INJECT_MAGIC {
++        crate::inject::arm(arg2 as u32);
++        return Ok(SyscallReturn::Return(0));
++    }
++    if option == crate::inject::MODE_MAGIC {
++        crate::inject::set_recovery_level(arg2 as u32);
++        return Ok(SyscallReturn::Return(0));
++    }
+     let prctl_cmd = PrctlCmd::from_args(option, arg2, arg3, arg4, arg5)?;
+     debug!("prctl_cmd = {:x?}", prctl_cmd);
+ 
+diff --git a/kernel/core/src/thread/oops.rs b/kernel/core/src/thread/oops.rs
+index 6fe3b0d..e125602 100644
+--- a/kernel/core/src/thread/oops.rs
++++ b/kernel/core/src/thread/oops.rs
+@@ -22,14 +22,13 @@ use crate::prelude::*;
+ // TODO: Control the kernel commandline parsing from the kernel crate.
+ // In Linux it can be dynamically changed by writing to
+ // `/proc/sys/kernel/panic`.
+-static PANIC_ON_OOPS: AtomicBool = AtomicBool::new(true);
++static PANIC_ON_OOPS: AtomicBool = AtomicBool::new(false);
+ 
+ /// The kernel "oops" information.
+ pub(crate) struct OopsInfo {
+     /// The "oops" message.
+     pub message: String,
+     /// The thread where the "oops" happened.
+-    #[expect(unused)]
+     pub thread: Arc<Thread>,
+ }
+ 
+@@ -53,6 +52,16 @@ where
+             let info = err.downcast::<OopsInfo>().unwrap();
+ 
+             ostd::error!("Oops! {}", info.message);
++            // Experiment: name the thread that the panic was charged to.
++            {
++                use crate::process::posix_thread::AsPosixThread;
++                match info.thread.as_posix_thread() {
++                    Some(posix_thread) => {
++                        ostd::error!("Oops victim: user thread, tid {}", posix_thread.tid())
++                    }
++                    None => ostd::error!("Oops victim: a kernel thread"),
++                }
++            }
+ 
+             let count = OOPS_COUNT.fetch_add(1, Ordering::Relaxed);
+             if count >= MAX_OOPS_COUNT {
+diff --git a/kernel/core/src/thread/task.rs b/kernel/core/src/thread/task.rs
+index 8c18802..516a1d4 100644
+--- a/kernel/core/src/thread/task.rs
++++ b/kernel/core/src/thread/task.rs
+@@ -86,7 +86,23 @@ pub(crate) fn create_new_user_task(
+ 
+                     let res = ctx.posix_thread.ptrace_may_stop_on_syscall(&ctx, user_ctx);
+                     if !matches!(res, PtraceStopResult::Interrupted) {
+-                        handle_syscall(&ctx, user_ctx);
++                        if crate::inject::recovery_level() >= 1 {
++                            // Experiment: catch a panic at the system call and kill the
++                            // whole process through the normal exit path.
++                            let caught =
++                                oops::catch_panics_as_oops(|| handle_syscall(&ctx, user_ctx));
++                            if caught.is_err() {
++                                crate::process::posix_thread::do_exit_group(
++                                    crate::process::TermStatus::Killed(
++                                        crate::process::signal::constants::SIGKILL,
++                                    ),
++                                    &ctx,
++                                    user_ctx,
++                                );
++                            }
++                        } else {
++                            handle_syscall(&ctx, user_ctx);
++                        }
+ 
+                         ctx.posix_thread.ptrace_may_stop_on_syscall(&ctx, user_ctx);
+                     }
+diff --git a/kernel/core/src/time/core/timer.rs b/kernel/core/src/time/core/timer.rs
+index 2c64d15..12fca66 100644
+--- a/kernel/core/src/time/core/timer.rs
++++ b/kernel/core/src/time/core/timer.rs
+@@ -246,8 +246,23 @@ impl TimerManager {
+             callbacks
+         };
+ 
+-        for callback in callbacks {
+-            callback.call();
++        let num_expired = callbacks.len();
++        for (index, callback) in callbacks.into_iter().enumerate() {
++            let run = || {
++                if index == 0 && num_expired >= 3 && crate::inject::hit(crate::inject::BATCH) {
++                    panic!(
++                        "injected: panic in the first of {} timers that expired together",
++                        num_expired
++                    );
++                }
++                callback.call();
++            };
++            if crate::inject::recovery_level() >= 2 {
++                // Experiment: one catch per item of the batch.
++                let _ = crate::thread::oops::catch_panics_as_oops(run);
++            } else {
++                run();
++            }
+         }
+     }
+ 
+diff --git a/kernel/core/src/time/softirq.rs b/kernel/core/src/time/softirq.rs
+index ef967bb..e50585c 100644
+--- a/kernel/core/src/time/softirq.rs
++++ b/kernel/core/src/time/softirq.rs
+@@ -45,6 +45,18 @@ pub(super) fn register_callback(func: fn()) {
+ }
+ 
+ fn timer_softirq_handler() {
++    if crate::inject::recovery_level() >= 1 {
++        // Experiment: catch a panic at the point where the interrupt work is dispatched.
++        let _ = crate::thread::oops::catch_panics_as_oops(timer_softirq_handler_inner);
++    } else {
++        timer_softirq_handler_inner();
++    }
++}
++
++fn timer_softirq_handler_inner() {
++    if crate::inject::hit(crate::inject::TIMER) {
++        panic!("injected: panic in the timer softirq handler");
++    }
+     let callbacks = TIMER_SOFTIRQ_CALLBACKS.read();
+     if let Some(callbacks) = callbacks.get() {
+         for callback in callbacks.iter() {

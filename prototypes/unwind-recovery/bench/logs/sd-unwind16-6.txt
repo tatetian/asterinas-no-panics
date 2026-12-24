@@ -1,0 +1,13 @@
+0000BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+WARNING: no console will be available to OS
+Spawn the first kernel thread
+[kernel] unpacking initramfs.cpio.gz to rootfs ...
+[kernel] initramfs is ready
+    .:-. Presented by the Asterinas developers
+    .. Released under Mozilla Public License v2.0
+[kernel] running /init as the init process
+Running benchmark: lmbench/process_getppid_lat on asterinas
+The VM is ready for the benchmark.
+*** Running lmbench-getpid ***
+Simple syscall: 0.0727 microseconds

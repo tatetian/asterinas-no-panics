@@ -1,0 +1,208 @@
+{
+ "abort8": {
+  "runs": 12,
+  "values_ns": [
+   67.7,
+   67.5,
+   67.2,
+   67.4,
+   67.4,
+   67.6,
+   67.3,
+   67.3,
+   67.2,
+   67.9,
+   67.4,
+   67.6
+  ],
+  "median_ns": 67.4,
+  "mean_ns": 67.46,
+  "sd_ns": 0.2,
+  "min_ns": 67.2,
+  "max_ns": 67.9
+ },
+ "abort16": {
+  "runs": 12,
+  "values_ns": [
+   68.7,
+   68.1,
+   68.4,
+   67.8,
+   68.0,
+   68.3,
+   67.9,
+   68.2,
+   68.2,
+   68.1,
+   67.9,
+   67.9
+  ],
+  "median_ns": 68.1,
+  "mean_ns": 68.12,
+  "sd_ns": 0.25,
+  "min_ns": 67.8,
+  "max_ns": 68.7
+ },
+ "unwind16": {
+  "runs": 12,
+  "values_ns": [
+   73.4,
+   73.7,
+   73.5,
+   73.0,
+   73.1,
+   74.0,
+   73.5,
+   73.1,
+   72.9,
+   73.1,
+   73.0,
+   73.5
+  ],
+  "median_ns": 73.25,
+  "mean_ns": 73.32,
+  "sd_ns": 0.32,
+  "min_ns": 72.9,
+  "max_ns": 74.0
+ },
+ "abort8b": {
+  "runs": 8,
+  "values_ns": [
+   67.6,
+   67.6,
+   66.9,
+   67.6,
+   67.4,
+   67.3,
+   67.2,
+   67.3
+  ],
+  "median_ns": 67.35,
+  "mean_ns": 67.36,
+  "sd_ns": 0.23,
+  "min_ns": 66.9,
+  "max_ns": 67.6
+ },
+ "lto8": {
+  "runs": 8,
+  "values_ns": [
+   68.7,
+   68.6,
+   68.7,
+   68.7,
+   68.6,
+   69.2,
+   68.5,
+   68.4
+  ],
+  "median_ns": 68.65,
+  "mean_ns": 68.67,
+  "sd_ns": 0.22,
+  "min_ns": 68.4,
+  "max_ns": 69.2
+ },
+ "unwind16_vs_abort16_percent": 7.6,
+ "unwind16_vs_abort8_percent": 8.7,
+ "abort16_vs_abort8_percent": 1.0,
+ "lto8_vs_abort8b_percent": 1.9,
+ "per_round_difference_unwind16_minus_abort16_ns": [
+  4.7,
+  5.6,
+  5.1,
+  5.2,
+  5.1,
+  5.7,
+  5.6,
+  4.9,
+  4.7,
+  5.0,
+  5.1,
+  5.6
+ ],
+ "sections_bytes": {
+  "abort16": {
+   ".text": 4579015,
+   ".eh_frame_hdr": 84036,
+   ".eh_frame": 481784,
+   ".gcc_except_table": 0
+  },
+  "unwind16": {
+   ".text": 5339725,
+   ".eh_frame_hdr": 100668,
+   ".eh_frame": 651452,
+   ".gcc_except_table": 303444
+  }
+ },
+ "image_file_bytes": {
+  "abort16": 8561928,
+  "unwind16": 10356368
+ },
+ "loaded_bytes": {
+  "abort16": 6225304,
+  "unwind16": 7478334
+ },
+ "same_directory": {
+  "pristine8": {
+   "values_ns": [
+    68.5,
+    69.3,
+    68.7,
+    68.3,
+    68.5,
+    68.9
+   ],
+   "median_ns": 68.6,
+   "reference_values_ns": [
+    67.8,
+    67.3,
+    67.8,
+    67.7,
+    67.5,
+    67.8
+   ],
+   "reference_median_ns": 67.75
+  },
+  "abort16": {
+   "values_ns": [
+    68.0,
+    67.9,
+    68.4,
+    68.3,
+    68.2,
+    67.7
+   ],
+   "median_ns": 68.1,
+   "reference_values_ns": [
+    67.4,
+    67.4,
+    67.3,
+    67.6,
+    67.1,
+    67.4
+   ],
+   "reference_median_ns": 67.4
+  },
+  "unwind16": {
+   "values_ns": [
+    72.5,
+    72.6,
+    72.3,
+    72.6,
+    72.5,
+    72.7
+   ],
+   "median_ns": 72.55,
+   "reference_values_ns": [
+    67.2,
+    67.4,
+    67.5,
+    67.6,
+    67.3,
+    67.6
+   ],
+   "reference_median_ns": 67.45
+  },
+  "unwind16_vs_abort16_percent": 6.5,
+  "unwind16_minus_abort16_ns": 4.45
+ }
+}

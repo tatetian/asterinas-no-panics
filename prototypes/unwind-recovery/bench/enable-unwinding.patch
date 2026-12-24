@@ -1,0 +1,13 @@
+--- ../aster-pa/OSDK.toml	2026-12-11 10:53:27.000000000 +0000
++++ OSDK.toml	2026-12-24 14:22:30.908001700 +0000
+@@ -23,6 +23,10 @@
+ ]
+ init_args = ["sh", "-l"]
+ 
++# Experiment: build the kernel that runs with unwinding enabled
++[run.build]
++rustflags = "-C panic=unwind"
++
+ # Special options for testing
+ [test.boot]
+ kcmd_args = ["earlycon"]

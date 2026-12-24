@@ -19,9 +19,38 @@ Fail-stop is the right default for a general-purpose system.
 It is not good enough for the settings Asterinas increasingly targets —
 autonomous vehicles, robots and other embodied-AI platforms, confidential-computing
 infrastructure — where "the kernel stopped" is itself the hazard.
-In Asterinas a panic either powers the machine off (the default) or unwinds and abandons a
-kernel thread mid-operation, leaving the kernel's logical invariants in an unknown state
+In Asterinas a panic powers the machine off
 ([details](background/panics-in-rust.md#what-a-panic-does-in-asterinas)).
+
+**Why not recover from the panic instead?**
+The obvious alternative is to unwind the stack, end the thread or process that panicked,
+and keep the kernel running. It looks far cheaper than anything in this book, so we
+tested it on the Asterinas kernel before proposing more. Recovery of this kind does not
+make prevention unnecessary, for four reasons.
+
+* *Unwinding returns control, not state.* It releases the locks of a function that
+  panicked half-way through an update, and hands the half-updated data to everyone else.
+  We made a rename panic between its two steps: the kernel carried on, and the file was
+  in neither directory. We made the first of three expired timers panic: the kernel
+  carried on, and the three sleeping processes slept past their deadline until we
+  killed them.
+* *Some panics cannot be recovered.* A panic that escapes a destructor while the stack
+  is being unwound ends the kernel, by a rule of the language. So does a panic that
+  reaches code which cannot be unwound through, such as the kernel's interrupt entry.
+* *Recovery contains a failure; it does not avoid one.* When a panic in a system call is
+  recovered, the process that made the request is killed. That is better than stopping
+  the machine if the process is expendable. For the systems this work targets, it may
+  be the one that matters.
+* *Unwinding is paid for all the time.* In our builds the kernel image was 20% larger,
+  `getppid` (a system call that does almost nothing) took several percent longer, and
+  one boot function reserved five times the stack, so that the kernel no longer booted
+  with its release stack size.
+
+The chapter [Recover from Panics, or Prevent Them?](background/recover-or-prevent.md)
+gives the argument, the measurements, and their limits, including the case for a more
+careful, selective recovery, which we did not build. Its conclusions are that prevention
+remains necessary, and that the unfinished recovery mode in today's Asterinas should be
+removed.
 
 The question this design answers is therefore:
 

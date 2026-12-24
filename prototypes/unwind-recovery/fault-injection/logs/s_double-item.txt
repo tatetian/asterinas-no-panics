@@ -1,0 +1,15 @@
+0000BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+WARNING: no console will be available to OS
+Spawn the first kernel thread
+[kernel] unpacking initramfs.cpio.gz to rootfs ...
+[kernel] initramfs is ready
+    .:-. Presented by the Asterinas developers
+    .. Released under Mozilla Public License v2.0
+[kernel] running /init as the init process
+SCENARIO s_double, recovery improved, one catch per timer
+[     0.243] ERROR : Uncaught panic:
+	panic in a destructor during cleanup
+	at /root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:233
+	on CPU 0 by thread Some(Thread { task: (Weak), data: Any { .. }, is_exited: false, cpu_affinity: AtomicIdSet { bits: [1], phantom: PhantomData<ostd::cpu::id::CpuId> }, sched_attr: SchedAttr { policy: SchedPolicyState { kind: AtomicSchedPolicyKind(2), policy: UnsafeCell { .. } }, last_cpu: AtomicCpuId(0), real_time: RealTimeAttr { prio: 99, time_slice: 56879940 }, fair: FairAttr { weight: 1024, pending_weight: UnsafeCell { .. }, vruntime: 1744872306 } } })
+[     0.244] ERROR : Backtrace is disabled.

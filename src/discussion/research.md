@@ -242,7 +242,7 @@ For a reader deciding whether the thesis is plausible, in decreasing order of su
    passed by a change that proves the wrong program. That proofs survive ordinary
    development.
 4. *Known to be false today.* That the verifier is sound for panic freedom as shipped
-   (drop glue, function pointers, `async` bodies; an unchecked parametricity
+   (drop glue, function pointers; an unchecked parametricity
    annotation); that its bundled contracts can be trusted unreviewed; that the gate as
    first designed kept an agent from changing what the verifier sees.
 

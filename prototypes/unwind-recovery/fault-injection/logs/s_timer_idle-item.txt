@@ -1,0 +1,15 @@
+0000BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+WARNING: no console will be available to OS
+Spawn the first kernel thread
+[kernel] unpacking initramfs.cpio.gz to rootfs ...
+[kernel] initramfs is ready
+    .:-. Presented by the Asterinas developers
+    .. Released under Mozilla Public License v2.0
+[kernel] running /init as the init process
+[     0.295] ERROR : Oops! injected: panic in the timer softirq handler at /root/no-panic-tools/aster-fi/kernel/core/src/time/softirq.rs:58
+[     0.296] ERROR : Oops victim: user thread, tid 17
+SCENARIO s_timer_idle, recovery improved, one catch per timer
+  sanity (fork, getppid, exit, wait): ok
+RESULT s_timer_idle: the kernel survived
+DONE
