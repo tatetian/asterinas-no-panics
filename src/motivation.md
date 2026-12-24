@@ -62,49 +62,64 @@ a verification expert for every pull request, will not survive contact with the 
 
 Four observations make us believe that panic freedom for a kernel of this size is within
 reach today. Together they shape the whole design.
+The few verification terms used here are explained in the
+[primer](background/verification-primer.md) of the next chapter; each is linked where it first appears.
 
-**1. No UB makes modular reasoning sound.**
-In safe Rust a `&mut T` is exclusive and shared mutation happens only through a small set
-of interior-mutability primitives.
-Facts about data can therefore be attached to *types*
-and remain valid under arbitrary preemption and parallelism,
-without the user of the method writing a concurrent program logic.
-(The method's own soundness rests on a short list of trusted statements about those
+**1. No UB lets us reason about one function at a time.**
+In safe Rust a `&mut T` is exclusive, and shared data can change only through a small
+set of primitives: locks, atomics, cells.
+A fact about a piece of data can therefore be attached to its *type*.
+Every piece of code that writes the data must keep the fact true, so every piece of code
+that reads it may rely on the fact, whatever other threads do in between.
+Nobody has to reason about thread interleavings
+([primer](background/verification-primer.md#concurrency-why-safe-rust-makes-it-tractable)).
+(The argument itself rests on a short list of trusted statements about those
 primitives and about library code, which the design enumerates.)
 The framekernel's guarantee is not only a safety property of its own;
 it is the foundation that makes verifying the safe part cheap.
 This is the precise sense in which "the convenience of no UBs" can be cashed in.
 
-**2. Panic freedom needs no top-level functional specification.**
+**2. Nobody has to write down what the kernel is supposed to do.**
 Verifying that a file system is *correct* requires someone to say what correct means.
-Verifying that it does not panic does not: the theorem is the same one line for every
-function in the kernel.
-The proof still needs a fragment of functional correctness, exactly the fragment that
-panic conditions depend on. For most sites it is shallow: a range, a non-empty list. For
-a few it is deep: "a set bit in the bitmap means the corresponding queue is non-empty",
-"this comparison is a total order". Both of the subsystems we brought to zero needed
-facts of the second kind.
-All intermediate annotations — preconditions, invariants — are *lemmas* whose only purpose is
-to make the proof go through.
-If a lemma is wrong, the proof fails; it cannot make the final theorem false, provided
-the lemma is of a form the verifier checks and the gate's conditions hold
+Verifying that it does not panic does not: the statement to prove is the same one line
+for every function in the kernel.
+The proof still needs to know some of what the code does, exactly the part that
+panic conditions depend on. For most panic sites that part is simple: a range, a
+non-empty list. For a few it is not: "a set bit in the bitmap means the corresponding
+queue is non-empty", "this comparison is a total order". Both subsystems in our
+experiments needed facts of the second kind.
+The annotations a proof needs along the way are
+[preconditions and invariants](background/verification-primer.md#contracts-preconditions-postconditions-and-modular-reasoning):
+intermediate facts whose only purpose is to make the proof go through.
+If such a fact is wrong, the verifier rejects it and the proof fails. A wrong
+annotation cannot make the kernel look panic-free when it is not, provided the
+annotation is of a kind the verifier checks and does not change the program
 ([The Agentic Proof Loop](design/agents.md#why-panic-freedom-suits-agents)).
 This changes the economics of annotation completely (observation 4).
 
-**3. The needed facts are shallow, and shallow facts can be inferred.**
-The predicates that rule out panics are overwhelmingly simple:
+**3. The needed facts are simple, and a tool can find simple facts by itself.**
+The conditions that rule out panics are overwhelmingly simple:
 "this index is below that length", "this divisor is non-zero", "this option is `Some`",
 "this value is in `1..=64`".
-Refinement types express exactly such facts, in a quantifier-free logic, and
-*liquid type inference* derives most of them automatically inside function bodies.
-A mature implementation for Rust now exists (Flux), it has a dedicated whole-crate
-*no-panic* mode, and it has been applied to an embedded OS kernel before.
+Two things follow from that.
 
-**4. AI agents can write lemmas, and a verifier can keep them honest.**
-Because of observation 2, the annotations do not need to be reviewed for *intent*:
-a sound checker accepts them only if they are true and sufficient.
-An agent can therefore be given a failing obligation and iterate — propose an invariant,
-run the verifier, read the error — without a human in the loop,
+* Such a condition can be attached to a Rust type and checked at compile time:
+  not just "a `usize`" but "a `usize` below the length of this slice".
+  A type with a condition attached is called a *refinement type*
+  ([primer](background/verification-primer.md#refinement-types)).
+* Because the conditions are simple comparisons between a few values, a tool can work
+  out most of them inside a function body without help. The programmer writes
+  conditions only on some function signatures and struct fields. This is called
+  *liquid type inference* ([primer](background/verification-primer.md#liquid-types-inference-instead-of-annotation)).
+
+Flux is a tool for Rust that does both. It has a *no-panic* mode, in which a whole
+crate is checked for panics, and it has been applied to an embedded OS kernel before.
+
+**4. AI agents can write the annotations, and a verifier can keep them honest.**
+Because of observation 2, nobody needs to review an annotation to see whether it says
+what was intended: a correct checker accepts it only if it is true and sufficient.
+An agent can therefore be given a place the verifier could not prove and iterate —
+propose an invariant, run the verifier, read the error — without a human in the loop,
 provided the process makes it impossible to cheat
 (by assuming the conclusion, by trusting unchecked code, or by changing what the code does).
 Human attention is reserved for a small, explicit, mechanically enumerated set of trusted
@@ -115,15 +130,17 @@ assumptions.
 We call the approach **Stoic** (a stoic kernel does not panic).
 It consists of
 
-* a precise, compiler-derived **definition** of panic freedom and a complete **ledger** of
-  proof obligations;
-* a **verifier**: Flux in no-panic mode, with wrapping-sound arithmetic, hardened and extended
-  where our experiments found gaps;
+* a precise **definition** of panic freedom, derived from what the compiler generates,
+  and a complete **ledger**: the list of every place in the kernel that must be proved
+  not to panic;
+* a **verifier**: Flux in no-panic mode, set to treat integer overflow as wrap-around
+  (which is what a release kernel does), with the holes our experiments found closed;
 * a **contract library** stating when functions of `core`, `alloc`, and OSTD panic;
-* a **catalog** that maps every class of justification found in the kernel to a proof technique:
-  *refinements for values*, *effects for context*, and *types for structure*;
+* a **catalog** that maps every kind of reason found in the kernel to a proof technique:
+  conditions on types for facts about values, a call-graph analysis for facts about the
+  execution context, and Rust's own types for facts about how objects are linked;
 * an **agentic proof loop** with mechanical safeguards, so that the proof effort is automated
-  and its trusted base stays small and visible;
+  and the set of things that must be trusted stays small and visible;
 * an independent **binary-level audit** that cross-checks, on the artifact that actually boots,
   that no panic site was left out of the proof.
 
@@ -135,8 +152,8 @@ The design is judged against four criteria.
 |---|---|
 | **Automated** | Proof effort is carried by inference and by agents. Human input is limited to reviewing a short list of trusted assumptions and deciding policy questions. |
 | **Expressive** | Real `kernel/core/src` code is verified as written: traits and trait objects, generics, closures, locks, `Arc`/`Weak`, interior mutability. Changes to kernel code are limited to annotations and to refactorings that are idiomatic Rust in their own right. |
-| **Systematic** | Panic sources are enumerated from the compiler's IR, not from a list of APIs. Every class of justification has a designated technique, and we argue that the classes are exhaustive. |
-| **Sound** | "Verified" implies that the panic handler is unreachable, under explicit assumptions. Everything trusted is enumerated. |
+| **Systematic** | Panic sources are enumerated from the compiler's intermediate representation of the code, not from a list of APIs. Every kind of reason why a site cannot panic has a designated technique, and we argue that the kinds cover all cases. |
+| **Sound** | If the method says "verified", the panic handler really is unreachable, under explicit assumptions ([primer](background/verification-primer.md#soundness-completeness-and-why-verifiers-say-no-to-correct-code)). Everything trusted is enumerated. |
 
 ## Non-goals and assumptions
 
@@ -159,7 +176,7 @@ Functional correctness, liveness (termination, deadlock freedom), and timing are
 
 * **Bugs found on the way.** The verifier's errors are, with a useful hit rate, real bugs:
   input-dependent panics, time-of-check-to-time-of-use races, arithmetic that wraps.
-  The prototypes already surfaced several ([Suspected panics found](appendix/findings.md)).
+  The prototypes already surfaced several ([Findings](appendix/findings.md)).
 * **Invariants become documentation that cannot rot.**
   Every `unwrap()` that survives verification is accompanied by a machine-checked statement of
   why it is safe.

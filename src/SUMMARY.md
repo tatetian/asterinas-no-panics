@@ -2,26 +2,20 @@
 
 [Introduction](README.md)
 
-# Motivation
+# Design
 
 - [Motivation](motivation.md)
-
-# Background & Motivating Examples
 
 - [Background & Motivating Examples](background/README.md)
   - [A Formal-Verification Primer for Kernel Developers](background/verification-primer.md)
   - [Panics in Rust and in Asterinas](background/panics-in-rust.md)
   - [Motivating Examples](background/motivating-examples.md)
   - [The Tool Landscape](background/tool-landscape.md)
-
-# Design Overview
-
+  
 - [Design Overview](overview/README.md)
   - [The Theorem and Its Assumptions](overview/theorem.md)
   - [Architecture](overview/architecture.md)
   - [A Walk-Through](overview/walkthrough.md)
-
-# Detailed Design
 
 - [Detailed Design](design/README.md)
   - [The Panic Obligation Ledger](design/ledger.md)
@@ -36,8 +30,6 @@
   - [Trust and the TCB](design/trust.md)
   - [The Binary-Level Audit](design/binary-audit.md)
   - [Integration, CI, and Rollout](design/rollout.md)
-
-# Discussions
 
 - [Discussions](discussion/README.md)
   - [Limitations](discussion/limitations.md)

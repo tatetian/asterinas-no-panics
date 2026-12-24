@@ -130,10 +130,19 @@ all conditional contracts must be discharged somewhere between an entry point an
 
 ## Verification conditions and SMT solvers
 
-How does a tool prove that `i < table.len()` holds at a call site?
-It translates the function body and the relevant contracts into a logical formula,
-a **verification condition (VC)**, whose validity implies the property.
-For
+A person reads `if table.len() > 0 { get(table, 0) }` and sees at once that the call is
+fine. A tool cannot "see" anything. It has to derive the same conclusion mechanically,
+and it does so in two steps: it turns each thing to be proved into a logical formula,
+and it hands the formula to a solver. The formula is called a
+**verification condition (VC)**. Every VC has the same shape:
+
+```text
+what is known at this point of the program   ⟹   what must hold here
+```
+
+Three examples, all calling the `get` above, whose precondition is `i < table.len()`.
+
+**A VC that is trivially true.**
 
 ```rust
 fn first_or_zero(table: &[u32]) -> u32 {
@@ -141,22 +150,77 @@ fn first_or_zero(table: &[u32]) -> u32 {
 }
 ```
 
-the VC for the call is, informally,
+At the call, the tool knows one thing: we are inside the `if`, so `table.len() > 0`.
+What must hold is `get`'s precondition with `0` substituted for `i`: `0 < table.len()`.
+Writing `len` for `table.len()`, the VC is
 
 ```text
 for all len:  (len > 0)  ⟹  (0 < len)
 ```
 
-VCs are discharged by an **SMT solver** (Satisfiability Modulo Theories; Z3 is the best known).
-An SMT solver is a decision engine for formulas over integers, bit-vectors, arrays,
-and uninterpreted functions.
-For formulas *without quantifiers* over linear integer arithmetic and uninterpreted functions
-the problem is **decidable**: the solver always answers, typically in milliseconds.
-With quantifiers ("for all `x`…") or non-linear arithmetic it is not, and the solver may time
-out or behave erratically from one run to the next ("proof instability").
+The two sides say the same thing, so this VC is trivial, and that is typical: most VCs
+of a real program are this easy. The left side came from the `if`, the right side from
+the contract of `get`; the tool produced both without understanding either, and the
+solver confirms that the first implies the second.
+
+**A VC that needs some arithmetic.**
+
+```rust
+fn middle_or_zero(table: &[u32]) -> u32 {
+    if table.len() > 0 { get(table, table.len() / 2) } else { 0 }
+}
+```
+
+The known fact is the same. The required fact is now `len / 2 < len`:
+
+```text
+for all len:  (len > 0)  ⟹  (len / 2 < len)
+```
+
+This is true, and it takes a little reasoning about division to see it. The solver does
+that reasoning.
+
+**A VC that is false.**
+
+```rust
+fn last(table: &[u32]) -> u32 {
+    get(table, table.len() - 1)
+}
+```
+
+Nothing is known at the call, because there is no `if`. The required fact is
+`len - 1 < len`:
+
+```text
+for all len:  (len - 1 < len)
+```
+
+This fails for `len = 0`: in a release build `0 - 1` wraps around to the largest
+`usize`, which is not smaller than 0. The solver finds this value, the VC is rejected,
+and the verifier reports an error at the call. The error is a real bug: `last` panics
+on an empty table.
+
+So a verifier's answer for a function is the answer to a list of such formulas, one for
+each place where something must hold: each call with a precondition, each index, each
+division. If all are true for all values, the function is verified. If one is not,
+the verifier points at the place it came from.
+
+VCs are checked by an **SMT solver** (Satisfiability Modulo Theories; Z3 is the best
+known). The solver does not try all values. It searches for one assignment of values
+that makes the left side true and the right side false, a *counterexample*, and it can
+show when none exists.
+How reliably it answers depends on what the formula contains.
+If the formula uses only comparisons, addition, and multiplication or division by
+constants, as the examples above do, the solver always answers, typically in
+milliseconds.
+(Such formulas are called *quantifier-free*: the "for all" in front is the only one,
+and none appears inside.)
+If the formula has a "for all" inside it ("every element of this array is positive")
+or multiplies two unknowns, there is no such guarantee: the solver may time out, or
+succeed on one run and fail on the next ("proof instability").
 
 This distinction drives a major design choice in this book.
-We deliberately choose a verifier whose VCs stay within the decidable fragment,
+We deliberately choose a verifier whose VCs are almost always of the first kind,
 because predictability matters more than raw expressive power when the proof effort is to be
 automated across a 140 KLoC code base that changes continuously.
 

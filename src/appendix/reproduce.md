@@ -173,9 +173,9 @@ mdbook build                     # or: mdbook serve
 ```
 
 `tools/gen_includes.py` writes the tables that are computed from prototype data
-(`flux-*.md`, `contract-demand.md`, `exclusion-count.md` in `src/appendix/generated/`)
-and derives `status-table-root.md` from `status-table.md` (same table, links adjusted for
-the book's front page).
+(`flux-*.md`, `census-weighted.md`, `census-form*.md`, `census-agreement.md`,
+`contract-demand.md`, `exclusion-count.md` in
+`src/appendix/generated/`).
 The other files in that directory — the status and criteria tables, the round 2/3 and
 ablation write-ups, the context-prototype summaries — are written by hand from the agents'
 reports and are kept there only because several chapters include them.

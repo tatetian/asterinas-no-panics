@@ -183,13 +183,6 @@ def flux_tables():
     (OUT / "flux-top-callees.md").write_text(s)
 
 
-def root_variants():
-    """The status table is included from src/README.md (book root) and from chapters one
-    level down. Relative links differ, so derive the root-level variant mechanically."""
-    s = (OUT / "status-table.md").read_text()
-    (OUT / "status-table-root.md").write_text(s.replace("](../", "]("))
-
-
 def census():
     """Tables of Appendix A from prototypes/taxonomy/weighted.json (written by weighted.py)."""
     d = json.load(open(ROOT / "prototypes/taxonomy/weighted.json"))
@@ -247,5 +240,4 @@ if __name__ == "__main__":
     flux_census()
     flux_tables()
     census()
-    root_variants()
     print("generated:", ", ".join(sorted(p.name for p in OUT.glob("*.md"))))
