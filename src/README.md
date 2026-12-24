@@ -61,10 +61,10 @@ kernel. No part of the kernel has been verified in the sense of the
 | If you want… | Read |
 |---|---|
 | the case for the project | [Motivation](motivation.md) |
-| enough formal-verification background to follow the rest | [A Primer on Formal Verification](background/verification-primer.md) |
+| enough formal-verification background to follow the rest | [A Formal-Verification Primer for Kernel Developers](background/verification-primer.md) |
 | to see why real kernel code does not panic, with examples | [Motivating Examples](background/motivating-examples.md) |
 | the design on a few pages | [Design Overview](overview/README.md) |
-| the precise claim and its assumptions | [The Panic-Freedom Theorem](overview/theorem.md) |
+| the precise claim and its assumptions | [The Theorem and Its Assumptions](overview/theorem.md) |
 | the component you care about | [Detailed Design](design/README.md) |
 | what does not work | [Limitations](discussion/limitations.md) |
 | the data | [Appendix](appendix/README.md) |

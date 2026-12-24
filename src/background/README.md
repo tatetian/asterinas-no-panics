@@ -3,7 +3,7 @@
 This part makes the document self-contained for readers who know kernels and Rust but not
 formal verification.
 
-* [A Primer on Formal Verification](verification-primer.md) introduces the concepts the
+* [A Formal-Verification Primer for Kernel Developers](verification-primer.md) introduces the concepts the
   design relies on — soundness, contracts, invariants, verification conditions, refinement
   types, inference, effects, ghost state, trusted code — in a kernel developer's terms.
 * [Panics in Rust and in Asterinas](panics-in-rust.md) defines the property precisely:

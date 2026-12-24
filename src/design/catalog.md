@@ -18,6 +18,16 @@ but it guarantees that every obligation has a designated place to go, and it say
 class, where the technique stops working.
 The table gives the typical case; the sections give the limits.
 
+Two conventions apply throughout. The annotations in this chapter are written in the
+short form (`#[spec(..)]`, `#[field(..)]`) and some are schematic; the spelling that the
+verifier accepts today is in the [notation table](README.md) and in the prototypes.
+And wherever an entry prescribes "handle the `None`" or "return an error" for a fact
+that *should* hold, it changes what the kernel does when the fact fails: a visible stop
+becomes a quiet error path. Each such change is a record with the status
+[handled dynamically](trust.md#what-a-record-contains), with the reason and the new
+behaviour written down, and it is reviewed by a person. Handling input that can
+legitimately be wrong (J8) is ordinary validation and needs no such record.
+
 | Class | Technique | Annotation cost | Who acts |
 |---|---|---|---|
 | J1 Local | liquid inference | none | verifier |
@@ -301,7 +311,8 @@ A `Weak` back-pointer whose referent can be dropped concurrently is *not* safe t
 however plausible the comment above it. In the census, the agents judged several such sites
 "safe if the VFS keeps the mount alive", which is an argument about another subsystem's
 reference counting. The design's position: either the keeping-alive is made structural
-(a strong reference, an argument, a guard) or the failure is handled.
+(a strong reference, an argument, a guard) or the failure is handled, with a record
+that says so.
 
 ## J8 Environment
 

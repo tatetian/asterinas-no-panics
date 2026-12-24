@@ -199,7 +199,7 @@ They are where the taxonomy's value classes (J1–J5) dominate, where annotation
 and where the contract library gets exercised.
 Our prototype did the first of these ([Verified modules](../appendix/verified-modules.md)).
 
-*Exit criterion:* zero open obligations in the leaf crates; ratchet enforcing.
+*Exit criterion:* no open record in the leaf crates; ratchet enforcing.
 
 ### Phase 2 — OSTD contracts and the context protocol
 

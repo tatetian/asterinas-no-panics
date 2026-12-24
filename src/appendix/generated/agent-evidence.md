@@ -1,6 +1,6 @@
 | Experiment | What the agent was asked to do | Wall time | Tokens | Outcome |
 |---|---|---:|---:|---|
-| Taxonomy census (3 agents in parallel) | Read 246 candidate panic sites and their surroundings; classify each by where its justification lives | 5 min each | 0.33 M | 165 real sites classified, 81 candidates dismissed (tests, comments, non-panicking uses); agents flagged their own low-confidence cases; a later review found the class definitions ambiguous for some multi-cause sites |
+| Taxonomy census (3 agents in parallel) | Read 246 candidate panic sites and their surroundings; classify each by where its justification lives | 5 min each | 0.33 M | 165 real sites classified, 81 candidates dismissed as not being panic sites (68 of them index-like syntax that is not a run-time bounds check: array types, macro input, constant in-range subscripts); agents flagged their own low-confidence cases; a later review found the class definitions ambiguous for some multi-cause sites |
 | Pattern models | Distil 20 kernel panic patterns into self-contained programs with good and bad variants | 11 min | 0.12 M | 20 models, 41 bad variants, all bad variants panic when run |
 | Pattern suite in Flux | Verify the good variants, reject the bad ones | 26 min | 0.25 M | 18 of 20 verified (11 without newly trusted bodies); 41 of 41 rejected |
 | Pattern suite in Verus | The same | 19 min | 0.19 M | 11 of 20 verified; 41 of 41 rejected |

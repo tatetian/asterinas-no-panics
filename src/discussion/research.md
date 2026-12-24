@@ -29,7 +29,7 @@ The classification by location is exhaustive by definition and does not by itsel
 that the techniques suffice; the second axis is what bears on that.
 To substantiate: classify all sites, not a sample, and include generated code and the
 sites the verifier reports that no source pattern matches; measure agreement
-between agents and kernel developers (a first agent-against-agent figure is in
+between agents and kernel developers (a first agent-against-agent figure, not blind, is in
 [Appendix A](../appendix/census.md)); repeat on a second kernel (a Rust-for-Linux
 subsystem, Tock, Redox) to test whether the distribution is a property of kernels or of
 Asterinas.

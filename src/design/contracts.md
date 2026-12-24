@@ -101,7 +101,7 @@ The highest-value entries, by frequency in the kernel:
 | `Deref`/`DerefMut`/`AsRef`/`Borrow` impls of `Box`, `Arc`, `Vec`, `String`, guards | unconditionally panic-free; index-preserving |
 | `RefCell`, `Cell`, `Once`, atomics | invariant-carrying content; borrow-state effects ([Ghost Context](ghost-context.md)) |
 | Iterator adaptors | effect-polymorphic in their closures; `enumerate` yields indices below the length; `zip`, `rev`, `take`, `skip`, `chunks` |
-| `BTreeMap`, `HashMap`, `BTreeSet` | `get`/`remove`/`insert` do not panic *provided the key type's `Ord`/`Hash`/`Eq`/`Borrow` and the destructors of displaced values do not* (effect-polymorphic); `Index` requires membership — prefer `get` in kernel code |
+| `BTreeMap`, `HashMap`, `BTreeSet` | `get`/`remove`/`insert` do not panic *provided the key type's `Ord`/`Hash`/`Eq`/`Borrow` and the destructors of displaced values do not* (effect-polymorphic). The contract also assumes that those implementations are *lawful* (a total order; equal keys hash equally): the standard library promises memory safety for an unlawful key, and says its behaviour is otherwise unspecified, panics included. Derived implementations are lawful by construction; each hand-written one is a `LAW` entry in the [ledger](trust.md). `Index` requires membership — prefer `get` in kernel code |
 | Formatting | `write!` and the `fmt` machinery do not panic provided the user-supplied `fmt` implementations and the sink do not (effect-polymorphic); `format!`/`to_string` additionally require that no `fmt` implementation *returns* an error |
 | `Duration`, `Layout`, `NonZero*`, `char`, `CStr` | arithmetic preconditions; constructors' validity conditions |
 

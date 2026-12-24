@@ -102,7 +102,10 @@ models/run_tests.sh
 
 ```sh
 cd no-panic/prototypes/flux-census/soundness-probes
-python3 ../scripts/probes.py     # runs Flux on each probe, then compiles and runs it
+python3 ../scripts/probes.py     # effect layer: runs Flux on each probe, then compiles and runs it
+
+cd no-panic/prototypes/refinement-probes
+python3 run.py                   # refinement layer and the cfg(flux) probe; writes results.md
 ```
 
 ## H.8 In-place module verification
@@ -125,7 +128,7 @@ specification path dependencies at its `specs/`, and run
 
 ```sh
 cd kernel
-VDSO_LIBRARY_DIR=/root/linux_vdso \
+VDSO_LIBRARY_DIR=<path to the Linux vDSO libraries the kernel build needs> \
 CARGO_UNSTABLE_BUILD_STD=core,alloc,compiler_builtins \
 CARGO_UNSTABLE_BUILD_STD_FEATURES=compiler-builtins-mem \
 RUSTFLAGS="--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb" \
@@ -135,6 +138,19 @@ cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none 
 and count the diagnostics whose location is in the module. The run exits with an error
 because the rest of the crate is not verified; the result is the absence of diagnostics
 *in the module*.
+
+### Checks made after the review
+
+```sh
+# Diagnostics outside each round-3 module that depend on the module's own annotations
+python3 no-panic/prototypes/induced-obligations/induced.py
+
+# Boot a tree and run the regression suite (needs QEMU/KVM, OVMF, and a prebuilt initramfs)
+INITRAMFS_BUILD_DIR=<dir> no-panic/prototypes/boot-test/run.sh <kernel tree> <label>
+
+# Census statistics: combined classes, population interval, Wilson intervals
+python3 no-panic/prototypes/taxonomy/weighted.py
+```
 
 ## H.9 Ghost-context prototype
 

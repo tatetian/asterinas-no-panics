@@ -115,5 +115,160 @@
   "sampled_sites": 6,
   "estimated_sites": 34.950549450549445,
   "ci95_halfwidth": 30.035047404523272
+ },
+ "form": {
+  "forms": {
+   "F0-none": {
+    "sample_count": 10,
+    "share": 0.04069394592208125,
+    "ci95_halfwidth": 0.02783334814856713
+   },
+   "F1-unary": {
+    "sample_count": 57,
+    "share": 0.34997756911164046,
+    "ci95_halfwidth": 0.06499014760898485
+   },
+   "F2-intra": {
+    "sample_count": 20,
+    "share": 0.1231646360185194,
+    "ci95_halfwidth": 0.04714085113907989
+   },
+   "F3-cross": {
+    "sample_count": 37,
+    "share": 0.2318947545231436,
+    "ci95_halfwidth": 0.05970934449059859
+   },
+   "F4-quantified": {
+    "sample_count": 3,
+    "share": 0.01888509060110173,
+    "ci95_halfwidth": 0.019974388611094403
+   },
+   "F5-temporal": {
+    "sample_count": 38,
+    "share": 0.23538400382351352,
+    "ci95_halfwidth": 0.05817642224761121
+   }
+  },
+  "qf_local": {
+   "sample_count": 82,
+   "share": 0.5045349768968133,
+   "ci95_halfwidth": 0.06322155019725453
+  },
+  "class_agreement": {
+   "agree": 157,
+   "of": 165
+  },
+  "cross": {
+   "J1": {
+    "F0-none": 0,
+    "F1-unary": 13,
+    "F2-intra": 4,
+    "F3-cross": 0,
+    "F4-quantified": 2,
+    "F5-temporal": 0
+   },
+   "J2": {
+    "F0-none": 0,
+    "F1-unary": 12,
+    "F2-intra": 5,
+    "F3-cross": 1,
+    "F4-quantified": 0,
+    "F5-temporal": 0
+   },
+   "J3": {
+    "F0-none": 2,
+    "F1-unary": 11,
+    "F2-intra": 3,
+    "F3-cross": 1,
+    "F4-quantified": 0,
+    "F5-temporal": 0
+   },
+   "J4": {
+    "F0-none": 0,
+    "F1-unary": 17,
+    "F2-intra": 3,
+    "F3-cross": 1,
+    "F4-quantified": 0,
+    "F5-temporal": 0
+   },
+   "J5": {
+    "F0-none": 0,
+    "F1-unary": 3,
+    "F2-intra": 3,
+    "F3-cross": 1,
+    "F4-quantified": 1,
+    "F5-temporal": 3
+   },
+   "J6": {
+    "F0-none": 0,
+    "F1-unary": 0,
+    "F2-intra": 0,
+    "F3-cross": 0,
+    "F4-quantified": 0,
+    "F5-temporal": 35
+   },
+   "J7": {
+    "F0-none": 0,
+    "F1-unary": 1,
+    "F2-intra": 2,
+    "F3-cross": 33,
+    "F4-quantified": 0,
+    "F5-temporal": 0
+   },
+   "J8": {
+    "F0-none": 1,
+    "F1-unary": 0,
+    "F2-intra": 0,
+    "F3-cross": 0,
+    "F4-quantified": 0,
+    "F5-temporal": 0
+   },
+   "J9": {
+    "F0-none": 7,
+    "F1-unary": 0,
+    "F2-intra": 0,
+    "F3-cross": 0,
+    "F4-quantified": 0,
+    "F5-temporal": 0
+   }
+  },
+  "qf_by_class": {
+   "J1": [
+    18,
+    19
+   ],
+   "J2": [
+    18,
+    18
+   ],
+   "J3": [
+    15,
+    17
+   ],
+   "J4": [
+    21,
+    21
+   ],
+   "J5": [
+    7,
+    11
+   ],
+   "J6": [
+    0,
+    35
+   ],
+   "J7": [
+    3,
+    36
+   ],
+   "J8": [
+    0,
+    1
+   ],
+   "J9": [
+    0,
+    7
+   ]
+  }
  }
 }

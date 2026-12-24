@@ -155,9 +155,38 @@ taxonomy suggests is far smaller, since one fact typically discharges many sites
 ## A.6 A second axis: the form of the fact
 
 The classes J1–J9 say where a justifying fact lives. Whether a quantifier-free
-refinement checker can *prove* it depends on its logical form: a predicate on one
-value; a relation within one object; a relation across objects or collections; a
-statement about all contents of a collection; a statement about order or phase.
+refinement checker can *state* it, let alone prove it, depends on its logical form.
+After the review, a fourth agent re-read all 165 sites and assigned each a form
+(`prototypes/taxonomy/form.jsonl`; brief in `prototypes/briefs/`). Where two forms
+applied, it was told to choose the one that is hardest to state.
 
 {{#include generated/census-form.md}}
 
+What the table shows:
+
+* **The two axes agree closely.** Every context site is a fact about order or phase;
+  33 of 36 structure sites are relations across objects; 68 of the 75 sites in J1–J4
+  are predicates on one value or relations within one object. For this sample, "where
+  the fact lives" predicts "what form it has", which is why the catalog can be organised
+  by class.
+* **J5 is the exception.** Its eleven sites spread over five forms. "Protected by a
+  lock" says who may change the data and nothing about what is true of it.
+* **About half of the sites have a fact that a local quantifier-free refinement can
+  state:** {{#include generated/census-form-numbers.md}}. That is the share the verifier
+  can address with annotations on the types in scope and contracts on the functions
+  directly involved. It is a little below the 53% of J1–J5, because four J5 sites and
+  a few J1 and J3 sites need more.
+* **Quantified facts are rare among explicit sites** (3 in the sample). The two
+  subsystems of [Appendix D](verified-modules.md) met three relations between the
+  contents of collections in about 2,300 lines, so the census may understate them:
+  such facts tend to sit behind a library call or an iterator, outside this population.
+
+**A second opinion on the classes.** The same agent was asked whether it agreed with
+each site's class: it agreed on {{#include generated/census-agreement.md}}. Three of the
+eight disagreements move a site out of J7 into a value class, three move a site out of
+J5, and two concern allocation failure, which the project's assumptions exclude. This is
+not an inter-rater agreement figure in the usual sense: the second classifier saw the
+first label and its reasoning. A blind second classification has not been done.
+
+Like the first classification, this one is an agent's judgement of what *would* prove
+the fact. It is not a proof attempt, and it has the same sampling frame.

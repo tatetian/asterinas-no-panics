@@ -1,0 +1,1 @@
+82 of 165 sites in the sample, an estimated 50% of all sites (44–57%)

@@ -9,7 +9,11 @@ There were three rounds, and the sequence matters more than any single result.
 The first was deliberately naive and mostly failed, instructively.
 The second took two real subsystems, forbade assumptions, and stalled at their callees.
 The third made the assumptions explicit, categorised, and counted — and both subsystems
-reached zero open obligations, with seeded defects detected in the clean modules.
+reached zero diagnostics relative to their ledgers, with seeded defects detected in the
+clean modules. After the review of this document, two checks were added: no diagnostic
+outside either module depends on an annotation the module introduced
+(`prototypes/induced-obligations/`), and both modified kernels boot and pass the
+regression tests that the unmodified kernel passes (`prototypes/boot-test/`).
 
 ## D.1 Round 1: four small targets
 

@@ -182,7 +182,12 @@ This step is not free of trust: `AtomicU8` is a library type, and "an atomic who
 are all in a range yields loads in that range" is a contract on its `new`, `load`, and
 `store` that the prototype had to *declare*. It is a small, obviously true model — and an
 entry in the trust ledger, valid only as long as every other way of writing the atomic
-(`swap`, `fetch_add`, …) is either specified likewise or unused.
+(`swap`, `fetch_add`, …) is either specified likewise or unused, and as long as no
+generic function is allowed to put a value of its own making into the cell. The
+[hardening rules](../design/hardening.md#rules-for-the-refinement-layer) for models
+and for parametricity make both conditions checkable; the prototype relied on them
+without checking them. (`AtomicU8[0, 64]` is this book's shorthand; the prototype
+writes the two bounds as indices of a specification type.)
 
 **Loops over the table.** Two functions build signal numbers from array positions:
 

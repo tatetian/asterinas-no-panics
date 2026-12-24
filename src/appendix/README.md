@@ -8,10 +8,10 @@ to run it again. All artefacts live next to the book, under `no-panic/prototypes
 | [A. Census of Panic Sites](census.md) | How many panic sites are there, of what kind, and why do they not fire? | `prototypes/taxonomy/` |
 | [B. Trial: Flux on the Core Kernel](flux-trial.md) | Does the verifier process the whole core kernel? What does it report? | `prototypes/flux-census/`, `prototypes/contract-ablation/` |
 | [C. The Pattern Suite: Flux vs. Verus](pattern-suite.md) | Which kernel panic patterns can each tool prove? | `prototypes/patterns/` |
-| [D. Verified Modules](verified-modules.md) | What does it take to verify real kernel modules in place? | `prototypes/verified-modules/`, `prototypes/verified-sched/`, `prototypes/verified-ipc/` |
-| [E. Ghost-Context Prototype](ctx-prototype.md) | Can context facts be inferred over the call graph? | `prototypes/ctx-effects/` |
+| [D. Verified Modules](verified-modules.md) | What does it take to verify real kernel modules in place? | `prototypes/verified-modules/`, `prototypes/verified-sched/`, `prototypes/verified-ipc/` (rounds 1 and 2); `prototypes/complete-sched/`, `prototypes/complete-ipc/` (round 3); `prototypes/induced-obligations/`, `prototypes/boot-test/` (checks made after review) |
+| [E. Ghost-Context Prototype](ctx-prototype.md) | Can context facts be inferred over the call graph? | `prototypes/ctx-effects/`, `prototypes/ctx-effects-v2/` |
 | [F. Binary Audit Results](binary-audit.md) | What does the release image contain? | `prototypes/panic-audit/` |
-| [G. Findings](findings.md) | Which possible panics and tool defects did the work uncover? | — |
+| [G. Findings](findings.md) | Which possible panics, tool defects, and design errors did the work uncover? | `prototypes/flux-census/soundness-probes/`, `prototypes/refinement-probes/` |
 | [H. Reproducing the Experiments](reproduce.md) | How to rerun everything | — |
 
 ## How the experiments were conducted

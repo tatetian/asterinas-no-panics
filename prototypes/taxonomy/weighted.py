@@ -111,4 +111,30 @@ print(f"J6 or J7: {100*p67:.1f}% ± {100*hw67:.1f};  J1..J5: {100*p15:.1f}% ± {
 print(f"population: {est_total:.0f} ± {hwN:.0f};  can fire (yes/maybe): {n_fire} sampled, "
       f"{t_fire:.0f} ± {hw_fire:.0f} estimated")
 print({j: [round(100 * x, 1) for x in out["classes"][j]["wilson95"]] for j in out["classes"]})
+# 5. Second axis: the logical form of the fact (form.jsonl, an independent classification).
+fp = H / "form.jsonl"
+if fp.exists():
+    form = {r["id"]: r for r in map(json.loads, open(fp))}
+    in_form = lambda pred: (lambda c: c["is_panic_site"] and c["id"] in form and pred(form[c["id"]]))
+    def share(pred):
+        m = in_form(pred)
+        p = sum(w[c["kind"]] for c in real if m(c)) / est_total
+        return {"sample_count": sum(1 for c in real if m(c)), "share": p,
+                "ci95_halfwidth": 1.96 * math.sqrt(var_prop(None, m))}
+    forms = sorted({r["form"] for r in form.values()})
+    out["form"] = {
+        "forms": {f: share(lambda r, f=f: r["form"] == f) for f in forms},
+        "qf_local": share(lambda r: r["qf_local"]),
+        "class_agreement": {"agree": sum(1 for r in form.values() if r["agree_class"]),
+                            "of": len(form)},
+        "cross": {j: {f: sum(1 for c in real if c["class"].split("-")[0] == j
+                             and form[c["id"]]["form"] == f) for f in forms}
+                  for j in sorted(by)},
+        "qf_by_class": {j: [sum(1 for c in real if c["class"].split("-")[0] == j
+                                and form[c["id"]]["qf_local"]), raw[j]] for j in sorted(by)},
+    }
+    print("form:", {f: f"{100*v['share']:.1f}±{100*v['ci95_halfwidth']:.1f}"
+                    for f, v in out["form"]["forms"].items()},
+          "qf_local:", f"{100*out['form']['qf_local']['share']:.1f}"
+          f"±{100*out['form']['qf_local']['ci95_halfwidth']:.1f}")
 json.dump(out, open(H / "weighted.json", "w"), indent=1)

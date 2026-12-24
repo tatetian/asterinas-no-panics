@@ -46,7 +46,11 @@ A **fatal sink** is one of:
    `core::panicking::panic_fmt` and `core::panicking::panic_nounwind_fmt`;
 2. the abort intrinsic (`core::intrinsics::abort`), which the standard library uses in a handful of
    places instead of panicking (for example on `Arc` reference-count overflow);
-3. OSTD's explicit fatal exits (`ostd::panic::abort` and friends).
+3. OSTD's functions that stop the machine to report a failure. Today that is
+   `ostd::panic::abort`, and `ostd::power::poweroff` and `ostd::power::restart` when
+   they are called with a failure exit code. A shutdown that user space requested calls
+   the same two functions and is not a panic; the
+   [theorem](../overview/theorem.md#fatal-sinks) says how the two cases are told apart.
 
 This definition is the anchor of the whole approach, for a reason worth stating explicitly:
 
@@ -62,8 +66,12 @@ never to be *complete* (to know *that* it might).
 
 ## Where panics come from: a taxonomy of sinks
 
-At the level of MIR, the compiler's mid-level IR, a function can reach a fatal sink in exactly
-the following ways. This is the *mechanism* taxonomy; the next chapter adds the orthogonal
+At the level of MIR, the compiler's mid-level IR, a function can reach a fatal sink in
+the following ways, and no others: through an `Assert` terminator (S1), through a call
+(S2–S5; an abort intrinsic is a call in MIR), or through a `Drop` terminator or a
+coroutine resumption (S6). One terminator is left out on purpose: `UnwindTerminate`,
+which aborts when a panic tries to unwind out of a function that must not unwind. It
+needs a panic to have happened first, so a kernel with no panic never reaches it. This is the *mechanism* taxonomy; the next chapter adds the orthogonal
 *justification* taxonomy (why the developer believes the panic cannot fire).
 
 ### S1. Compiler-inserted checks (`Assert` terminators)

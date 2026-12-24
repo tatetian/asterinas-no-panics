@@ -189,6 +189,23 @@ The fourth and fifth are behaviours of options, not defects, but they are traps 
 reading "0 errors" as "cannot panic". Each accepted program was compiled and run, and
 panicked.
 
+The refinement-layer probes (`prototypes/refinement-probes/`), written after the
+review, add two entries of a different kind. Neither is a defect in Flux's checking of
+what it is told; both are ways of telling it something false without anything noticing.
+
+| Where | Finding | Evidence |
+|---|---|---|
+| Flux, `assume_parametric` | With the contract `no_panic` + `assume_parametric(T)` on `core::mem::take`, a function that takes a refined field (leaving `T::default()`, here 0, behind) and then divides by it is accepted. Nothing checks that a function so annotated creates no value of `T`. The round-3 specification crates use the attribute 37 times, on functions for which it is true | `p04_take_assume_parametric.rs`; without the contract the same program is rejected (`p03_mem_take.rs`) |
+| This design's gate | A constant redefined under `#[cfg(flux)]` shadows a glob import in the build the verifier sees and does not exist in the build that ships. The verifier proves an index in bounds for the value 64; the kernel runs with 96. The first version of the gate (erasure plus binary identity) passes such a change | `p01_cfg_shadow.rs` |
+| Flux, robustness | Coercing a function with a refined parameter to `Box<dyn Fn>` is an internal error (`flux-refineck/src/checker.rs`) | `p08_boxed_closure_refined.rs` |
+
+The other twelve probes of that suite are rejected, among them: a generic helper that
+overwrites a refined field with `T::default()`, a derived `Default` and a `static`
+initialiser that violate a field refinement, an owned value whose invariant is broken
+before its destructor runs, a function with a refined parameter coerced to an `fn`
+pointer, an implementation stricter than its trait called through `dyn`, and signed
+`MIN / -1`.
+
 A different kind of problem, in the specifications shipped with Flux rather than in the
 checker: `Iterator::next` is specified with a finite, strictly decreasing size for
 *every* iterator. The retained control (`prototypes/contract-ablation/repros/iterator-control/`)
@@ -215,3 +232,22 @@ suite's `experiments/`.
 
 In the whole-crate run, {{#include generated/exclusion-count.md}} items had to be excluded
 to let the run complete.
+
+## G.13 This design: errors found by review
+
+An external review of this document, by a reader acting as a verification researcher,
+found errors in the design itself. They are listed here because a design that reports
+the tool's defects should report its own.
+
+| Error | Consequence | Fix, and where |
+|---|---|---|
+| The theorem did not follow from its premises: the trust ledger was unconstrained, and conditions on parametricity, closed models, fabrication of values, and "verified program = shipped program" were missing | a ledger assuming everything satisfied every condition; an accepted panic was constructible within the stated rules | theorem restated relative to a constrained ledger, with conditions C4 and C5 ([Theorem](../overview/theorem.md)) |
+| The gate compared two builds that the verifier never saw | an item under `cfg(flux)` passes the gate while the verifier checks a different program | allow-list of attribute forms and a MIR comparison ([Agents](../design/agents.md#gate)); not implemented |
+| The invariant rule relied on `assume_parametric`, which the book never mentioned | 37 unrecorded trusted statements; a false one is an accepted panic | rules R-Param, R-Model, R-Fabricate, R-Index ([Hardening](../design/hardening.md#rules-for-the-refinement-layer)); not implemented |
+| The frame-local rule for scoped context facts ignored handlers that OSTD calls on the current thread's stack | a borrow held across a blocking call or a user-memory access would not be flagged, although the schedule and page-fault handlers borrow the same cell | nested-entry table and an interrupt-level component ([Ghost Context](../design/ghost-context.md#nested-entries)); not prototyped |
+| Inferred effects were described as modular | parallel workers and unrelated edits interfere through them | declared effects at module boundaries ([Ghost Context](../design/ghost-context.md#declared-effects-at-boundaries)) |
+| "Behaviour-preserving" code changes had never been run | — | both modified kernels now boot and pass the regression tests the baseline passes (`prototypes/boot-test/`) |
+
+None of these errors corresponds to a known bug in today's kernel. The only exclusive
+borrow of the cell in the fourth row is a temporary that dies in its statement.
+

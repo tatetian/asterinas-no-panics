@@ -190,8 +190,62 @@ def root_variants():
     (OUT / "status-table-root.md").write_text(s.replace("](../", "]("))
 
 
+def census():
+    """Tables of Appendix A from prototypes/taxonomy/weighted.json (written by weighted.py)."""
+    d = json.load(open(ROOT / "prototypes/taxonomy/weighted.json"))
+    pct = lambda x: f"{round(100 * x)}%"
+    rng = lambda lo, hi: f"{round(100 * max(lo, 0))}–{round(100 * hi)}%"
+    names = {"J1": "J1 Local", "J2": "J2 Caller", "J3": "J3 Callee", "J4": "J4 Type",
+             "J5": "J5 Shared", "J6": "J6 Context", "J7": "J7 Structure",
+             "J8": "J8 Environment", "J9": "J9 None"}
+    cl = d["classes"]
+    rows = ["| Class | Sites in sample | Share of sample | Estimated share of all sites | 95% interval (sampling only) |",
+            "|---|---:|---:|---:|---:|"]
+    for j, v in cl.items():
+        rows.append(f"| **{names[j]}** | {v['sample_count']} | {pct(v['sample_share'])} | "
+                    f"**{pct(v['weighted_share'])}** | {rng(*v['wilson95'])} |")
+    n = d["sampled_real"]
+    for label, key, js in (("J1–J5 together (values)", "J1_to_J5", ("J1", "J2", "J3", "J4", "J5")),
+                           ("J6 or J7 (context or structure)", "J6_or_J7", ("J6", "J7"))):
+        c = d["combined"][key]; k = sum(cl[j]["sample_count"] for j in js)
+        rows.append(f"| *{label}* | {k} | {pct(k / n)} | **{pct(c['share'])}** | "
+                    f"{rng(c['share'] - c['ci95_halfwidth'], c['share'] + c['ci95_halfwidth'])} |")
+    (OUT / "census-weighted.md").write_text("\n".join(rows) + "\n")
+
+    f = d.get("form")
+    if not f:
+        return
+    fn = {"F1-unary": "a predicate on one value", "F2-intra": "a relation within one object",
+          "F3-cross": "a relation across objects or collections",
+          "F4-quantified": "a statement about all contents of a collection",
+          "F5-temporal": "a statement about order, phase, or protocol state",
+          "F0-none": "no fact (the site can fire, or depends on unvalidated input)"}
+    order = ["F1-unary", "F2-intra", "F3-cross", "F4-quantified", "F5-temporal", "F0-none"]
+    s = "| Form of the fact | Sites in sample | Estimated share of all sites | 95% interval (sampling only) |\n|---|---:|---:|---:|\n"
+    for k in order:
+        v = f["forms"][k]
+        s += (f"| **{k.split('-')[0]}**: {fn[k]} | {v['sample_count']} | **{pct(v['share'])}** | "
+              f"{rng(v['share'] - v['ci95_halfwidth'], v['share'] + v['ci95_halfwidth'])} |\n")
+    s += "\nWhere the fact lives against the form it takes (sites in the sample):\n\n"
+    s += "| Class | " + " | ".join(k.split("-")[0] for k in order) + " | Total | Stated by a local quantifier-free refinement |\n"
+    s += "|---|" + "---:|" * (len(order) + 2) + "\n"
+    tot = {k: 0 for k in order}; tq = 0
+    for j, row in f["cross"].items():
+        q, m = f["qf_by_class"][j]; tq += q
+        for k in order: tot[k] += row[k]
+        s += f"| {names[j]} | " + " | ".join(str(row[k]) if row[k] else "·" for k in order) + f" | {m} | {q} |\n"
+    s += "| **Total** | " + " | ".join(f"**{tot[k]}**" for k in order) + f" | **{n}** | **{tq}** |\n"
+    (OUT / "census-form.md").write_text(s)
+    q = f["qf_local"]; a = f["class_agreement"]
+    (OUT / "census-form-numbers.md").write_text(
+        f"{q['sample_count']} of {n} sites in the sample, an estimated {pct(q['share'])} of all sites "
+        f"({rng(q['share'] - q['ci95_halfwidth'], q['share'] + q['ci95_halfwidth'])})")
+    (OUT / "census-agreement.md").write_text(f"{a['agree']} of {a['of']}")
+
+
 if __name__ == "__main__":
     flux_census()
     flux_tables()
+    census()
     root_variants()
     print("generated:", ", ".join(sorted(p.name for p in OUT.glob("*.md"))))

@@ -63,7 +63,9 @@ initialiser has run"). The first two are what quantifier-free refinements expres
 directly. The third and fourth need the fact to be carried by a type, or the code to
 change. The fifth is the province of the context analysis.
 [Appendix A](../appendix/census.md#a6-a-second-axis-the-form-of-the-fact) cross-tabulates
-the sample along both axes. The systematic claim of this design is therefore the modest
+the sample along both axes. The two agree closely (context facts are facts about order;
+structure facts are relations across objects), and for about half of the sites the fact
+can be stated by a quantifier-free refinement on the types in scope. The systematic claim of this design is therefore the modest
 one: *every site has a designated technique or a designated escalation*. It is not that
 every site is provable as the code stands.
 
