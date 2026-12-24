@@ -1,0 +1,4 @@
+
+thread 'main' (1336451) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p11_signed_div_min.rs:2:49:
+attempt to divide with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,68 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/cpio-decoder/89d2990509debe0a/out/cpio_decoder-89d2990509debe0a.d","emit":"dep-info"}
+{"$message_type":"diagnostic","message":"identifier contains an uncommon character: 'ඞ'","code":{"code":"uncommon_codepoints","explanation":null},"level":"warning","spans":[{"file_name":"kernel/libs/cpio-decoder/src/lib.rs","byte_start":1613,"byte_end":1617,"line_start":75,"line_end":75,"column_start":10,"column_end":14,"is_primary":true,"text":[{"text":"    type Item<'a> = Result<CpioEntry<'a, R>>;","highlight_start":10,"highlight_end":14}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"this character is included in the Unicode general security profile","code":null,"level":"note","spans":[],"children":[],"rendered":null},{"message":"`#[warn(uncommon_codepoints)]` on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/cpio-decoder/src/lib.rs:75:10: \u001b[1m\u001b[33mwarning\u001b[0m: identifier contains an uncommon character: 'ඞ'\n"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:23 ~ cpio_decoder[7eb0]::error::{impl#0}::from) kernel/libs/cpio-decoder/src/error.rs:18:5: 18:43 (#0)
+FLUX checking: DefId(0:31 ~ cpio_decoder[7eb0]::{impl#0}::new) kernel/libs/cpio-decoder/src/lib.rs:62:5: 62:34 (#0)
+FLUX checking: DefId(0:35 ~ cpio_decoder[7eb0]::{impl#1}::new) kernel/libs/cpio-decoder/src/lib.rs:114:5: 114:46 (#0)
+FLUX checking: DefId(0:38 ~ cpio_decoder[7eb0]::{impl#1}::metadata) kernel/libs/cpio-decoder/src/lib.rs:151:5: 151:44 (#0)
+FLUX checking: DefId(0:39 ~ cpio_decoder[7eb0]::{impl#1}::name) kernel/libs/cpio-decoder/src/lib.rs:156:5: 156:31 (#0)
+FLUX checking: DefId(0:40 ~ cpio_decoder[7eb0]::{impl#1}::read_all) kernel/libs/cpio-decoder/src/lib.rs:161:5: 163:18 (#0)
+FLUX checking: DefId(0:42 ~ cpio_decoder[7eb0]::{impl#1}::is_trailer) kernel/libs/cpio-decoder/src/lib.rs:183:5: 183:37 (#0)
+FLUX checking: DefId(0:45 ~ cpio_decoder[7eb0]::{impl#2}::drop) kernel/libs/cpio-decoder/src/lib.rs:191:5: 191:23 (#0)
+FLUX checking: DefId(0:48 ~ cpio_decoder[7eb0]::{impl#3}::new) kernel/libs/cpio-decoder/src/lib.rs:223:5: 223:44 (#0)
+FLUX checking: DefId(0:52 ~ cpio_decoder[7eb0]::{impl#3}::ino) kernel/libs/cpio-decoder/src/lib.rs:245:5: 245:29 (#0)
+FLUX checking: DefId(0:53 ~ cpio_decoder[7eb0]::{impl#3}::file_type) kernel/libs/cpio-decoder/src/lib.rs:250:5: 250:40 (#0)
+FLUX checking: DefId(0:54 ~ cpio_decoder[7eb0]::{impl#3}::permission_mode) kernel/libs/cpio-decoder/src/lib.rs:255:5: 255:41 (#0)
+FLUX checking: DefId(0:55 ~ cpio_decoder[7eb0]::{impl#3}::uid) kernel/libs/cpio-decoder/src/lib.rs:260:5: 260:29 (#0)
+FLUX checking: DefId(0:56 ~ cpio_decoder[7eb0]::{impl#3}::gid) kernel/libs/cpio-decoder/src/lib.rs:265:5: 265:29 (#0)
+FLUX checking: DefId(0:57 ~ cpio_decoder[7eb0]::{impl#3}::nlink) kernel/libs/cpio-decoder/src/lib.rs:270:5: 270:31 (#0)
+FLUX checking: DefId(0:58 ~ cpio_decoder[7eb0]::{impl#3}::mtime) kernel/libs/cpio-decoder/src/lib.rs:275:5: 275:31 (#0)
+FLUX checking: DefId(0:59 ~ cpio_decoder[7eb0]::{impl#3}::size) kernel/libs/cpio-decoder/src/lib.rs:280:5: 280:30 (#0)
+FLUX checking: DefId(0:60 ~ cpio_decoder[7eb0]::{impl#3}::dev_maj) kernel/libs/cpio-decoder/src/lib.rs:285:5: 285:33 (#0)
+FLUX checking: DefId(0:61 ~ cpio_decoder[7eb0]::{impl#3}::dev_min) kernel/libs/cpio-decoder/src/lib.rs:290:5: 290:33 (#0)
+FLUX checking: DefId(0:62 ~ cpio_decoder[7eb0]::{impl#3}::rdev_maj) kernel/libs/cpio-decoder/src/lib.rs:295:5: 295:34 (#0)
+FLUX checking: DefId(0:63 ~ cpio_decoder[7eb0]::{impl#3}::rdev_min) kernel/libs/cpio-decoder/src/lib.rs:300:5: 300:34 (#0)
+FLUX checking: DefId(0:96 ~ cpio_decoder[7eb0]::{impl#4}::new) kernel/libs/cpio-decoder/src/lib.rs:347:5: 349:17 (#0)
+FLUX checking: DefId(0:112 ~ cpio_decoder[7eb0]::{impl#4}::len) kernel/libs/cpio-decoder/src/lib.rs:376:5: 376:27 (#0)
+FLUX checking: DefId(0:113 ~ cpio_decoder[7eb0]::read_hex_bytes_to_u32) kernel/libs/cpio-decoder/src/lib.rs:381:1: 381:54 (#0)
+FLUX checking: DefId(0:116 ~ cpio_decoder[7eb0]::align_up_pad) kernel/libs/cpio-decoder/src/lib.rs:388:1: 388:52 (#0)
+FLUX checking: DefId(0:117 ~ cpio_decoder[7eb0]::align_up) kernel/libs/cpio-decoder/src/lib.rs:392:1: 392:48 (#0)
+FLUX checking: DefId(0:135 ~ cpio_decoder[7eb0]::error::{impl#2}::clone) kernel/libs/cpio-decoder/src/error.rs:6:10: 6:15 (#6)
+FLUX checking: DefId(0:138 ~ cpio_decoder[7eb0]::error::{impl#4}::fmt) kernel/libs/cpio-decoder/src/error.rs:6:23: 6:28 (#8)
+FLUX checking: DefId(0:142 ~ cpio_decoder[7eb0]::error::{impl#7}::eq) kernel/libs/cpio-decoder/src/error.rs:6:34: 6:43 (#10)
+{"$message_type":"diagnostic","message":"crates/flux-infer/src/projections.rs:402:13: impossible case reached","code":null,"level":"error: internal compiler error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-infer/src/projections.rs:402:13: impossible case reached\n"}
+
+thread 'rustc' (236) panicked at crates/flux-infer/src/projections.rs:402:13:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:149 ~ cpio_decoder[7eb0]::{impl#6}::next), span: kernel/libs/cpio-decoder/src/lib.rs:78:5: 78:49 (#0)]
+
+FLUX checking: DefId(0:160 ~ cpio_decoder[7eb0]::{impl#7}::fmt) kernel/libs/cpio-decoder/src/lib.rs:101:10: 101:15 (#14)
+FLUX checking: DefId(0:175 ~ cpio_decoder[7eb0]::{impl#8}::clone) kernel/libs/cpio-decoder/src/lib.rs:206:10: 206:15 (#18)
+FLUX checking: DefId(0:177 ~ cpio_decoder[7eb0]::{impl#9}::fmt) kernel/libs/cpio-decoder/src/lib.rs:206:17: 206:22 (#19)
+FLUX checking: DefId(0:179 ~ cpio_decoder[7eb0]::{impl#10}::default) kernel/libs/cpio-decoder/src/lib.rs:206:24: 206:31 (#20)
+FLUX checking: DefId(0:181 ~ cpio_decoder[7eb0]::{impl#11}::assert_fields_are_eq) kernel/libs/cpio-decoder/src/lib.rs:206:33: 206:35 (#21)
+FLUX checking: DefId(0:184 ~ cpio_decoder[7eb0]::{impl#13}::eq) kernel/libs/cpio-decoder/src/lib.rs:206:37: 206:46 (#22)
+FLUX checking: DefId(0:206 ~ cpio_decoder[7eb0]::{impl#15}::clone) kernel/libs/cpio-decoder/src/lib.rs:307:10: 307:15 (#23)
+FLUX checking: DefId(0:209 ~ cpio_decoder[7eb0]::{impl#17}::fmt) kernel/libs/cpio-decoder/src/lib.rs:307:23: 307:28 (#25)
+FLUX checking: DefId(0:211 ~ cpio_decoder[7eb0]::{impl#18}::default) kernel/libs/cpio-decoder/src/lib.rs:307:30: 307:37 (#26)
+FLUX checking: DefId(0:215 ~ cpio_decoder[7eb0]::{impl#21}::eq) kernel/libs/cpio-decoder/src/lib.rs:307:43: 307:52 (#28)
+FLUX checking: DefId(0:218 ~ cpio_decoder[7eb0]::{impl#22}::try_from) kernel/libs/cpio-decoder/src/lib.rs:307:54: 307:64 (#30)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 166.68ms
+Functions checked:                                        40
+Min:                                                 70.94µs
+Max:                                                 32.28ms
+Mean:                                                 4.00ms
+Std. Dev.:                                            8.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• FileMetadata::new                                  32.28ms
+• CpioEntry::<'a, R>::new                            29.37ms
+• Header::new                                        28.69ms
+• …as core::convert::From<core::io::Error>>::from    27.05ms
+• CpioEntry::<'a, R>::read_all                       15.47ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 1 previous error; 1 warning emitted","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 1 previous error; 1 warning emitted\n"}

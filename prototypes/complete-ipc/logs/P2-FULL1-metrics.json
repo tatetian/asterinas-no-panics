@@ -1,0 +1,23 @@
+{
+  "label": "P2-FULL1",
+  "mode": "full",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-23",
+    "flux",
+    "check",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "flags": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P2-FULL1  -Fflux-verbose",
+  "config": "",
+  "exit_code": 101,
+  "wall_seconds": 384.76932337135077,
+  "max_rss_kib": 7136640,
+  "disk_free_bytes": 15153090560,
+  "target_bytes": 1804540232
+}

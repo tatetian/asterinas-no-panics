@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(41:7 ~ id_alloc[8257]::{impl#0}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(41:7 ~ id_alloc[8257]::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "a",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(a: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(41:29 ~ id_alloc[8257]::{impl#0}::alloc_specific::'_)) } strg IdAlloc[@s], { usize[@id] | id < s.0 }) -> {o. Option<{b0. usize[b0] | b0 == id }>[o] | s.2 => o.0 } ensures a: IdAlloc[IdAlloc { s.0, if s.2 && id == 0 { 1 } else { s.1 }, false }],
+)

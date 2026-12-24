@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:385 ~ alloc[95af]::rcs::rc::{impl#28}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:385 ~ alloc[95af]::rcs::rc::{impl#28}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:11339 ~ alloc[95af]::rcs::rc::{impl#28}::deref::'_)) } Rc<T, A>[@me]) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(2:11339 ~ alloc[95af]::rcs::rc::{impl#28}::deref::'_)) } T[me.0],
+)

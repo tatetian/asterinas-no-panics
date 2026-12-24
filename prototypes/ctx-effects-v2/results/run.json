@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 332.2706572851166,
+  "revision": "b995536e38d08dd850ff82ef6146aa8e63cbba47",
+  "rustc": "rustc 1.102.0-nightly (5f4effd57 2026-11-13)\nbinary: rustc\ncommit-hash: 5f4effd579500175af844241eb179e756190f1e7\ncommit-date: 2026-11-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "architecture": "x86_64-unknown-none",
+  "profile": "dev",
+  "package": "asterinas",
+  "default_features": true,
+  "results_bytes": 16947889,
+  "free_bytes": 17238388736,
+  "target_bytes": 1114781171,
+  "kernel_sources_unchanged": true,
+  "final_results_bytes": 16980743
+}

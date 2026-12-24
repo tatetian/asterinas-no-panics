@@ -1,0 +1,27 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:11:32: 11:41>::eq` after analysis
+
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:11:32: 11:41>::eq(_1: &sched::nice::Nice, _2: &sched::nice::Nice) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: &aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _4: &aster_util::ranged_integer::RangedI8<-20, 19>;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &((*_1).0: aster_util::ranged_integer::RangedI8<-20, 19>);
+        StorageLive(_4);
+        _4 = &((*_2).0: aster_util::ranged_integer::RangedI8<-20, 19>);
+        _0 = <aster_util::ranged_integer::RangedI8<-20, 19> as core::cmp::PartialEq>::eq(move _3, move _4) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

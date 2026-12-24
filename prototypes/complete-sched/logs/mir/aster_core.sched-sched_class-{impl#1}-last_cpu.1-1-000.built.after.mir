@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::last_cpu` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::last_cpu(_1: &sched::sched_class::SchedAttr) -> core::option::Option<ostd::cpu::CpuId> {
+    debug self => _1;
+    let mut _0: core::option::Option<ostd::cpu::CpuId>;
+    let mut _2: &ostd::task::AtomicCpuId;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).1: ostd::task::AtomicCpuId);
+        _0 = ostd::task::AtomicCpuId::get(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

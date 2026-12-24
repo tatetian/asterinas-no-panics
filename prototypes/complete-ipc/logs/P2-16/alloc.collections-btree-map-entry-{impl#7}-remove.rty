@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:3320 ~ alloc[95af]::collections::btree::map::entry::{impl#7}),
+        ),
+        parent_count: 4,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:3320 ~ alloc[95af]::collections::btree::map::entry::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(OccupiedEntry<'a, K, V, A>) -> V,
+)

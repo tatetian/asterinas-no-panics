@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(1:56516 ~ core[c3cc]::slice::iter::{impl#171}),
+    ),
+    parent_count: 2,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:56544 ~ core[c3cc]::slice::iter::{impl#171}::position::P),
+            index: 2,
+            name: "P",
+        },
+    ],
+    has_self: false,
+}

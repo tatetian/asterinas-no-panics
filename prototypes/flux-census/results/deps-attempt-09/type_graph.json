@@ -1,0 +1,38 @@
+[
+  {
+    "uid": 0,
+    "path": "RingBuffer",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 25
+    },
+    "deps": []
+  },
+  {
+    "uid": 1,
+    "path": "Producer",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 62,
+      "start_col": 1,
+      "end_line": 62,
+      "end_col": 57
+    },
+    "deps": []
+  },
+  {
+    "uid": 2,
+    "path": "Consumer",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 72,
+      "start_col": 1,
+      "end_line": 72,
+      "end_col": 57
+    },
+    "deps": []
+  }
+]

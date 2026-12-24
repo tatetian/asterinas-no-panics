@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:16034 ~ core[c3cc]::slice::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:16034 ~ core[c3cc]::slice::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80646 ~ core[c3cc]::slice::{impl#0}::as_ptr::'_)) } [T][@n]) -> {base, addr. (*const T)[ptr { base: base, addr: addr, size: n * <(T) as Sized>::size_of() }] | base >= 0 && base mod <(T) as Sized>::align_of() == 0 && base == addr && addr != 0 },
+)

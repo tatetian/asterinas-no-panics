@@ -1,0 +1,27 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs:21:23
+   |
+21 |             Some(Self(NonZeroU8::new(value).unwrap()))
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs:77:13
+   |
+77 |             VtIndex::new((i + 1) as u8).unwrap();
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to core[223e]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs:88:18
+   |
+88 |             _ => unreachable!("incorrectly assumed two-bit direction"),
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

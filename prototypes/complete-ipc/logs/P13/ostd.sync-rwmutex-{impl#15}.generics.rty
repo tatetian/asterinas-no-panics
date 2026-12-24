@@ -1,0 +1,21 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(7:19698 ~ ostd[379f]::sync::rwmutex::{impl#15}::'_),
+            index: 0,
+            name: "'_",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(7:6240 ~ ostd[379f]::sync::rwmutex::{impl#15}::T),
+            index: 1,
+            name: "T",
+        },
+    ],
+    has_self: false,
+}

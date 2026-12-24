@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:4772 ~ core[c3cc]::ops::deref::DerefMut),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:4772 ~ core[c3cc]::ops::deref::DerefMut),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:75308 ~ core[c3cc]::ops::deref::DerefMut::deref_mut::'_)) } mut Self[@v]) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(1:75308 ~ core[c3cc]::ops::deref::DerefMut::deref_mut::'_)) } mut {target. <Self as Deref>::Target[target] | <(Self) as Deref>::as_deref(v, target) },
+)

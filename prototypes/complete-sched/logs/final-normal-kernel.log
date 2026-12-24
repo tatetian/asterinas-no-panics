@@ -1,0 +1,79 @@
+MODE: normal
+MANIFEST_INCLUDE: NONE
+COMMAND: ['cargo', '+nightly-2026-11-16', 'check', '-Zbuild-std=core,alloc,compiler_builtins', '-Zbuild-std-features=compiler-builtins-mem', '-p', 'asterinas', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+   |
+warning: `stoic-sched-specs` (manifest) generated 1 warning
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+warning: `flux-core` (lib) generated 17 warnings
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:7:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:10:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:13:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:16:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:19:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:24:11: warning: unexpected `cfg` condition name: `flux`
+warning: `flux-alloc` (lib) generated 9 warnings
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:2:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:6:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:8:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:10:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:12:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:15:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:17:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:20:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:23:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:26:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:28:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:31:7: warning: unexpected `cfg` condition name: `flux`
+warning: `stoic-sched-specs` (lib) generated 14 warnings
+    Checking aster-uart v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/comps/uart)
+    Checking aster-core v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/core)
+kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs:5:12: warning: unused import: `sync::atomic::Ordering`
+kernel/core/src/sched/sched_class/mod.rs:460:6: warning: unnecessary qualification
+kernel/core/src/sched/sched_class/mod.rs:461:27: warning: unnecessary qualification
+kernel/core/src/sched/sched_class/mod.rs:461:56: warning: unnecessary qualification
+warning: `aster-core` (lib) generated 4 warnings (run `cargo fix --lib -p aster-core` to apply 4 suggestions)
+    Checking aster-drm v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/comps/drm)
+    Checking aster-i8042 v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/comps/i8042)
+    Checking aster-simpledrm v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/comps/simpledrm)
+    Checking asterinas v0.1.0 (/root/no-panic-tools/aster-exp7/kernel)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.88s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+
+EXIT: 0
+ELAPSED_SECONDS: 11.916

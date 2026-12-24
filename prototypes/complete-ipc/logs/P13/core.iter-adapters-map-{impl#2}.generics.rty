@@ -1,0 +1,31 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:9375 ~ core[c3cc]::iter::adapters::map::{impl#2}::B),
+            index: 0,
+            name: "B",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:9376 ~ core[c3cc]::iter::adapters::map::{impl#2}::I),
+            index: 1,
+            name: "I",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:9377 ~ core[c3cc]::iter::adapters::map::{impl#2}::F),
+            index: 2,
+            name: "F",
+        },
+    ],
+    has_self: false,
+}

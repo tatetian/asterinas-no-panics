@@ -1,0 +1,9 @@
+$ /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/logs/p07_weak_upgrade.test-bin
+
+running 3 tests
+test tests::live_owners ... ok
+test tests::expired_owner - should panic ... ok
+test tests::premature_upgrade - should panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

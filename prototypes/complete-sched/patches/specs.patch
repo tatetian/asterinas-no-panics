@@ -1,0 +1,568 @@
+diff --git a/specs/flux-alloc/src/vec/mod.rs b/specs/flux-alloc/src/vec/mod.rs
+index 3b36584..f2b71c2 100644
+--- a/specs/flux-alloc/src/vec/mod.rs
++++ b/specs/flux-alloc/src/vec/mod.rs
+@@ -21,7 +21,9 @@ impl<T> Vec<T> {
+ 
+ #[extern_spec]
+ impl<T, A: Allocator> Vec<T, A> {
+-    #[spec(fn(self: &mut Vec<T, A>[@n], T) ensures self: Vec<T, A>[n+1])]
++    #[no_panic]
++    #[spec(fn(self: &mut Vec<T, A>[@n], T)  ensures self: Vec<T, A>[n+1])]
++    // A3/P2: allocation and amortized-growth capacity failures are excluded.
+     fn push(v: &mut Vec<T, A>, value: T);
+ }
+ 
+diff --git a/specs/stoic-ostd-specs/Cargo.toml b/specs/stoic-ostd-specs/Cargo.toml
+index 0a5d1de..e9d5be7 100644
+--- a/specs/stoic-ostd-specs/Cargo.toml
++++ b/specs/stoic-ostd-specs/Cargo.toml
+@@ -7,6 +7,6 @@ edition = "2024"
+ flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+ flux-core = { path = "../flux-core" }
+ flux-alloc = { path = "../flux-alloc" }
+-ostd = { path = "/root/no-panic-tools/aster-exp5/ostd" }
++ostd = { path = "/root/no-panic-tools/aster-exp7/ostd" }
+ [package.metadata.flux]
+ enabled = true
+diff --git a/specs/stoic-sched-specs/Cargo.toml b/specs/stoic-sched-specs/Cargo.toml
+index a8ef611..199cfa4 100644
+--- a/specs/stoic-sched-specs/Cargo.toml
++++ b/specs/stoic-sched-specs/Cargo.toml
+@@ -7,7 +7,9 @@ edition = "2024"
+ flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+ flux-core = { path = "../flux-core" }
+ flux-alloc = { path = "../flux-alloc" }
+-aster-util = { path = "/root/no-panic-tools/aster-exp5/kernel/libs/aster-util" }
+-ostd = { path = "/root/no-panic-tools/aster-exp5/ostd" }
++aster-util = { path = "/root/no-panic-tools/aster-exp7/kernel/libs/aster-util" }
++ostd = { path = "/root/no-panic-tools/aster-exp7/ostd" }
++spin = "0.9"
++bitvec = { version = "1", default-features = false, features = ["alloc", "atomic"] }
+ [package.metadata.flux]
+ enabled = true
+diff --git a/specs/stoic-sched-specs/src/atomics.rs b/specs/stoic-sched-specs/src/atomics.rs
+index e8872e3..8fbefbb 100644
+--- a/specs/stoic-sched-specs/src/atomics.rs
++++ b/specs/stoic-sched-specs/src/atomics.rs
+@@ -4,30 +4,89 @@ use core::sync::atomic::{AtomicU8, AtomicI8, AtomicU64, Ordering};
+ #[extern_spec(core::sync::atomic)]
+ #[reflect]
+ enum Ordering { Relaxed, Release, Acquire, AcqRel, SeqCst }
+-macro_rules! atomic_specs {
+-    ($atom:ident, $int:ident) => {
++#[extern_spec(core::sync::atomic)]
++#[refined_by(p: int -> bool)]
++struct Atomic<T: core::sync::atomic::AtomicPrimitive>;
++        #[extern_spec]
++        impl AtomicI8 {
++            // Rust library/core/src/sync/atomic.rs: atomic_int! new initializes UnsafeCell.
++            #[no_panic]
++            #[sig(fn(v: i8{v: -20 <= v && v <= 19}) -> AtomicI8[|v| -20 <= v && v <= 19])]
++            fn new(v: i8) -> AtomicI8;
++            // Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.
++            #[no_panic]
++            #[sig(fn(&AtomicI8[@p], Ordering{o: o != Ordering::Release && o != Ordering::AcqRel}) -> i8{v: p(v)})]
++            fn load(&self, order: Ordering) -> i8;
++            // Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.
++            #[no_panic]
++            #[sig(fn(&AtomicI8[@p], i8{v:p(v)}, Ordering{o: o != Ordering::Acquire && o != Ordering::AcqRel}))]
++            fn store(&self, val: i8, order: Ordering);
++            // Rust library/core/src/sync/atomic.rs: atomic_add supports all orderings; wraps.
++            #[no_panic]
++            #[sig(fn(&AtomicI8[|v| true], i8, Ordering) -> i8)]
++            fn fetch_add(&self, val: i8, order: Ordering) -> i8;
++            // Rust library/core/src/sync/atomic.rs: atomic_max supports all orderings.
++            #[no_panic]
++            #[sig(fn(&AtomicI8[|v| true], i8, Ordering) -> i8)]
++            fn fetch_max(&self, val: i8, order: Ordering) -> i8;
++        }
+         #[extern_spec]
+-        impl $atom {
++        impl AtomicU8 {
+             // Rust library/core/src/sync/atomic.rs: atomic_int! new initializes UnsafeCell.
+             #[no_panic]
+-            fn new(v: $int) -> $atom;
++            #[sig(fn(v: u8{v: 0 <= v && v <= 3}) -> AtomicU8[|v| 0 <= v && v <= 3])]
++            fn new(v: u8) -> AtomicU8;
+             // Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.
+             #[no_panic]
+-            #[sig(fn(&$atom, Ordering{o: o != Ordering::Release && o != Ordering::AcqRel}) -> $int)]
+-            fn load(&self, order: Ordering) -> $int;
++            #[sig(fn(&AtomicU8[@p], Ordering{o: o != Ordering::Release && o != Ordering::AcqRel}) -> u8{v: p(v)})]
++            fn load(&self, order: Ordering) -> u8;
+             // Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.
+             #[no_panic]
+-            #[sig(fn(&$atom, $int, Ordering{o: o != Ordering::Acquire && o != Ordering::AcqRel}))]
+-            fn store(&self, val: $int, order: Ordering);
++            #[sig(fn(&AtomicU8[@p], u8{v:p(v)}, Ordering{o: o != Ordering::Acquire && o != Ordering::AcqRel}))]
++            fn store(&self, val: u8, order: Ordering);
+             // Rust library/core/src/sync/atomic.rs: atomic_add supports all orderings; wraps.
+             #[no_panic]
+-            fn fetch_add(&self, val: $int, order: Ordering) -> $int;
++            #[sig(fn(&AtomicU8[|v| true], u8, Ordering) -> u8)]
++            fn fetch_add(&self, val: u8, order: Ordering) -> u8;
+             // Rust library/core/src/sync/atomic.rs: atomic_max supports all orderings.
+             #[no_panic]
+-            fn fetch_max(&self, val: $int, order: Ordering) -> $int;
++            #[sig(fn(&AtomicU8[|v| true], u8, Ordering) -> u8)]
++            fn fetch_max(&self, val: u8, order: Ordering) -> u8;
+         }
+-    };
++        #[extern_spec]
++        impl AtomicU64 {
++            // Rust library/core/src/sync/atomic.rs: atomic_int! new initializes UnsafeCell.
++            #[no_panic]
++            #[sig(fn(v: u64{v: true}) -> AtomicU64[|v| true])]
++            fn new(v: u64) -> AtomicU64;
++            // Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.
++            #[no_panic]
++            #[sig(fn(&AtomicU64[@p], Ordering{o: o != Ordering::Release && o != Ordering::AcqRel}) -> u64{v: p(v)})]
++            fn load(&self, order: Ordering) -> u64;
++            // Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.
++            #[no_panic]
++            #[sig(fn(&AtomicU64[@p], u64{v:p(v)}, Ordering{o: o != Ordering::Acquire && o != Ordering::AcqRel}))]
++            fn store(&self, val: u64, order: Ordering);
++            // Rust library/core/src/sync/atomic.rs: atomic_add supports all orderings; wraps.
++            #[no_panic]
++            #[sig(fn(&AtomicU64[|v| true], u64, Ordering) -> u64)]
++            fn fetch_add(&self, val: u64, order: Ordering) -> u64;
++            // Rust library/core/src/sync/atomic.rs: atomic_max supports all orderings.
++            #[no_panic]
++            #[sig(fn(&AtomicU64[|v| true], u64, Ordering) -> u64)]
++            fn fetch_max(&self, val: u64, order: Ordering) -> u64;
++        }
++
++#[extern_spec]
++impl From<u8> for AtomicU8 {
++    #[no_panic]
++    #[sig(fn(u8{v: 1 <= v && v <= 99}) -> AtomicU8[|v| 1 <= v && v <= 99])]
++    fn from(v: u8) -> AtomicU8;
++}
++
++#[extern_spec]
++impl From<u64> for AtomicU64 {
++    #[no_panic]
++    #[sig(fn(u64{w: 0 < w && w < 9223372036854775808}) -> AtomicU64[|v| (0 < v && v < 9223372036854775808) || v > 9223372036854775808])]
++    fn from(v: u64) -> AtomicU64;
+ }
+-atomic_specs!(AtomicU8, u8);
+-atomic_specs!(AtomicI8, i8);
+-atomic_specs!(AtomicU64, u64);
+diff --git a/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/bits.rs b/specs/stoic-sched-specs/src/bits.rs
+new file mode 100644
+index 0000000..d49ec83
+--- /dev/null
++++ b/specs/stoic-sched-specs/src/bits.rs
+@@ -0,0 +1,44 @@
++use flux_attrs::*;
++use bitvec::{array::BitArray, slice::{BitSlice, IterOnes}, order::BitOrder, store::BitStore, view::BitViewSized};
++use core::ops::{Deref, DerefMut};
++#[extern_spec(bitvec::slice)]
++#[refined_by(len: int)]
++#[invariant(0 <= len)]
++struct BitSlice<T: BitStore, O: BitOrder>;
++#[extern_spec(bitvec::slice)]
++#[refined_by(len: int)]
++#[invariant(0 <= len)]
++struct IterOnes<'a, T: 'a + BitStore, O: BitOrder>;
++#[extern_spec]
++impl<A: BitViewSized, O: BitOrder> Deref for BitArray<A, O> {
++    #[no_panic]
++    #[sig(fn(&BitArray<A, O>) -> &<BitArray<A, O> as Deref>::Target[8 * A::size_of()])]
++    fn deref(&self) -> &BitSlice<A::Store, O>;
++}
++#[extern_spec]
++impl<A: BitViewSized, O: BitOrder> DerefMut for BitArray<A, O> {
++    #[no_panic]
++    #[sig(fn(&mut BitArray<A, O>) -> &mut <BitArray<A, O> as Deref>::Target[8 * A::size_of()])]
++    fn deref_mut(&mut self) -> &mut BitSlice<A::Store, O>;
++}
++#[extern_spec]
++impl<T: BitStore, O: BitOrder> BitSlice<T, O> {
++    #[no_panic]
++    #[sig(fn(&mut BitSlice<T, O>[@n], usize{i: i < n}, bool))]
++    fn set(&mut self, index: usize, value: bool);
++}
++mod ones {
++use super::*;
++#[extern_spec]
++impl<T: BitStore, O: BitOrder> BitSlice<T, O> {
++    #[no_panic]
++    #[sig(fn(&BitSlice<T, O>[@n]) -> IterOnes<T, O>[n])]
++    fn iter_ones(&self) -> IterOnes<'_, T, O>;
++}
++}
++#[extern_spec]
++impl<'a, T: 'a + BitStore, O: BitOrder> Iterator for IterOnes<'a, T, O> {
++    #[no_panic]
++    #[sig(fn(&mut IterOnes<T, O>[@n]) -> Option<<IterOnes<T, O> as Iterator>::Item{i: i < n}>)]
++    fn next(&mut self) -> Option<usize>;
++}
+diff --git a/specs/stoic-sched-specs/src/collections.rs b/specs/stoic-sched-specs/src/collections.rs
+index 529e596..6b5a70a 100644
+--- a/specs/stoic-sched-specs/src/collections.rs
++++ b/specs/stoic-sched-specs/src/collections.rs
+@@ -1,10 +1,14 @@
+ use flux_attrs::*;
+-use alloc::{alloc::Allocator, collections::BinaryHeap};
++use alloc::{alloc::{Allocator, Global}, collections::BinaryHeap};
++#[extern_spec(alloc::collections)]
++#[refined_by(len: int)]
++#[invariant(0 <= len)]
++struct BinaryHeap<T, A: Allocator = Global>;
+ #[extern_spec]
+ impl<T, A: Allocator> BinaryHeap<T, A> {
+     // Rust library/alloc/src/collections/binary_heap/mod.rs:1444; Vec guarantees <= isize::MAX bytes for non-ZSTs.
+     #[no_panic]
+-    #[sig(fn(&BinaryHeap<T, A>) -> usize{n: T::size_of() == 0 || n <= 9223372036854775807})]
++    #[sig(fn(&BinaryHeap<T, A>[@len]) -> usize{n: n == len && ( T::size_of() == 0 || n <= 9223372036854775807)})]
+     fn len(&self) -> usize;
+     // Rust library/alloc/src/collections/binary_heap/mod.rs:1469: reads Vec length only.
+     #[no_panic]
+@@ -13,3 +17,26 @@ impl<T, A: Allocator> BinaryHeap<T, A> {
+     #[no_panic]
+     fn peek(&self) -> Option<&T>;
+ }
++
++mod ordered {
++    use super::*;
++    #[extern_spec]
++    impl<T: Ord, A: Allocator> BinaryHeap<T, A> {
++        #[no_panic]
++        #[sig(fn(this: &mut BinaryHeap<T, A>[@n], T)
++              
++              ensures this: BinaryHeap<T, A>[n+1])]
++        // A3/P2: allocation and amortized-growth capacity failures are excluded.
++    fn push(&mut self, item: T);
++        #[no_panic]
++        #[sig(fn(this: &mut BinaryHeap<T, A>[@n]) -> Option<T>[n > 0]
++              ensures this: BinaryHeap<T, A>[if n > 0 { n-1 } else { 0 }])]
++        fn pop(&mut self) -> Option<T>;
++    }
++}
++#[extern_spec]
++impl<T: Ord> BinaryHeap<T> {
++    #[no_panic]
++    #[sig(fn() -> BinaryHeap<T>[0])]
++    fn new() -> BinaryHeap<T>;
++}
+diff --git a/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/deque.rs b/specs/stoic-sched-specs/src/deque.rs
+new file mode 100644
+index 0000000..325d431
+--- /dev/null
++++ b/specs/stoic-sched-specs/src/deque.rs
+@@ -0,0 +1,28 @@
++use flux_attrs::*;
++use alloc::{collections::VecDeque, alloc::{Allocator, Global}};
++#[extern_spec(alloc::collections)]
++#[refined_by(len: int)]
++#[invariant(0 <= len)]
++struct VecDeque<T, A: Allocator = Global>;
++#[extern_spec]
++impl<T> VecDeque<T> {
++    #[no_panic]
++    #[sig(fn() -> VecDeque<T>[0])]
++    fn new() -> VecDeque<T>;
++}
++#[extern_spec]
++impl<T, A: Allocator> VecDeque<T, A> {
++    #[no_panic]
++    #[sig(fn(this: &mut VecDeque<T, A>[@n], T)
++          
++          ensures this: VecDeque<T, A>[n+1])]
++    // A3/P2: allocation and amortized-growth capacity failures are excluded.
++    fn push_back(&mut self, value: T);
++    #[no_panic]
++    #[sig(fn(this: &mut VecDeque<T, A>[@n]) -> Option<T>[n > 0]
++          ensures this: VecDeque<T, A>[if n > 0 { n-1 } else { 0 }])]
++    fn pop_front(&mut self) -> Option<T>;
++    #[no_panic]
++    #[sig(fn(&VecDeque<T, A>[@n]) -> bool[n == 0])]
++    fn is_empty(&self) -> bool;
++}
+diff --git a/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/extra.rs b/specs/stoic-sched-specs/src/extra.rs
+new file mode 100644
+index 0000000..3017879
+--- /dev/null
++++ b/specs/stoic-sched-specs/src/extra.rs
+@@ -0,0 +1,67 @@
++use flux_attrs::*;
++use alloc::{boxed::Box, sync::Arc, collections::{VecDeque, BinaryHeap}, alloc::{Allocator, AllocatorClone}};
++#[extern_spec]
++impl<T> Box<T> {
++    #[no_panic]
++    fn new(x: T) -> Box<T>;
++}
++#[extern_spec]
++impl<T: ?Sized, A: Allocator> Box<T, A> {
++    #[no_panic]
++    fn leak<'a>(b: Box<T, A>) -> &'a mut T where A: 'a;
++}
++// GEN: allocator clone must not panic. Arc reference-count overflow aborts, not panics.
++#[extern_spec]
++impl<T: ?Sized, A: AllocatorClone> Clone for Arc<T, A> {
++    #[no_panic]
++    fn clone(&self) -> Arc<T, A>;
++}
++#[extern_spec]
++impl<T> Option<T> {
++    #[no_panic_if(F::no_panic())]
++    #[sig(fn(Option<T>, F) -> Option<T> where F: FnOnce() -> Option<T>)]
++    fn or_else<F: FnOnce() -> Option<T>>(self, f: F) -> Option<T>;
++}
++#[extern_spec(core::array)]
++#[no_panic_if(F::no_panic())]
++#[sig(fn(F) -> [T; N] where F: FnMut(usize) -> T)]
++fn from_fn<T, const N: usize, F: FnMut(usize) -> T>(cb: F) -> [T; N];
++#[extern_spec(core::intrinsics)]
++#[no_panic]
++fn discriminant_value<T>(v: &T) -> <T as core::marker::DiscriminantKind>::Discriminant;
++// CTX: the Once has not previously been poisoned. The initializer effect is checked.
++#[extern_spec]
++impl<T, R: spin::relax::RelaxStrategy> spin::once::Once<T, R> {
++    #[no_panic_if(F::no_panic())]
++    #[sig(fn(&spin::once::Once<T, R>, F) -> &T where F: FnOnce() -> T)]
++    fn call_once<'a, F: FnOnce() -> T>(&'a self, f: F) -> &'a T;
++}
++mod once_get {
++use super::*;
++#[extern_spec]
++impl<T, R> spin::once::Once<T, R> {
++    #[no_panic]
++    #[sig(fn(&spin::once::Once<T, R>) -> Option<&T>[true])]
++    fn get(&self) -> Option<&T>;
++}
++
++}
++
++#[extern_spec]
++impl<const FRAC_BITS: u32> aster_util::fixed_point::FixedU32<FRAC_BITS> {
++    #[no_panic]
++    #[sig(fn(u32) -> aster_util::fixed_point::FixedU32<FRAC_BITS> requires FRAC_BITS < 32)]
++    fn saturating_from_num(val: u32) -> aster_util::fixed_point::FixedU32<FRAC_BITS>;
++    #[no_panic]
++    fn raw(self) -> u32;
++    #[no_panic]
++    fn from_raw(raw: u32) -> aster_util::fixed_point::FixedU32<FRAC_BITS>;
++}
++
++
++#[extern_spec]
++impl<T, A: Allocator> alloc::vec::Vec<T, A> {
++    #[no_panic]
++    #[sig(fn(alloc::vec::Vec<T, A>[@n]) -> Box<[T][n], A>)]
++    fn into_boxed_slice(self) -> Box<[T], A>;
++}
+diff --git a/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/fmt.rs b/specs/stoic-sched-specs/src/fmt.rs
+new file mode 100644
+index 0000000..8be3462
+--- /dev/null
++++ b/specs/stoic-sched-specs/src/fmt.rs
+@@ -0,0 +1,38 @@
++use flux_attrs::*;
++use core::fmt::{Formatter, Arguments, Result, DebugStruct, DebugList, DebugTuple, Debug};
++#[extern_spec]
++impl<'a> Formatter<'a> {
++    #[no_panic]
++    fn write_fmt(&mut self, args: Arguments<'_>) -> Result;
++    #[no_panic]
++    fn write_str(&mut self, s: &str) -> Result;
++    #[no_panic]
++    fn debug_struct<'b>(&'b mut self, name: &str) -> DebugStruct<'b, 'a>;
++    #[no_panic]
++    fn debug_list<'b>(&'b mut self) -> DebugList<'b, 'a>;
++    #[no_panic]
++    fn debug_tuple<'b>(&'b mut self, name: &str) -> DebugTuple<'b, 'a>;
++}
++#[extern_spec]
++impl<'a, 'b: 'a> DebugStruct<'a, 'b> {
++    #[no_panic]
++    fn field<'c>(&'c mut self, name: &str, value: &dyn Debug) -> &'c mut DebugStruct<'a, 'b>;
++    #[no_panic]
++    fn finish(&mut self) -> Result;
++}
++#[extern_spec]
++impl<'a, 'b: 'a> DebugTuple<'a, 'b> {
++    #[no_panic]
++    fn field<'c>(&'c mut self, value: &dyn Debug) -> &'c mut DebugTuple<'a, 'b>;
++    #[no_panic]
++    fn finish(&mut self) -> Result;
++}
++#[extern_spec]
++impl<'a, 'b: 'a> DebugList<'a, 'b> {
++    #[no_panic]
++    fn entries<'c, D: Debug, I: IntoIterator<Item = D>>(&'c mut self, entries: I) -> &'c mut DebugList<'a, 'b>;
++    #[no_panic]
++    fn entry<'c>(&'c mut self, value: &dyn Debug) -> &'c mut DebugList<'a, 'b>;
++    #[no_panic]
++    fn finish(&mut self) -> Result;
++}
+diff --git a/specs/stoic-sched-specs/src/lib.rs b/specs/stoic-sched-specs/src/lib.rs
+index c08361e..e937b36 100644
+--- a/specs/stoic-sched-specs/src/lib.rs
++++ b/specs/stoic-sched-specs/src/lib.rs
+@@ -1,4 +1,6 @@
+ #![no_std]
++#![cfg_attr(flux, flux::defs { fn cpu_count() -> int; })]
++#![cfg_attr(flux, feature(generic_atomic, atomic_internals, core_intrinsics, discriminant_kind))]
+ #![cfg_attr(flux, feature(allocator_api))]
+ extern crate alloc;
+ #[cfg(flux)]
+@@ -17,3 +19,14 @@ mod atomics;
+ 
+ #[cfg(flux)]
+ mod collections;
++
++#[cfg(flux)]
++mod fmt;
++
++#[cfg(flux)]
++mod extra;
++#[cfg(flux)]
++mod bits;
++
++#[cfg(flux)]
++mod deque;
+diff --git a/specs/stoic-sched-specs/src/ostd.rs b/specs/stoic-sched-specs/src/ostd.rs
+index 20c8509..15ac369 100644
+--- a/specs/stoic-sched-specs/src/ostd.rs
++++ b/specs/stoic-sched-specs/src/ostd.rs
+@@ -35,12 +35,13 @@ fn read_tsc() -> u64;
+ #[extern_spec(ostd::arch)]
+ // ostd/src/arch/x86/mod.rs:140-144: Acquire atomic load; may return zero before calibration.
+ #[no_panic]
++#[sig(fn() -> u64{v: v > 0})]
+ fn tsc_freq() -> u64;
+ 
+ #[extern_spec(ostd::cpu)]
+ // ostd/src/cpu/id.rs:66-72,215-220: read u32 NUM_CPUS, initialized to 1, updates assert >=1.
+ #[no_panic]
+-#[sig(fn() -> usize{n: 1 <= n && n <= 4294967295})]
++#[sig(fn() -> usize{n: n == crate::cpu_count() && 1 <= n && n <= 4294967295})]
+ fn num_cpus() -> usize;
+ 
+ use ostd::task::{AtomicCpuId, Task};
+@@ -48,6 +49,8 @@ use ostd::task::scheduler::info::{TaskScheduleInfo, CommonSchedInfo};
+ use ostd::cpu::CpuId;
+ #[extern_spec]
+ impl AtomicCpuId {
++    #[no_panic]
++    fn set_if_is_none(&self, cpu_id: CpuId) -> Result<(), CpuId>;
+     // ostd/src/task/scheduler/info.rs:51-53: Relaxed store of a valid CpuId, no assertion.
+     #[no_panic]
+     fn set_anyway(&self, cpu_id: CpuId);
+@@ -110,7 +113,7 @@ impl<'a, T: ?Sized, G: SpinGuardian> DerefMut for ostd::sync::RwLockWriteGuard<'
+ // ostd/src/cpu/id.rs:15,24-37: CpuId contains a private u32; safe construction preserves its range.
+ #[extern_spec(ostd::cpu)]
+ #[refined_by(id: int)]
+-#[invariant(0 <= id && id <= 4294967295)]
++#[invariant(0 <= id && id < crate::cpu_count() && id <= 4294967295)]
+ struct CpuId;
+ 
+ #[extern_spec(ostd::cpu)]
+@@ -120,3 +123,57 @@ impl From<CpuId> for u32 {
+     #[sig(fn(CpuId[@id]) -> u32[id])]
+     fn from(cpu_id: CpuId) -> u32;
+ }
++
++// CTX: guardian creation and destruction operate in initialized CPU-local context;
++// no overflowing preemption nesting. Generic G must have nonpanicking guard methods.
++#[extern_spec]
++impl<T: ?Sized, G: SpinGuardian> SpinLock<T, G> {
++    #[no_panic]
++    fn lock(&self) -> SpinLockGuard<'_, T, G>;
++}
++#[extern_spec]
++impl<T: ?Sized, G: SpinGuardian> ostd::sync::RwLock<T, G> {
++    #[no_panic]
++    fn read(&self) -> ostd::sync::RwLockReadGuard<'_, T, G>;
++    #[no_panic]
++    fn write(&self) -> ostd::sync::RwLockWriteGuard<'_, T, G>;
++}
++#[extern_spec(ostd::irq)]
++#[no_panic]
++fn disable_local() -> ostd::irq::DisabledLocalIrqGuard;
++
++#[extern_spec(ostd::task::scheduler)]
++#[no_panic]
++fn inject_scheduler(scheduler: &'static dyn ostd::task::scheduler::Scheduler<Task>);
++#[extern_spec(ostd::task::scheduler)]
++#[no_panic]
++fn enable_preemption_on_cpu();
++#[extern_spec(ostd::timer)]
++#[no_panic]
++fn register_callback_on_cpu<F: Fn() + Sync + Send + 'static>(func: F);
++
++#[extern_spec]
++impl CpuId {
++    #[no_panic]
++    #[sig(fn(u32[@id]) -> CpuId[id] requires id < crate::cpu_count())]
++    fn new(raw_id: u32) -> CpuId;
++}
++mod cpu_current {
++    use super::*;
++    #[extern_spec]
++    impl CpuId {
++        #[no_panic]
++        fn current_racy() -> CpuId;
++    }
++}
++#[extern_spec]
++impl<I: ostd::util::id_set::Id> ostd::util::id_set::IdSet<I> {
++    #[no_panic]
++    fn contains(&self, id: I) -> bool;
++}
++#[extern_spec]
++impl<I: ostd::util::id_set::Id> ostd::util::id_set::AtomicIdSet<I> {
++    #[no_panic]
++    #[sig(fn(&Self, core::sync::atomic::Ordering{o: o != core::sync::atomic::Ordering::AcqRel}) -> ostd::util::id_set::IdSet<I>)]
++    fn load(&self, ordering: core::sync::atomic::Ordering) -> ostd::util::id_set::IdSet<I>;
++}
+diff --git a/specs/stoic-sched-specs/src/primitive.rs b/specs/stoic-sched-specs/src/primitive.rs
+index 8b7890e..71e2414 100644
+--- a/specs/stoic-sched-specs/src/primitive.rs
++++ b/specs/stoic-sched-specs/src/primitive.rs
+@@ -53,3 +53,10 @@ impl usize {
+     #[sig(fn(usize{n: n > 0}) -> u32{n: n < 64})]
+     fn ilog2(self) -> u32;
+ }
++
++#[extern_spec(core::convert)]
++impl From<u64> for u128 {
++    #[no_panic]
++    #[sig(fn(u64[@v]) -> u128[v])]
++    fn from(value: u64) -> Self;
++}
+diff --git a/specs/stoic-sched-specs/src/ranged.rs b/specs/stoic-sched-specs/src/ranged.rs
+index d2c56b1..172cdf4 100644
+--- a/specs/stoic-sched-specs/src/ranged.rs
++++ b/specs/stoic-sched-specs/src/ranged.rs
+@@ -72,3 +72,27 @@ impl<const MIN: u8, const MAX: u8> TryFrom<u8> for RangedU8<MIN, MAX> {
+     #[sig(fn(u8[@v]) -> Result<RangedU8<MIN, MAX>[v], _>[MIN <= v && v <= MAX])]
+     fn try_from(value: u8) -> Result<RangedU8<MIN, MAX>, &'static str>;
+ }
++
++#[extern_spec]
++impl<const MIN: i8, const MAX: i8> PartialEq for RangedI8<MIN, MAX> {
++    #[no_panic]
++    #[sig(fn(&RangedI8<MIN, MAX>[@x], &RangedI8<MIN, MAX>[@y]) -> bool[x == y])]
++    fn eq(&self, other: &RangedI8<MIN, MAX>) -> bool;
++}
++#[extern_spec]
++impl<const MIN: i8, const MAX: i8> Ord for RangedI8<MIN, MAX> {
++    #[no_panic]
++    fn cmp(&self, other: &RangedI8<MIN, MAX>) -> core::cmp::Ordering;
++}
++
++#[extern_spec]
++impl<const MIN: u8, const MAX: u8> PartialEq for RangedU8<MIN, MAX> {
++    #[no_panic]
++    #[sig(fn(&RangedU8<MIN, MAX>[@x], &RangedU8<MIN, MAX>[@y]) -> bool[x == y])]
++    fn eq(&self, other: &RangedU8<MIN, MAX>) -> bool;
++}
++#[extern_spec]
++impl<const MIN: u8, const MAX: u8> Ord for RangedU8<MIN, MAX> {
++    #[no_panic]
++    fn cmp(&self, other: &RangedU8<MIN, MAX>) -> core::cmp::Ordering;
++}

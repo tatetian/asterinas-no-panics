@@ -1,0 +1,442 @@
+[
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 13,
+    "method": "new",
+    "impl": "impl AtomicU8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_int! new initializes UnsafeCell.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 13,
+    "method": "new",
+    "impl": "impl AtomicI8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_int! new initializes UnsafeCell.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 13,
+    "method": "new",
+    "impl": "impl AtomicU64 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_int! new initializes UnsafeCell.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 17,
+    "method": "load",
+    "impl": "impl AtomicU8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 17,
+    "method": "load",
+    "impl": "impl AtomicI8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 17,
+    "method": "load",
+    "impl": "impl AtomicU64 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 21,
+    "method": "store",
+    "impl": "impl AtomicU8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 21,
+    "method": "store",
+    "impl": "impl AtomicI8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 21,
+    "method": "store",
+    "impl": "impl AtomicU64 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 24,
+    "method": "fetch_add",
+    "impl": "impl AtomicU8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_add supports all orderings; wraps.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 24,
+    "method": "fetch_add",
+    "impl": "impl AtomicI8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_add supports all orderings; wraps.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 24,
+    "method": "fetch_add",
+    "impl": "impl AtomicU64 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_add supports all orderings; wraps.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 27,
+    "method": "fetch_max",
+    "impl": "impl AtomicU8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_max supports all orderings.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 27,
+    "method": "fetch_max",
+    "impl": "impl AtomicI8 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_max supports all orderings.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/atomics.rs",
+    "line": 27,
+    "method": "fetch_max",
+    "impl": "impl AtomicU64 {",
+    "citation": "Rust library/core/src/sync/atomic.rs: atomic_max supports all orderings.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/collections.rs",
+    "line": 8,
+    "method": "len",
+    "impl": "impl<T, A: Allocator> BinaryHeap<T, A> {",
+    "citation": "Rust library/alloc/src/collections/binary_heap/mod.rs:1444; Vec guarantees <= isize::MAX bytes for non-ZSTs.",
+    "crate": "alloc"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/collections.rs",
+    "line": 11,
+    "method": "is_empty",
+    "impl": "impl<T, A: Allocator> BinaryHeap<T, A> {",
+    "citation": "Rust library/alloc/src/collections/binary_heap/mod.rs:1469: reads Vec length only.",
+    "crate": "alloc"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/collections.rs",
+    "line": 14,
+    "method": "peek",
+    "impl": "impl<T, A: Allocator> BinaryHeap<T, A> {",
+    "citation": "Rust library/alloc/src/collections/binary_heap/mod.rs:1147: checked first-element access, no Ord callback.",
+    "crate": "alloc"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 10,
+    "method": "new",
+    "impl": "impl<T, G> SpinLock<T, G> {",
+    "citation": "ostd/src/sync/spin.rs:44-55: constructs AtomicBool and UnsafeCell, no callback.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 16,
+    "method": "disable_irq",
+    "impl": "impl<T: ?Sized> SpinLock<T, PreemptDisabled> {",
+    "citation": "ostd/src/sync/spin.rs:60-69: representation-preserving pointer cast only.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 22,
+    "method": "deref",
+    "impl": "impl<'a, T: ?Sized, G: SpinGuardian> Deref for SpinLockGuard<'a, T, G> {",
+    "citation": "ostd/src/sync/spin.rs:151-154: dereferences protected UnsafeCell while owning lock.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 28,
+    "method": "deref_mut",
+    "impl": "impl<'a, T: ?Sized, G: SpinGuardian> DerefMut for SpinLockGuard<'a, T, G> {",
+    "citation": "ostd/src/sync/spin.rs:158-161: exclusive guard supplies the mutable reference.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 33,
+    "method": "read_tsc",
+    "impl": "free function",
+    "citation": "ostd/src/arch/x86/mod.rs:147-152: rdtsc intrinsic, no Rust panic path.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 38,
+    "method": "tsc_freq",
+    "impl": "free function",
+    "citation": "ostd/src/arch/x86/mod.rs:140-144: Acquire atomic load; may return zero before calibration.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 44,
+    "method": "num_cpus",
+    "impl": "free function",
+    "citation": "ostd/src/cpu/id.rs:66-72,215-220: read u32 NUM_CPUS, initialized to 1, updates assert >=1.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 53,
+    "method": "set_anyway",
+    "impl": "impl AtomicCpuId {",
+    "citation": "ostd/src/task/scheduler/info.rs:51-53: Relaxed store of a valid CpuId, no assertion.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 56,
+    "method": "set_to_none",
+    "impl": "impl AtomicCpuId {",
+    "citation": "ostd/src/task/scheduler/info.rs:58-60: Relaxed sentinel store.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 59,
+    "method": "get",
+    "impl": "impl AtomicCpuId {",
+    "citation": "ostd/src/task/scheduler/info.rs:63-70: Relaxed load and checked conversion; no unwrap.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 65,
+    "method": "default",
+    "impl": "impl Default for AtomicCpuId {",
+    "citation": "ostd/src/task/scheduler/info.rs:74-78: constructs AtomicU32 with the empty sentinel.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 71,
+    "method": "cpu",
+    "impl": "impl CommonSchedInfo for Task {",
+    "citation": "ostd/src/task/scheduler/info.rs:81-84: borrows the task's embedded cpu field.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 77,
+    "method": "schedule_info",
+    "impl": "impl Task {",
+    "citation": "ostd/src/task/mod.rs:137-139: borrows the embedded scheduling metadata.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 83,
+    "method": "elapsed",
+    "impl": "impl ostd::timer::Jiffies {",
+    "citation": "ostd/src/timer/jiffies.rs:29-31: Relaxed load, wrapping counter is a valid u64.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 86,
+    "method": "as_u64",
+    "impl": "impl ostd::timer::Jiffies {",
+    "citation": "ostd/src/timer/jiffies.rs:34-36: returns the private u64 field.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 93,
+    "method": "deref",
+    "impl": "impl<'a, T: ?Sized, G: SpinGuardian> Deref for ostd::sync::RwLockReadGuard<'a, T, G> {",
+    "citation": "ostd/src/sync/rwlock.rs:291-339: live guard dereferences the protected UnsafeCell.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 100,
+    "method": "deref",
+    "impl": "impl<'a, T: ?Sized, G: SpinGuardian> Deref for ostd::sync::RwLockWriteGuard<'a, T, G> {",
+    "citation": "ostd/src/sync/rwlock.rs:291-339: live guard dereferences the protected UnsafeCell.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 107,
+    "method": "deref_mut",
+    "impl": "impl<'a, T: ?Sized, G: SpinGuardian> DerefMut for ostd::sync::RwLockWriteGuard<'a, T, G> {",
+    "citation": "ostd/src/sync/rwlock.rs:291-339: live guard dereferences the protected UnsafeCell.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ostd.rs",
+    "line": 121,
+    "method": "from",
+    "impl": "impl From<CpuId> for u32 {",
+    "citation": "ostd/src/cpu/id.rs:40-44: copies the stored u32 ID.",
+    "crate": "ostd"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 7,
+    "method": "from",
+    "impl": "impl From<u8> for usize {",
+    "citation": "Rust library/core/src/convert/num.rs: infallible widening cast.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 14,
+    "method": "from",
+    "impl": "impl From<u32> for u64 {",
+    "citation": "Rust library/core/src/convert/num.rs: infallible widening cast.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 21,
+    "method": "from",
+    "impl": "impl From<bool> for usize {",
+    "citation": "Rust library/core/src/convert/num.rs: bool converts to 0 or 1.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 28,
+    "method": "from",
+    "impl": "impl From<bool> for u32 {",
+    "citation": "Rust library/core/src/convert/num.rs: bool converts to 0 or 1.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 35,
+    "method": "swap",
+    "impl": "free function",
+    "citation": "Rust library/core/src/mem/mod.rs: swap exchanges two valid referenced values without Drop.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 42,
+    "method": "max",
+    "impl": "impl Ord for u64 {",
+    "citation": "Rust library/core/src/cmp.rs: primitive maximum compares and selects two u64 values.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 46,
+    "method": "min",
+    "impl": "impl Ord for u64 {",
+    "citation": "Rust library/core/src/cmp.rs: primitive minimum compares and selects two u64 values.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/primitive.rs",
+    "line": 54,
+    "method": "ilog2",
+    "impl": "impl usize {",
+    "citation": "Rust library/core/src/num/uint_macros.rs: ilog2 panics exactly on zero.",
+    "crate": "core"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 15,
+    "method": "new",
+    "impl": "impl<const MIN: i8, const MAX: i8> RangedI8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:18-21: asserts the inclusive range.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 19,
+    "method": "set",
+    "impl": "impl<const MIN: i8, const MAX: i8> RangedI8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:23-26: asserts range before assignment.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 23,
+    "method": "get",
+    "impl": "impl<const MIN: i8, const MAX: i8> RangedI8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:28-30: copies the private primitive.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 30,
+    "method": "from",
+    "impl": "impl<const MIN: i8, const MAX: i8> From<RangedI8<MIN, MAX>> for i8 {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:33-36: copies the private primitive.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 37,
+    "method": "try_from",
+    "impl": "impl<const MIN: i8, const MAX: i8> TryFrom<i8> for RangedI8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:39-48: returns Err outside MIN..=MAX.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 51,
+    "method": "new",
+    "impl": "impl<const MIN: u8, const MAX: u8> RangedU8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:18-21: asserts the inclusive range.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 55,
+    "method": "set",
+    "impl": "impl<const MIN: u8, const MAX: u8> RangedU8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:23-26: asserts range before assignment.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 59,
+    "method": "get",
+    "impl": "impl<const MIN: u8, const MAX: u8> RangedU8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:28-30: copies the private primitive.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 66,
+    "method": "from",
+    "impl": "impl<const MIN: u8, const MAX: u8> From<RangedU8<MIN, MAX>> for u8 {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:33-36: copies the private primitive.",
+    "crate": "aster-util"
+  },
+  {
+    "file": "specs/stoic-sched-specs/src/ranged.rs",
+    "line": 73,
+    "method": "try_from",
+    "impl": "impl<const MIN: u8, const MAX: u8> TryFrom<u8> for RangedU8<MIN, MAX> {",
+    "citation": "kernel/libs/aster-util/src/ranged_integer.rs:39-48: returns Err outside MIN..=MAX.",
+    "crate": "aster-util"
+  }
+]

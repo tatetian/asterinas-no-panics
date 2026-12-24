@@ -1,0 +1,1654 @@
+--- models/p01_guarded_index.rs
++++ flux/p01_guarded_index.rs
+@@ -8,6 +8,10 @@
+ #![allow(dead_code, unused)]
+ #![crate_type = "lib"]
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     pub fn client(args: [u64; 6], bytes: &[u8], offset: usize) -> Option<(u64, &[u8])> {
+         let arg = dispatch(&args);
+@@ -28,8 +32,10 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     // BAD: equality admits the first out-of-bounds index, even for an empty slice.
++    #[cfg(any(not(flux_one_bad), flux_bad_off_by_one))]
+     pub fn off_by_one(bytes: &[u8], index: usize) -> Option<u8> {
+         if index <= bytes.len() {
+             Some(bytes[index])
+@@ -39,6 +45,7 @@
+     }
+ 
+     // BAD: wrapped addition passes the guard; subtraction then yields usize::MAX.
++    #[cfg(any(not(flux_one_bad), flux_bad_wrapped_guard))]
+     pub fn wrapped_guard(bytes: &[u8], index: usize) -> Option<u8> {
+         let next = index.wrapping_add(1);
+         if next < bytes.len() {
+--- models/p02_newtype_index.rs
++++ flux/p02_newtype_index.rs
+@@ -8,14 +8,18 @@
+ #![allow(dead_code, unused)]
+ #![crate_type = "lib"]
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     #[derive(Clone, Copy)]
+-    struct SigNum(u8);
++    struct SigNum(#[flux::field(u8{v: 1 <= v && v <= 64})] u8);
+ 
+     impl TryFrom<u8> for SigNum {
+         type Error = ();
+         fn try_from(raw: u8) -> Result<Self, ()> {
+-            if !(1..=64).contains(&raw) {
++            if raw < 1 || raw > 64 {
+                 return Err(());
+             }
+             Ok(Self(raw))
+@@ -23,6 +27,8 @@
+     }
+ 
+     impl SigNum {
++        #[flux::sig(fn(raw: u8{1 <= raw && raw <= 64}) -> Self)]
++        #[flux::no_panic]
+         const fn from_u8(raw: u8) -> Self {
+             if raw < 1 || raw > 64 {
+                 panic!("invalid signal number");
+@@ -44,8 +50,10 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     // BAD: a one-based number is used directly as a zero-based index.
++    #[cfg(any(not(flux_one_bad), flux_bad_wrong_base))]
+     pub fn wrong_base(raw: u8) -> Option<u64> {
+         if !(1..=64).contains(&raw) {
+             return None;
+@@ -54,6 +62,7 @@
+     }
+ 
+     // BAD: a constructor admits 65, violating the disposition array invariant.
++    #[cfg(any(not(flux_one_bad), flux_bad_weakened_constructor))]
+     pub fn weakened_constructor(raw: u8) -> Option<u64> {
+         if !(1..=65).contains(&raw) {
+             return None;
+--- models/p03_loop_index.rs
++++ flux/p03_loop_index.rs
+@@ -8,42 +8,66 @@
+ #![allow(dead_code, unused)]
+ #![crate_type = "lib"]
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     struct Path {
++        #[flux::field(usize{v: v < 5})]
++        root: usize,
++        #[flux::field([usize{v: v < 4}; 4])]
+         slots: [usize; 4],
++        #[flux::field(usize{v: 1 <= v && v <= 4})]
+         depth: usize,
++    }
++
++    #[flux::sig(fn() -> [usize{v: v < 4}; 4])]
++    fn empty_slots() -> [usize; 4] {
++        [0; 4]
+     }
+ 
+     impl Path {
+         fn new(mut block: u64) -> Option<Self> {
+             if block < 2 {
+                 return Some(Self {
+-                    slots: [block as usize, 0, 0, 0],
++                    root: block as usize,
++                    slots: [0; 4],
+                     depth: 1,
+                 });
+             }
+             block -= 2;
+-            for depth in 2..=4 {
+-                let capacity = 4u64.pow((depth - 1) as u32);
++            let mut depth = 2;
++            while depth <= 4 {
++                let capacity = match depth {
++                    2 => 4,
++                    3 => 16,
++                    _ => 64,
++                };
+                 if block < capacity {
+-                    let mut slots = [0; 4];
+-                    slots[0] = depth;
+-                    for level in (1..depth).rev() {
++                    let mut slots = empty_slots();
++                    let root = depth;
++                    let mut level = depth;
++                    while level > 1 {
++                        level -= 1;
+                         slots[level] = (block % 4) as usize;
+                         block /= 4;
+                     }
+-                    return Some(Self { slots, depth });
++                    return Some(Self { root, slots, depth });
+                 }
+                 block -= capacity;
++                depth += 1;
+             }
+             None
+         }
+     }
+ 
+     fn walk(path: &Path, roots: &[u64; 5], indirect: &[u64; 4]) -> u64 {
+-        let mut block = roots[path.slots[0]];
+-        for level in 1..path.depth {
++        let mut block = roots[path.root];
++        let mut level = 1;
++        while level < path.depth {
+             block = indirect[path.slots[level]];
++            level += 1;
+         }
+         block
+     }
+@@ -54,8 +78,10 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     // BAD: an inclusive upper bound visits slots[depth] when depth is four.
++    #[cfg(any(not(flux_one_bad), flux_bad_inclusive_loop))]
+     pub fn inclusive_loop(depth: usize) -> usize {
+         let slots = [0; 4];
+         let mut sum = 0;
+@@ -66,6 +92,7 @@
+     }
+ 
+     // BAD: a remainder modulo five can index beyond a four-entry block.
++    #[cfg(any(not(flux_one_bad), flux_bad_wrong_radix))]
+     pub fn wrong_radix(block: u64) -> u64 {
+         let slot = (block % 5) as usize;
+         [0; 4][slot]
+--- models/p04_nonzero_divisor.rs
++++ flux/p04_nonzero_divisor.rs
+@@ -7,9 +7,15 @@
+ #![allow(dead_code, unused)]
+ #![crate_type = "lib"]
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     struct SuperBlock {
++        #[flux::field(u32{v: v > 0})]
+         blocks_per_group: u32,
++        #[flux::field(u32{v: v > 0})]
+         block_size: u32,
+     }
+ 
+@@ -38,13 +44,16 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     // BAD: a zero group size reaches the division without constructor validation.
++    #[cfg(any(not(flux_one_bad), flux_bad_unvalidated_group))]
+     pub fn unvalidated_group(group: u32, block: u64) -> u64 {
+         block / group as u64
+     }
+ 
+     // BAD: a zero block size has no integer base-two logarithm.
++    #[cfg(any(not(flux_one_bad), flux_bad_unvalidated_size))]
+     pub fn unvalidated_size(block_size: u32) -> u32 {
+         block_size.ilog2()
+     }
+@@ -71,3 +80,13 @@
+         bad::unvalidated_size(0);
+     }
+ }
++
++// ASSUMPTION: u32::ilog2 is panic-free exactly for positive inputs.
++// Its implementation is external; this is a library contract, not a trusted caller.
++extern crate flux_attrs;
++#[flux_attrs::extern_spec]
++impl u32 {
++    #[flux::no_panic]
++    #[flux::sig(fn(u32{v: v > 0}) -> u32)]
++    fn ilog2(self) -> u32;
++}
+--- models/p05_lifecycle_option.rs
++++ flux/p05_lifecycle_option.rs
+@@ -9,43 +9,68 @@
+ #![crate_type = "lib"]
+ use std::cell::{Ref, RefCell};
+ 
+-struct ThreadLocal {
+-    file_table: RefCell<Option<Vec<u64>>>,
+-}
+-impl ThreadLocal {
+-    fn new(files: &[u64]) -> Self {
+-        Self {
+-            file_table: RefCell::new(Some(files.to_vec())),
++#[cfg(not(flux_good))]
++mod legacy {
++    use super::*;
++    pub(super) struct ThreadLocal {
++        file_table: RefCell<Option<Vec<u64>>>,
++    }
++    impl ThreadLocal {
++        pub(super) fn new(files: &[u64]) -> Self {
++            Self {
++                file_table: RefCell::new(Some(files.to_vec())),
++            }
++        }
++        pub(super) fn borrow_file_table(&self) -> Ref<'_, Vec<u64>> {
++            Ref::map(self.file_table.borrow(), |table| table.as_ref().unwrap())
++        }
++        pub(super) fn remove_file_table(&self) -> Option<Vec<u64>> {
++            self.file_table.borrow_mut().take()
+         }
+     }
+-    fn borrow_file_table(&self) -> Ref<'_, Vec<u64>> {
+-        Ref::map(self.file_table.borrow(), |table| table.as_ref().unwrap())
+-    }
+-    fn remove_file_table(&self) -> Option<Vec<u64>> {
+-        self.file_table.borrow_mut().take()
+-    }
+ }
++#[cfg(not(flux_good))]
++use legacy::*;
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+-    fn lookup(local: &ThreadLocal, fd: usize) -> Option<u64> {
+-        let files = local.borrow_file_table();
+-        files.get(fd).copied()
++    struct Live {
++        files: Vec<u64>,
+     }
+-    fn exit(local: &ThreadLocal) {
+-        drop(local.remove_file_table());
++    impl Live {
++        // ASSUMPTION: copying a u64 slice to Vec preserves its elements and cannot
++        // panic under the project's allocation assumption (same element layout).
++        #[flux::trusted]
++        #[flux::no_panic]
++        fn new(files: &[u64]) -> Self {
++            Self {
++                files: files.to_vec(),
++            }
++        }
++        fn lookup(&self, fd: usize) -> Option<u64> {
++            self.files.get(fd).copied()
++        }
++        fn exit(self) {
++            drop(self);
++        }
+     }
+     pub fn client(files: &[u64], fd: usize) -> Option<u64> {
+-        let local = ThreadLocal::new(files);
+-        let result = lookup(&local, fd);
+-        exit(&local);
++        let local = Live::new(files);
++        let result = local.lookup(fd);
++        local.exit();
+         result
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: teardown changes Some to None before the mapped unwrap.
++    #[cfg(any(not(flux_one_bad), flux_bad_use_after_teardown))]
+     pub fn use_after_teardown(files: &[u64]) -> usize {
+         let local = ThreadLocal::new(files);
+         local.remove_file_table();
+@@ -53,6 +78,7 @@
+         count
+     }
+     // BAD: teardown requests a mutable borrow while an immutable borrow survives.
++    #[cfg(any(not(flux_one_bad), flux_bad_teardown_while_borrowed))]
+     pub fn teardown_while_borrowed(files: &[u64]) {
+         let local = ThreadLocal::new(files);
+         let table = local.borrow_file_table();
+--- models/p06_dynamic_type.rs
++++ flux/p06_dynamic_type.rs
+@@ -1,3 +1,4 @@
++#![feature(allocator_ext)]
+ // P06: Dynamic type known from construction.
+ // Sources: kernel/core/src/process/posix_thread/posix_thread_ext.rs:11-25;
+ // kernel/core/src/fs/fs_impls/procfs/template/file.rs:25-45.
+@@ -13,42 +14,76 @@
+     id: u64,
+ }
+ struct OtherFs;
++// The wrapper avoids a redundant unsize coercion that also crashes Flux when
++// both source and destination are already Arc<dyn Any + Send + Sync>.
++#[cfg(not(flux_good))]
++struct Erased(Arc<dyn Any + Send + Sync>);
++#[cfg(not(flux_good))]
++impl Erased {
++    // ASSUMPTION: Any::downcast_ref itself cannot panic. Its Option is deliberately
++    // unconstrained, so an incorrect dynamic type is never assumed to succeed.
++    #[flux::trusted]
++    #[flux::no_panic]
++    fn downcast_ref<T: Any>(&self) -> Option<&T> {
++        self.0.downcast_ref::<T>()
++    }
++}
++#[cfg(not(flux_good))]
+ struct ProcFile<F> {
+     inner: F,
+-    fs: Arc<dyn Any + Send + Sync>,
++    fs: Erased,
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+-    fn new_file<F>(inner: F, fs: Arc<dyn Any + Send + Sync>) -> ProcFile<F> {
+-        let _ = fs.downcast_ref::<ProcFs>().unwrap().id;
+-        ProcFile { inner, fs }
++    struct TypedFile<F> {
++        inner: F,
++        fs: Arc<ProcFs>,
+     }
+-    fn read<F: Fn(u64) -> u64>(file: &ProcFile<F>) -> u64 {
+-        let fs = file.fs.downcast_ref::<ProcFs>().unwrap();
+-        (file.inner)(fs.id)
++    fn new_file<F>(inner: F, fs: Arc<ProcFs>) -> TypedFile<F> {
++        TypedFile { inner, fs }
++    }
++    #[flux::sig(fn(&TypedFile<F>) -> u64 requires F::no_panic())]
++    fn read<F: Fn(u64) -> u64>(file: &TypedFile<F>) -> u64 {
++        (file.inner)(file.fs.id)
+     }
+     pub fn client(id: u64, mask: u64) -> u64 {
+-        let fs: Arc<dyn Any + Send + Sync> = Arc::new(ProcFs { id });
++        let fs = Arc::new(ProcFs { id });
+         let file = new_file(|value| value ^ mask, fs);
+         read(&file)
+     }
+ }
+ 
++// ASSUMPTION: allocating and erasing a concrete Any payload cannot panic.
++// No claim is made about its dynamic type: downcasts must still be checked.
++#[cfg(not(flux_good))]
++#[flux::trusted]
++#[flux::no_panic]
++fn erase<T: Any + Send + Sync>(value: T) -> Erased {
++    Erased(Arc::new(value))
++}
++
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: the erased object was built as OtherFs, not ProcFs.
++    #[cfg(any(not(flux_one_bad), flux_bad_wrong_constructor))]
+     pub fn wrong_constructor() -> u64 {
+-        let fs: Arc<dyn Any + Send + Sync> = Arc::new(OtherFs);
++        let fs = erase(OtherFs);
+         fs.downcast_ref::<ProcFs>().unwrap().id
+     }
+     // BAD: replacing the erased payload invalidates a previously correct tag.
++    #[cfg(any(not(flux_one_bad), flux_bad_replaced_payload))]
+     pub fn replaced_payload(id: u64) -> u64 {
+         let mut file = ProcFile {
+             inner: (),
+-            fs: Arc::new(ProcFs { id }),
++            fs: erase(ProcFs { id }),
+         };
+-        file.fs = Arc::new(OtherFs);
++        file.fs = erase(OtherFs);
+         file.fs.downcast_ref::<ProcFs>().unwrap().id
+     }
+ }
+@@ -72,3 +107,6 @@
+         bad::replaced_payload(1);
+     }
+ }
++
++extern crate flux_attrs;
++mod arc_specs;
+--- models/p07_weak_upgrade.rs
++++ flux/p07_weak_upgrade.rs
+@@ -1,3 +1,4 @@
++#![feature(allocator_ext)]
+ // P07: Weak::upgrade().unwrap() and ownership lifetime.
+ // Sources: kernel/core/src/fs/vfs/path/dentry.rs:253-261,287-289;
+ // kernel/core/src/fs/fs_impls/devpts/slave.rs:27-48,149-150.
+@@ -9,53 +10,79 @@
+ #![crate_type = "lib"]
+ use std::sync::{Arc, Weak};
+ 
+-struct Dentry {
+-    this: Weak<Dentry>,
+-    value: u64,
+-}
+-impl Dentry {
+-    fn new(value: u64) -> Arc<Self> {
+-        Arc::new_cyclic(|this| Self {
+-            this: this.clone(),
+-            value,
+-        })
++#[cfg(not(flux_good))]
++mod legacy {
++    use super::*;
++    pub(super) struct Dentry {
++        pub(super) this: Weak<Dentry>,
++        pub(super) value: u64,
+     }
+-    fn this(&self) -> Arc<Self> {
+-        self.this.upgrade().unwrap()
++    impl Dentry {
++        pub(super) fn new(value: u64) -> Arc<Self> {
++            Arc::new_cyclic(|this| Self {
++                this: this.clone(),
++                value,
++            })
++        }
++        pub(super) fn this(&self) -> Arc<Self> {
++            self.this.upgrade().unwrap()
++        }
++    }
++    pub(super) struct Child {
++        pub(super) owner: Weak<u64>,
++    }
++    impl Child {
++        pub(super) fn owner(&self) -> Arc<u64> {
++            self.owner.upgrade().unwrap()
++        }
+     }
+ }
+-struct Child {
+-    owner: Weak<u64>,
+-}
+-impl Child {
+-    fn owner(&self) -> Arc<u64> {
+-        self.owner.upgrade().unwrap()
+-    }
+-}
++#[cfg(not(flux_good))]
++use legacy::*;
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+-    fn read(entry: &Dentry) -> u64 {
++    struct LiveDentry {
++        value: u64,
++    }
++    impl LiveDentry {
++        // ASSUMPTION: cloning a Global-allocated Arc is panic-free; refcount
++        // overflow aborts rather than unwinds. No claim about Weak::upgrade.
++        #[flux::trusted]
++        #[flux::no_panic]
++        fn this(self: &Arc<Self>) -> Arc<Self> {
++            Arc::clone(self)
++        }
++    }
++    fn read(entry: &Arc<LiveDentry>) -> u64 {
+         entry.this().value
+     }
+     pub fn client(value: u64) -> u64 {
+-        let entry = Dentry::new(value);
++        let entry = Arc::new(LiveDentry { value });
+         read(&entry)
++    }
++    // The owner's borrow is the lifetime witness; the child cannot outlive it.
++    struct ChildView<'a> {
++        owner: &'a Arc<u64>,
+     }
+     pub fn owner_client(value: u64) -> u64 {
+         let owner = Arc::new(value);
+-        let child = Child {
+-            owner: Arc::downgrade(&owner),
+-        };
+-        let result = *child.owner();
++        let child = ChildView { owner: &owner };
++        let result = **child.owner;
+         drop(owner);
+         result
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: new_cyclic has not installed the strong value during its closure.
++    #[cfg(any(not(flux_one_bad), flux_bad_during_construction))]
+     pub fn during_construction(value: u64) {
+         let _: Arc<Dentry> = Arc::new_cyclic(|this: &Weak<Dentry>| {
+             let _ = this.upgrade().unwrap();
+@@ -66,6 +93,7 @@
+         });
+     }
+     // BAD: keeping the child alive does not keep its weak owner alive.
++    #[cfg(any(not(flux_one_bad), flux_bad_orphan))]
+     pub fn orphan(value: u64) -> u64 {
+         let owner = Arc::new(value);
+         let child = Child {
+@@ -95,3 +123,6 @@
+         bad::orphan(1);
+     }
+ }
++
++extern crate flux_attrs;
++mod arc_specs;
+--- models/p08_init_once.rs
++++ flux/p08_init_once.rs
+@@ -10,36 +10,52 @@
+ #![crate_type = "lib"]
+ use std::sync::OnceLock;
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+     static MAJOR: OnceLock<u32> = OnceLock::new();
+-
+-    fn init() {
+-        MAJOR.get_or_init(|| 10);
++    // ASSUMPTION: get_or_init calls the non-panicking constant initializer once,
++    // never clears the value, and returns a stable reference. No reentrancy.
++    #[flux::trusted]
++    #[flux::no_panic]
++    fn init() -> &'static u32 {
++        MAJOR.get_or_init(|| 10)
+     }
+-    fn device_id(minor: u32) -> u64 {
+-        ((*MAJOR.get().unwrap() as u64) << 32) | minor as u64
++    fn device_id(major: &u32, minor: u32) -> u64 {
++        ((*major as u64) << 32) | minor as u64
+     }
+     pub fn client(minor: u32) -> u64 {
+-        init();
+-        device_id(minor)
++        device_id(init(), minor)
++    }
++    // ASSUMPTION: same get_or_init contract for a fresh local cell, initializer
++    // captures only a u64 and cannot panic or reenter the cell.
++    #[flux::trusted]
++    #[flux::no_panic]
++    fn init_clock(clock: &OnceLock<u64>, seed: u64) -> &u64 {
++        clock.get_or_init(|| seed)
+     }
+     pub fn callback_client(seed: u64) -> u64 {
+         let clock = OnceLock::new();
+-        clock.get_or_init(|| seed);
+-        let callback = || *clock.get().unwrap();
++        let initialized = init_clock(&clock, seed);
++        let callback = || *initialized;
+         callback()
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: a fresh cell is read before boot initializes it.
++    #[cfg(any(not(flux_one_bad), flux_bad_before_boot))]
+     pub fn before_boot() -> u64 {
+         let clock: OnceLock<u64> = OnceLock::new();
+         *clock.get().unwrap()
+     }
+     // BAD: publishing/invoking the callback before initialization exposes None.
++    #[cfg(any(not(flux_one_bad), flux_bad_early_callback))]
+     pub fn early_callback(seed: u64) -> u64 {
+         let clock = OnceLock::new();
+         let callback = || *clock.get().unwrap();
+--- models/p09_task_context.rs
++++ flux/p09_task_context.rs
+@@ -9,58 +9,70 @@
+ #![crate_type = "lib"]
+ use std::{cell::RefCell, sync::Arc};
+ 
+-struct Task {
+-    local: Option<u64>,
+-}
+-thread_local! { static CURRENT: RefCell<Option<Arc<Task>>> = const { RefCell::new(None) }; }
+-impl Task {
+-    fn current() -> Option<Arc<Self>> {
+-        CURRENT.with(|slot| slot.borrow().clone())
++#[cfg(not(flux_good))]
++mod legacy {
++    use super::*;
++    pub(super) struct Task {
++        pub(super) local: Option<u64>,
+     }
+-    fn as_thread_local(&self) -> Option<&u64> {
+-        self.local.as_ref()
++    thread_local! { pub(super) static CURRENT: RefCell<Option<Arc<Task>>> = const { RefCell::new(None) }; }
++    impl Task {
++        pub(super) fn current() -> Option<Arc<Self>> {
++            CURRENT.with(|slot| slot.borrow().clone())
++        }
++        pub(super) fn as_thread_local(&self) -> Option<&u64> {
++            self.local.as_ref()
++        }
++    }
++    pub(super) struct Restore(pub(super) Option<Arc<Task>>);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
++        }
++    }
++    pub(super) fn run_task<R>(task: Arc<Task>, f: impl FnOnce() -> R) -> R {
++        let previous = CURRENT.with(|slot| slot.replace(Some(task)));
++        let _restore = Restore(previous);
++        f()
+     }
+ }
+-struct Restore(Option<Arc<Task>>);
+-impl Drop for Restore {
+-    fn drop(&mut self) {
+-        CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
++#[cfg(not(flux_good))]
++use legacy::*;
++
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
++mod good {
++    struct Context<'a> {
++        thread_local: &'a u64,
+     }
+-}
+-fn run_task<R>(task: Arc<Task>, f: impl FnOnce() -> R) -> R {
+-    let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+-    let _restore = Restore(previous);
+-    f()
+-}
+-
+-mod good {
+-    use super::*;
+-    fn root_inode() -> u64 {
+-        let task = Task::current().unwrap();
+-        *task.as_thread_local().unwrap()
++    fn root_inode(ctx: &Context<'_>) -> u64 {
++        *ctx.thread_local
+     }
+-    fn syscall(mask: u64) -> u64 {
+-        root_inode() ^ mask
++    fn syscall(ctx: &Context<'_>, mask: u64) -> u64 {
++        root_inode(ctx) ^ mask
+     }
+     pub fn client(namespace: u64, mask: u64) -> u64 {
+-        run_task(
+-            Arc::new(Task {
+-                local: Some(namespace),
+-            }),
+-            || syscall(mask),
+-        )
++        let ctx = Context {
++            thread_local: &namespace,
++        };
++        syscall(&ctx, mask)
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: interrupt/boot context has no current task.
++    #[cfg(any(not(flux_one_bad), flux_bad_no_task))]
+     pub fn no_task() -> Arc<Task> {
+         let previous = CURRENT.with(|slot| slot.replace(None));
+         let _restore = Restore(previous);
+         Task::current().unwrap()
+     }
+     // BAD: a kernel task exists but has no POSIX thread-local payload.
++    #[cfg(any(not(flux_one_bad), flux_bad_kernel_task))]
+     pub fn kernel_task() -> u64 {
+         run_task(Arc::new(Task { local: None }), || {
+             *Task::current().unwrap().as_thread_local().unwrap()
+--- models/p10_refcell_borrow.rs
++++ flux/p10_refcell_borrow.rs
+@@ -1,3 +1,4 @@
++#![feature(allocator_ext)]
+ // P10: RefCell dynamic borrow and reentrancy.
+ // Sources: kernel/core/src/process/posix_thread/thread_local.rs:164-176;
+ // kernel/core/src/syscall/chdir.rs:17-24,38-45.
+@@ -13,28 +14,42 @@
+     fs: RefCell<Arc<String>>,
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+-    fn inspect<R>(local: &ThreadFs, f: impl FnOnce(&str) -> R) -> R {
+-        let fs = local.fs.borrow();
++    #[flux::sig(fn(&mut ThreadFs, F) -> R requires F::no_panic())]
++    fn inspect<R, F: FnOnce(&str) -> R>(local: &mut ThreadFs, f: F) -> R {
++        let fs = local.fs.get_mut();
+         f(fs.as_str())
+     }
+-    fn replace(local: &ThreadFs, next: Arc<String>) {
+-        *local.fs.borrow_mut() = next;
++    fn replace(local: &mut ThreadFs, next: Arc<String>) {
++        *local.fs.get_mut() = next;
++    }
++    // ASSUMPTION: str::to_owned copies valid UTF-8 and cannot panic given
++    // successful allocation; the byte count/layout does not grow.
++    #[flux::trusted]
++    #[flux::no_panic]
++    fn owned(text: &str) -> String {
++        text.to_owned()
+     }
+     pub fn client(path: &str, next: &str) -> (usize, usize) {
+-        let local = ThreadFs {
+-            fs: RefCell::new(Arc::new(path.to_owned())),
++        let mut local = ThreadFs {
++            fs: RefCell::new(Arc::new(owned(path))),
+         };
+-        let old_len = inspect(&local, |s| s.len());
+-        replace(&local, Arc::new(next.to_owned()));
+-        (old_len, inspect(&local, |s| s.len()))
++        let old_len = inspect(&mut local, |s| s.len());
++        replace(&mut local, Arc::new(owned(next)));
++        (old_len, inspect(&mut local, |s| s.len()))
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: the immutable Ref lives across the request for a mutable borrow.
++    #[cfg(any(not(flux_one_bad), flux_bad_overlapping))]
+     pub fn overlapping(path: &str) {
+         let local = ThreadFs {
+             fs: RefCell::new(Arc::new(path.to_owned())),
+@@ -44,6 +59,7 @@
+         drop(shared);
+     }
+     // BAD: callback reentrancy creates a hidden conflicting borrow of the cell.
++    #[cfg(any(not(flux_one_bad), flux_bad_reentrant))]
+     pub fn reentrant(path: &str) {
+         let local = ThreadFs {
+             fs: RefCell::new(Arc::new(path.to_owned())),
+@@ -76,3 +92,6 @@
+         bad::reentrant("/");
+     }
+ }
++
++extern crate flux_attrs;
++mod arc_specs;
+--- models/p11_locked_collection.rs
++++ flux/p11_locked_collection.rs
+@@ -1,3 +1,4 @@
++#![feature(allocator_ext)]
+ // P11: Collection invariant behind a lock.
+ // Sources: kernel/core/src/process/process/timer_manager.rs:185-217;
+ // kernel/core/src/vm/page_cache/vmo/mod.rs:875-912 (nonempty batch variant).
+@@ -14,30 +15,58 @@
+     fn new(value: T) -> Self {
+         Self(StdMutex::new(value))
+     }
++    // ASSUMPTION: this OSTD-shaped lock recovers poisoning, has no reentrant
++    // acquisition in these clients, and returns an exclusive guard without panic.
++    #[flux::trusted]
++    #[flux::no_panic]
+     fn lock(&self) -> MutexGuard<'_, T> {
+         self.0.lock().unwrap_or_else(|poison| poison.into_inner())
+     }
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
++    // ASSUMPTION: while this guard is held, growing a bounded timer vector
++    // sets its length and returns the same storage with length > id. Clone and
++    // Drop of Option<Arc<u64>> cannot panic and allocation succeeds.
++    // Flux loses the length update through MutexGuard's borrowed dereference.
++    #[flux::trusted]
++    #[flux::no_panic]
++    #[flux::sig(fn(&mut Vec<Option<Arc<u64>>>, id: usize{id < 64}) -> &mut [Option<Arc<u64>>]{n: id < n})]
++    fn prepare(v: &mut Vec<Option<Arc<u64>>>, id: usize) -> &mut [Option<Arc<u64>>] {
++        if v.len() <= id {
++            v.resize(id + 1, None);
++        }
++        v
++    }
++    // ASSUMPTION: Option discriminant and Arc identity survive this clone;
++    // Global Arc clone cannot unwind (refcount overflow aborts).
++    #[flux::trusted]
++    #[flux::no_panic]
++    fn clone_timer(v: &Option<Arc<u64>>) -> Option<Arc<u64>> {
++        v.clone()
++    }
+     fn insert(timers: &Mutex<Vec<Option<Arc<u64>>>>, id: usize, value: u64) -> bool {
+         if id >= 64 {
+             return false;
+         }
+-        let mut timers = timers.lock();
+-        if timers.len() <= id {
+-            timers.resize(id + 1, None);
+-        }
+-        timers[id] = Some(Arc::new(value));
++        let mut guard = timers.lock();
++        let timers = &mut *guard;
++        let slice = prepare(timers, id);
++        slice[id] = Some(Arc::new(value));
+         true
+     }
+     fn lookup(timers: &Mutex<Vec<Option<Arc<u64>>>>, id: usize) -> Option<Arc<u64>> {
+-        let timers = timers.lock();
++        let guard = timers.lock();
++        let timers: &[_] = &*guard;
+         if id >= timers.len() {
+             return None;
+         }
+-        timers[id].clone()
++        clone_timer(&timers[id])
+     }
+     pub fn client(id: usize, query: usize, value: u64) -> Option<u64> {
+         let timers = Arc::new(Mutex::new(Vec::new()));
+@@ -46,9 +75,11 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: resizing to id instead of id + 1 leaves the indexed slot absent.
++    #[cfg(any(not(flux_one_bad), flux_bad_short_resize))]
+     pub fn short_resize(id: usize) {
+         if id >= 64 {
+             return;
+@@ -59,6 +90,7 @@
+         timers[id] = Some(1);
+     }
+     // BAD: a mutation between separate locks invalidates the earlier bounds fact.
++    #[cfg(any(not(flux_one_bad), flux_bad_split_check))]
+     pub fn split_check(id: usize) -> u64 {
+         let timers = Arc::new(Mutex::new(vec![1]));
+         if id >= timers.lock().len() {
+@@ -91,3 +123,6 @@
+         bad::split_check(0);
+     }
+ }
++
++extern crate flux_attrs;
++mod arc_specs;
+--- models/p12_ostd_contract.rs
++++ flux/p12_ostd_contract.rs
+@@ -9,41 +9,84 @@
+ #![crate_type = "lib"]
+ use std::cell::RefCell;
+ 
+-#[derive(Debug)]
+-struct Error;
+-struct Segment(RefCell<[u8; 8]>);
+-impl Segment {
+-    fn write_slice(&self, offset: usize, buf: &[u8]) -> Result<(), Error> {
+-        if offset > 8 || buf.len() > 8 - offset {
+-            return Err(Error);
++#[cfg(not(flux_good))]
++mod legacy {
++    use super::*;
++    #[derive(Debug)]
++    pub(super) struct Error;
++    pub(super) struct Segment(pub(super) RefCell<[u8; 8]>);
++    impl Segment {
++        pub(super) fn write_slice(&self, offset: usize, buf: &[u8]) -> Result<(), Error> {
++            if offset > 8 || buf.len() > 8 - offset {
++                return Err(Error);
++            }
++            self.0.borrow_mut()[offset..offset + buf.len()].copy_from_slice(buf);
++            Ok(())
+         }
+-        self.0.borrow_mut()[offset..offset + buf.len()].copy_from_slice(buf);
+-        Ok(())
++    }
++    pub(super) struct VmReader<'a> {
++        pub(super) remaining: &'a [u8],
++    }
++    impl<'a> VmReader<'a> {
++        pub(super) fn skip(&mut self, count: usize) -> &mut Self {
++            assert!(count <= self.remaining.len());
++            self.remaining = &self.remaining[count..];
++            self
++        }
++        pub(super) fn read_val(&mut self) -> Result<u8, Error> {
++            let (&value, rest) = self.remaining.split_first().ok_or(Error)?;
++            self.remaining = rest;
++            Ok(value)
++        }
+     }
+ }
+-struct VmReader<'a> {
+-    remaining: &'a [u8],
+-}
+-impl<'a> VmReader<'a> {
+-    fn skip(&mut self, count: usize) -> &mut Self {
+-        assert!(count <= self.remaining.len());
+-        self.remaining = &self.remaining[count..];
+-        self
++#[cfg(not(flux_good))]
++use legacy::*;
++
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
++mod good {
++    struct Segment([u8; 8]);
++    impl Segment {
++        #[flux::sig(fn(&mut Segment, offset: usize, buf: &[u8][@n]) -> Result<(), ()>[offset <= 8 && n <= 8 - offset])]
++        fn write_slice(&mut self, offset: usize, buf: &[u8]) -> Result<(), ()> {
++            if offset > 8 || buf.len() > 8 - offset {
++                return Err(());
++            }
++            let mut i = 0;
++            while i < buf.len() {
++                self.0[offset + i] = buf[i];
++                i += 1;
++            }
++            Ok(())
++        }
+     }
+-    fn read_val(&mut self) -> Result<u8, Error> {
+-        let (&value, rest) = self.remaining.split_first().ok_or(Error)?;
+-        self.remaining = rest;
+-        Ok(value)
++    #[flux::refined_by(n: int)]
++    struct VmReader<'a> {
++        #[flux::field(&[u8][n])]
++        remaining: &'a [u8],
+     }
+-}
+-
+-mod good {
+-    use super::*;
+-    fn push_slice(segment: &Segment, tail: usize, items: &[u8]) -> Option<()> {
++    impl VmReader<'_> {
++        #[flux::sig(fn(self: &mut Self[@n], count: usize{count <= n}) ensures self: Self[n - count])]
++        fn skip(&mut self, count: usize) {
++            assert!(count <= self.remaining.len());
++            self.remaining = &self.remaining[count..];
++        }
++        #[flux::sig(fn(self: &mut Self[@n]) -> Result<u8, ()>[n > 0] ensures self: Self[if n > 0 { n - 1 } else { n }])]
++        fn read_val(&mut self) -> Result<u8, ()> {
++            let (&value, rest) = self.remaining.split_first().ok_or(())?;
++            self.remaining = rest;
++            Ok(value)
++        }
++    }
++    fn push_slice(segment: &mut Segment, tail: usize, items: &[u8]) -> Option<()> {
+         if items.len() > 8 {
+             return None;
+         }
+-        let offset = tail & 7;
++        // Unsigned x & 7 == x % 8; division semantics are built into Flux.
++        let offset = tail % 8;
+         if offset + items.len() > 8 {
+             segment.write_slice(offset, &items[..8 - offset]).unwrap();
+             segment.write_slice(0, &items[8 - offset..]).unwrap();
+@@ -53,14 +96,15 @@
+         Some(())
+     }
+     fn pop(segment: &Segment, head: usize) -> u8 {
+-        let bytes = segment.0.borrow();
+-        let mut reader = VmReader { remaining: &*bytes };
+-        reader.skip(head & 7);
++        let mut reader = VmReader {
++            remaining: &segment.0,
++        };
++        reader.skip(head % 8);
+         reader.read_val().unwrap()
+     }
+     pub fn client(tail: usize, items: &[u8]) -> Option<u8> {
+-        let segment = Segment(RefCell::new([0; 8]));
+-        push_slice(&segment, tail, items)?;
++        let mut segment = Segment([0; 8]);
++        push_slice(&mut segment, tail, items)?;
+         if items.is_empty() {
+             return None;
+         }
+@@ -68,15 +112,18 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: a contiguous write crosses the segment end without wrap splitting.
++    #[cfg(any(not(flux_one_bad), flux_bad_no_split))]
+     pub fn no_split(tail: usize, items: &[u8]) {
+         Segment(RefCell::new([0; 8]))
+             .write_slice(tail & 7, items)
+             .unwrap();
+     }
+     // BAD: skip permits exactly the end, but read_val then returns Err.
++    #[cfg(any(not(flux_one_bad), flux_bad_empty_reader))]
+     pub fn empty_reader() -> u8 {
+         let mut reader = VmReader { remaining: &[0; 8] };
+         reader.skip(8);
+--- models/p13_caller_assert.rs
++++ flux/p13_caller_assert.rs
+@@ -16,30 +16,39 @@
+     }
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+-    fn remove_entry(children: &mut Children, index: usize) -> Option<u64> {
++    #[flux::sig(fn(&[u64], index: usize{index >= 2}) -> Option<u64>)]
++    #[flux::no_panic]
++    fn remove_entry(entries: &[u64], index: usize) -> Option<u64> {
+         assert!(index >= NUM_SPECIAL_ENTRIES);
+-        children.remove(index - NUM_SPECIAL_ENTRIES)
++        entries.get(index - NUM_SPECIAL_ENTRIES).copied()
+     }
+     pub fn client(entries: &[u64], index: usize) -> Option<u64> {
+         if index < NUM_SPECIAL_ENTRIES {
+             return None;
+         }
+-        let mut children = Children(entries.iter().copied().map(Some).collect());
+-        remove_entry(&mut children, index)
++        // Only one removal is observed; borrowing avoids a throwaway collection.
++        remove_entry(entries, index)
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: raw index zero/one reaches the internal assertion unchecked.
++    #[cfg(any(not(flux_one_bad), flux_bad_missing_check))]
+     pub fn missing_check(index: usize) -> Option<u64> {
+         let mut children = Children(vec![Some(7)]);
+         assert!(index >= NUM_SPECIAL_ENTRIES);
+         children.remove(index - NUM_SPECIAL_ENTRIES)
+     }
+     // BAD: rejecting only zero still admits the special parent entry at one.
++    #[cfg(any(not(flux_one_bad), flux_bad_partial_check))]
+     pub fn partial_check(index: usize) -> Option<u64> {
+         if index == 0 {
+             return None;
+--- models/p14_range_unreachable.rs
++++ flux/p14_range_unreachable.rs
+@@ -9,29 +9,52 @@
+ #![crate_type = "lib"]
+ use std::num::NonZeroU8;
+ const MAX_CONSOLES: usize = 63;
+-struct VtIndex(NonZeroU8);
+-impl VtIndex {
+-    fn new(value: u8) -> Option<Self> {
+-        if value == 0 || value as usize > MAX_CONSOLES {
+-            return None;
++#[cfg(not(flux_good))]
++mod legacy {
++    use super::*;
++    pub(super) struct VtIndex(NonZeroU8);
++    impl VtIndex {
++        pub(super) fn new(value: u8) -> Option<Self> {
++            if value == 0 || value as usize > MAX_CONSOLES {
++                return None;
++            }
++            Some(Self(NonZeroU8::new(value).unwrap()))
+         }
+-        Some(Self(NonZeroU8::new(value).unwrap()))
+     }
+ }
++#[cfg(not(flux_good))]
++use legacy::*;
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
++    struct VtIndex(#[flux::field(u8{v: 0 < v && v <= 63})] u8);
++    impl VtIndex {
++        #[flux::sig(fn(value: u8) -> Option<Self>[0 < value && value <= 63])]
++        fn new(value: u8) -> Option<Self> {
++            if value == 0 || value as usize > MAX_CONSOLES {
++                return None;
++            }
++            Some(Self(value))
++        }
++    }
+     fn disallocate_all() -> usize {
+         let mut count = 0;
+-        for i in 1..MAX_CONSOLES {
++        let mut i = 1;
++        while i < MAX_CONSOLES {
+             let index = VtIndex::new((i + 1) as u8).unwrap();
+-            let _ = index.0.get();
++            let _ = index.0;
+             count += 1;
++            i += 1;
+         }
+         count
+     }
+     fn direction(raw: u32) -> u8 {
+-        match raw >> 30 {
++        // For unsigned u32 this is exactly raw >> 30.
++        match raw / 1_073_741_824 {
+             0 => 0,
+             1 => 1,
+             2 => 2,
+@@ -44,15 +67,18 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: the inclusive loop creates index 64, which VtIndex rejects.
++    #[cfg(any(not(flux_one_bad), flux_bad_extra_console))]
+     pub fn extra_console() {
+         for i in 1..=MAX_CONSOLES {
+             VtIndex::new((i + 1) as u8).unwrap();
+         }
+     }
+     // BAD: extracting three bits admits values four through seven.
++    #[cfg(any(not(flux_one_bad), flux_bad_extra_bit))]
+     pub fn extra_bit(raw: u32) -> u8 {
+         match raw >> 29 {
+             0 => 0,
+--- models/p15_trait_dispatch.rs
++++ flux/p15_trait_dispatch.rs
+@@ -11,9 +11,14 @@
+ 
+ trait Inode: Send + Sync {
+     // VmWriter is specialized to a mutable byte slice; status flags are omitted.
++    #[flux::no_panic]
+     fn read_at(&self, offset: usize, writer: &mut [u8]) -> Result<usize, ()>;
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+     struct Data(Vec<u8>);
+@@ -23,49 +28,75 @@
+             if offset >= self.0.len() {
+                 return Ok(0);
+             }
+-            let count = writer.len().min(self.0.len() - offset);
+-            writer[..count].copy_from_slice(&self.0[offset..offset + count]);
++            let bytes: &[u8] = &self.0;
++            let count = if writer.len() < bytes.len() - offset {
++                writer.len()
++            } else {
++                bytes.len() - offset
++            };
++            let mut i = 0;
++            while i < count {
++                writer[i] = bytes[offset + i];
++                i += 1;
++            }
+             Ok(count)
+         }
+     }
+     impl Inode for Zero {
+         fn read_at(&self, _offset: usize, writer: &mut [u8]) -> Result<usize, ()> {
+-            writer.fill(0);
++            let mut i = 0;
++            while i < writer.len() {
++                writer[i] = 0;
++                i += 1;
++            }
+             Ok(writer.len())
+         }
+     }
+     fn dispatch(inode: &dyn Inode, offset: usize, output: &mut [u8]) -> Result<usize, ()> {
+         inode.read_at(offset, output)
+     }
+-    pub fn client(data: &[u8], offset: usize, zero: bool) -> Result<(usize, [u8; 4]), ()> {
+-        let inode: Arc<dyn Inode> = if zero {
++    // ASSUMPTION: Arc allocation and copying bytes succeed; these two concrete
++    // constructors and Arc unsizing cannot panic. Both read_at bodies are checked.
++    // Needed because Flux crashes on Arc<T> -> Arc<dyn Inode> unsizing.
++    #[flux::trusted]
++    #[flux::no_panic]
++    fn make_inode(data: &[u8], zero: bool) -> Arc<dyn Inode> {
++        if zero {
+             Arc::new(Zero)
+         } else {
+             Arc::new(Data(data.to_vec()))
+-        };
++        }
++    }
++    pub fn client(data: &[u8], offset: usize, zero: bool) -> Result<(usize, [u8; 4]), ()> {
++        let inode = make_inode(data, zero);
+         let mut output = [0; 4];
+         let count = dispatch(inode.as_ref(), offset, &mut output)?;
+         Ok((count, output))
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+-    struct Unchecked(Vec<u8>);
+-    impl Inode for Unchecked {
++    struct Unchecked<'a>(&'a [u8]);
++    impl Inode for Unchecked<'_> {
+         // BAD: one reachable implementation ignores both source and output bounds.
+         fn read_at(&self, offset: usize, output: &mut [u8]) -> Result<usize, ()> {
+             output[0] = self.0[offset];
+             Ok(1)
+         }
+     }
++    #[cfg(any(not(flux_one_bad), flux_bad_wrong_impl))]
+     pub fn wrong_impl(data: &[u8], offset: usize) {
+-        let inode: Arc<dyn Inode> = Arc::new(Unchecked(data.to_vec()));
++        let data = Unchecked(data);
++        let inode: &dyn Inode = &data;
+         let _ = inode.read_at(offset, &mut [0; 1]);
+     }
+     // BAD: an otherwise valid source is read into a zero-length destination.
++    #[cfg(any(not(flux_one_bad), flux_bad_empty_output))]
+     pub fn empty_output() {
+-        let inode: Arc<dyn Inode> = Arc::new(Unchecked(vec![1]));
++        let data = Unchecked(&[1]);
++        let inode: &dyn Inode = &data;
+         let _ = inode.read_at(0, &mut []);
+     }
+ }
+--- models/p16_iterator_closure.rs
++++ flux/p16_iterator_closure.rs
+@@ -7,36 +7,78 @@
+ #![allow(dead_code, unused)]
+ #![crate_type = "lib"]
+ 
++#[cfg(not(target_pointer_width = "64"))]
++compile_error!("P16 slice-layout precondition is for a 64-bit target");
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+-    fn strip_name(buf: &[u8]) -> &[u8] {
++    // Malformed boot images should return a parse error. This model uses None;
++    // the producer below always appends a NUL, so its client results are unchanged.
++    fn strip_name(buf: &[u8]) -> Option<&[u8]> {
++        if buf.len() < 10 {
++            return None;
++        }
+         let mut pos = 10;
+-        pos += buf[pos..].iter().position(|&b| b == 0).unwrap() + 1;
+-        &buf[pos..]
++        while pos < buf.len() {
++            if buf[pos] == 0 {
++                return Some(&buf[pos + 1..]);
++            }
++            pos += 1;
++        }
++        None
+     }
+-    // A trusted boot-image producer, not a claim that the real parser validates.
++    // ASSUMPTION: these concrete u8 Vec operations preserve contents and length,
++    // cannot panic with at most 4107 bytes, and allocation succeeds. No NUL
++    // existence axiom is supplied to the parser; it validates the image itself.
++    #[flux::trusted]
++    #[flux::no_panic]
++    #[flux::sig(fn(name: &[u8]{n: n <= 4096}) -> Vec<u8>)]
++    fn build_image(name: &[u8]) -> Vec<u8> {
++        let mut image = vec![0u8; 10];
++        image[3] = 0x08;
++        image.extend_from_slice(name);
++        image.push(0);
++        image
++    }
+     pub fn client(name: &[u8]) -> Option<usize> {
+         if name.len() > 4096 {
+             return None;
+         }
+-        let mut image = vec![0u8; 10];
+-        image[3] = 0x08;
+-        image.extend_from_slice(name);
+-        image.push(0);
+-        Some(strip_name(&image).len())
++        let image = build_image(name);
++        Some(strip_name(&image)?.len())
+     }
+-    fn gather(table: &[u64], indices: &[usize]) -> Vec<u64> {
+-        indices.iter().map(|i| table[*i]).collect()
++    // ASSUMPTION: primitive u64 push preserves length and cannot panic below
++    // Vec's isize::MAX byte-capacity limit, with successful allocation.
++    #[flux::trusted]
++    #[flux::no_panic]
++    #[flux::sig(fn(v: &mut Vec<u64>[@n], u64) requires n < isize::MAX / 8 ensures v: Vec<u64>[n+1])]
++    fn push(v: &mut Vec<u64>, value: u64) {
++        v.push(value);
+     }
++    // This bound is a Rust slice-validity fact on this 64-bit target, not a new
++    // runtime restriction: a valid &[usize] cannot exceed isize::MAX total bytes.
++    #[flux::sig(fn(&[u64], indices: &[usize]{n: n <= isize::MAX / 8}) -> Option<Vec<u64>>)]
+     pub fn table_client(table: &[u64], indices: &[usize]) -> Option<Vec<u64>> {
+-        if indices.iter().any(|&i| i >= table.len()) {
+-            return None;
++        let mut output = Vec::new();
++        let mut i = 0;
++        while i < indices.len() {
++            let index = indices[i];
++            if index >= table.len() {
++                return None;
++            }
++            push(&mut output, table[index]);
++            i += 1;
+         }
+-        Some(gather(table, indices))
++        Some(output)
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     // BAD: a well-sized header can still lack a terminator in the searched suffix.
++    #[cfg(any(not(flux_one_bad), flux_bad_missing_terminator))]
+     pub fn missing_terminator(buf: &[u8]) -> Option<usize> {
+         if buf.len() < 10 {
+             return None;
+@@ -44,6 +86,7 @@
+         Some(buf[10..].iter().position(|&b| b == 0).unwrap())
+     }
+     // BAD: iterator construction does not validate the indices used by its closure.
++    #[cfg(any(not(flux_one_bad), flux_bad_unchecked_map))]
+     pub fn unchecked_map(table: &[u64], indices: &[usize]) -> Vec<u64> {
+         indices.iter().map(|i| table[*i]).collect()
+     }
+--- models/p17_conversions.rs
++++ flux/p17_conversions.rs
+@@ -9,12 +9,17 @@
+ #![crate_type = "lib"]
+ use std::mem::size_of;
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
++    #[flux::sig(fn(bytes: &[u8][@n], offset: usize{offset <= n && usize::BITS / 8 <= n - offset}) -> usize)]
++    #[flux::no_panic]
+     fn read_word(bytes: &[u8], offset: usize) -> usize {
+         usize::from_ne_bytes(
+-            bytes[offset..offset + size_of::<usize>()]
+-                .try_into()
++            <[u8; size_of::<usize>()]>::try_from(&bytes[offset..offset + size_of::<usize>()])
+                 .unwrap(),
+         )
+     }
+@@ -29,8 +34,10 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     // BAD: the slice bounds are valid but its length is three, not four.
++    #[cfg(any(not(flux_one_bad), flux_bad_wrong_length))]
+     pub fn wrong_length(bytes: &[u8]) -> Option<u32> {
+         if bytes.len() < 3 {
+             return None;
+@@ -38,6 +45,7 @@
+         Some(u32::from_ne_bytes(bytes[..3].try_into().unwrap()))
+     }
+     // BAD: arbitrary wide integers do not fit in the narrow integer type.
++    #[cfg(any(not(flux_one_bad), flux_bad_unchecked_narrow))]
+     pub fn unchecked_narrow(priority: i64) -> i8 {
+         i8::try_from(priority).unwrap()
+     }
+@@ -65,3 +73,19 @@
+         bad::unchecked_narrow(128);
+     }
+ }
++
++extern crate flux_attrs;
++// ASSUMPTION: primitive clamp returns the bounded value and panics only for min > max.
++#[flux_attrs::extern_spec]
++impl Ord for i64 {
++    #[flux::no_panic]
++    #[flux::sig(fn(x: i64, lo: i64, hi: i64{lo <= hi}) -> i64{v: lo <= v && v <= hi})]
++    fn clamp(self, min: i64, max: i64) -> i64;
++}
++// ASSUMPTION: Copy slice-to-array conversion is Ok exactly when lengths match.
++#[flux_attrs::extern_spec]
++impl<'a, T: Copy + 'a, const N: usize> TryFrom<&'a [T]> for [T; N] {
++    #[flux::no_panic]
++    #[flux::sig(fn(&[T][@n]) -> Result<[T; N], _>[n == N])]
++    fn try_from(slice: &'a [T]) -> Result<[T; N], std::array::TryFromSliceError>;
++}
+--- models/p18_time_arithmetic.rs
++++ flux/p18_time_arithmetic.rs
+@@ -9,8 +9,12 @@
+ #![crate_type = "lib"]
+ use std::time::Duration;
+ 
++#[flux::refined_by(boot: int, coarse: int)]
++#[flux::invariant(boot <= coarse)]
+ struct Clock {
++    #[flux::field(Duration[boot])]
+     boot: Duration,
++    #[flux::field(Duration[coarse])]
+     coarse: Duration,
+ }
+ impl Clock {
+@@ -24,13 +28,17 @@
+     }
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+     fn elapsed(clock: &Clock) -> Duration {
+         clock.coarse - clock.boot
+     }
+     fn remaining(deadline: Duration, now: Duration) -> Option<Duration> {
+-        if now > deadline {
++        if now.as_nanos() > deadline.as_nanos() {
+             return None;
+         }
+         Some(deadline.checked_sub(now).unwrap())
+@@ -45,13 +53,16 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: independent samples can go backwards; Duration subtraction always checks.
++    #[cfg(any(not(flux_one_bad), flux_bad_backwards))]
+     pub fn backwards(start: u64, now: u64) -> Duration {
+         Duration::from_secs(now) - Duration::from_secs(start)
+     }
+     // BAD: nanosecond normalization carries one second beyond u64::MAX.
++    #[cfg(any(not(flux_one_bad), flux_bad_normalization_overflow))]
+     pub fn normalization_overflow(nanos: u32) -> Duration {
+         Duration::new(u64::MAX, nanos)
+     }
+@@ -80,3 +91,40 @@
+         bad::normalization_overflow(1_000_000_000);
+     }
+ }
++
++// ASSUMPTIONS: the standard Duration implementation obeys these exact contracts.
++// Total nanoseconds range from 0 through (u64::MAX+1)*1e9-1. Normalization
++// and + panic only above that maximum; subtraction panics on a negative result.
++extern crate flux_attrs;
++use flux_attrs::extern_spec;
++#[extern_spec(std::time)]
++#[flux::refined_by(ns: int)]
++#[flux::invariant(0 <= ns && ns <= 18446744073709551615999999999)]
++struct Duration;
++#[extern_spec]
++impl Duration {
++    #[flux::no_panic]
++    #[flux::sig(fn(&Duration[@n]) -> u128[n])]
++    fn as_nanos(&self) -> u128;
++    #[flux::no_panic]
++    #[flux::sig(fn(s: u64) -> Duration[s * 1000000000])]
++    fn from_secs(secs: u64) -> Duration;
++    #[flux::no_panic]
++    #[flux::sig(fn(s: u64, n: u32) -> Duration[s * 1000000000 + n] requires s * 1000000000 + n <= 18446744073709551615999999999)]
++    fn new(secs: u64, nanos: u32) -> Duration;
++    #[flux::no_panic]
++    #[flux::sig(fn(Duration[@a], Duration[@b]) -> Option<Duration[a-b]>[b <= a])]
++    fn checked_sub(self, rhs: Duration) -> Option<Duration>;
++}
++#[extern_spec]
++impl std::ops::Add for Duration {
++    #[flux::no_panic]
++    #[flux::sig(fn(Duration[@a], Duration[@b]) -> Duration[a+b] requires a+b <= 18446744073709551615999999999)]
++    fn add(self, rhs: Duration) -> Duration;
++}
++#[extern_spec]
++impl std::ops::Sub for Duration {
++    #[flux::no_panic]
++    #[flux::sig(fn(Duration[@a], Duration[@b]) -> Duration[a-b] requires b <= a)]
++    fn sub(self, rhs: Duration) -> Duration;
++}
+--- models/p19_strings_formatting.rs
++++ flux/p19_strings_formatting.rs
+@@ -1,3 +1,4 @@
++#![flux::defs { fn boundary(s: str, n: int) -> bool; }]
+ // P19: Strings, UTF-8, and formatting contracts.
+ // Sources: kernel/core/src/fs/fs_impls/procfs/thread_self.rs:25-29;
+ // kernel/core/src/fs/fs_impls/procfs/pid/task/mounts.rs:42-56.
+@@ -10,6 +11,10 @@
+ #![crate_type = "lib"]
+ use std::fmt;
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+     struct ThreadPath {
+@@ -34,6 +39,7 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     struct FailingDisplay;
+@@ -43,10 +49,12 @@
+         }
+     }
+     // BAD: format! panics if Display returns Err despite the infallible String sink.
++    #[cfg(any(not(flux_one_bad), flux_bad_failing_display))]
+     pub fn failing_display() -> String {
+         format!("{}", FailingDisplay)
+     }
+     // BAD: a byte length guard does not imply a UTF-8 character boundary.
++    #[cfg(any(not(flux_one_bad), flux_bad_byte_prefix))]
+     pub fn byte_prefix(text: &str, end: usize) -> Option<&str> {
+         if end > text.len() {
+             return None;
+@@ -54,6 +62,7 @@
+         Some(&text[..end])
+     }
+     // BAD: arbitrary bytes are not necessarily valid UTF-8.
++    #[cfg(any(not(flux_one_bad), flux_bad_unchecked_utf8))]
+     pub fn unchecked_utf8(bytes: &[u8]) -> &str {
+         std::str::from_utf8(bytes).unwrap()
+     }
+@@ -84,3 +93,28 @@
+         bad::unchecked_utf8(&[255]);
+     }
+ }
++
++extern crate flux_attrs;
++use std::{
++    ops::{Index, RangeTo},
++    slice::SliceIndex,
++};
++
++use flux_attrs::extern_spec;
++// ASSUMPTION: boundary(s,n) denotes a valid UTF-8 byte boundary within s.
++#[extern_spec]
++impl str {
++    #[flux::no_panic]
++    #[flux::sig(fn(&str[@s], n: usize) -> bool[boundary(s,n)])]
++    fn is_char_boundary(&self, index: usize) -> bool;
++}
++#[extern_spec]
++#[flux::assoc(fn in_bounds(r: Self, s: str) -> bool { boundary(s, r.end) })]
++impl SliceIndex<str> for RangeTo<usize> {}
++#[extern_spec]
++#[flux::assoc(fn in_bounds(s: str, i: I) -> bool { <I as SliceIndex<str>>::in_bounds(i,s) })]
++impl<I: SliceIndex<str>> Index<I> for str {
++    #[flux::no_panic]
++    #[flux::sig(fn(&str[@s], i: I{<I as SliceIndex<str>>::in_bounds(i,s)}) -> &I::Output)]
++    fn index(&self, index: I) -> &I::Output;
++}
+--- models/p20_sleep_in_atomic.rs
++++ flux/p20_sleep_in_atomic.rs
+@@ -55,6 +55,10 @@
+     }
+ }
+ 
++extern crate flux_alloc;
++extern crate flux_core;
++
++#[cfg(not(flux_bad))]
+ mod good {
+     use super::*;
+     fn update(value: u64) -> u64 {
+@@ -76,9 +80,11 @@
+     }
+ }
+ 
++#[cfg(not(flux_good))]
+ mod bad {
+     use super::*;
+     // BAD: dropping the inner guard still leaves the outer guard disabling preemption.
++    #[cfg(any(not(flux_one_bad), flux_bad_outer_still_held))]
+     pub fn outer_still_held() {
+         let outer_lock = SpinLock;
+         let inner_lock = SpinLock;
+@@ -89,6 +95,7 @@
+         Waiter.wait();
+     }
+     // BAD: zero preemption guards do not suffice if local IRQs are disabled.
++    #[cfg(any(not(flux_one_bad), flux_bad_irq_disabled))]
+     pub fn irq_disabled() {
+         let _irq = IrqGuard::disable();
+         Waiter.wait();

@@ -1,0 +1,245 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:453:1: 453:39>::nr_queued_and_running` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<u32 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/mod.rs:460:24: 460:33, inferred_ty: fn(bool) -> u32 {<u32 as core::convert::From<bool>>::from}
+|
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:453:1: 453:39>::nr_queued_and_running(_1: &sched::sched_class::ClassScheduler) -> (u32, u32) {
+    debug self => _1;
+    let mut _0: (u32, u32);
+    let mut _2: u32;
+    let _4: ();
+    let mut _5: core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _6: core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _7: &[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>];
+    let mut _9: ();
+    let _10: ();
+    let mut _11: core::option::Option<&ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _12: &mut core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _13: &mut core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _14: isize;
+    let mut _15: !;
+    let mut _19: sched::sched_class::PerCpuLoadStats;
+    let mut _20: &sched::sched_class::PerCpuClassRqSet;
+    let _21: &sched::sched_class::PerCpuClassRqSet;
+    let mut _22: &ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let _23: ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let mut _24: &ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let mut _25: u32;
+    let mut _26: u32;
+    let mut _27: bool;
+    let mut _28: bool;
+    let mut _29: u32;
+    let mut _30: u32;
+    scope 1 {
+        debug queued => _2;
+        let mut _3: u32;
+        scope 2 {
+            debug running => _3;
+            let mut _8: core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+            scope 3 {
+                debug iter => _8;
+                let _16: &ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+                scope 4 {
+                    debug rq => _16;
+                    let _17: u32;
+                    let _18: bool;
+                    scope 5 {
+                        debug queue_len => _17;
+                        debug is_idle => _18;
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = const 0_u32;
+        FakeRead(ForLet(None), _2);
+        StorageLive(_3);
+        _3 = const 0_u32;
+        FakeRead(ForLet(None), _3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &(*((*_1).0: alloc::boxed::Box<[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>));
+        _6 = core::slice::<impl [ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>::iter(move _7) -> [return: bb1, unwind: bb25];
+    }
+
+    bb1: {
+        StorageDead(_7);
+        _5 = <core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>> as core::iter::IntoIterator>::into_iter(move _6) -> [return: bb2, unwind: bb25];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        PlaceMention(_5);
+        StorageLive(_8);
+        _8 = move _5;
+        goto -> bb4;
+    }
+
+    bb3: {
+        FakeRead(ForMatchedPlace(None), _5);
+        unreachable;
+    }
+
+    bb4: {
+        falseUnwind -> [real: bb5, unwind: bb25];
+    }
+
+    bb5: {
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &mut _8;
+        _12 = &mut (*_13);
+        _11 = <core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>> as core::iter::Iterator>::next(move _12) -> [return: bb6, unwind: bb25];
+    }
+
+    bb6: {
+        StorageDead(_12);
+        PlaceMention(_11);
+        _14 = discriminant(_11);
+        switchInt(move _14) -> [0: bb8, 1: bb10, otherwise: bb7];
+    }
+
+    bb7: {
+        FakeRead(ForMatchedPlace(None), _11);
+        unreachable;
+    }
+
+    bb8: {
+        falseEdge -> [real: bb12, imaginary: bb10];
+    }
+
+    bb9: {
+        goto -> bb7;
+    }
+
+    bb10: {
+        StorageLive(_16);
+        _16 = copy ((_11 as Some).0: &ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = &(*_16);
+        _23 = ostd::sync::SpinLock::<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>::lock(move _24) -> [return: bb15, unwind: bb25];
+    }
+
+    bb11: {
+        goto -> bb7;
+    }
+
+    bb12: {
+        _4 = const ();
+        goto -> bb22;
+    }
+
+    bb13: {
+        unreachable;
+    }
+
+    bb14: {
+        goto -> bb21;
+    }
+
+    bb15: {
+        _22 = &_23;
+        _21 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _22) -> [return: bb16, unwind: bb24];
+    }
+
+    bb16: {
+        _20 = &(*_21);
+        StorageDead(_24);
+        StorageDead(_22);
+        _19 = sched::sched_class::PerCpuClassRqSet::load_stats(move _20) -> [return: bb17, unwind: bb24];
+    }
+
+    bb17: {
+        StorageDead(_20);
+        PlaceMention(_19);
+        StorageLive(_17);
+        _17 = copy (_19.0: u32);
+        StorageLive(_18);
+        _18 = copy (_19.1: bool);
+        drop(_23) -> [return: bb19, unwind: bb25];
+    }
+
+    bb18: {
+        FakeRead(ForMatchedPlace(None), _19);
+        unreachable;
+    }
+
+    bb19: {
+        StorageDead(_23);
+        StorageDead(_21);
+        StorageDead(_19);
+        StorageLive(_25);
+        _25 = copy _17;
+        _2 = Add(copy _2, move _25);
+        StorageDead(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        _28 = copy _18;
+        _27 = Not(move _28);
+        StorageDead(_28);
+        _26 = <u32 as core::convert::From<bool>>::from(move _27) -> [return: bb20, unwind: bb25];
+    }
+
+    bb20: {
+        StorageDead(_27);
+        _3 = Add(copy _3, move _26);
+        StorageDead(_26);
+        _10 = const ();
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageDead(_16);
+        goto -> bb21;
+    }
+
+    bb21: {
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_10);
+        _9 = const ();
+        goto -> bb4;
+    }
+
+    bb22: {
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_8);
+        goto -> bb23;
+    }
+
+    bb23: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_29);
+        _29 = copy _2;
+        StorageLive(_30);
+        _30 = copy _3;
+        _0 = (move _29, move _30);
+        StorageDead(_30);
+        StorageDead(_29);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb24 (cleanup): {
+        drop(_23) -> [return: bb25, unwind terminate(cleanup)];
+    }
+
+    bb25 (cleanup): {
+        resume;
+    }
+}

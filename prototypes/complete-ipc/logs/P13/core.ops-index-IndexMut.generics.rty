@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:4843 ~ core[c3cc]::ops::index::IndexMut),
+            index: 0,
+            name: "Self",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:4844 ~ core[c3cc]::ops::index::IndexMut::Idx),
+            index: 1,
+            name: "Idx",
+        },
+    ],
+    has_self: true,
+}

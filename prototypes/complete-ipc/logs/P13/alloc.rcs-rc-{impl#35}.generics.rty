@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:409 ~ alloc[95af]::rcs::rc::{impl#35}::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:410 ~ alloc[95af]::rcs::rc::{impl#35}::A),
+            index: 1,
+            name: "A",
+        },
+    ],
+    has_self: false,
+}

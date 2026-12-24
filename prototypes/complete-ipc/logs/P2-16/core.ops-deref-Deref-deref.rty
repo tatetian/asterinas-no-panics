@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:4759 ~ core[c3cc]::ops::deref::Deref),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:4759 ~ core[c3cc]::ops::deref::Deref),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:75302 ~ core[c3cc]::ops::deref::Deref::deref::'_)) } Self[@v]) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(1:75302 ~ core[c3cc]::ops::deref::Deref::deref::'_)) } {target. <Self as Deref>::Target[target] | <(Self) as Deref>::as_deref(v, target) },
+)

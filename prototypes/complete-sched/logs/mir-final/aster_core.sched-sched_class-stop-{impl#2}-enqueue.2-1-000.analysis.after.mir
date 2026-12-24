@@ -1,0 +1,119 @@
+// MIR for `sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:32:1: 32:34>::enqueue` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(core::fmt::Arguments<'_>::from_str at <impl core::fmt::<{impl#7}> for core::fmt::Arguments<'_>>), max_universe: U0, var_kinds: [Region(U0), Region(U0)] }, span: /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic.rs:61:38: 61:72, inferred_ty: fn(&'static str) -> core::fmt::Arguments<'_> {core::fmt::Arguments::<'_>::from_str}
+|
+fn sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:32:1: 32:34>::enqueue(_1: &mut sched::sched_class::stop::StopClassRq, _2: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), _3: core::option::Option<ostd::task::scheduler::EnqueueFlags>) -> () {
+    debug self => _1;
+    debug entity => _2;
+    let mut _0: ();
+    let _4: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _5: &mut core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _6: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let _7: ();
+    let mut _8: bool;
+    let _9: ();
+    let mut _10: bool;
+    let mut _11: &core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _12: !;
+    let _13: !;
+    let mut _14: core::fmt::Arguments<'_>;
+    scope 1 {
+        debug old => _4;
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &mut ((*_1).0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>);
+        StorageLive(_6);
+        _6 = move _2;
+        _4 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::replace(move _5, move _6) -> [return: bb1, unwind: bb12];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        StorageDead(_5);
+        FakeRead(ForLet(None), _4);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = const false;
+        switchInt(move _8) -> [0: bb7, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &_4;
+        _10 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::is_none(move _11) -> [return: bb3, unwind: bb11];
+    }
+
+    bb3: {
+        switchInt(move _10) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        StorageDead(_11);
+        _9 = const ();
+        StorageDead(_10);
+        StorageDead(_9);
+        _7 = const ();
+        goto -> bb8;
+    }
+
+    bb5: {
+        StorageDead(_11);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = core::fmt::Arguments::<'_>::from_str(const "the length of the stop queue should be no larger than 1") -> [return: bb6, unwind: bb11];
+    }
+
+    bb6: {
+        _13 = core::panicking::panic_fmt(move _14) -> bb11;
+    }
+
+    bb7: {
+        _7 = const ();
+        goto -> bb8;
+    }
+
+    bb8: {
+        StorageDead(_8);
+        StorageDead(_7);
+        _0 = const ();
+        drop(_4) -> [return: bb9, unwind: bb13];
+    }
+
+    bb9: {
+        StorageDead(_4);
+        drop(_2) -> [return: bb10, unwind: bb14];
+    }
+
+    bb10: {
+        return;
+    }
+
+    bb11 (cleanup): {
+        drop(_4) -> [return: bb13, unwind terminate(cleanup)];
+    }
+
+    bb12 (cleanup): {
+        drop(_6) -> [return: bb13, unwind terminate(cleanup)];
+    }
+
+    bb13 (cleanup): {
+        drop(_2) -> [return: bb14, unwind terminate(cleanup)];
+    }
+
+    bb14 (cleanup): {
+        resume;
+    }
+}
+
+alloc53572 (size: 55, align: 1) {
+    0x00 │ 74 68 65 20 6c 65 6e 67 74 68 20 6f 66 20 74 68 │ the length of th
+    0x10 │ 65 20 73 74 6f 70 20 71 75 65 75 65 20 73 68 6f │ e stop queue sho
+    0x20 │ 75 6c 64 20 62 65 20 6e 6f 20 6c 61 72 67 65 72 │ uld be no larger
+    0x30 │ 20 74 68 61 6e 20 31                            │  than 1
+}

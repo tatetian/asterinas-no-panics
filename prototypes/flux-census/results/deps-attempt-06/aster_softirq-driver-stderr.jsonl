@@ -1,0 +1,74 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/aster-softirq/06352b34b8e5b598/out/aster_softirq-06352b34b8e5b598.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:57 ~ aster_softirq[5c98]::lock::is_softirq_enabled) kernel/core/comps/softirq/src/lock.rs:23:1: 23:43 (#0)
+FLUX checking: DefId(0:61 ~ aster_softirq[5c98]::lock::{impl#0}::as_atomic_mode_guard) kernel/core/comps/softirq/src/lock.rs:33:5: 33:56 (#0)
+FLUX checking: DefId(0:63 ~ aster_softirq[5c98]::lock::{impl#1}::drop) kernel/core/comps/softirq/src/lock.rs:39:5: 39:23 (#0)
+FLUX checking: DefId(0:64 ~ aster_softirq[5c98]::lock::disable_local_bottom_half) kernel/core/comps/softirq/src/lock.rs:62:1: 62:62 (#0)
+FLUX checking: DefId(0:66 ~ aster_softirq[5c98]::lock::{impl#2}::transfer_to) kernel/core/comps/softirq/src/lock.rs:71:5: 71:38 (#0)
+FLUX checking: DefId(0:71 ~ aster_softirq[5c98]::lock::{impl#3}::read_guard) kernel/core/comps/softirq/src/lock.rs:83:5: 83:39 (#0)
+FLUX checking: DefId(0:72 ~ aster_softirq[5c98]::lock::{impl#3}::guard) kernel/core/comps/softirq/src/lock.rs:87:5: 87:30 (#0)
+FLUX checking: DefId(0:78 ~ aster_softirq[5c98]::lock::{impl#4}::drop) kernel/core/comps/softirq/src/lock.rs:102:5: 102:23 (#0)
+FLUX checking: DefId(0:79 ~ aster_softirq[5c98]::lock::disable_local_bottom_half_with) kernel/core/comps/softirq/src/lock.rs:107:1: 109:46 (#0)
+FLUX checking: DefId(0:94 ~ aster_softirq[5c98]::stats::IRQ_COUNTERS) kernel/core/comps/softirq/src/stats.rs:13:1: 13:68 (#0)
+FLUX checking: DefId(0:96 ~ aster_softirq[5c98]::stats::iter_irq_counts_across_all_cpus) kernel/core/comps/softirq/src/stats.rs:16:1: 16:72 (#0)
+FLUX checking: DefId(0:99 ~ aster_softirq[5c98]::stats::process_statistic) kernel/core/comps/softirq/src/stats.rs:21:1: 21:45 (#0)
+FLUX checking: DefId(0:100 ~ aster_softirq[5c98]::stats::iter_softirq_counts_across_all_cpus) kernel/core/comps/softirq/src/stats.rs:27:1: 27:76 (#0)
+FLUX checking: DefId(0:103 ~ aster_softirq[5c98]::stats::iter_softirq_counts_on_cpu) kernel/core/comps/softirq/src/stats.rs:39:1: 39:79 (#0)
+FLUX checking: DefId(0:137 ~ aster_softirq[5c98]::taskless::{impl#0}::new) kernel/core/comps/softirq/src/taskless.rs:78:5: 80:41 (#0)
+{"$message_type":"diagnostic","message":"internal flux error: crates/flux-refineck/src/checker.rs:1739:17","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/softirq/src/taskless.rs","byte_start":3082,"byte_end":3100,"line_start":85,"line_end":85,"column_start":23,"column_end":41,"is_primary":true,"text":[{"text":"            callback: Box::new(callback),","highlight_start":23,"highlight_end":41}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"unsupported unsize cast from `Box<F[a1]>` to `alloc::boxed::Box<dyn core::ops::Fn<()>, (core::ops::FnOnce::Output<()> = ()), core::marker::Sync, core::marker::Send + '?2, alloc::alloc::Global>`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/softirq/src/taskless.rs:85:23: \u001b[1m\u001b[91merror[E0999]\u001b[0m: internal flux error: crates/flux-refineck/src/checker.rs:1739:17\n"}
+FLUX checking: DefId(0:139 ~ aster_softirq[5c98]::taskless::{impl#0}::schedule) kernel/core/comps/softirq/src/taskless.rs:94:5: 94:38 (#0)
+FLUX checking: DefId(0:140 ~ aster_softirq[5c98]::taskless::{impl#0}::schedule_urgent) kernel/core/comps/softirq/src/taskless.rs:103:5: 103:45 (#0)
+FLUX checking: DefId(0:141 ~ aster_softirq[5c98]::taskless::{impl#0}::enable) kernel/core/comps/softirq/src/taskless.rs:111:5: 111:25 (#0)
+FLUX checking: DefId(0:142 ~ aster_softirq[5c98]::taskless::{impl#0}::disable) kernel/core/comps/softirq/src/taskless.rs:117:5: 117:26 (#0)
+FLUX checking: DefId(0:143 ~ aster_softirq[5c98]::taskless::do_schedule) kernel/core/comps/softirq/src/taskless.rs:122:1: 125:2 (#0)
+FLUX checking: DefId(0:144 ~ aster_softirq[5c98]::taskless::init) kernel/core/comps/softirq/src/taskless.rs:143:1: 143:21 (#0)
+FLUX checking: DefId(0:147 ~ aster_softirq[5c98]::taskless::taskless_softirq_handler) kernel/core/comps/softirq/src/taskless.rs:158:1: 161:2 (#0)
+FLUX checking: DefId(0:163 ~ aster_softirq[5c98]::{impl#0}::get) kernel/core/comps/softirq/src/lib.rs:91:5: 91:47 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/softirq/src/lib.rs","byte_start":2725,"byte_end":2758,"line_start":92,"line_end":92,"column_start":10,"column_end":43,"is_primary":true,"text":[{"text":"        &LINES.get().unwrap()[id as usize]","highlight_start":10,"highlight_end":43}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-softirq --only-check='def:SoftIrqLine::get'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/softirq/src/lib.rs:92:10: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:164 ~ aster_softirq[5c98]::{impl#0}::new) kernel/core/comps/softirq/src/lib.rs:95:5: 95:33 (#0)
+FLUX checking: DefId(0:165 ~ aster_softirq[5c98]::{impl#0}::id) kernel/core/comps/softirq/src/lib.rs:104:5: 104:27 (#0)
+FLUX checking: DefId(0:166 ~ aster_softirq[5c98]::{impl#0}::raise) kernel/core/comps/softirq/src/lib.rs:111:5: 111:24 (#0)
+FLUX checking: DefId(0:167 ~ aster_softirq[5c98]::{impl#0}::enable) kernel/core/comps/softirq/src/lib.rs:120:5: 122:41 (#0)
+{"$message_type":"diagnostic","message":"internal flux error: crates/flux-refineck/src/checker.rs:1739:17","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/softirq/src/lib.rs","byte_start":3612,"byte_end":3630,"line_start":127,"line_end":127,"column_start":36,"column_end":54,"is_primary":true,"text":[{"text":"        self.callback.call_once(|| Box::new(callback));","highlight_start":36,"highlight_end":54}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"unsupported unsize cast from `Box<F[a4]>` to `alloc::boxed::Box<dyn core::ops::Fn<()>, (core::ops::FnOnce::Output<()> = ()), core::marker::Sync, core::marker::Send + '?5, alloc::alloc::Global>`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/softirq/src/lib.rs:127:36: \u001b[1m\u001b[91merror[E0999]\u001b[0m: internal flux error: crates/flux-refineck/src/checker.rs:1739:17\n"}
+FLUX checking: DefId(0:170 ~ aster_softirq[5c98]::{impl#0}::is_enabled) kernel/core/comps/softirq/src/lib.rs:132:5: 132:37 (#0)
+FLUX checking: DefId(0:171 ~ aster_softirq[5c98]::LINES) kernel/core/comps/softirq/src/lib.rs:138:1: 138:66 (#0)
+FLUX checking: DefId(0:173 ~ aster_softirq[5c98]::ENABLED_MASK) kernel/core/comps/softirq/src/lib.rs:161:1: 161:30 (#0)
+FLUX checking: DefId(0:174 ~ aster_softirq[5c98]::process_pending) kernel/core/comps/softirq/src/lib.rs:172:1: 172:91 (#0)
+FLUX checking: DefId(0:175 ~ aster_softirq[5c98]::process_all_pending) kernel/core/comps/softirq/src/lib.rs:190:1: 190:86 (#0)
+FLUX checking: DefId(0:177 ~ aster_softirq[5c98]::daemon_loop_on_cpu) kernel/core/comps/softirq/src/lib.rs:239:1: 239:28 (#0)
+FLUX checking: DefId(0:179 ~ aster_softirq[5c98]::run_callbacks) kernel/core/comps/softirq/src/lib.rs:296:1: 296:38 (#0)
+FLUX checking: DefId(0:180 ~ aster_softirq[5c98]::lock::DISABLE_SOFTIRQ_COUNT) ostd/src/cpu/local/cell.rs:51:26: 51:81 (#21)
+FLUX checking: DefId(0:188 ~ aster_softirq[5c98]::taskless::{impl#4}::clone) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:182:13: 182:36 (#24)
+FLUX checking: DefId(0:190 ~ aster_softirq[5c98]::taskless::{impl#5}::default) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:188:13: 188:33 (#24)
+FLUX checking: DefId(0:193 ~ aster_softirq[5c98]::taskless::{impl#6}::new) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:199:13: 199:33 (#24)
+FLUX checking: DefId(0:197 ~ aster_softirq[5c98]::taskless::{impl#7}::get_value) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:209:13: 209:148 (#24)
+FLUX checking: DefId(0:198 ~ aster_softirq[5c98]::taskless::{impl#7}::get_link) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:213:13: 213:148 (#24)
+FLUX checking: DefId(0:199 ~ aster_softirq[5c98]::taskless::{impl#7}::link_ops) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:220:13: 220:49 (#24)
+FLUX checking: DefId(0:200 ~ aster_softirq[5c98]::taskless::{impl#7}::link_ops_mut) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:224:13: 224:61 (#24)
+FLUX checking: DefId(0:201 ~ aster_softirq[5c98]::taskless::{impl#7}::pointer_ops) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/intrusive-collections-0.9.7/src/adapter.rs:228:13: 228:55 (#24)
+FLUX checking: DefId(0:204 ~ aster_softirq[5c98]::taskless::TASKLESS_LIST) ostd/src/cpu/local/static_cpu_local.rs:61:26: 61:83 (#34)
+FLUX checking: DefId(0:205 ~ aster_softirq[5c98]::taskless::TASKLESS_URGENT_LIST) ostd/src/cpu/local/static_cpu_local.rs:61:26: 61:83 (#34)
+FLUX checking: DefId(0:206 ~ aster_softirq[5c98]::init) kernel/core/comps/softirq/src/lib.rs:141:1: 141:44 (#0)
+FLUX checking: DefId(0:214 ~ aster_softirq[5c98]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#43)
+FLUX checking: DefId(0:215 ~ aster_softirq[5c98]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#43)
+FLUX checking: DefId(0:216 ~ aster_softirq[5c98]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#43)
+FLUX checking: DefId(0:217 ~ aster_softirq[5c98]::PENDING_MASK) ostd/src/cpu/local/cell.rs:51:26: 51:81 (#45)
+FLUX checking: DefId(0:218 ~ aster_softirq[5c98]::DAEMON_WAKER) ostd/src/cpu/local/static_cpu_local.rs:61:26: 61:83 (#46)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 212.71ms
+Functions checked:                                        51
+Min:                                                 79.75µs
+Max:                                                 76.59ms
+Mean:                                                 3.99ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• lock::is_softirq_enabled                           76.59ms
+• stats::process_statistic                           26.31ms
+• SoftIrqLine::get                                   24.88ms
+• taskless::taskless_softirq_handler                 13.64ms
+• daemon_loop_on_cpu                                  7.43ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 3 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 3 previous errors\n"}

@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:4772 ~ core[c3cc]::ops::deref::DerefMut),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: true,
+}

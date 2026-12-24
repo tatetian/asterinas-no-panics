@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs:61:14
+   |
+61 |         Some([0; 64][raw as usize])
+   |              ^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs:70:14
+   |
+70 |         Some([0; 64][(raw - 1) as usize])
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

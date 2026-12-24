@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3204 ~ core[c3cc]::ptr::non_null::{impl#2}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3204 ~ core[c3cc]::ptr::non_null::{impl#2}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn() -> {p. NonNull<T>[p] | p.2 == 0 && p.1 != 0 && nn_aligned_to(p.1, <(T) as Sized>::align_of()) },
+)

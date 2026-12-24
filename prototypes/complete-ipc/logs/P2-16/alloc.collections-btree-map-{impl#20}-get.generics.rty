@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(2:3512 ~ alloc[95af]::collections::btree::map::{impl#20}),
+    ),
+    parent_count: 3,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:3517 ~ alloc[95af]::collections::btree::map::{impl#20}::get::Q),
+            index: 3,
+            name: "Q",
+        },
+    ],
+    has_self: false,
+}

@@ -1,0 +1,141 @@
+// MIR for `sched::sched_class::time::compute_tsc_factors` after analysis
+
+fn sched::sched_class::time::compute_tsc_factors(_1: u64) -> (u64, u64) {
+    debug freq => _1;
+    let mut _0: (u64, u64);
+    let mut _2: sched::sched_class::time::GcdState;
+    let mut _3: u64;
+    let mut _4: u64;
+    let mut _5: bool;
+    let _6: ();
+    let mut _7: ();
+    let mut _8: bool;
+    let mut _9: u64;
+    let mut _11: u64;
+    let mut _12: u64;
+    let mut _13: bool;
+    let mut _14: sched::sched_class::time::GcdState;
+    let mut _15: u64;
+    let mut _16: u64;
+    let mut _17: !;
+    let _18: ();
+    let mut _19: !;
+    let mut _20: u64;
+    let mut _21: u64;
+    let mut _22: bool;
+    let mut _23: u64;
+    let mut _24: u64;
+    let mut _25: u64;
+    let mut _26: bool;
+    scope 1 {
+        debug state => _2;
+        let _10: u64;
+        scope 2 {
+            debug remainder => _10;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        _5 = Eq(const 1000000000_u64, const 0_u64);
+        assert(!move _5, "attempt to calculate the remainder of `{}` with a divisor of zero", copy _4) -> [success: bb1, unwind: bb9];
+    }
+
+    bb1: {
+        _3 = Rem(move _4, const 1000000000_u64);
+        StorageDead(_4);
+        _2 = sched::sched_class::time::GcdState { a: const 1000000000_u64, b: move _3 };
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_6);
+        goto -> bb2;
+    }
+
+    bb2: {
+        falseUnwind -> [real: bb3, unwind: bb9];
+    }
+
+    bb3: {
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy (_2.1: u64);
+        _8 = Ne(move _9, const 0_u64);
+        switchInt(move _8) -> [0: bb6, otherwise: bb4];
+    }
+
+    bb4: {
+        StorageDead(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = copy (_2.0: u64);
+        StorageLive(_12);
+        _12 = copy (_2.1: u64);
+        _13 = Eq(copy _12, const 0_u64);
+        assert(!move _13, "attempt to calculate the remainder of `{}` with a divisor of zero", copy _11) -> [success: bb5, unwind: bb9];
+    }
+
+    bb5: {
+        _10 = Rem(move _11, move _12);
+        StorageDead(_12);
+        StorageDead(_11);
+        FakeRead(ForLet(None), _10);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = copy (_2.1: u64);
+        StorageLive(_16);
+        _16 = copy _10;
+        _14 = sched::sched_class::time::GcdState { a: move _15, b: move _16 };
+        StorageDead(_16);
+        StorageDead(_15);
+        _2 = move _14;
+        StorageDead(_14);
+        _7 = const ();
+        StorageDead(_10);
+        StorageDead(_8);
+        goto -> bb2;
+    }
+
+    bb6: {
+        StorageDead(_9);
+        StorageLive(_18);
+        _6 = const ();
+        StorageDead(_18);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = copy (_2.0: u64);
+        _22 = Eq(copy _21, const 0_u64);
+        assert(!move _22, "attempt to divide `{}` by zero", const 1000000000_u64) -> [success: bb7, unwind: bb9];
+    }
+
+    bb7: {
+        _20 = Div(const 1000000000_u64, move _21);
+        StorageDead(_21);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = copy _1;
+        StorageLive(_25);
+        _25 = copy (_2.0: u64);
+        _26 = Eq(copy _25, const 0_u64);
+        assert(!move _26, "attempt to divide `{}` by zero", copy _24) -> [success: bb8, unwind: bb9];
+    }
+
+    bb8: {
+        _23 = Div(move _24, move _25);
+        StorageDead(_25);
+        StorageDead(_24);
+        _0 = (move _20, move _23);
+        StorageDead(_23);
+        StorageDead(_20);
+        StorageDead(_2);
+        return;
+    }
+
+    bb9 (cleanup): {
+        resume;
+    }
+}

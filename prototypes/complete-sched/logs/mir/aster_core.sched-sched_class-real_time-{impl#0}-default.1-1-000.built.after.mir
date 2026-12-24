@@ -1,0 +1,14 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:29:1: 29:32>::default` after built
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:29:1: 29:32>::default() -> sched::sched_class::real_time::RealTimePolicy {
+    let mut _0: sched::sched_class::real_time::RealTimePolicy;
+    let mut _1: core::option::Option<core::num::NonZero<u32>>;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = core::option::Option::<core::num::NonZero<u32>>::None;
+        _0 = sched::sched_class::real_time::RealTimePolicy::RoundRobin { base_slice_factor: move _1 };
+        StorageDead(_1);
+        return;
+    }
+}

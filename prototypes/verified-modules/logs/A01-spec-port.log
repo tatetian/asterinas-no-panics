@@ -1,0 +1,104 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p cpio-decoder --target x86_64-unknown-none --message-format short
+   Compiling flux-attrs-impl v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs-impl)
+   Compiling flux-attrs v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs)
+   Compiling syn v3.0.10
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/flux-core)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+    Checking flux-alloc v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/flux-alloc)
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 15.64ms
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/cpio-decoder)
+kernel/libs/cpio-decoder/src/error.rs:21:15: error[E0999]: call to core[c3cc]::io::error::{impl#3}::kind may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:119:26: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:126:17: error[E0999]: call to alloc[95af]::string::{impl#43}::to_string may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:138:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:122:38: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:131:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:123:17: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:126:17: error[E0999]: call to core[c3cc]::ffi::c_str::{impl#5}::to_str may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/lib.rs:138:17: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:124:28: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:128:31: error[E0999]: call to alloc[95af]::string::{impl#104}::eq may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:124:28: error[E0999]: call to core[c3cc]::ffi::c_str::{impl#5}::from_bytes_with_nul may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/lib.rs:137:35: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:123:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:126:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:121:33: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:180:47: error[E0999]: call to alloc[95af]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:180:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:174:47: error[E0999]: call to alloc[95af]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:174:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:176:37: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:174:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:180:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:171:26: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:180:13: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:174:13: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:176:37: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:176:13: error[E0999]: call to core[c3cc]::io::write::Write::write_all may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:176:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:173:23: error[E0999]: call to core[c3cc]::cmp::min may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:187:9: error[E0999]: call to alloc[95af]::string::{impl#104}::eq may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:198:16: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:198:50: error[E0999]: call to core[c3cc]::array::{impl#16}::index_mut may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:198:50: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:197:25: error[E0999]: call to core[c3cc]::cmp::min may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:360:19: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:358:20: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:355:9: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:362:42: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:363:44: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:364:44: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:365:48: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:365:48: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:365:24: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:366:46: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:359:42: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:359:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:366:46: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:359:18: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:369:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:369:23: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:354:23: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:373:12: error[E0999]: call to core[c3cc]::array::equality::{impl#3}::ne may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:361:42: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:367:46: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:370:48: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:370:24: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:367:22: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:362:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:362:18: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:367:46: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:370:48: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:363:44: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:355:9: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:361:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:368:47: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:371:46: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:366:22: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:360:43: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:361:18: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:363:20: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:371:46: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:368:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:371:22: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:368:23: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:369:47: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:364:44: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:358:44: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:364:20: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:360:43: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:358:44: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:387:15: error[E0999]: call to core[c3cc]::num::{impl#39}::from_str_radix may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:385:5: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/lib.rs:386:18: error[E0999]: call to core[c3cc]::str::converts::from_utf8 may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/lib.rs:396:5: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/lib.rs:396:33: error[E0999]: call to core[c3cc]::num::{impl#11}::is_power_of_two may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/error.rs:6:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/error.rs:6:34: error[E0999]: call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)
+error: internal compiler error: crates/flux-infer/src/projections.rs:402:13: impossible case reached
+thread 'rustc' (193) panicked at crates/flux-infer/src/projections.rs:402:13:
+error: could not compile `cpio-decoder` (lib) due to 88 previous errors; 1 warning emitted
+EXIT: 101
+ELAPSED_SECONDS: 4.063

@@ -1,0 +1,2 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p09_context_permission.rs
+verification results:: 2 verified, 0 errors

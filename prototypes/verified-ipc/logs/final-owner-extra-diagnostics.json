@@ -1,0 +1,1447 @@
+[
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/ipc_ns.rs",
+      "line": 204
+    },
+    "file": "ostd/src/log/macros.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ns::IpcNamespace::validate_sem_set",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/ipc_ns.rs",
+      "line": 204,
+      "column": 13
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 200
+    },
+    "file": "ostd/src/log/macros.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 200,
+      "column": 5
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 190
+    },
+    "file": "ostd/src/log/macros.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 190,
+      "column": 9
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semctl.rs",
+      "line": 27
+    },
+    "file": "ostd/src/log/macros.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semctl::sys_semctl",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/syscall/semctl.rs",
+      "line": 27,
+      "column": 5
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semget.rs",
+      "line": 16
+    },
+    "file": "ostd/src/log/macros.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semget::sys_semget",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/syscall/semget.rs",
+      "line": 16,
+      "column": 5
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semop.rs",
+      "line": 54
+    },
+    "file": "ostd/src/log/macros.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semop::do_sys_semtimedop",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/syscall/semop.rs",
+      "line": 54,
+      "column": 5
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 54,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "reason": "Flux limitation",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 75,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 20,
+    "column": 39,
+    "message": "call to core[c3cc]::hash::impls::{impl#10}::hash may panic: MightPanic(UnresolvedCall(DefId(1:14193 ~ core[c3cc]::hash::Hasher::write_u16)))",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::hash::Hash>::hash",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Debug>::fmt",
+    "reason": "transitive panic effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 74,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::to_writer may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Display>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 82,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::from_str may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::str::FromStr>::from_str",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "call to bitflags[9a35]::traits::{impl#0}::value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::all",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::all",
+    "reason": "value/state relation not proved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 224,
+    "column": 44,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::from_name",
+    "reason": "transitive panic effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 365,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#20}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Binary>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 376,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#22}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Octal>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 387,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#24}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::LowerHex>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 398,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#26}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::UpperHex>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::iter::Extend<ipc::semaphore::system_v::_::InternalBitFlags>>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::iter::Extend<ipc::semaphore::system_v::_::InternalBitFlags>>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::iter",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::iter_names",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::_::<impl core::iter::Extend<ipc::semaphore::system_v::PermissionMode> for ipc::semaphore::system_v::PermissionMode>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::_::<impl core::iter::Extend<ipc::semaphore::system_v::PermissionMode> for ipc::semaphore::system_v::PermissionMode>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::<impl ipc::semaphore::system_v::PermissionMode>::iter",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::<impl ipc::semaphore::system_v::PermissionMode>::iter_names",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 20,
+    "column": 39,
+    "message": "call to core[c3cc]::hash::impls::{impl#11}::hash may panic: MightPanic(UnresolvedCall(DefId(1:14194 ~ core[c3cc]::hash::Hasher::write_u32)))",
+    "owner": "<ipc::_::InternalBitFlags as core::hash::Hash>::hash",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Debug>::fmt",
+    "reason": "transitive panic effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 74,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::to_writer may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Display>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 82,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::from_str may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::str::FromStr>::from_str",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "call to bitflags[9a35]::traits::{impl#0}::value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::InternalBitFlags::all",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "owner": "ipc::_::InternalBitFlags::all",
+    "reason": "value/state relation not proved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 224,
+    "column": 44,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "owner": "ipc::_::InternalBitFlags::from_name",
+    "reason": "transitive panic effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 365,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#28}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Binary>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 376,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#30}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Octal>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 387,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#32}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::LowerHex>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 398,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#34}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::UpperHex>::fmt",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::_::InternalBitFlags as core::iter::Extend<ipc::_::InternalBitFlags>>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::_::InternalBitFlags as core::iter::Extend<ipc::_::InternalBitFlags>>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::InternalBitFlags::iter",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::InternalBitFlags::iter_names",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::_::<impl core::iter::Extend<ipc::IpcFlags> for ipc::IpcFlags>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::_::<impl core::iter::Extend<ipc::IpcFlags> for ipc::IpcFlags>::extend",
+    "reason": "generic/indirect effect unresolved",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::<impl ipc::IpcFlags>::iter",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  },
+  {
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    },
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::<impl ipc::IpcFlags>::iter_names",
+    "reason": "external callee lacks a usable contract",
+    "rendered_location": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26,
+      "column": 1
+    }
+  }
+]

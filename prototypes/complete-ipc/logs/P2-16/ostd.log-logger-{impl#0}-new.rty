@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(7:3413 ~ ostd[0e74]::log::logger::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(7:3413 ~ ostd[0e74]::log::logger::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Level, &'static str, Arguments<'a>, &'static str, &'static str, u32) -> Record<'a>,
+)

@@ -1,0 +1,11 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:170:1: 170:19>::key` after built
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:170:1: 170:19>::key(_1: &sched::sched_class::fair::FairQueueItem) -> u64 {
+    debug self => _1;
+    let mut _0: u64;
+
+    bb0: {
+        _0 = copy ((*_1).1: u64);
+        return;
+    }
+}

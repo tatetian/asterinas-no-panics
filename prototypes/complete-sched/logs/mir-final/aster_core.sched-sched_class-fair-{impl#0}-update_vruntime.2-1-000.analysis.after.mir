@@ -1,0 +1,66 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:106:1: 106:14>::update_vruntime` after analysis
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:106:1: 106:14>::update_vruntime(_1: &sched::sched_class::fair::FairAttr, _2: u64, _3: u64) -> u64 {
+    debug self => _1;
+    debug delta => _2;
+    debug weight => _3;
+    let mut _0: u64;
+    let _4: u64;
+    let mut _5: u64;
+    let mut _6: u64;
+    let mut _7: u64;
+    let mut _8: bool;
+    let mut _9: u64;
+    let mut _10: &core::sync::atomic::Atomic<u64>;
+    let mut _11: u64;
+    let mut _12: core::sync::atomic::Ordering;
+    let mut _13: u64;
+    scope 1 {
+        debug delta => _4;
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        _5 = Mul(move _6, const sched::sched_class::fair::WEIGHT_0);
+        StorageDead(_6);
+        StorageLive(_7);
+        _7 = copy _3;
+        _8 = Eq(copy _7, const 0_u64);
+        assert(!move _8, "attempt to divide `{}` by zero", copy _5) -> [success: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _4 = Div(move _5, move _7);
+        StorageDead(_7);
+        StorageDead(_5);
+        FakeRead(ForLet(None), _4);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = &((*_1).2: core::sync::atomic::Atomic<u64>);
+        StorageLive(_11);
+        _11 = copy _4;
+        StorageLive(_12);
+        _12 = core::sync::atomic::Ordering::Relaxed;
+        _9 = core::sync::atomic::Atomic::<u64>::fetch_add(move _10, move _11, move _12) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageLive(_13);
+        _13 = copy _4;
+        _0 = Add(move _9, move _13);
+        StorageDead(_13);
+        StorageDead(_9);
+        StorageDead(_4);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

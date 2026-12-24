@@ -1,0 +1,17 @@
+{
+  "kernel/core/src/sched/mod.rs": "fcd735d6ad7146f6a6b54f4f2a44b1b29fe175cd52144da624ae3e7a6dd78639",
+  "kernel/core/src/sched/nice.rs": "31d2d2307d1414d25f8949ab540fbd81f512f9eb4bb8b761724bb548814ee4bd",
+  "kernel/core/src/sched/sched_class/time.rs": "3289e238ef2b27d33e8ac951c6a2d10a92110166c03bfb7ce877cfae8cab83e3",
+  "kernel/core/src/sched/sched_class/mod.rs": "1cb11e6faf73f1bcc589046ac98dff8fb28fcf1c951a5970fd4133765d89d6fc",
+  "kernel/core/src/sched/sched_class/policy.rs": "f8fc5bfb2349bafcedf56ce49d81f1e8d73e8813bdb05348d9688073a4dac2f7",
+  "kernel/core/src/sched/sched_class/fair.rs": "51eeeac9b5d80d3dd05107e718da4b9ec3345c280b85dfb424473948cc5b864d",
+  "kernel/core/src/sched/sched_class/idle.rs": "a040f121b924c8727a419fb17c46a4ea1bc63f0791059855ec9f557796495035",
+  "kernel/core/src/sched/sched_class/real_time.rs": "4bd9f07d58b89c3d4ebd8c0d9000505a2f474046fda059517d5c7826add2e133",
+  "kernel/core/src/sched/sched_class/stop.rs": "dd8dac32158592940e1d4c2635c96fc0604fe4b8c0aeab20aa6d34e5553cfe9c",
+  "kernel/core/src/sched/stats/scheduler_stats.rs": "7a12c5f9d5906f80bd0bea8abd875f5677ee7a19d24fca4484936d6681e40cb6",
+  "kernel/core/src/sched/stats/mod.rs": "45fff57d812f0e1258440a6cb636ec0ab81067bdcea52773571e4f34b8ad7469",
+  "kernel/core/src/sched/stats/loadavg.rs": "06dd81588c5d51fac644778991df39576d66fb143bad920dfcd3c9440672dcab",
+  "kernel/core/Cargo.toml": "8fa75bfacc4acd0e1d52ea132d11110a878ab4e07381ebe0e7a9cc0187b2f7aa",
+  "kernel/core/src/lib.rs": "b98769b8f635ab4fe2f74e68d3b51faec1ce78f098e6201038c8a6a2f3ed42f1",
+  "Cargo.lock": "7fca447c68aabf0d8d008adacfd3cc46f659d506cbc8c60c558d98aeb90fd913"
+}

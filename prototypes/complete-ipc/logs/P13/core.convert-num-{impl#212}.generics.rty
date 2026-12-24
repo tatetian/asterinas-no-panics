@@ -1,0 +1,6 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [],
+    has_self: false,
+}

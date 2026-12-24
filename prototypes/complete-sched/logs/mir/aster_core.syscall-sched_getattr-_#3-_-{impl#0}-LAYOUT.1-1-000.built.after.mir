@@ -1,0 +1,104 @@
+// MIR for `syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT` after built
+
+const syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT: zerocopy::DstLayout = {
+    let mut _0: zerocopy::DstLayout;
+    let mut _1: core::option::Option<core::num::NonZero<usize>>;
+    let mut _2: core::option::Option<core::num::NonZero<usize>>;
+    let mut _3: &[zerocopy::DstLayout];
+    let mut _4: &[zerocopy::DstLayout; 10];
+    let _5: &[zerocopy::DstLayout; 10];
+    let _6: [zerocopy::DstLayout; 10];
+    let mut _7: zerocopy::DstLayout;
+    let mut _8: zerocopy::DstLayout;
+    let mut _9: zerocopy::DstLayout;
+    let mut _10: zerocopy::DstLayout;
+    let mut _11: zerocopy::DstLayout;
+    let mut _12: zerocopy::DstLayout;
+    let mut _13: zerocopy::DstLayout;
+    let mut _14: zerocopy::DstLayout;
+    let mut _15: zerocopy::DstLayout;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = core::option::Option::<core::num::NonZero<usize>>::None;
+        StorageLive(_2);
+        _2 = core::option::Option::<core::num::NonZero<usize>>::None;
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb1, unwind: bb11];
+    }
+
+    bb1: {
+        StorageLive(_8);
+        _8 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb2, unwind: bb11];
+    }
+
+    bb2: {
+        StorageLive(_9);
+        _9 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb3, unwind: bb11];
+    }
+
+    bb3: {
+        StorageLive(_10);
+        _10 = zerocopy::DstLayout::for_type::<i32>() -> [return: bb4, unwind: bb11];
+    }
+
+    bb4: {
+        StorageLive(_11);
+        _11 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb5, unwind: bb11];
+    }
+
+    bb5: {
+        StorageLive(_12);
+        _12 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb6, unwind: bb11];
+    }
+
+    bb6: {
+        StorageLive(_13);
+        _13 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb7, unwind: bb11];
+    }
+
+    bb7: {
+        StorageLive(_14);
+        _14 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb8, unwind: bb11];
+    }
+
+    bb8: {
+        StorageLive(_15);
+        _15 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb9, unwind: bb11];
+    }
+
+    bb9: {
+        _6 = [move _7, move _8, move _9, move _10, move _11, move _12, move _13, move _14, move _15, const <u32 as ostd_pod::KnownLayout>::LAYOUT];
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        _5 = &_6;
+        _4 = &(*_5);
+        _3 = move _4 as &[zerocopy::DstLayout] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_4);
+        _0 = zerocopy::DstLayout::for_repr_c_struct(move _1, move _2, move _3) -> [return: bb10, unwind: bb11];
+    }
+
+    bb10: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb11 (cleanup): {
+        resume;
+    }
+}

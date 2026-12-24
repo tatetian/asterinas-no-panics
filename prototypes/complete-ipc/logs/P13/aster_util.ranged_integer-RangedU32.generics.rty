@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Const {
+                has_default: false,
+            },
+            def_id: DefId(59:1118 ~ aster_util[a943]::ranged_integer::RangedU32::MIN),
+            index: 0,
+            name: "MIN",
+        },
+        GenericParamDef {
+            kind: Const {
+                has_default: false,
+            },
+            def_id: DefId(59:1119 ~ aster_util[a943]::ranged_integer::RangedU32::MAX),
+            index: 1,
+            name: "MAX",
+        },
+    ],
+    has_self: false,
+}

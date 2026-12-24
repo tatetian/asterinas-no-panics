@@ -1,0 +1,25 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:178:1: 178:21>::new::{closure#0}::{closure#0}` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(alloc::collections::VecDeque<^c_0>::new at <impl alloc::collections::vec_deque::<{impl#5}> for alloc::collections::VecDeque<^c_1, ^c_2>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }] }, span: kernel/core/src/sched/sched_class/real_time.rs:185:43: 185:56, inferred_ty: fn() -> alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {alloc::collections::VecDeque::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::new}
+|
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:178:1: 178:21>::new::{closure#0}::{closure#0}(_1: &mut {closure@kernel/core/src/sched/sched_class/real_time.rs:185:39: 185:42}, _2: usize) -> alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {
+    let mut _0: alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+
+    bb0: {
+        _0 = alloc::collections::VecDeque::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::new() -> [return: bb2, unwind: bb3];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb2: {
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

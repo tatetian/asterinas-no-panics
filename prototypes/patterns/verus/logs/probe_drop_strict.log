@@ -1,0 +1,8 @@
+error: this may drop a `Explosive`, whose `Drop` impl is not verified, in a `no_unwind` function; the impl may unwind or open invariants (verify the `Drop` impl, or move the value out)
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:109:33
+    |
+109 | fn test() { let _x = Explosive; }
+    |                                 ^
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,122 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:123:1: 123:15>::peek_prio` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:123:1: 123:15>::peek_prio(_1: &sched::sched_class::real_time::PrioArray) -> core::option::Option<u8> {
+    debug self => _1;
+    let mut _0: core::option::Option<u8>;
+    let _2: usize;
+    let mut _3: core::ops::ControlFlow<core::option::Option<!>, usize>;
+    let mut _4: core::option::Option<usize>;
+    let mut _5: &mut bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>;
+    let mut _6: bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>;
+    let mut _7: &bitvec::slice::BitSlice;
+    let _8: &bitvec::slice::BitSlice;
+    let mut _9: &bitvec::array::BitArray<[usize; 2]>;
+    let mut _10: isize;
+    let _11: core::option::Option<!>;
+    let mut _12: !;
+    let mut _13: core::option::Option<!>;
+    let _14: usize;
+    let mut _15: u8;
+    let mut _16: usize;
+    scope 1 {
+        debug prio => _2;
+    }
+    scope 2 {
+        debug residual => _11;
+    }
+    scope 3 {
+        debug val => _14;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &((*_1).0: bitvec::array::BitArray<[usize; 2]>);
+        _8 = <bitvec::array::BitArray<[usize; 2]> as core::ops::Deref>::deref(move _9) -> [return: bb1, unwind: bb11];
+    }
+
+    bb1: {
+        _7 = &(*_8);
+        StorageDead(_9);
+        _6 = bitvec::slice::BitSlice::iter_ones(move _7) -> [return: bb2, unwind: bb11];
+    }
+
+    bb2: {
+        _5 = &mut _6;
+        StorageDead(_7);
+        _4 = <bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0> as core::iter::Iterator>::next(move _5) -> [return: bb3, unwind: bb11];
+    }
+
+    bb3: {
+        StorageDead(_5);
+        _3 = <core::option::Option<usize> as core::ops::Try>::branch(move _4) -> [return: bb4, unwind: bb11];
+    }
+
+    bb4: {
+        StorageDead(_4);
+        PlaceMention(_3);
+        _10 = discriminant(_3);
+        switchInt(move _10) -> [0: bb7, 1: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        FakeRead(ForMatchedPlace(None), _3);
+        unreachable;
+    }
+
+    bb6: {
+        falseEdge -> [real: bb8, imaginary: bb7];
+    }
+
+    bb7: {
+        StorageLive(_14);
+        _14 = copy ((_3 as Continue).0: usize);
+        _2 = copy _14;
+        StorageDead(_14);
+        FakeRead(ForLet(None), _2);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_3);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = copy _2;
+        _15 = move _16 as u8 (IntToInt);
+        StorageDead(_16);
+        _0 = core::option::Option::<u8>::Some(move _15);
+        StorageDead(_15);
+        StorageDead(_2);
+        goto -> bb10;
+    }
+
+    bb8: {
+        StorageLive(_11);
+        _11 = copy ((_3 as Break).0: core::option::Option<!>);
+        StorageLive(_13);
+        _13 = copy _11;
+        _0 = <core::option::Option<u8> as core::ops::FromResidual<core::option::Option<!>>>::from_residual(move _13) -> [return: bb9, unwind: bb11];
+    }
+
+    bb9: {
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_3);
+        StorageDead(_2);
+        goto -> bb10;
+    }
+
+    bb10: {
+        return;
+    }
+
+    bb11 (cleanup): {
+        resume;
+    }
+}

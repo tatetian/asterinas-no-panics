@@ -1,0 +1,7 @@
+Transparent(
+    EarlyBinder(
+        [
+            for<?end> (Idx[end]) => RangeTo { end },
+        ],
+    ),
+)

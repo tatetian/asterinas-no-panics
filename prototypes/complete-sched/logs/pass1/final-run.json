@@ -1,0 +1,37 @@
+{
+  "cwd": "/root/no-panic-tools/aster-exp7/kernel",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-23",
+    "flux",
+    "check",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/root/no-panic-tools/target-flux7",
+    "VDSO_LIBRARY_DIR": "/root/linux_vdso",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_UNSTABLE_BUILD_STD": "core,alloc,compiler_builtins",
+    "CARGO_UNSTABLE_BUILD_STD_FEATURES": "compiler-builtins-mem",
+    "RUSTFLAGS": "--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb",
+    "FLUXFLAGS": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20",
+    "FLUX_DRIVER": "/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/scripts/capture.py",
+    "STOIC_RUN_LABEL": "final-full"
+  },
+  "manifest_flux_metadata": {
+    "enabled": true,
+    "no-panic": true,
+    "check-overflow": "lazy",
+    "include": null
+  },
+  "exit_status": 101,
+  "elapsed_seconds": 419.513,
+  "raw_primary_module_diagnostics": 4,
+  "module_owned_diagnostics": 8
+}

@@ -1,0 +1,76 @@
+{
+  "primary_span_count": 0,
+  "module_owner_count": 0,
+  "compiler_reported_errors": 17824,
+  "full_exit": 101,
+  "full_seconds": 426.783,
+  "module_timed_bodies": 155,
+  "ledger_records": 640,
+  "ledger_by_category": {
+    "LIB": 580,
+    "A3": 3,
+    "GEN": 9,
+    "CTX": 11,
+    "FMT": 11,
+    "OSTD": 23,
+    "exclusions": 2,
+    "CFG": 1
+  },
+  "ledger_by_tier": {
+    "1": 28,
+    "3": 575,
+    "2": 37
+  },
+  "scheduler_ledger_records": 145,
+  "scheduler_ledger_by_category": {
+    "LIB": 86,
+    "OSTD": 23,
+    "CTX": 11,
+    "GEN": 9,
+    "FMT": 10,
+    "A3": 3,
+    "exclusions": 2,
+    "CFG": 1
+  },
+  "scheduler_ledger_by_tier": {
+    "3": 81,
+    "1": 28,
+    "2": 36
+  },
+  "scheduler_ledger_by_dependency_kind": {
+    "direct_callee": 123,
+    "supporting_type_or_trait": 19,
+    "exclusion": 2,
+    "configuration": 1
+  },
+  "scheduler_unreviewed": 0,
+  "inventory_unreviewed": 482,
+  "newly_audited_inherited": 35,
+  "techniques": {
+    "Declared lock/guardian context": 10,
+    "Clock context plus bounded GCD fix": 5,
+    "FMT family and explicit equivalent Debug implementations": 30,
+    "Widen fair time-slice arithmetic (fix proposal)": 1,
+    "A3/P2 amortised-growth assumption": 2,
+    "Carry checked Task/Thread pairs in queues": 4,
+    "Source-cited library/OSTD contract": 24,
+    "Proved nonzero atomic weight domain": 1,
+    "CFG/P1 release assertions": 4,
+    "Length-indexed bitvec contracts and bitmap recovery fix": 15,
+    "Proved atomic priority range": 1,
+    "Equivalent explicit comparison/loop/refined combinator": 8,
+    "CPU-count refinements and explicit bounded traversal": 19,
+    "Bounded scalar load-average arithmetic": 5,
+    "Declared singleton/registration context": 4,
+    "Narrow atomic API and prove stable admissible values": 18,
+    "Expose lock guard; invoke callback in its effect scope": 1
+  },
+  "flux_runs": 57,
+  "normal_runs": 3,
+  "flux_seconds": 2117.182,
+  "normal_seconds": 65.102,
+  "full_runs": 3,
+  "target_bytes": 2545716089,
+  "target_du": "2.5G",
+  "pass2_elapsed_seconds": 1592.9207181930542
+}

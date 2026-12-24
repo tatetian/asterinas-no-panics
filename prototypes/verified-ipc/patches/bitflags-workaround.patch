@@ -1,0 +1,51 @@
+diff --git a/flux-vendor/bitflags/src/public.rs b/flux-vendor/bitflags/src/public.rs
+--- a/flux-vendor/bitflags/src/public.rs
++++ b/flux-vendor/bitflags/src/public.rs
+@@ -83,24 +83,33 @@
+                     self.0.contains(other.0)
+                 }
+ 
+-                #[cfg_attr(flux, flux::trusted)]
+                 fn insert(&mut self, other) {
+-                    self.0.insert(other.0)
+-                }
+-
+-                #[cfg_attr(flux, flux::trusted)]
++                    // Replace the wrapper without dropping it, preserving mutation semantics.
++                    let replacement = Self::from_bits_retain(self.bits() | other.bits());
++                    let old = $crate::__private::core::mem::replace(self, replacement);
++                    $crate::__private::core::mem::forget(old);
++                }
++
+                 fn remove(&mut self, other) {
+-                    self.0.remove(other.0)
+-                }
+-
+-                #[cfg_attr(flux, flux::trusted)]
++                    // Replace the wrapper without dropping it, preserving mutation semantics.
++                    let replacement = Self::from_bits_retain(self.bits() & !other.bits());
++                    let old = $crate::__private::core::mem::replace(self, replacement);
++                    $crate::__private::core::mem::forget(old);
++                }
++
+                 fn toggle(&mut self, other) {
+-                    self.0.toggle(other.0)
+-                }
+-
+-                #[cfg_attr(flux, flux::trusted)]
++                    // Replace the wrapper without dropping it, preserving mutation semantics.
++                    let replacement = Self::from_bits_retain(self.bits() ^ other.bits());
++                    let old = $crate::__private::core::mem::replace(self, replacement);
++                    $crate::__private::core::mem::forget(old);
++                }
++
+                 fn set(&mut self, other, value) {
+-                    self.0.set(other.0, value)
++                    if value {
++                        self.insert(other);
++                    } else {
++                        self.remove(other);
++                    }
+                 }
+ 
+                 fn intersection(self, other) {

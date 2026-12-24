@@ -1,0 +1,16 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:11:10: 11:15>::clone` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<aster_util::ranged_integer::RangedI8<-20, 19>>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/nice.rs:12:24: 12:33, inferred_ty: core::clone::AssertParamIsClone<aster_util::ranged_integer::RangedI8<-20, 19>>
+|
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:11:10: 11:15>::clone(_1: &sched::nice::Nice) -> sched::nice::Nice {
+    debug self => _1;
+    let mut _0: sched::nice::Nice;
+    scope 1 {
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}

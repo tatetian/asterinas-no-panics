@@ -1,0 +1,698 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:275:1: 275:20>::select_cpu` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<u32 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/mod.rs:329:26: 329:35, inferred_ty: fn(ostd::cpu::CpuId) -> u32 {<u32 as core::convert::From<ostd::cpu::CpuId>>::from}
+|
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:275:1: 275:20>::select_cpu(_1: &sched::sched_class::ClassScheduler, _2: &thread::Thread, _3: ostd::task::scheduler::EnqueueFlags) -> ostd::cpu::CpuId {
+    debug self => _1;
+    debug thread => _2;
+    debug flags => _3;
+    let mut _0: ostd::cpu::CpuId;
+    let _4: ();
+    let mut _5: core::option::Option<ostd::cpu::CpuId>;
+    let mut _6: &sched::sched_class::SchedAttr;
+    let _7: &sched::sched_class::SchedAttr;
+    let mut _8: &thread::Thread;
+    let mut _9: isize;
+    let mut _11: !;
+    let _12: ();
+    let mut _13: bool;
+    let _14: ();
+    let mut _15: bool;
+    let mut _16: isize;
+    let mut _17: !;
+    let _18: ostd::irq::DisabledLocalIrqGuard;
+    let mut _22: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let _23: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let mut _24: &thread::Thread;
+    let mut _25: core::sync::atomic::Ordering;
+    let mut _28: core::option::Option<ostd::cpu::CpuId>;
+    let mut _29: &ostd::task::AtomicCpuId;
+    let mut _30: isize;
+    let mut _32: usize;
+    let mut _33: u32;
+    let mut _34: ostd::cpu::CpuId;
+    let _36: ();
+    let mut _37: ();
+    let mut _38: bool;
+    let mut _39: usize;
+    let mut _40: usize;
+    let mut _42: u32;
+    let mut _43: usize;
+    let _44: ();
+    let mut _45: bool;
+    let mut _46: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _47: ostd::cpu::CpuId;
+    let _48: ();
+    let mut _49: &sched::sched_class::ClassScheduler;
+    let mut _50: ostd::cpu::CpuId;
+    let mut _51: &mut u32;
+    let mut _52: &mut u32;
+    let mut _53: &mut ostd::cpu::CpuId;
+    let mut _54: &mut ostd::cpu::CpuId;
+    let mut _55: !;
+    let _56: ();
+    let mut _57: !;
+    let _58: ();
+    let mut _59: bool;
+    let mut _60: usize;
+    let mut _61: usize;
+    let mut _63: u32;
+    let mut _64: usize;
+    let _65: ();
+    let mut _66: bool;
+    let mut _67: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _68: ostd::cpu::CpuId;
+    let _69: ();
+    let mut _70: &sched::sched_class::ClassScheduler;
+    let mut _71: ostd::cpu::CpuId;
+    let mut _72: &mut u32;
+    let mut _73: &mut u32;
+    let mut _74: &mut ostd::cpu::CpuId;
+    let mut _75: &mut ostd::cpu::CpuId;
+    let mut _76: !;
+    let _77: ();
+    let mut _78: !;
+    let _79: ();
+    let mut _80: &ostd::task::AtomicCpuId;
+    let mut _81: ostd::cpu::CpuId;
+    scope 1 {
+        debug last_cpu => _10;
+        let _10: ostd::cpu::CpuId;
+    }
+    scope 2 {
+    }
+    scope 3 {
+        debug _guard => _18;
+        let mut _19: ostd::cpu::CpuId;
+        scope 4 {
+            debug selected => _19;
+            let mut _20: u32;
+            scope 5 {
+                debug minimum_load => _20;
+                let _21: ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+                scope 6 {
+                    debug affinity => _21;
+                    let _26: usize;
+                    scope 7 {
+                        debug count => _26;
+                        let _27: usize;
+                        let _31: ostd::cpu::CpuId;
+                        scope 8 {
+                            debug start => _27;
+                            let mut _35: usize;
+                            scope 10 {
+                                debug id => _35;
+                                let _41: ostd::cpu::CpuId;
+                                let _62: ostd::cpu::CpuId;
+                                scope 11 {
+                                    debug candidate => _41;
+                                }
+                                scope 12 {
+                                    debug candidate => _62;
+                                }
+                            }
+                        }
+                        scope 9 {
+                            debug cpu => _31;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = &(*_2);
+        _7 = thread::Thread::sched_attr(move _8) -> [return: bb1, unwind: bb82];
+    }
+
+    bb1: {
+        _6 = &(*_7);
+        StorageDead(_8);
+        _5 = sched::sched_class::SchedAttr::last_cpu(move _6) -> [return: bb2, unwind: bb82];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        PlaceMention(_5);
+        _9 = discriminant(_5);
+        switchInt(move _9) -> [1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        goto -> bb9;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb6, imaginary: bb3];
+    }
+
+    bb5: {
+        goto -> bb3;
+    }
+
+    bb6: {
+        StorageLive(_10);
+        _10 = copy ((_5 as Some).0: ostd::cpu::CpuId);
+        _0 = copy _10;
+        goto -> bb78;
+    }
+
+    bb7: {
+        unreachable;
+    }
+
+    bb8: {
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_5);
+        goto -> bb10;
+    }
+
+    bb9: {
+        StorageDead(_7);
+        StorageDead(_5);
+        _4 = const ();
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_4);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = const false;
+        switchInt(move _13) -> [0: bb12, otherwise: bb11];
+    }
+
+    bb11: {
+        StorageLive(_14);
+        StorageLive(_15);
+        PlaceMention(_3);
+        _16 = discriminant(_3);
+        switchInt(move _16) -> [0: bb14, otherwise: bb13];
+    }
+
+    bb12: {
+        goto -> bb25;
+    }
+
+    bb13: {
+        _15 = const false;
+        goto -> bb18;
+    }
+
+    bb14: {
+        falseEdge -> [real: bb17, imaginary: bb13];
+    }
+
+    bb15: {
+        goto -> bb13;
+    }
+
+    bb16: {
+        FakeRead(ForMatchedPlace(None), _3);
+        unreachable;
+    }
+
+    bb17: {
+        _15 = const true;
+        goto -> bb18;
+    }
+
+    bb18: {
+        switchInt(move _15) -> [0: bb20, otherwise: bb19];
+    }
+
+    bb19: {
+        goto -> bb23;
+    }
+
+    bb20: {
+        goto -> bb21;
+    }
+
+    bb21: {
+        StorageLive(_17);
+        _17 = core::panicking::panic(const "assertion failed: matches!(flags, EnqueueFlags::Spawn)") -> [return: bb22, unwind: bb82];
+    }
+
+    bb22: {
+        StorageDead(_17);
+        goto -> bb24;
+    }
+
+    bb23: {
+        _14 = const ();
+        goto -> bb24;
+    }
+
+    bb24: {
+        StorageDead(_15);
+        StorageDead(_14);
+        _12 = const ();
+        goto -> bb26;
+    }
+
+    bb25: {
+        _12 = const ();
+        goto -> bb26;
+    }
+
+    bb26: {
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageLive(_18);
+        _18 = ostd::irq::disable_local() -> [return: bb27, unwind: bb82];
+    }
+
+    bb27: {
+        FakeRead(ForLet(None), _18);
+        StorageLive(_19);
+        _19 = ostd::cpu::id::current::<impl ostd::cpu::CpuId>::current_racy() -> [return: bb28, unwind: bb81];
+    }
+
+    bb28: {
+        FakeRead(ForLet(None), _19);
+        StorageLive(_20);
+        _20 = const core::num::<impl u32>::MAX;
+        FakeRead(ForLet(None), _20);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = &(*_2);
+        _23 = thread::Thread::atomic_cpu_affinity(move _24) -> [return: bb29, unwind: bb81];
+    }
+
+    bb29: {
+        _22 = &(*_23);
+        StorageDead(_24);
+        StorageLive(_25);
+        _25 = core::sync::atomic::Ordering::Relaxed;
+        _21 = ostd::util::id_set::AtomicIdSet::<ostd::cpu::CpuId>::load(move _22, move _25) -> [return: bb30, unwind: bb81];
+    }
+
+    bb30: {
+        StorageDead(_25);
+        StorageDead(_22);
+        FakeRead(ForLet(None), _21);
+        StorageDead(_23);
+        StorageLive(_26);
+        _26 = ostd::cpu::num_cpus() -> [return: bb31, unwind: bb80];
+    }
+
+    bb31: {
+        FakeRead(ForLet(None), _26);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        _29 = &((*_1).1: ostd::task::AtomicCpuId);
+        _28 = ostd::task::AtomicCpuId::get(move _29) -> [return: bb32, unwind: bb80];
+    }
+
+    bb32: {
+        StorageDead(_29);
+        PlaceMention(_28);
+        _30 = discriminant(_28);
+        switchInt(move _30) -> [0: bb36, 1: bb34, otherwise: bb33];
+    }
+
+    bb33: {
+        FakeRead(ForMatchedPlace(None), _28);
+        unreachable;
+    }
+
+    bb34: {
+        falseEdge -> [real: bb38, imaginary: bb36];
+    }
+
+    bb35: {
+        goto -> bb33;
+    }
+
+    bb36: {
+        _27 = const 0_usize;
+        goto -> bb40;
+    }
+
+    bb37: {
+        goto -> bb33;
+    }
+
+    bb38: {
+        StorageLive(_31);
+        _31 = copy ((_28 as Some).0: ostd::cpu::CpuId);
+        StorageLive(_32);
+        StorageLive(_33);
+        StorageLive(_34);
+        _34 = copy _31;
+        _33 = <u32 as core::convert::From<ostd::cpu::CpuId>>::from(move _34) -> [return: bb39, unwind: bb80];
+    }
+
+    bb39: {
+        StorageDead(_34);
+        _32 = move _33 as usize (IntToInt);
+        StorageDead(_33);
+        _27 = Add(move _32, const 1_usize);
+        StorageDead(_32);
+        StorageDead(_31);
+        goto -> bb40;
+    }
+
+    bb40: {
+        FakeRead(ForLet(None), _27);
+        StorageDead(_28);
+        StorageLive(_35);
+        _35 = copy _27;
+        FakeRead(ForLet(None), _35);
+        StorageLive(_36);
+        goto -> bb41;
+    }
+
+    bb41: {
+        falseUnwind -> [real: bb42, unwind: bb80];
+    }
+
+    bb42: {
+        StorageLive(_38);
+        StorageLive(_39);
+        _39 = copy _35;
+        StorageLive(_40);
+        _40 = copy _26;
+        _38 = Lt(move _39, move _40);
+        switchInt(move _38) -> [0: bb44, otherwise: bb43];
+    }
+
+    bb43: {
+        StorageDead(_40);
+        StorageDead(_39);
+        StorageLive(_41);
+        StorageLive(_42);
+        StorageLive(_43);
+        _43 = copy _35;
+        _42 = move _43 as u32 (IntToInt);
+        StorageDead(_43);
+        _41 = ostd::cpu::CpuId::new(move _42) -> [return: bb45, unwind: bb80];
+    }
+
+    bb44: {
+        goto -> bb52;
+    }
+
+    bb45: {
+        StorageDead(_42);
+        FakeRead(ForLet(None), _41);
+        StorageLive(_44);
+        StorageLive(_45);
+        StorageLive(_46);
+        _46 = &_21;
+        StorageLive(_47);
+        _47 = copy _41;
+        _45 = ostd::util::id_set::IdSet::<ostd::cpu::CpuId>::contains(move _46, move _47) -> [return: bb46, unwind: bb80];
+    }
+
+    bb46: {
+        switchInt(move _45) -> [0: bb48, otherwise: bb47];
+    }
+
+    bb47: {
+        StorageDead(_47);
+        StorageDead(_46);
+        StorageLive(_48);
+        StorageLive(_49);
+        _49 = &(*_1);
+        StorageLive(_50);
+        _50 = copy _41;
+        StorageLive(_51);
+        StorageLive(_52);
+        _52 = &mut _20;
+        _51 = &mut (*_52);
+        StorageLive(_53);
+        StorageLive(_54);
+        _54 = &mut _19;
+        _53 = &mut (*_54);
+        _48 = sched::sched_class::ClassScheduler::consider_cpu(move _49, move _50, move _51, move _53) -> [return: bb49, unwind: bb80];
+    }
+
+    bb48: {
+        goto -> bb50;
+    }
+
+    bb49: {
+        StorageDead(_53);
+        StorageDead(_51);
+        StorageDead(_50);
+        StorageDead(_49);
+        StorageDead(_54);
+        StorageDead(_52);
+        StorageDead(_48);
+        _44 = const ();
+        goto -> bb51;
+    }
+
+    bb50: {
+        StorageDead(_47);
+        StorageDead(_46);
+        _44 = const ();
+        goto -> bb51;
+    }
+
+    bb51: {
+        StorageDead(_45);
+        StorageDead(_44);
+        _35 = Add(copy _35, const 1_usize);
+        _37 = const ();
+        StorageDead(_41);
+        goto -> bb56;
+    }
+
+    bb52: {
+        StorageDead(_40);
+        StorageDead(_39);
+        StorageLive(_56);
+        _36 = const ();
+        goto -> bb57;
+    }
+
+    bb53: {
+        unreachable;
+    }
+
+    bb54: {
+        StorageDead(_56);
+        unreachable;
+    }
+
+    bb55: {
+        goto -> bb56;
+    }
+
+    bb56: {
+        StorageDead(_38);
+        goto -> bb41;
+    }
+
+    bb57: {
+        StorageDead(_56);
+        StorageDead(_38);
+        StorageDead(_36);
+        _35 = const 0_usize;
+        StorageLive(_58);
+        goto -> bb58;
+    }
+
+    bb58: {
+        falseUnwind -> [real: bb59, unwind: bb80];
+    }
+
+    bb59: {
+        StorageLive(_59);
+        StorageLive(_60);
+        _60 = copy _35;
+        StorageLive(_61);
+        _61 = copy _27;
+        _59 = Lt(move _60, move _61);
+        switchInt(move _59) -> [0: bb61, otherwise: bb60];
+    }
+
+    bb60: {
+        StorageDead(_61);
+        StorageDead(_60);
+        StorageLive(_62);
+        StorageLive(_63);
+        StorageLive(_64);
+        _64 = copy _35;
+        _63 = move _64 as u32 (IntToInt);
+        StorageDead(_64);
+        _62 = ostd::cpu::CpuId::new(move _63) -> [return: bb62, unwind: bb80];
+    }
+
+    bb61: {
+        goto -> bb69;
+    }
+
+    bb62: {
+        StorageDead(_63);
+        FakeRead(ForLet(None), _62);
+        StorageLive(_65);
+        StorageLive(_66);
+        StorageLive(_67);
+        _67 = &_21;
+        StorageLive(_68);
+        _68 = copy _62;
+        _66 = ostd::util::id_set::IdSet::<ostd::cpu::CpuId>::contains(move _67, move _68) -> [return: bb63, unwind: bb80];
+    }
+
+    bb63: {
+        switchInt(move _66) -> [0: bb65, otherwise: bb64];
+    }
+
+    bb64: {
+        StorageDead(_68);
+        StorageDead(_67);
+        StorageLive(_69);
+        StorageLive(_70);
+        _70 = &(*_1);
+        StorageLive(_71);
+        _71 = copy _62;
+        StorageLive(_72);
+        StorageLive(_73);
+        _73 = &mut _20;
+        _72 = &mut (*_73);
+        StorageLive(_74);
+        StorageLive(_75);
+        _75 = &mut _19;
+        _74 = &mut (*_75);
+        _69 = sched::sched_class::ClassScheduler::consider_cpu(move _70, move _71, move _72, move _74) -> [return: bb66, unwind: bb80];
+    }
+
+    bb65: {
+        goto -> bb67;
+    }
+
+    bb66: {
+        StorageDead(_74);
+        StorageDead(_72);
+        StorageDead(_71);
+        StorageDead(_70);
+        StorageDead(_75);
+        StorageDead(_73);
+        StorageDead(_69);
+        _65 = const ();
+        goto -> bb68;
+    }
+
+    bb67: {
+        StorageDead(_68);
+        StorageDead(_67);
+        _65 = const ();
+        goto -> bb68;
+    }
+
+    bb68: {
+        StorageDead(_66);
+        StorageDead(_65);
+        _35 = Add(copy _35, const 1_usize);
+        _37 = const ();
+        StorageDead(_62);
+        goto -> bb73;
+    }
+
+    bb69: {
+        StorageDead(_61);
+        StorageDead(_60);
+        StorageLive(_77);
+        _58 = const ();
+        goto -> bb74;
+    }
+
+    bb70: {
+        unreachable;
+    }
+
+    bb71: {
+        StorageDead(_77);
+        unreachable;
+    }
+
+    bb72: {
+        goto -> bb73;
+    }
+
+    bb73: {
+        StorageDead(_59);
+        goto -> bb58;
+    }
+
+    bb74: {
+        StorageDead(_77);
+        StorageDead(_59);
+        StorageDead(_58);
+        StorageLive(_79);
+        StorageLive(_80);
+        _80 = &((*_1).1: ostd::task::AtomicCpuId);
+        StorageLive(_81);
+        _81 = copy _19;
+        _79 = ostd::task::AtomicCpuId::set_anyway(move _80, move _81) -> [return: bb75, unwind: bb80];
+    }
+
+    bb75: {
+        StorageDead(_81);
+        StorageDead(_80);
+        StorageDead(_79);
+        _0 = copy _19;
+        StorageDead(_35);
+        StorageDead(_27);
+        StorageDead(_26);
+        drop(_21) -> [return: bb76, unwind: bb81];
+    }
+
+    bb76: {
+        StorageDead(_21);
+        StorageDead(_20);
+        StorageDead(_19);
+        drop(_18) -> [return: bb77, unwind: bb82];
+    }
+
+    bb77: {
+        StorageDead(_18);
+        goto -> bb79;
+    }
+
+    bb78: {
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageDead(_4);
+        goto -> bb79;
+    }
+
+    bb79: {
+        return;
+    }
+
+    bb80 (cleanup): {
+        drop(_21) -> [return: bb81, unwind terminate(cleanup)];
+    }
+
+    bb81 (cleanup): {
+        drop(_18) -> [return: bb82, unwind terminate(cleanup)];
+    }
+
+    bb82 (cleanup): {
+        resume;
+    }
+}
+
+alloc53574 (size: 54, align: 1) {
+    0x00 │ 61 73 73 65 72 74 69 6f 6e 20 66 61 69 6c 65 64 │ assertion failed
+    0x10 │ 3a 20 6d 61 74 63 68 65 73 21 28 66 6c 61 67 73 │ : matches!(flags
+    0x20 │ 2c 20 45 6e 71 75 65 75 65 46 6c 61 67 73 3a 3a │ , EnqueueFlags::
+    0x30 │ 53 70 61 77 6e 29                               │ Spawn)
+}

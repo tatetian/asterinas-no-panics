@@ -1,0 +1,21 @@
+// MIR for `sched::sched_class::init_on_each_cpu` after analysis
+
+fn sched::sched_class::init_on_each_cpu() -> () {
+    let mut _0: ();
+    let _1: ();
+
+    bb0: {
+        StorageLive(_1);
+        _1 = ostd::task::scheduler::enable_preemption_on_cpu() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_1);
+        _0 = const ();
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

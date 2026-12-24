@@ -1,0 +1,54 @@
+[
+  {
+    "owner": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+        "line_start": 274,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue'`"
+  },
+  {
+    "owner": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+        "line_start": 274,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue'`"
+  },
+  {
+    "owner": "sched::sched_class::real_time::PrioArray::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line_start": 128,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:sched::sched_class::real_time::PrioArray::enqueue'`"
+  },
+  {
+    "owner": "sched::sched_class::real_time::PrioArray::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line_start": 128,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:sched::sched_class::real_time::PrioArray::enqueue'`"
+  }
+]

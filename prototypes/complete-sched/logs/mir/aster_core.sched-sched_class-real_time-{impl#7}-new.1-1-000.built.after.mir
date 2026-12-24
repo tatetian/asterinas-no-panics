@@ -1,0 +1,34 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:178:1: 178:21>::new` after built
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:178:1: 178:21>::new(_1: ostd::cpu::CpuId) -> sched::sched_class::real_time::RealTimeClassRq {
+    debug cpu => _1;
+    let mut _0: sched::sched_class::real_time::RealTimeClassRq;
+    let mut _2: ostd::cpu::CpuId;
+    let mut _3: [sched::sched_class::real_time::PrioArray; 2];
+    let mut _4: {closure@kernel/core/src/sched/sched_class/real_time.rs:183:35: 183:38};
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = {closure@kernel/core/src/sched/sched_class/real_time.rs:183:35: 183:38};
+        _3 = core::array::from_fn::<sched::sched_class::real_time::PrioArray, 2, {closure@kernel/core/src/sched/sched_class/real_time.rs:183:35: 183:38}>(move _4) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _0 = sched::sched_class::real_time::RealTimeClassRq { cpu: move _2, index: const false, array: move _3, nr_running: const 0_usize };
+        drop(_3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

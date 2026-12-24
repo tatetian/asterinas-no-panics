@@ -1,0 +1,10 @@
+--- a/sched_class/time.rs
++++ b/sched_class/time.rs
+@@ -14,6 +14,7 @@
+ 
+ #[cfg_attr(flux, flux::sig(fn(u64{f: f > 0}) -> (u64{v: v > 0}, u64)))]
+ fn compute_tsc_factors(freq: u64) -> (u64, u64) {
++        assert!(false);
+     let mut state = GcdState {
+         a: 1_000_000_000,
+         b: freq % 1_000_000_000,

@@ -1,0 +1,37 @@
+{
+  "label": "p2-mut-weight-index",
+  "file": "sched_class/fair.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::sched_class::fair::nice_to_weight",
+      "primary": true,
+      "owned": true,
+      "message": "assertion might fail: possible out-of-bounds access",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+          "byte_start": 1130,
+          "byte_end": 1180,
+          "line_start": 39,
+          "line_end": 39,
+          "column_start": 5,
+          "column_end": 55,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "    nice_to_weight[(nice.value().get() + 21) as usize]",
+              "highlight_start": 5,
+              "highlight_end": 55
+            }
+          ],
+          "label": null,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

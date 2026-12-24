@@ -1,0 +1,16 @@
+{
+  "starting": {
+    "sig": 6,
+    "no_panic_if": 4,
+    "trusted": 2,
+    "ignore": 2
+  },
+  "final": {
+    "field": 10,
+    "sig": 17,
+    "spec": 2,
+    "no_panic_if": 5,
+    "trusted": 2,
+    "ignore": 2
+  }
+}

@@ -1,0 +1,132 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:94:1: 94:36>::fmt` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:94:1: 94:36>::fmt(_1: &sched::sched_class::real_time::PrioArray, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _4: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _5: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _6: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _7: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _8: core::fmt::DebugStruct<'_, '_>;
+    let mut _9: &mut core::fmt::Formatter<'_>;
+    let mut _10: &str;
+    let _11: &str;
+    let mut _12: &str;
+    let _13: &str;
+    let mut _14: &dyn core::fmt::Debug;
+    let mut _15: &sched::sched_class::real_time::PrioMapDebug<'_>;
+    let _16: &sched::sched_class::real_time::PrioMapDebug<'_>;
+    let _17: sched::sched_class::real_time::PrioMapDebug<'_>;
+    let mut _18: &sched::sched_class::real_time::PrioArray;
+    let mut _19: &str;
+    let _20: &str;
+    let mut _21: &dyn core::fmt::Debug;
+    let mut _22: &sched::sched_class::real_time::PrioQueueDebug<'_>;
+    let _23: &sched::sched_class::real_time::PrioQueueDebug<'_>;
+    let _24: sched::sched_class::real_time::PrioQueueDebug<'_>;
+    let mut _25: &sched::sched_class::real_time::PrioArray;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &mut (*_2);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = const "PrioArray";
+        _10 = &(*_11);
+        _8 = core::fmt::Formatter::<'_>::debug_struct(move _9, move _10) -> [return: bb1, unwind: bb5];
+    }
+
+    bb1: {
+        _7 = &mut _8;
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = const "map";
+        _12 = &(*_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &(*_1);
+        _17 = sched::sched_class::real_time::PrioMapDebug::<'_>(move _18);
+        StorageDead(_18);
+        _16 = &_17;
+        _15 = &(*_16);
+        _14 = move _15 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_15);
+        _6 = core::fmt::DebugStruct::<'_, '_>::field(move _7, move _12, move _14) -> [return: bb2, unwind: bb5];
+    }
+
+    bb2: {
+        _5 = &mut (*_6);
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_7);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = const "queue";
+        _19 = &(*_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = &(*_1);
+        _24 = sched::sched_class::real_time::PrioQueueDebug::<'_>(move _25);
+        StorageDead(_25);
+        _23 = &_24;
+        _22 = &(*_23);
+        _21 = move _22 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_22);
+        _4 = core::fmt::DebugStruct::<'_, '_>::field(move _5, move _19, move _21) -> [return: bb3, unwind: bb5];
+    }
+
+    bb3: {
+        _3 = &mut (*_4);
+        StorageDead(_21);
+        StorageDead(_19);
+        StorageDead(_5);
+        _0 = core::fmt::DebugStruct::<'_, '_>::finish(move _3) -> [return: bb4, unwind: bb5];
+    }
+
+    bb4: {
+        StorageDead(_24);
+        StorageDead(_23);
+        StorageDead(_20);
+        StorageDead(_17);
+        StorageDead(_16);
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}
+
+alloc53562 (size: 5, align: 1) {
+    71 75 65 75 65                                  │ queue
+}
+
+alloc53561 (size: 9, align: 1) {
+    50 72 69 6f 41 72 72 61 79                      │ PrioArray
+}
+
+alloc13255 (size: 3, align: 1) {
+    6d 61 70                                        │ map
+}

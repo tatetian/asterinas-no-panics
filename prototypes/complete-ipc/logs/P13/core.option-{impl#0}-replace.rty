@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:77956 ~ core[c3cc]::option::{impl#0}::replace::'_)) } strg Option<T>[@b], T) -> Option<T>[b] ensures self: Option<T>[Option { true }],
+)

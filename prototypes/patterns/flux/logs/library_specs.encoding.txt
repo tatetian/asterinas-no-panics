@@ -1,0 +1,20 @@
+warning: the feature `allocator_api` has been partially stabilized since 1.100.0 and is succeeded by the feature `allocator_ext`
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/library_specs.rs:1:12
+  |
+1 | #![feature(allocator_api)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+help: if you are using features which are still unstable, change to using `allocator_ext`
+  |
+1 - #![feature(allocator_api)]
+1 + #![feature(allocator_ext)]
+  |
+help: if you are using features which are now stable, remove this line
+  |
+1 - #![feature(allocator_api)]
+  |
+
+warning: 1 warning emitted
+
+summary. 1 functions processed: 1 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 31.59ms

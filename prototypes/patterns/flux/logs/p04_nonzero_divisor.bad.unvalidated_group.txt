@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible division by zero
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs:52:9
+   |
+52 |         block / group as u64
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

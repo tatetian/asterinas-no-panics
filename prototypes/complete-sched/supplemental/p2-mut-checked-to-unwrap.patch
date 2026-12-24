@@ -1,0 +1,11 @@
+--- a/sched_class/real_time.rs
++++ b/sched_class/real_time.rs
+@@ -133,7 +133,7 @@
+ 
+     fn pop(&mut self) -> Option<super::SchedEntity> {
+         loop {
+-            let prio = self.map.iter_ones().next()?;
++            let prio = self.map.iter_ones().next().unwrap();
+             if prio >= self.queue.len() {
+                 // Ignore a bit that does not correspond to a priority queue.
+                 self.map.set(prio, false);

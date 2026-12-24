@@ -1,0 +1,4 @@
+
+thread 'main' (1335945) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p05_drop_unfolded.rs:4:48:
+attempt to divide by zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

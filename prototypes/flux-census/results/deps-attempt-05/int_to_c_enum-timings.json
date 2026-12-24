@@ -1,0 +1,1 @@
+{"total":9,"functions":[{"def_path":"<TryFromIntError as core::clone::Clone>::clone","time_ms":6},{"def_path":"<TryFromIntError as core::fmt::Debug>::fmt","time_ms":1}],"queries":[]}

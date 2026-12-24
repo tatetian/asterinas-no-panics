@@ -1,0 +1,24 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p09_task_token.rs:19:5
+   |
+19 |     CURRENT.get().unwrap()
+   |     ^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to std[2523]::thread::local::{impl#5}::get may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p09_task_token.rs:19:5
+   |
+19 |     CURRENT.get().unwrap()
+   |     ^^^^^^^^^^^^^
+
+error[E0999]: call to p09_task_token[553b]::run_task may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p09_task_token.rs:22:5
+   |
+22 |     run_task(namespace, syscall)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

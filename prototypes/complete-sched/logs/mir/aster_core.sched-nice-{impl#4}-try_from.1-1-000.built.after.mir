@@ -1,0 +1,129 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:67:1: 67:26>::try_from` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<aster_util::ranged_integer::RangedI8<-20, 19> as core::convert::TryFrom<^c_0>>::try_from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/nice.rs:72:21: 72:40, inferred_ty: fn(i8) -> core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, <aster_util::ranged_integer::RangedI8<-20, 19> as core::convert::TryFrom<i8>>::Error> {<aster_util::ranged_integer::RangedI8<-20, 19> as core::convert::TryFrom<i8>>::try_from}
+|
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:67:1: 67:26>::try_from(_1: i8) -> core::result::Result<sched::nice::Nice, &str> {
+    debug value => _1;
+    let mut _0: core::result::Result<sched::nice::Nice, &str>;
+    let _2: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _3: core::ops::ControlFlow<core::result::Result<!, &str>, aster_util::ranged_integer::RangedI8<-20, 19>>;
+    let mut _4: core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, &str>;
+    let mut _5: i8;
+    let mut _6: isize;
+    let _7: core::result::Result<!, &str>;
+    let mut _8: !;
+    let mut _9: core::result::Result<!, &str>;
+    let _10: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _11: sched::nice::Nice;
+    let mut _12: aster_util::ranged_integer::RangedI8<-20, 19>;
+    scope 1 {
+        debug range => _2;
+    }
+    scope 2 {
+        debug residual => _7;
+    }
+    scope 3 {
+        debug val => _10;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _1;
+        _4 = <aster_util::ranged_integer::RangedI8<-20, 19> as core::convert::TryFrom<i8>>::try_from(move _5) -> [return: bb1, unwind: bb16];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        _3 = <core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, &str> as core::ops::Try>::branch(move _4) -> [return: bb2, unwind: bb16];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        PlaceMention(_3);
+        _6 = discriminant(_3);
+        switchInt(move _6) -> [0: bb6, 1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        FakeRead(ForMatchedPlace(None), _3);
+        unreachable;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb8, imaginary: bb6];
+    }
+
+    bb5: {
+        goto -> bb3;
+    }
+
+    bb6: {
+        StorageLive(_10);
+        _10 = copy ((_3 as Continue).0: aster_util::ranged_integer::RangedI8<-20, 19>);
+        _2 = copy _10;
+        StorageDead(_10);
+        goto -> bb12;
+    }
+
+    bb7: {
+        goto -> bb3;
+    }
+
+    bb8: {
+        StorageLive(_7);
+        _7 = copy ((_3 as Break).0: core::result::Result<!, &str>);
+        StorageLive(_9);
+        _9 = copy _7;
+        _0 = <core::result::Result<sched::nice::Nice, &str> as core::ops::FromResidual<core::result::Result<!, &str>>>::from_residual(move _9) -> [return: bb9, unwind: bb16];
+    }
+
+    bb9: {
+        StorageDead(_9);
+        goto -> bb14;
+    }
+
+    bb10: {
+        unreachable;
+    }
+
+    bb11: {
+        StorageDead(_7);
+        goto -> bb12;
+    }
+
+    bb12: {
+        FakeRead(ForLet(None), _2);
+        StorageDead(_3);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = copy _2;
+        _11 = sched::nice::Nice::new(move _12) -> [return: bb13, unwind: bb16];
+    }
+
+    bb13: {
+        StorageDead(_12);
+        _0 = core::result::Result::<sched::nice::Nice, &str>::Ok(move _11);
+        StorageDead(_11);
+        StorageDead(_2);
+        goto -> bb15;
+    }
+
+    bb14: {
+        StorageDead(_7);
+        StorageDead(_3);
+        StorageDead(_2);
+        goto -> bb15;
+    }
+
+    bb15: {
+        return;
+    }
+
+    bb16 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "diagnostics": 14782,
+  "candidate_kernel_preconditions_context": 4401,
+  "audited_total_missing": 1590,
+  "explicit_tool_limitations": 845,
+  "uncertain_external_indirect": 7946,
+  "ledger_obligations": 11416,
+  "ledger_limitations": 845,
+  "sinks": {
+    "S4": 4639,
+    "S5": 1020,
+    "S3": 5333,
+    "S2": 245,
+    "S1": 170,
+    "S6": 9
+  }
+}

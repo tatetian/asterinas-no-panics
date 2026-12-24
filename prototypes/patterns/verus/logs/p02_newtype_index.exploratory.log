@@ -1,0 +1,13 @@
+error: disallowed: constructor for a non-visible datatype
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p02_newtype_index.rs:39:40
+   |
+20 | struct SigNum(u8);
+   | ------------------ this datatype is only visible to `p02_newtype_index::good`
+...
+39 |                 if 1 <= raw <= 64 { Ok(SigNum(raw)) } else { Err(()) }
+   |                                        ^^^^^^^^^^^ this constructor is disallowed because of non-visibility
+   |
+   = help: note that because this is a pub open spec function, this constructor must be well-formed everywhere, which is wider than `p02_newtype_index::good`
+
+error: aborting due to 1 previous error
+

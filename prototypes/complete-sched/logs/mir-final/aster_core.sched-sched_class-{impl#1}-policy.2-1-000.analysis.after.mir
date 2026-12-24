@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::policy` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::policy(_1: &sched::sched_class::SchedAttr) -> sched::sched_class::policy::SchedPolicy {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicy;
+    let mut _2: &sched::sched_class::policy::SchedPolicyState;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).0: sched::sched_class::policy::SchedPolicyState);
+        _0 = sched::sched_class::policy::SchedPolicyState::get(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

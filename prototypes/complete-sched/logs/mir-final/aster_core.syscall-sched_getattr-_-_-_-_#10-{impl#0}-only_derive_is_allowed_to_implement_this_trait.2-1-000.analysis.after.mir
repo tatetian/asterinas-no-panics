@@ -1,0 +1,10 @@
+// MIR for `syscall::sched_getattr::_::_::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::only_derive_is_allowed_to_implement_this_trait` after analysis
+
+fn syscall::sched_getattr::_::_::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::only_derive_is_allowed_to_implement_this_trait() -> () {
+    let mut _0: ();
+
+    bb0: {
+        _0 = const ();
+        return;
+    }
+}

@@ -1,0 +1,864 @@
+// MIR for `syscall::sched_affinity::sys_sched_setaffinity` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(security::lsm::hooks::capability::CapableContext<'_>::new at <impl security::lsm::hooks::capability::<{impl#0}> for security::lsm::hooks::capability::CapableContext<'_>>), max_universe: U0, var_kinds: [Region(U0), Region(U0)] }, span: kernel/core/src/syscall/sched_affinity.rs:67:39: 67:69, inferred_ty: fn(&process::namespace::user_ns::UserNamespace, &process::posix_thread::PosixThread, process::credentials::capabilities::CapSet) -> security::lsm::hooks::capability::CapableContext<'_> {security::lsm::hooks::capability::CapableContext::<'_>::new}
+|
+fn syscall::sched_affinity::sys_sched_setaffinity(_1: u32, _2: usize, _3: usize, _4: &context::Context<'_>) -> core::result::Result<syscall::SyscallReturn, error::Error> {
+    debug tid => _1;
+    debug cpuset_size => _2;
+    debug cpu_set_ptr => _3;
+    debug ctx => _4;
+    let mut _0: core::result::Result<syscall::SyscallReturn, error::Error>;
+    let _5: ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _6: core::ops::ControlFlow<core::result::Result<!, error::Error>, ostd::util::id_set::IdSet<ostd::cpu::CpuId>>;
+    let mut _7: core::result::Result<ostd::util::id_set::IdSet<ostd::cpu::CpuId>, error::Error>;
+    let mut _8: context::CurrentUserSpace<'_>;
+    let mut _9: &context::Context<'_>;
+    let mut _10: usize;
+    let mut _11: usize;
+    let mut _12: isize;
+    let _13: core::result::Result<!, error::Error>;
+    let mut _14: !;
+    let mut _15: core::result::Result<!, error::Error>;
+    let _16: ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let _17: ();
+    let mut _18: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let _19: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let mut _20: &thread::Thread;
+    let mut _21: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let _22: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _23: core::sync::atomic::Ordering;
+    let mut _25: core::ops::ControlFlow<core::result::Result<!, error::Error>, alloc::sync::Arc<thread::Thread>>;
+    let mut _26: core::result::Result<alloc::sync::Arc<thread::Thread>, error::Error>;
+    let mut _27: core::option::Option<alloc::sync::Arc<thread::Thread>>;
+    let mut _28: &process::pid_table::PidTable;
+    let _29: &process::pid_table::PidTable;
+    let mut _30: &ostd::sync::MutexGuard<'_, process::pid_table::PidTable>;
+    let _31: ostd::sync::MutexGuard<'_, process::pid_table::PidTable>;
+    let mut _32: u32;
+    let mut _33: {closure@kernel/core/src/syscall/sched_affinity.rs:58:29: 58:31};
+    let mut _34: isize;
+    let mut _36: !;
+    let mut _37: core::result::Result<!, error::Error>;
+    let mut _40: core::option::Option<&process::posix_thread::PosixThread>;
+    let mut _41: &thread::Thread;
+    let _42: &thread::Thread;
+    let mut _43: &alloc::sync::Arc<thread::Thread>;
+    let mut _45: &process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>;
+    let _46: process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>;
+    let mut _47: &process::posix_thread::PosixThread;
+    let mut _49: &process::posix_thread::PosixThread;
+    let _50: ();
+    let mut _51: bool;
+    let mut _52: &process::credentials::user::Uid;
+    let mut _53: &process::credentials::user::Uid;
+    let _54: process::credentials::user::Uid;
+    let mut _55: &process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>;
+    let mut _56: bool;
+    let mut _57: &process::credentials::user::Uid;
+    let mut _58: &process::credentials::user::Uid;
+    let _59: process::credentials::user::Uid;
+    let mut _60: &process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>;
+    let mut _62: &process::posix_thread::PosixThread;
+    let _63: ();
+    let mut _64: core::ops::ControlFlow<core::result::Result<!, error::Error>>;
+    let mut _65: core::result::Result<(), error::Error>;
+    let mut _66: security::lsm::hooks::capability::CapableContext<'_>;
+    let mut _67: &process::namespace::user_ns::UserNamespace;
+    let _68: &process::namespace::user_ns::UserNamespace;
+    let mut _69: &alloc::sync::Arc<process::namespace::user_ns::UserNamespace>;
+    let _70: &alloc::sync::Arc<process::namespace::user_ns::UserNamespace>;
+    let mut _71: &ostd::sync::MutexGuard<'_, alloc::sync::Arc<process::namespace::user_ns::UserNamespace>>;
+    let _72: ostd::sync::MutexGuard<'_, alloc::sync::Arc<process::namespace::user_ns::UserNamespace>>;
+    let mut _73: &ostd::sync::Mutex<alloc::sync::Arc<process::namespace::user_ns::UserNamespace>>;
+    let _74: &ostd::sync::Mutex<alloc::sync::Arc<process::namespace::user_ns::UserNamespace>>;
+    let mut _75: &process::process::Process;
+    let _76: &process::process::Process;
+    let mut _77: &alloc::sync::Arc<process::process::Process>;
+    let mut _78: &process::posix_thread::PosixThread;
+    let mut _79: isize;
+    let mut _81: !;
+    let mut _82: core::result::Result<!, error::Error>;
+    let _84: ();
+    let mut _85: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let _86: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let mut _87: &thread::Thread;
+    let _88: &thread::Thread;
+    let mut _89: &alloc::sync::Arc<thread::Thread>;
+    let mut _90: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let _91: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _92: core::sync::atomic::Ordering;
+    let mut _93: syscall::SyscallReturn;
+    scope 1 {
+        debug user_cpu_set => _5;
+        let _24: alloc::sync::Arc<thread::Thread>;
+        let _35: core::result::Result<!, error::Error>;
+        let _38: alloc::sync::Arc<thread::Thread>;
+        scope 4 {
+            debug thread => _24;
+            let _39: &process::posix_thread::PosixThread;
+            scope 7 {
+                debug posix_thread => _39;
+                let _44: process::credentials::user::Uid;
+                scope 8 {
+                    debug caller_uid => _44;
+                    let _48: process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>;
+                    scope 9 {
+                        debug target_credentials => _48;
+                        let _61: alloc::sync::Arc<process::process::Process>;
+                        scope 10 {
+                            debug target_process => _61;
+                            let _80: core::result::Result<!, error::Error>;
+                            let _83: ();
+                            scope 11 {
+                                debug residual => _80;
+                            }
+                            scope 12 {
+                                debug val => _83;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        scope 5 {
+            debug residual => _35;
+        }
+        scope 6 {
+            debug val => _38;
+        }
+    }
+    scope 2 {
+        debug residual => _13;
+    }
+    scope 3 {
+        debug val => _16;
+    }
+
+    bb0: {
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(*_4);
+        _8 = context::Context::<'_>::user_space(move _9) -> [return: bb1, unwind: bb114];
+    }
+
+    bb1: {
+        StorageDead(_9);
+        StorageLive(_10);
+        _10 = copy _2;
+        StorageLive(_11);
+        _11 = copy _3;
+        _7 = syscall::sched_affinity::read_cpu_set_from(move _8, move _10, move _11) -> [return: bb2, unwind: bb113];
+    }
+
+    bb2: {
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_8);
+        _6 = <core::result::Result<ostd::util::id_set::IdSet<ostd::cpu::CpuId>, error::Error> as core::ops::Try>::branch(move _7) -> [return: bb3, unwind: bb112];
+    }
+
+    bb3: {
+        StorageDead(_7);
+        PlaceMention(_6);
+        _12 = discriminant(_6);
+        switchInt(move _12) -> [0: bb7, 1: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        FakeRead(ForMatchedPlace(None), _6);
+        unreachable;
+    }
+
+    bb5: {
+        falseEdge -> [real: bb9, imaginary: bb7];
+    }
+
+    bb6: {
+        goto -> bb4;
+    }
+
+    bb7: {
+        StorageLive(_16);
+        _16 = move ((_6 as Continue).0: ostd::util::id_set::IdSet<ostd::cpu::CpuId>);
+        _5 = move _16;
+        drop(_16) -> [return: bb13, unwind: bb111];
+    }
+
+    bb8: {
+        goto -> bb4;
+    }
+
+    bb9: {
+        StorageLive(_13);
+        _13 = copy ((_6 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_15);
+        _15 = copy _13;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _15) -> [return: bb10, unwind: bb111];
+    }
+
+    bb10: {
+        StorageDead(_15);
+        goto -> bb96;
+    }
+
+    bb11: {
+        unreachable;
+    }
+
+    bb12: {
+        StorageDead(_13);
+        goto -> bb14;
+    }
+
+    bb13: {
+        StorageDead(_16);
+        goto -> bb14;
+    }
+
+    bb14: {
+        FakeRead(ForLet(None), _5);
+        drop(_6) -> [return: bb15, unwind: bb110];
+    }
+
+    bb15: {
+        StorageDead(_6);
+        StorageLive(_17);
+        PlaceMention(_1);
+        switchInt(copy _1) -> [0: bb17, otherwise: bb16];
+    }
+
+    bb16: {
+        StorageLive(_24);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        StorageLive(_31);
+        _31 = process::pid_table::pid_table_mut() -> [return: bb23, unwind: bb110];
+    }
+
+    bb17: {
+        falseEdge -> [real: bb20, imaginary: bb16];
+    }
+
+    bb18: {
+        goto -> bb16;
+    }
+
+    bb19: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb20: {
+        StorageLive(_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = &(*((*_4).3: &thread::Thread));
+        _19 = thread::Thread::atomic_cpu_affinity(move _20) -> [return: bb21, unwind: bb110];
+    }
+
+    bb21: {
+        _18 = &(*_19);
+        StorageDead(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = &_5;
+        _21 = &(*_22);
+        StorageLive(_23);
+        _23 = core::sync::atomic::Ordering::Relaxed;
+        _17 = ostd::util::id_set::AtomicIdSet::<ostd::cpu::CpuId>::store(move _18, move _21, move _23) -> [return: bb22, unwind: bb110];
+    }
+
+    bb22: {
+        StorageDead(_23);
+        StorageDead(_21);
+        StorageDead(_18);
+        StorageDead(_22);
+        StorageDead(_19);
+        goto -> bb86;
+    }
+
+    bb23: {
+        _30 = &_31;
+        _29 = <ostd::sync::MutexGuard<'_, process::pid_table::PidTable> as core::ops::Deref>::deref(move _30) -> [return: bb24, unwind: bb109];
+    }
+
+    bb24: {
+        _28 = &(*_29);
+        StorageDead(_30);
+        StorageLive(_32);
+        _32 = copy _1;
+        _27 = process::pid_table::PidTable::get_thread(move _28, move _32) -> [return: bb25, unwind: bb109];
+    }
+
+    bb25: {
+        StorageDead(_32);
+        StorageDead(_28);
+        StorageLive(_33);
+        _33 = {closure@kernel/core/src/syscall/sched_affinity.rs:58:29: 58:31};
+        _26 = core::option::Option::<alloc::sync::Arc<thread::Thread>>::ok_or_else::<error::Error, {closure@kernel/core/src/syscall/sched_affinity.rs:58:29: 58:31}>(move _27, move _33) -> [return: bb26, unwind: bb108];
+    }
+
+    bb26: {
+        StorageDead(_33);
+        StorageDead(_27);
+        _25 = <core::result::Result<alloc::sync::Arc<thread::Thread>, error::Error> as core::ops::Try>::branch(move _26) -> [return: bb27, unwind: bb107];
+    }
+
+    bb27: {
+        StorageDead(_26);
+        PlaceMention(_25);
+        _34 = discriminant(_25);
+        switchInt(move _34) -> [0: bb31, 1: bb29, otherwise: bb28];
+    }
+
+    bb28: {
+        FakeRead(ForMatchedPlace(None), _25);
+        unreachable;
+    }
+
+    bb29: {
+        falseEdge -> [real: bb33, imaginary: bb31];
+    }
+
+    bb30: {
+        goto -> bb28;
+    }
+
+    bb31: {
+        StorageLive(_38);
+        _38 = move ((_25 as Continue).0: alloc::sync::Arc<thread::Thread>);
+        _24 = move _38;
+        drop(_38) -> [return: bb37, unwind: bb106];
+    }
+
+    bb32: {
+        goto -> bb28;
+    }
+
+    bb33: {
+        StorageLive(_35);
+        _35 = copy ((_25 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_37);
+        _37 = copy _35;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _37) -> [return: bb34, unwind: bb106];
+    }
+
+    bb34: {
+        StorageDead(_37);
+        goto -> bb92;
+    }
+
+    bb35: {
+        unreachable;
+    }
+
+    bb36: {
+        StorageDead(_35);
+        goto -> bb38;
+    }
+
+    bb37: {
+        StorageDead(_38);
+        goto -> bb38;
+    }
+
+    bb38: {
+        FakeRead(ForLet(None), _24);
+        drop(_25) -> [return: bb39, unwind: bb104];
+    }
+
+    bb39: {
+        drop(_31) -> [return: bb40, unwind: bb105];
+    }
+
+    bb40: {
+        StorageDead(_31);
+        StorageDead(_29);
+        StorageDead(_25);
+        StorageLive(_39);
+        StorageLive(_40);
+        StorageLive(_41);
+        StorageLive(_42);
+        StorageLive(_43);
+        _43 = &_24;
+        _42 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _43) -> [return: bb41, unwind: bb105];
+    }
+
+    bb41: {
+        _41 = &(*_42);
+        StorageDead(_43);
+        _40 = <thread::Thread as process::posix_thread::posix_thread_ext::AsPosixThread>::as_posix_thread(move _41) -> [return: bb42, unwind: bb105];
+    }
+
+    bb42: {
+        StorageDead(_41);
+        _39 = core::option::Option::<&process::posix_thread::PosixThread>::unwrap(move _40) -> [return: bb43, unwind: bb105];
+    }
+
+    bb43: {
+        StorageDead(_40);
+        FakeRead(ForLet(None), _39);
+        StorageDead(_42);
+        StorageLive(_44);
+        StorageLive(_45);
+        StorageLive(_46);
+        StorageLive(_47);
+        _47 = &(*((*_4).2: &process::posix_thread::PosixThread));
+        _46 = process::posix_thread::PosixThread::credentials(move _47) -> [return: bb44, unwind: bb105];
+    }
+
+    bb44: {
+        _45 = &_46;
+        StorageDead(_47);
+        _44 = process::credentials::static_cap::<impl process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>>::euid(move _45) -> [return: bb45, unwind: bb103];
+    }
+
+    bb45: {
+        StorageDead(_45);
+        FakeRead(ForLet(None), _44);
+        drop(_46) -> [return: bb46, unwind: bb105];
+    }
+
+    bb46: {
+        StorageDead(_46);
+        StorageLive(_48);
+        StorageLive(_49);
+        _49 = &(*_39);
+        _48 = process::posix_thread::PosixThread::credentials(move _49) -> [return: bb47, unwind: bb105];
+    }
+
+    bb47: {
+        StorageDead(_49);
+        FakeRead(ForLet(None), _48);
+        StorageLive(_50);
+        StorageLive(_51);
+        StorageLive(_52);
+        _52 = &_44;
+        StorageLive(_53);
+        StorageLive(_54);
+        StorageLive(_55);
+        _55 = &_48;
+        _54 = process::credentials::static_cap::<impl process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>>::ruid(move _55) -> [return: bb48, unwind: bb102];
+    }
+
+    bb48: {
+        _53 = &_54;
+        StorageDead(_55);
+        _51 = <process::credentials::user::Uid as core::cmp::PartialEq>::ne(move _52, move _53) -> [return: bb49, unwind: bb102];
+    }
+
+    bb49: {
+        switchInt(move _51) -> [0: bb51, otherwise: bb50];
+    }
+
+    bb50: {
+        StorageDead(_54);
+        StorageDead(_53);
+        StorageDead(_52);
+        StorageLive(_56);
+        StorageLive(_57);
+        _57 = &_44;
+        StorageLive(_58);
+        StorageLive(_59);
+        StorageLive(_60);
+        _60 = &_48;
+        _59 = process::credentials::static_cap::<impl process::credentials::Credentials<typeflags_util::Cons<aster_rights::Read, typeflags_util::Nil>>>::euid(move _60) -> [return: bb52, unwind: bb102];
+    }
+
+    bb51: {
+        goto -> bb78;
+    }
+
+    bb52: {
+        _58 = &_59;
+        StorageDead(_60);
+        _56 = <process::credentials::user::Uid as core::cmp::PartialEq>::ne(move _57, move _58) -> [return: bb53, unwind: bb102];
+    }
+
+    bb53: {
+        switchInt(move _56) -> [0: bb55, otherwise: bb54];
+    }
+
+    bb54: {
+        StorageDead(_59);
+        StorageDead(_58);
+        StorageDead(_57);
+        StorageLive(_61);
+        StorageLive(_62);
+        _62 = &(*_39);
+        _61 = process::posix_thread::PosixThread::process(move _62) -> [return: bb56, unwind: bb102];
+    }
+
+    bb55: {
+        goto -> bb77;
+    }
+
+    bb56: {
+        StorageDead(_62);
+        FakeRead(ForLet(None), _61);
+        StorageLive(_63);
+        StorageLive(_64);
+        StorageLive(_65);
+        StorageLive(_66);
+        StorageLive(_67);
+        StorageLive(_68);
+        StorageLive(_69);
+        StorageLive(_70);
+        StorageLive(_71);
+        StorageLive(_72);
+        StorageLive(_73);
+        StorageLive(_74);
+        StorageLive(_75);
+        StorageLive(_76);
+        StorageLive(_77);
+        _77 = &_61;
+        _76 = <alloc::sync::Arc<process::process::Process> as core::ops::Deref>::deref(move _77) -> [return: bb57, unwind: bb101];
+    }
+
+    bb57: {
+        _75 = &(*_76);
+        StorageDead(_77);
+        _74 = process::process::Process::user_ns(move _75) -> [return: bb58, unwind: bb101];
+    }
+
+    bb58: {
+        _73 = &(*_74);
+        StorageDead(_75);
+        _72 = ostd::sync::Mutex::<alloc::sync::Arc<process::namespace::user_ns::UserNamespace>>::lock(move _73) -> [return: bb59, unwind: bb101];
+    }
+
+    bb59: {
+        _71 = &_72;
+        _70 = <ostd::sync::MutexGuard<'_, alloc::sync::Arc<process::namespace::user_ns::UserNamespace>> as core::ops::Deref>::deref(move _71) -> [return: bb60, unwind: bb100];
+    }
+
+    bb60: {
+        _69 = &(*_70);
+        StorageDead(_73);
+        StorageDead(_71);
+        _68 = <alloc::sync::Arc<process::namespace::user_ns::UserNamespace> as core::convert::AsRef<process::namespace::user_ns::UserNamespace>>::as_ref(move _69) -> [return: bb61, unwind: bb100];
+    }
+
+    bb61: {
+        _67 = &(*_68);
+        StorageDead(_69);
+        StorageLive(_78);
+        _78 = &(*((*_4).2: &process::posix_thread::PosixThread));
+        _66 = security::lsm::hooks::capability::CapableContext::<'_>::new(move _67, move _78, const process::credentials::capabilities::_::<impl process::credentials::capabilities::CapSet>::SYS_NICE) -> [return: bb62, unwind: bb100];
+    }
+
+    bb62: {
+        StorageDead(_78);
+        StorageDead(_67);
+        _65 = security::lsm::hooks::capability::on_capable(move _66) -> [return: bb63, unwind: bb100];
+    }
+
+    bb63: {
+        StorageDead(_66);
+        _64 = <core::result::Result<(), error::Error> as core::ops::Try>::branch(move _65) -> [return: bb64, unwind: bb100];
+    }
+
+    bb64: {
+        StorageDead(_65);
+        PlaceMention(_64);
+        _79 = discriminant(_64);
+        switchInt(move _79) -> [0: bb68, 1: bb66, otherwise: bb65];
+    }
+
+    bb65: {
+        FakeRead(ForMatchedPlace(None), _64);
+        unreachable;
+    }
+
+    bb66: {
+        falseEdge -> [real: bb70, imaginary: bb68];
+    }
+
+    bb67: {
+        goto -> bb65;
+    }
+
+    bb68: {
+        StorageLive(_83);
+        _83 = copy ((_64 as Continue).0: ());
+        _63 = copy _83;
+        StorageDead(_83);
+        goto -> bb74;
+    }
+
+    bb69: {
+        goto -> bb65;
+    }
+
+    bb70: {
+        StorageLive(_80);
+        _80 = copy ((_64 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_82);
+        _82 = copy _80;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _82) -> [return: bb71, unwind: bb100];
+    }
+
+    bb71: {
+        StorageDead(_82);
+        goto -> bb88;
+    }
+
+    bb72: {
+        unreachable;
+    }
+
+    bb73: {
+        StorageDead(_80);
+        goto -> bb74;
+    }
+
+    bb74: {
+        drop(_72) -> [return: bb75, unwind: bb101];
+    }
+
+    bb75: {
+        StorageDead(_76);
+        StorageDead(_74);
+        StorageDead(_72);
+        StorageDead(_70);
+        StorageDead(_68);
+        StorageDead(_64);
+        StorageDead(_63);
+        _50 = const ();
+        drop(_61) -> [return: bb76, unwind: bb102];
+    }
+
+    bb76: {
+        StorageDead(_61);
+        goto -> bb80;
+    }
+
+    bb77: {
+        StorageDead(_59);
+        StorageDead(_58);
+        StorageDead(_57);
+        goto -> bb79;
+    }
+
+    bb78: {
+        StorageDead(_54);
+        StorageDead(_53);
+        StorageDead(_52);
+        goto -> bb79;
+    }
+
+    bb79: {
+        _50 = const ();
+        goto -> bb80;
+    }
+
+    bb80: {
+        StorageDead(_56);
+        StorageDead(_51);
+        StorageDead(_50);
+        StorageLive(_84);
+        StorageLive(_85);
+        StorageLive(_86);
+        StorageLive(_87);
+        StorageLive(_88);
+        StorageLive(_89);
+        _89 = &_24;
+        _88 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _89) -> [return: bb81, unwind: bb102];
+    }
+
+    bb81: {
+        _87 = &(*_88);
+        StorageDead(_89);
+        _86 = thread::Thread::atomic_cpu_affinity(move _87) -> [return: bb82, unwind: bb102];
+    }
+
+    bb82: {
+        _85 = &(*_86);
+        StorageDead(_87);
+        StorageLive(_90);
+        StorageLive(_91);
+        _91 = &_5;
+        _90 = &(*_91);
+        StorageLive(_92);
+        _92 = core::sync::atomic::Ordering::Relaxed;
+        _84 = ostd::util::id_set::AtomicIdSet::<ostd::cpu::CpuId>::store(move _85, move _90, move _92) -> [return: bb83, unwind: bb102];
+    }
+
+    bb83: {
+        StorageDead(_92);
+        StorageDead(_90);
+        StorageDead(_85);
+        StorageDead(_91);
+        StorageDead(_88);
+        StorageDead(_86);
+        StorageDead(_84);
+        _17 = const ();
+        drop(_48) -> [return: bb84, unwind: bb105];
+    }
+
+    bb84: {
+        StorageDead(_48);
+        StorageDead(_44);
+        StorageDead(_39);
+        drop(_24) -> [return: bb85, unwind: bb110];
+    }
+
+    bb85: {
+        StorageDead(_24);
+        goto -> bb86;
+    }
+
+    bb86: {
+        StorageDead(_17);
+        StorageLive(_93);
+        _93 = syscall::SyscallReturn::Return(const 0_isize);
+        _0 = core::result::Result::<syscall::SyscallReturn, error::Error>::Ok(move _93);
+        StorageDead(_93);
+        drop(_5) -> [return: bb87, unwind: bb114];
+    }
+
+    bb87: {
+        StorageDead(_5);
+        goto -> bb99;
+    }
+
+    bb88: {
+        StorageDead(_80);
+        drop(_72) -> [return: bb89, unwind: bb101];
+    }
+
+    bb89: {
+        StorageDead(_76);
+        StorageDead(_74);
+        StorageDead(_72);
+        StorageDead(_70);
+        StorageDead(_68);
+        StorageDead(_64);
+        StorageDead(_63);
+        drop(_61) -> [return: bb90, unwind: bb102];
+    }
+
+    bb90: {
+        StorageDead(_61);
+        StorageDead(_56);
+        StorageDead(_51);
+        StorageDead(_50);
+        drop(_48) -> [return: bb91, unwind: bb105];
+    }
+
+    bb91: {
+        StorageDead(_48);
+        StorageDead(_44);
+        StorageDead(_39);
+        drop(_24) -> [return: bb95, unwind: bb110];
+    }
+
+    bb92: {
+        StorageDead(_35);
+        drop(_25) -> [return: bb93, unwind: bb109];
+    }
+
+    bb93: {
+        drop(_31) -> [return: bb94, unwind: bb110];
+    }
+
+    bb94: {
+        StorageDead(_31);
+        StorageDead(_29);
+        StorageDead(_25);
+        goto -> bb95;
+    }
+
+    bb95: {
+        StorageDead(_24);
+        StorageDead(_17);
+        drop(_5) -> [return: bb98, unwind: bb114];
+    }
+
+    bb96: {
+        StorageDead(_13);
+        drop(_6) -> [return: bb97, unwind: bb114];
+    }
+
+    bb97: {
+        StorageDead(_6);
+        goto -> bb98;
+    }
+
+    bb98: {
+        StorageDead(_5);
+        goto -> bb99;
+    }
+
+    bb99: {
+        return;
+    }
+
+    bb100 (cleanup): {
+        drop(_72) -> [return: bb101, unwind terminate(cleanup)];
+    }
+
+    bb101 (cleanup): {
+        drop(_61) -> [return: bb102, unwind terminate(cleanup)];
+    }
+
+    bb102 (cleanup): {
+        drop(_48) -> [return: bb105, unwind terminate(cleanup)];
+    }
+
+    bb103 (cleanup): {
+        drop(_46) -> [return: bb105, unwind terminate(cleanup)];
+    }
+
+    bb104 (cleanup): {
+        drop(_31) -> [return: bb105, unwind terminate(cleanup)];
+    }
+
+    bb105 (cleanup): {
+        drop(_24) -> [return: bb110, unwind terminate(cleanup)];
+    }
+
+    bb106 (cleanup): {
+        drop(_25) -> [return: bb109, unwind terminate(cleanup)];
+    }
+
+    bb107 (cleanup): {
+        drop(_26) -> [return: bb109, unwind terminate(cleanup)];
+    }
+
+    bb108 (cleanup): {
+        drop(_27) -> [return: bb109, unwind terminate(cleanup)];
+    }
+
+    bb109 (cleanup): {
+        drop(_31) -> [return: bb110, unwind terminate(cleanup)];
+    }
+
+    bb110 (cleanup): {
+        drop(_5) -> [return: bb114, unwind terminate(cleanup)];
+    }
+
+    bb111 (cleanup): {
+        drop(_6) -> [return: bb114, unwind terminate(cleanup)];
+    }
+
+    bb112 (cleanup): {
+        drop(_7) -> [return: bb114, unwind terminate(cleanup)];
+    }
+
+    bb113 (cleanup): {
+        drop(_8) -> [return: bb114, unwind terminate(cleanup)];
+    }
+
+    bb114 (cleanup): {
+        resume;
+    }
+}

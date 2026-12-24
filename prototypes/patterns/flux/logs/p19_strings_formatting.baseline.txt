@@ -1,0 +1,48 @@
+error[E0999]: call to core[223e]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:24:13
+   |
+24 |             write!(f, "{}/task/{}", self.pid, self.tid)
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::str::traits::{impl#4}::index may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:31:19
+   |
+31 |         Some(&text[..end])
+   |                   ^^^^^^^
+
+error[E0999]: call to core[223e]::str::{impl#0}::is_char_boundary may panic: MightPanic(SynthesizedPanic)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:28:13
+   |
+28 |         if !text.is_char_boundary(end) {
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:35:20
+   |
+35 |         let text = std::str::from_utf8(path.as_bytes()).unwrap();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/result.rs:91:27
+
+error[E0999]: call to alloc[2c3a]::str::{impl#4}::to_owned may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:36:14
+   |
+36 |         Some(prefix(text, end)?.to_owned())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::fmt::format may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:34:20
+   |
+34 |         let path = format!("{}:{}", ThreadPath { pid, tid }, label);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::str::converts::from_utf8 may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:35:20
+   |
+35 |         let text = std::str::from_utf8(path.as_bytes()).unwrap();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 7 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

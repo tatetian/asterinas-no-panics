@@ -1,0 +1,22 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:18:10: 18:15>::clone` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<u32>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/syscall/sched_getattr.rs:21:5: 21:25, inferred_ty: core::clone::AssertParamIsClone<u32>
+| 1: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<u64>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/syscall/sched_getattr.rs:26:5: 26:32, inferred_ty: core::clone::AssertParamIsClone<u64>
+| 2: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<i32>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/syscall/sched_getattr.rs:29:5: 29:31, inferred_ty: core::clone::AssertParamIsClone<i32>
+|
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:18:10: 18:15>::clone(_1: &syscall::sched_getattr::LinuxSchedAttr) -> syscall::sched_getattr::LinuxSchedAttr {
+    debug self => _1;
+    let mut _0: syscall::sched_getattr::LinuxSchedAttr;
+    scope 1 {
+        scope 2 {
+            scope 3 {
+            }
+        }
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}

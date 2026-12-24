@@ -1,0 +1,32 @@
+{
+  "rendered_location_diagnostics": 227,
+  "rendered_ipc_diagnostics": 212,
+  "rendered_syscall_diagnostics": 15,
+  "target_owned_diagnostics": 227,
+  "all_error_records": 15831,
+  "caught_internal_failures": 6,
+  "target_caught_internal_failures": [],
+  "source_location_diagnostics": 142,
+  "ipc_location_diagnostics": 130,
+  "syscall_location_diagnostics": 12,
+  "additional_owner_attributed_diagnostics": 85,
+  "by_file": {
+    "kernel/core/src/ipc/ipc_ids.rs": 29,
+    "kernel/core/src/ipc/ipc_ns.rs": 5,
+    "kernel/core/src/ipc/semaphore/system_v/sem.rs": 57,
+    "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 35,
+    "kernel/core/src/syscall/semctl.rs": 5,
+    "kernel/core/src/syscall/semop.rs": 7,
+    "kernel/core/src/ipc/semaphore/system_v/mod.rs": 1,
+    "kernel/core/src/ipc/mod.rs": 3
+  },
+  "by_reason": {
+    "value/state relation not proved": 18,
+    "external callee lacks a usable contract": 62,
+    "transitive panic effect unresolved": 48,
+    "generic/indirect effect unresolved": 14
+  },
+  "target_bodies_in_timings": 451,
+  "all_bodies_in_timings": 21571,
+  "ipc_bodies_in_timings": 444
+}

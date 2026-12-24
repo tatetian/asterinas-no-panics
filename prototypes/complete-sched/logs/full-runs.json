@@ -1,0 +1,14 @@
+[
+  {
+    "label": "final-full",
+    "available_bytes": 31058526208
+  },
+  {
+    "label": "p2-full-clean",
+    "available_bytes": 28720766976
+  },
+  {
+    "label": "p2-final-full",
+    "available_bytes": 23844139008
+  }
+]

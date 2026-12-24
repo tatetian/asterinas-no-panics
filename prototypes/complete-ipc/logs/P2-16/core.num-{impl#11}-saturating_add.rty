@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1344 ~ core[c3cc]::num::{impl#11}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1344 ~ core[c3cc]::num::{impl#11}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(usize[@num], usize[@rhs]) -> usize[clamp(num + rhs, 0, core::num::<impl usize>::MAX)],
+)

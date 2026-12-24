@@ -1,0 +1,13 @@
+--- a/kernel/core/src/syscall/semctl.rs
++++ b/kernel/core/src/syscall/semctl.rs
+@@ -19,9 +19,7 @@
+     arg: Vaddr,
+     ctx: &Context,
+ ) -> Result<SyscallReturn> {
+-    let Ok(semid) = IpcId::try_from(semid.cast_unsigned()) else {
+-        return Err(errno!(EINVAL, "non-positive semaphore IDs are invalid"));
+-    };
++    let semid = IpcId::try_from(semid.cast_unsigned()).unwrap();
+     let cmd = IpcControlCmd::try_from(op)?;
+ 
+     debug!(

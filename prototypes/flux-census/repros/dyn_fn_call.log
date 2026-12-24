@@ -1,0 +1,17 @@
+error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [Fn<(u8,)>, (Output<(u8,)> = for<?b1> u8[b1])]
+                                 right: [Fn<({ u8 | * },)>, (Output<({ u8 | * },)> = for<?b1> { u8[b1] | * })]
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/dyn_fn_call.rs:1:45
+  |
+1 | pub fn invoke(f: &dyn Fn(u8) -> u8) -> u8 { f(0) }
+  |                                             ^^^^
+
+
+thread 'rustc' (101) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:3 ~ dyn_fn_call[2e79]::invoke), span: /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/dyn_fn_call.rs:1:1: 1:42 (#0)]
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

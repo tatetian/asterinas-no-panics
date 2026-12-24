@@ -1,0 +1,31 @@
+// MIR for `thread::work_queue::simple_scheduler::<impl at kernel/core/src/thread/work_queue/simple_scheduler.rs:15:1: 15:21>::new` after built
+
+fn thread::work_queue::simple_scheduler::<impl at kernel/core/src/thread/work_queue/simple_scheduler.rs:15:1: 15:21>::new(_1: alloc::sync::Weak<thread::work_queue::worker_pool::WorkerPool>) -> thread::work_queue::simple_scheduler::SimpleScheduler {
+    debug worker_pool => _1;
+    let mut _0: thread::work_queue::simple_scheduler::SimpleScheduler;
+    let mut _2: alloc::sync::Weak<thread::work_queue::worker_pool::WorkerPool>;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = move _1;
+        _0 = thread::work_queue::simple_scheduler::SimpleScheduler { worker_pool: move _2 };
+        drop(_2) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        drop(_1) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        return;
+    }
+
+    bb3 (cleanup): {
+        drop(_1) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

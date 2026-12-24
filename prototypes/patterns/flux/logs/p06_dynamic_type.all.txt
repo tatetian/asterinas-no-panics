@@ -1,0 +1,21 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:77:9
+   |
+77 |         fs.downcast_ref::<ProcFs>().unwrap().id
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:87:9
+   |
+87 |         file.fs.downcast_ref::<ProcFs>().unwrap().id
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

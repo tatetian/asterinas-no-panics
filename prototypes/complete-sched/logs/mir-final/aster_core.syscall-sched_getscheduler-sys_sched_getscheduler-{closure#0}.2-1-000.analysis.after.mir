@@ -1,0 +1,26 @@
+// MIR for `syscall::sched_getscheduler::sys_sched_getscheduler::{closure#0}` after analysis
+
+fn syscall::sched_getscheduler::sys_sched_getscheduler::{closure#0}(_1: {closure@kernel/core/src/syscall/sched_getscheduler.rs:10:51: 10:57}, _2: &sched::sched_class::SchedAttr) -> core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error> {
+    debug attr => _2;
+    let mut _0: core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error>;
+    let mut _3: sched::sched_class::policy::SchedPolicy;
+    let mut _4: &sched::sched_class::SchedAttr;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &(*_2);
+        _3 = sched::sched_class::SchedAttr::policy(move _4) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicy, error::Error>::Ok(move _3);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

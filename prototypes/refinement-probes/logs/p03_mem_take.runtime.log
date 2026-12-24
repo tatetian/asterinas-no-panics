@@ -1,0 +1,4 @@
+
+thread 'main' (1335765) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p03_mem_take.rs:3:101:
+attempt to divide by zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,19 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(1:13593 ~ core[c3cc]::fmt::builders::{impl#4}::'a),
+            index: 0,
+            name: "'a",
+        },
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(1:13594 ~ core[c3cc]::fmt::builders::{impl#4}::'b),
+            index: 1,
+            name: "'b",
+        },
+    ],
+    has_self: false,
+}

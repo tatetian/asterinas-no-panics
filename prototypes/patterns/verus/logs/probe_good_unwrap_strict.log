@@ -1,0 +1,14 @@
+verification results:: 0 verified, 1 errors
+error: cannot show this call will not unwind, in function marked `no_unwind`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:57:19
+   |
+57 | fn test() -> u8 { Some(1u8).unwrap() }
+   |                   ^^^^^^^^^^^^^^^^^^ call to core::option::impl&%0::unwrap might unwind
+   |
+  --> std_specs/option.rs:176:0
+  ::: std_specs/option.rs:182:1
+   |
+   = note: perhaps you need to mark this function as `no_unwind`?
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,37 @@
+{
+  "total": 1286,
+  "by_category": {
+    "LIB": 563,
+    "GEN": 39,
+    "FMT": 22,
+    "OSTD": 14,
+    "CTX": 6,
+    "INV": 589,
+    "DERIVE": 53
+  },
+  "by_tier": {
+    "3": 545,
+    "2": 652,
+    "1": 89
+  },
+  "by_scope": {
+    "active-external-specification": 644,
+    "module-invariant": 2,
+    "module-generated-exclusion": 53,
+    "inherited-outside-module": 587
+  },
+  "active_and_module_by_category": {
+    "LIB": 563,
+    "GEN": 39,
+    "FMT": 22,
+    "OSTD": 14,
+    "CTX": 6,
+    "INV": 2,
+    "DERIVE": 53
+  },
+  "active_and_module_by_tier": {
+    "3": 545,
+    "2": 65,
+    "1": 89
+  }
+}

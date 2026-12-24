@@ -1,0 +1,527 @@
+   Compiling int-to-c-enum-derive v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum/derive)
+    Checking ostd-pod v0.4.0 (/root/no-panic-tools/aster-exp/ostd/libs/ostd-pod)
+warning: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS="-j --jobserver-fds=3,5 --jobserver-auth=3,5"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)
+FLUX checking: DefId(0:24 ~ int_to_c_enum_derive[7468]::derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:16:1: 16:92 (#0)
+FLUX checking: DefId(0:41 ~ ostd_pod[7be6]::Pod::from_bytes) ostd/libs/ostd-pod/src/lib.rs:27:5: 27:40 (#0)
+FLUX checking: DefId(0:25 ~ int_to_c_enum_derive[7468]::expand_derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:23:1: 23:78 (#0)
+FLUX checking: DefId(0:26 ~ int_to_c_enum_derive[7468]::impl_try_from) ostd/libs/int-to-c-enum/derive/src/lib.rs:37:1: 42:30 (#0)
+FLUX checking: DefId(0:42 ~ ostd_pod[7be6]::Pod::from_first_bytes) ostd/libs/ostd-pod/src/lib.rs:40:5: 40:46 (#0)
+FLUX checking: DefId(0:60 ~ ostd_pod[7be6]::array_helper::{impl#5}::clone) ostd/libs/ostd-pod/src/array_helper.rs:18:10: 18:15 (#46)
+FLUX checking: DefId(0:71 ~ ostd_pod[7be6]::array_helper::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:72 ~ ostd_pod[7be6]::array_helper::_#4::_::{impl#0}::is_bit_valid) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:81 ~ ostd_pod[7be6]::array_helper::_#4::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:90 ~ ostd_pod[7be6]::array_helper::_#4::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:93 ~ ostd_pod[7be6]::array_helper::_#4::_::_::_#1::{impl#0}::project) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+ostd/libs/ostd-pod/src/array_helper.rs:18:23: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:104 ~ ostd_pod[7be6]::array_helper::_#4::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:112 ~ ostd_pod[7be6]::array_helper::_#4::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:118 ~ ostd_pod[7be6]::array_helper::_#4::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:23: 18:32 (#49)
+FLUX checking: DefId(0:127 ~ ostd_pod[7be6]::array_helper::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:34: 18:43 (#58)
+FLUX checking: DefId(0:134 ~ ostd_pod[7be6]::array_helper::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:45: 18:54 (#61)
+FLUX checking: DefId(0:140 ~ ostd_pod[7be6]::array_helper::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:18:56: 18:67 (#64)
+FLUX checking: DefId(0:144 ~ ostd_pod[7be6]::array_helper::_#7::_::{impl#0}::raw_from_ptr_len) ostd/libs/ostd-pod/src/array_helper.rs:18:56: 18:67 (#64)
+FLUX checking: DefId(0:145 ~ ostd_pod[7be6]::array_helper::_#7::_::{impl#0}::pointer_to_metadata) ostd/libs/ostd-pod/src/array_helper.rs:18:56: 18:67 (#64)
+FLUX checking: DefId(0:158 ~ ostd_pod[7be6]::array_helper::{impl#8}::clone) ostd/libs/ostd-pod/src/array_helper.rs:25:10: 25:15 (#68)
+FLUX checking: DefId(0:169 ~ ostd_pod[7be6]::array_helper::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:170 ~ ostd_pod[7be6]::array_helper::_#8::_::{impl#0}::is_bit_valid) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:179 ~ ostd_pod[7be6]::array_helper::_#8::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:188 ~ ostd_pod[7be6]::array_helper::_#8::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:191 ~ ostd_pod[7be6]::array_helper::_#8::_::_::_#1::{impl#0}::project) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+ostd/libs/ostd-pod/src/array_helper.rs:25:23: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:202 ~ ostd_pod[7be6]::array_helper::_#8::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:210 ~ ostd_pod[7be6]::array_helper::_#8::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:216 ~ ostd_pod[7be6]::array_helper::_#8::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:23: 25:32 (#71)
+FLUX checking: DefId(0:225 ~ ostd_pod[7be6]::array_helper::_#9::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:34: 25:43 (#80)
+FLUX checking: DefId(0:232 ~ ostd_pod[7be6]::array_helper::_#10::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:45: 25:54 (#83)
+FLUX checking: DefId(0:238 ~ ostd_pod[7be6]::array_helper::_#11::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:25:56: 25:67 (#86)
+FLUX checking: DefId(0:242 ~ ostd_pod[7be6]::array_helper::_#11::_::{impl#0}::raw_from_ptr_len) ostd/libs/ostd-pod/src/array_helper.rs:25:56: 25:67 (#86)
+FLUX checking: DefId(0:243 ~ ostd_pod[7be6]::array_helper::_#11::_::{impl#0}::pointer_to_metadata) ostd/libs/ostd-pod/src/array_helper.rs:25:56: 25:67 (#86)
+FLUX checking: DefId(0:256 ~ ostd_pod[7be6]::array_helper::{impl#11}::clone) ostd/libs/ostd-pod/src/array_helper.rs:32:10: 32:15 (#90)
+FLUX checking: DefId(0:267 ~ ostd_pod[7be6]::array_helper::_#12::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:268 ~ ostd_pod[7be6]::array_helper::_#12::_::{impl#0}::is_bit_valid) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:277 ~ ostd_pod[7be6]::array_helper::_#12::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:286 ~ ostd_pod[7be6]::array_helper::_#12::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:289 ~ ostd_pod[7be6]::array_helper::_#12::_::_::_#1::{impl#0}::project) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+ostd/libs/ostd-pod/src/array_helper.rs:32:23: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:300 ~ ostd_pod[7be6]::array_helper::_#12::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:308 ~ ostd_pod[7be6]::array_helper::_#12::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:314 ~ ostd_pod[7be6]::array_helper::_#12::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:23: 32:32 (#93)
+FLUX checking: DefId(0:323 ~ ostd_pod[7be6]::array_helper::_#13::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:34: 32:43 (#102)
+FLUX checking: DefId(0:330 ~ ostd_pod[7be6]::array_helper::_#14::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:45: 32:54 (#105)
+FLUX checking: DefId(0:336 ~ ostd_pod[7be6]::array_helper::_#15::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:32:56: 32:67 (#108)
+FLUX checking: DefId(0:340 ~ ostd_pod[7be6]::array_helper::_#15::_::{impl#0}::raw_from_ptr_len) ostd/libs/ostd-pod/src/array_helper.rs:32:56: 32:67 (#108)
+FLUX checking: DefId(0:341 ~ ostd_pod[7be6]::array_helper::_#15::_::{impl#0}::pointer_to_metadata) ostd/libs/ostd-pod/src/array_helper.rs:32:56: 32:67 (#108)
+FLUX checking: DefId(0:354 ~ ostd_pod[7be6]::array_helper::{impl#14}::clone) ostd/libs/ostd-pod/src/array_helper.rs:39:10: 39:15 (#112)
+FLUX checking: DefId(0:365 ~ ostd_pod[7be6]::array_helper::_#16::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:366 ~ ostd_pod[7be6]::array_helper::_#16::_::{impl#0}::is_bit_valid) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:375 ~ ostd_pod[7be6]::array_helper::_#16::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:384 ~ ostd_pod[7be6]::array_helper::_#16::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:387 ~ ostd_pod[7be6]::array_helper::_#16::_::_::_#1::{impl#0}::project) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+ostd/libs/ostd-pod/src/array_helper.rs:39:23: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:398 ~ ostd_pod[7be6]::array_helper::_#16::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:406 ~ ostd_pod[7be6]::array_helper::_#16::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:412 ~ ostd_pod[7be6]::array_helper::_#16::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:23: 39:32 (#115)
+FLUX checking: DefId(0:421 ~ ostd_pod[7be6]::array_helper::_#17::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:34: 39:43 (#124)
+FLUX checking: DefId(0:428 ~ ostd_pod[7be6]::array_helper::_#18::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:45: 39:54 (#127)
+FLUX checking: DefId(0:434 ~ ostd_pod[7be6]::array_helper::_#19::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) ostd/libs/ostd-pod/src/array_helper.rs:39:56: 39:67 (#130)
+FLUX checking: DefId(0:438 ~ ostd_pod[7be6]::array_helper::_#19::_::{impl#0}::raw_from_ptr_len) ostd/libs/ostd-pod/src/array_helper.rs:39:56: 39:67 (#130)
+FLUX checking: DefId(0:27 ~ int_to_c_enum_derive[7468]::parse_error_config) ostd/libs/int-to-c-enum/derive/src/lib.rs:90:1: 93:46 (#0)
+FLUX checking: DefId(0:439 ~ ostd_pod[7be6]::array_helper::_#19::_::{impl#0}::pointer_to_metadata) ostd/libs/ostd-pod/src/array_helper.rs:39:56: 39:67 (#130)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  45.21ms
+Functions checked:                                        58
+Min:                                                 47.89µs
+Max:                                                 17.15ms
+Mean:                                               608.38µs
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• Pod::from_bytes                                    17.15ms
+• …s for array_helper::U16Array<N>>::is_bit_valid     3.13ms
+• …es for array_helper::U8Array<N>>::is_bit_valid     2.84ms
+• …s for array_helper::U64Array<N>>::is_bit_valid     2.56ms
+• …s for array_helper::U32Array<N>>::is_bit_valid     2.53ms
+────────────────────────────────────────────────────────────
+warning: `ostd-pod` (lib) generated 1 warning (1 duplicate)
+error: could not compile `ostd-pod` (lib) due to 4 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/id-alloc)
+FLUX checking: DefId(0:29 ~ int_to_c_enum_derive[7468]::fn_body_tokens) ostd/libs/int-to-c-enum/derive/src/lib.rs:144:1: 150:17 (#0)
+FLUX checking: DefId(0:30 ~ int_to_c_enum_derive[7468]::has_valid_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:179:1: 179:63 (#0)
+FLUX checking: DefId(0:31 ~ int_to_c_enum_derive[7468]::parse_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:188:1: 188:56 (#0)
+FLUX checking: DefId(0:35 ~ int_to_c_enum_derive[7468]::_::_DECLS) no-location (#321)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  95.96ms
+Functions checked:                                         8
+Min:                                                417.64µs
+Max:                                                 35.90ms
+Mean:                                                11.90ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• impl_try_from                                      35.90ms
+• parse_error_config                                 23.12ms
+• derive_try_from_num                                16.02ms
+• fn_body_tokens                                     13.20ms
+• parse_repr                                          4.15ms
+────────────────────────────────────────────────────────────
+<crate attribute>:1:27: warning: feature `custom_inner_attributes` is declared but not used
+FLUX checking: DefId(0:8 ~ id_alloc[7ca2]::{impl#0}::with_capacity) ostd/libs/id-alloc/src/lib.rs:20:5: 20:50 (#0)
+FLUX checking: DefId(0:9 ~ id_alloc[7ca2]::{impl#0}::alloc) ostd/libs/id-alloc/src/lib.rs:32:5: 32:45 (#0)
+FLUX checking: DefId(0:10 ~ id_alloc[7ca2]::{impl#0}::alloc_consecutive) ostd/libs/id-alloc/src/lib.rs:50:5: 50:78 (#0)
+FLUX checking: DefId(0:11 ~ id_alloc[7ca2]::{impl#0}::free_consecutive) ostd/libs/id-alloc/src/lib.rs:98:5: 98:60 (#0)
+FLUX checking: DefId(0:12 ~ id_alloc[7ca2]::{impl#0}::free) ostd/libs/id-alloc/src/lib.rs:119:5: 119:38 (#0)
+FLUX checking: DefId(0:13 ~ id_alloc[7ca2]::{impl#0}::alloc_specific) ostd/libs/id-alloc/src/lib.rs:136:5: 136:65 (#0)
+FLUX checking: DefId(0:14 ~ id_alloc[7ca2]::{impl#0}::is_allocated) ostd/libs/id-alloc/src/lib.rs:152:5: 152:50 (#0)
+FLUX checking: DefId(0:15 ~ id_alloc[7ca2]::{impl#0}::update_first_available_id) ostd/libs/id-alloc/src/lib.rs:157:5: 157:58 (#0)
+FLUX checking: DefId(0:18 ~ id_alloc[7ca2]::{impl#1}::fmt) ostd/libs/id-alloc/src/lib.rs:171:5: 171:69 (#0)
+FLUX checking: DefId(0:23 ~ id_alloc[7ca2]::{impl#2}::clone) ostd/libs/id-alloc/src/lib.rs:12:10: 12:15 (#4)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  48.94ms
+Functions checked:                                        10
+Min:                                                454.37µs
+Max:                                                 26.33ms
+Mean:                                                 4.73ms
+Std. Dev.:                                            7.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• IdAlloc::with_capacity                             26.33ms
+• IdAlloc::alloc_consecutive                          7.54ms
+• IdAlloc::update_first_available_id                  3.14ms
+• IdAlloc::alloc_specific                             2.85ms
+• IdAlloc::free_consecutive                           2.20ms
+────────────────────────────────────────────────────────────
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 77.69ms
+warning: `id-alloc` (lib) generated 2 warnings (2 duplicates)
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/align_ext)
+summary. 7 functions processed: 8 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 282.88ms
+warning: `int-to-c-enum-derive` (lib) generated 2 warnings
+    Checking int-to-c-enum v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum)
+FLUX checking: DefId(0:8 ~ align_ext[cd40]::{impl#0}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:9 ~ align_ext[cd40]::{impl#0}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:11 ~ align_ext[cd40]::{impl#1}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:12 ~ align_ext[cd40]::{impl#1}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:14 ~ align_ext[cd40]::{impl#2}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:15 ~ align_ext[cd40]::{impl#2}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:17 ~ align_ext[cd40]::{impl#3}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:18 ~ align_ext[cd40]::{impl#3}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:20 ~ align_ext[cd40]::{impl#4}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:21 ~ align_ext[cd40]::{impl#4}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  12.35ms
+Functions checked:                                        10
+Min:                                                302.81µs
+Max:                                                  6.69ms
+Mean:                                                 1.08ms
+Std. Dev.:                                            1.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <u8 as AlignExt>::align_up                          6.69ms
+• <u16 as AlignExt>::align_up                       637.93µs
+• <u32 as AlignExt>::align_up                       611.25µs
+• <u64 as AlignExt>::align_up                       590.38µs
+• <usize as AlignExt>::align_up                     585.76µs
+────────────────────────────────────────────────────────────
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 32.08ms
+warning: `align_ext` (lib) generated 2 warnings (2 duplicates)
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp/ostd/libs/linux-bzimage/boot-params)
+FLUX checking: DefId(0:8 ~ int_to_c_enum[11cf]::{impl#1}::clone) ostd/libs/int-to-c-enum/src/lib.rs:7:10: 7:15 (#4)
+FLUX checking: DefId(0:11 ~ int_to_c_enum[11cf]::{impl#3}::fmt) ostd/libs/int-to-c-enum/src/lib.rs:7:23: 7:28 (#6)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   6.41ms
+Functions checked:                                         2
+Min:                                                  1.20ms
+Max:                                                  4.06ms
+Mean:                                                 2.63ms
+Std. Dev.:                                            1.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <TryFromIntError as core::clone::Clone>::clone      4.06ms
+• <TryFromIntError as core::fmt::Debug>::fmt          1.20ms
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 2 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 20.18ms
+warning: `int-to-c-enum` (lib) generated 2 warnings (2 duplicates)
+   Compiling component-macro v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component-macro)
+FLUX checking: DefId(0:70 ~ linux_boot_params[d2cd]::{impl#3}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:10: 21:15 (#3)
+FLUX checking: DefId(0:86 ~ linux_boot_params[d2cd]::{impl#5}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:23: 21:28 (#5)
+FLUX checking: DefId(0:129 ~ linux_boot_params[d2cd]::{impl#7}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:10: 65:15 (#6)
+FLUX checking: DefId(0:132 ~ linux_boot_params[d2cd]::{impl#9}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:23: 65:28 (#8)
+FLUX checking: DefId(0:173 ~ linux_boot_params[d2cd]::{impl#11}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:10: 109:15 (#9)
+FLUX checking: DefId(0:177 ~ linux_boot_params[d2cd]::{impl#13}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:23: 109:28 (#11)
+FLUX checking: DefId(0:190 ~ linux_boot_params[d2cd]::{impl#15}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:10: 152:15 (#12)
+FLUX checking: DefId(0:193 ~ linux_boot_params[d2cd]::{impl#17}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:23: 152:28 (#14)
+FLUX checking: DefId(0:201 ~ linux_boot_params[d2cd]::{impl#19}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:10: 166:15 (#15)
+FLUX checking: DefId(0:204 ~ linux_boot_params[d2cd]::{impl#21}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:23: 166:28 (#17)
+FLUX checking: DefId(0:211 ~ linux_boot_params[d2cd]::{impl#23}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:10: 175:15 (#18)
+FLUX checking: DefId(0:215 ~ linux_boot_params[d2cd]::{impl#25}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:23: 175:28 (#20)
+FLUX checking: DefId(0:223 ~ linux_boot_params[d2cd]::{impl#27}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:10: 182:15 (#21)
+FLUX checking: DefId(0:226 ~ linux_boot_params[d2cd]::{impl#29}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:23: 182:28 (#23)
+FLUX checking: DefId(0:232 ~ linux_boot_params[d2cd]::{impl#31}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:10: 191:15 (#24)
+FLUX checking: DefId(0:236 ~ linux_boot_params[d2cd]::{impl#33}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:23: 191:28 (#26)
+FLUX checking: DefId(0:248 ~ linux_boot_params[d2cd]::{impl#35}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:10: 197:15 (#27)
+FLUX checking: DefId(0:251 ~ linux_boot_params[d2cd]::{impl#37}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:23: 197:28 (#29)
+FLUX checking: DefId(0:257 ~ linux_boot_params[d2cd]::{impl#39}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:10: 224:15 (#30)
+FLUX checking: DefId(0:260 ~ linux_boot_params[d2cd]::{impl#41}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:23: 224:28 (#32)
+FLUX checking: DefId(0:262 ~ linux_boot_params[d2cd]::{impl#42}::assert_fields_are_eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:30: 224:32 (#33)
+FLUX checking: DefId(0:265 ~ linux_boot_params[d2cd]::{impl#44}::eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:34: 224:43 (#34)
+FLUX checking: DefId(0:272 ~ linux_boot_params[d2cd]::{impl#46}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:10: 240:15 (#35)
+FLUX checking: DefId(0:275 ~ linux_boot_params[d2cd]::{impl#48}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:23: 240:28 (#37)
+FLUX checking: DefId(0:281 ~ linux_boot_params[d2cd]::{impl#50}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:10: 250:15 (#38)
+FLUX checking: DefId(0:285 ~ linux_boot_params[d2cd]::{impl#52}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:23: 250:28 (#40)
+FLUX checking: DefId(0:296 ~ linux_boot_params[d2cd]::{impl#54}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:10: 260:15 (#41)
+FLUX checking: DefId(0:299 ~ linux_boot_params[d2cd]::{impl#56}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:23: 260:28 (#43)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  33.03ms
+Functions checked:                                        28
+Min:                                                 58.17µs
+Max:                                                 10.72ms
+Mean:                                               963.54µs
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <BootParams as core::fmt::Debug>::fmt              10.72ms
+• <BootParams as core::clone::Clone>::clone           4.32ms
+• <SetupHeader as core::fmt::Debug>::fmt              2.68ms
+• <ScreenInfo as core::fmt::Debug>::fmt               2.30ms
+• <EddInfo as core::fmt::Debug>::fmt                917.57µs
+────────────────────────────────────────────────────────────
+summary. 28 functions processed: 28 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 70.50ms
+warning: `linux-boot-params` (lib) generated 2 warnings (2 duplicates)
+   Compiling typeflags v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags)
+FLUX checking: DefId(0:15 ~ component_macro[1e45]::init_comp::{impl#0}::parse) kernel/libs/comp-sys/component-macro/src/init_comp.rs:14:5: 14:66 (#0)
+FLUX checking: DefId(0:17 ~ component_macro[1e45]::init_comp::{impl#1}::to_tokens) kernel/libs/comp-sys/component-macro/src/init_comp.rs:30:5: 30:50 (#0)
+FLUX checking: DefId(0:36 ~ component_macro[1e45]::priority::{impl#0}::to_tokens) kernel/libs/comp-sys/component-macro/src/priority.rs:23:5: 23:50 (#0)
+FLUX checking: DefId(0:37 ~ component_macro[1e45]::priority::component_generate) kernel/libs/comp-sys/component-macro/src/priority.rs:33:1: 33:57 (#0)
+FLUX checking: DefId(0:38 ~ component_macro[1e45]::priority::get_component_toml_path) kernel/libs/comp-sys/component-macro/src/priority.rs:110:1: 110:55 (#0)
+FLUX checking: DefId(0:39 ~ component_macro[1e45]::priority::is_component) kernel/libs/comp-sys/component-macro/src/priority.rs:123:1: 123:45 (#0)
+FLUX checking: DefId(0:40 ~ component_macro[1e45]::priority::get_components_name) kernel/libs/comp-sys/component-macro/src/priority.rs:133:1: 133:82 (#0)
+FLUX checking: DefId(0:41 ~ component_macro[1e45]::priority::read_component_file) kernel/libs/comp-sys/component-macro/src/priority.rs:155:1: 155:60 (#0)
+FLUX checking: DefId(0:44 ~ component_macro[1e45]::priority::calculate_priority) kernel/libs/comp-sys/component-macro/src/priority.rs:187:1: 191:9 (#0)
+FLUX checking: DefId(0:45 ~ component_macro[1e45]::priority::metadata) kernel/libs/comp-sys/component-macro/src/priority.rs:212:1: 212:27 (#0)
+FLUX checking: DefId(0:51 ~ component_macro[1e45]::init_component) kernel/libs/comp-sys/component-macro/src/lib.rs:43:1: 43:76 (#0)
+FLUX checking: DefId(0:52 ~ component_macro[1e45]::parse_metadata) kernel/libs/comp-sys/component-macro/src/lib.rs:77:1: 77:53 (#0)
+FLUX checking: DefId(0:58 ~ component_macro[1e45]::priority::{impl#1}::fmt) kernel/libs/comp-sys/component-macro/src/priority.rs:14:10: 14:15 (#10)
+FLUX checking: DefId(0:64 ~ component_macro[1e45]::_::_DECLS) no-location (#228)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  98.92ms
+Functions checked:                                        14
+Min:                                                517.58µs
+Max:                                                 32.16ms
+Mean:                                                 6.92ms
+Std. Dev.:                                            9.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …onentInitFunction as syn::parse::Parse>::parse    32.16ms
+• priority::component_generate                       26.97ms
+• parse_metadata                                      6.43ms
+• init_component                                      6.26ms
+• priority::get_components_name                       6.24ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:18 ~ typeflags[871e]::flag_set::{impl#0}::new) kernel/libs/typeflags/src/flag_set.rs:20:5: 20:21 (#0)
+FLUX checking: DefId(0:19 ~ typeflags[871e]::flag_set::{impl#0}::push_item) kernel/libs/typeflags/src/flag_set.rs:25:5: 25:49 (#0)
+FLUX checking: DefId(0:20 ~ typeflags[871e]::flag_set::{impl#0}::type_name_tokens) kernel/libs/typeflags/src/flag_set.rs:30:5: 30:57 (#0)
+FLUX checking: DefId(0:21 ~ typeflags[871e]::flag_set::{impl#0}::len) kernel/libs/typeflags/src/flag_set.rs:47:5: 47:38 (#0)
+FLUX checking: DefId(0:22 ~ typeflags[871e]::flag_set::{impl#0}::impl_main_trait_tokens) kernel/libs/typeflags/src/flag_set.rs:52:5: 52:93 (#0)
+FLUX checking: DefId(0:23 ~ typeflags[871e]::flag_set::{impl#0}::inner_tokens) kernel/libs/typeflags/src/flag_set.rs:63:5: 63:72 (#0)
+FLUX checking: DefId(0:25 ~ typeflags[871e]::flag_set::{impl#0}::contains_type) kernel/libs/typeflags/src/flag_set.rs:90:5: 90:67 (#0)
+FLUX checking: DefId(0:27 ~ typeflags[871e]::flag_set::{impl#0}::contains_set) kernel/libs/typeflags/src/flag_set.rs:95:5: 95:67 (#0)
+FLUX checking: DefId(0:28 ~ typeflags[871e]::flag_set::{impl#0}::macro_item_tokens) kernel/libs/typeflags/src/flag_set.rs:106:5: 106:63 (#0)
+FLUX checking: DefId(0:32 ~ typeflags[871e]::flag_set::{impl#1}::fmt) kernel/libs/typeflags/src/flag_set.rs:133:5: 133:71 (#0)
+FLUX checking: DefId(0:33 ~ typeflags[871e]::flag_set::generate_flag_sets) kernel/libs/typeflags/src/flag_set.rs:141:1: 141:78 (#0)
+FLUX checking: DefId(0:57 ~ typeflags[871e]::type_flag::{impl#0}::parse) kernel/libs/typeflags/src/type_flag.rs:30:5: 30:54 (#0)
+FLUX checking: DefId(0:59 ~ typeflags[871e]::type_flag::{impl#1}::parse) kernel/libs/typeflags/src/type_flag.rs:55:5: 55:54 (#0)
+FLUX checking: DefId(0:61 ~ typeflags[871e]::type_flag::{impl#2}::trait_def_tokens) kernel/libs/typeflags/src/type_flag.rs:74:5: 74:57 (#0)
+FLUX checking: DefId(0:62 ~ typeflags[871e]::type_flag::{impl#2}::items_def_tokens) kernel/libs/typeflags/src/type_flag.rs:91:5: 91:62 (#0)
+FLUX checking: DefId(0:64 ~ typeflags[871e]::type_flag::{impl#2}::items_iter) kernel/libs/typeflags/src/type_flag.rs:99:5: 99:79 (#0)
+FLUX checking: DefId(0:65 ~ typeflags[871e]::type_flag::{impl#2}::item_num) kernel/libs/typeflags/src/type_flag.rs:104:5: 104:43 (#0)
+FLUX checking: DefId(0:66 ~ typeflags[871e]::type_flag::{impl#2}::get_item) kernel/libs/typeflags/src/type_flag.rs:109:5: 109:72 (#0)
+FLUX checking: DefId(0:67 ~ typeflags[871e]::type_flag::{impl#2}::trait_ident) kernel/libs/typeflags/src/type_flag.rs:114:5: 114:46 (#0)
+FLUX checking: DefId(0:68 ~ typeflags[871e]::type_flag::{impl#2}::val_type) kernel/libs/typeflags/src/type_flag.rs:119:5: 119:42 (#0)
+FLUX checking: DefId(0:70 ~ typeflags[871e]::type_flag::{impl#3}::item_def_tokens) kernel/libs/typeflags/src/type_flag.rs:126:5: 126:45 (#0)
+FLUX checking: DefId(0:71 ~ typeflags[871e]::type_flag::{impl#3}::ident) kernel/libs/typeflags/src/type_flag.rs:138:5: 138:40 (#0)
+FLUX checking: DefId(0:72 ~ typeflags[871e]::type_flag::{impl#3}::val) kernel/libs/typeflags/src/type_flag.rs:143:5: 143:37 (#0)
+FLUX checking: DefId(0:85 ~ typeflags[871e]::util::expand_type_flag) kernel/libs/typeflags/src/util.rs:11:1: 11:76 (#0)
+FLUX checking: DefId(0:87 ~ typeflags[871e]::util::import_util) kernel/libs/typeflags/src/util.rs:38:1: 38:43 (#0)
+FLUX checking: DefId(0:88 ~ typeflags[871e]::util::trait_and_items_def) kernel/libs/typeflags/src/util.rs:46:1: 46:79 (#0)
+FLUX checking: DefId(0:89 ~ typeflags[871e]::util::impl_same_as) kernel/libs/typeflags/src/util.rs:56:1: 56:72 (#0)
+FLUX checking: DefId(0:90 ~ typeflags[871e]::util::impl_set_extend) kernel/libs/typeflags/src/util.rs:81:1: 81:98 (#0)
+FLUX checking: DefId(0:92 ~ typeflags[871e]::util::extent_one_type) kernel/libs/typeflags/src/util.rs:121:1: 125:25 (#0)
+FLUX checking: DefId(0:95 ~ typeflags[871e]::util::export_declarive_macro) kernel/libs/typeflags/src/util.rs:132:1: 135:17 (#0)
+FLUX checking: DefId(0:98 ~ typeflags[871e]::typeflags) kernel/libs/typeflags/src/lib.rs:62:1: 62:76 (#0)
+FLUX checking: DefId(0:102 ~ typeflags[871e]::flag_set::{impl#2}::fmt) kernel/libs/typeflags/src/flag_set.rs:13:10: 13:15 (#8)
+FLUX checking: DefId(0:113 ~ typeflags[871e]::flag_set::{impl#3}::clone) kernel/libs/typeflags/src/flag_set.rs:124:10: 124:15 (#255)
+FLUX checking: DefId(0:120 ~ typeflags[871e]::type_flag::{impl#4}::clone) kernel/libs/typeflags/src/type_flag.rs:21:10: 21:15 (#257)
+FLUX checking: DefId(0:132 ~ typeflags[871e]::_::_DECLS) no-location (#591)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 120.25ms
+Functions checked:                                        35
+Min:                                                159.46µs
+Max:                                                 24.08ms
+Mean:                                                 3.33ms
+Std. Dev.:                                            4.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• flag_set::FlagSet::new                             24.08ms
+• flag_set::FlagSet::inner_tokens                    13.18ms
+• util::impl_set_extend                               9.78ms
+• …flag::TypeFlagDef as syn::parse::Parse>::parse     8.45ms
+• type_flag::TypeFlagDef::trait_def_tokens            6.38ms
+────────────────────────────────────────────────────────────
+summary. 13 functions processed: 14 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 355.35ms
+warning: `component-macro` (lib) generated 2 warnings (2 duplicates)
+    Checking component v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component)
+    Checking typeflags-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags-util)
+summary. 34 functions processed: 35 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.32ms
+warning: `typeflags` (lib) generated 2 warnings (2 duplicates)
+   Compiling aster-rights-proc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights-proc)
+FLUX checking: DefId(0:24 ~ typeflags_util[c1d8]::bool::{impl#2}::not) kernel/libs/typeflags-util/src/bool.rs:22:5: 22:33 (#0)
+FLUX checking: DefId(0:27 ~ typeflags_util[c1d8]::bool::{impl#3}::not) kernel/libs/typeflags-util/src/bool.rs:30:5: 30:33 (#0)
+FLUX checking: DefId(0:31 ~ typeflags_util[c1d8]::bool::{impl#4}::bitand) kernel/libs/typeflags-util/src/bool.rs:38:5: 38:45 (#0)
+FLUX checking: DefId(0:35 ~ typeflags_util[c1d8]::bool::{impl#5}::bitand) kernel/libs/typeflags-util/src/bool.rs:46:5: 46:45 (#0)
+FLUX checking: DefId(0:39 ~ typeflags_util[c1d8]::bool::{impl#6}::bitor) kernel/libs/typeflags-util/src/bool.rs:54:5: 54:44 (#0)
+FLUX checking: DefId(0:43 ~ typeflags_util[c1d8]::bool::{impl#7}::bitor) kernel/libs/typeflags-util/src/bool.rs:62:5: 62:44 (#0)
+FLUX checking: DefId(0:126 ~ typeflags_util[c1d8]::set::{impl#0}::new) kernel/libs/typeflags-util/src/set.rs:21:5: 21:25 (#0)
+FLUX checking: DefId(0:202 ~ typeflags_util[c1d8]::set::{impl#9}::clone) kernel/libs/typeflags-util/src/set.rs:16:10: 16:15 (#40)
+FLUX checking: DefId(0:209 ~ typeflags_util[c1d8]::set::{impl#11}::fmt) kernel/libs/typeflags-util/src/set.rs:16:23: 16:28 (#42)
+FLUX checking: DefId(0:214 ~ typeflags_util[c1d8]::set::{impl#13}::clone) kernel/libs/typeflags-util/src/set.rs:27:10: 27:15 (#43)
+FLUX checking: DefId(0:217 ~ typeflags_util[c1d8]::set::{impl#15}::fmt) kernel/libs/typeflags-util/src/set.rs:27:23: 27:28 (#45)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  17.10ms
+Functions checked:                                        11
+Min:                                                 75.45µs
+Max:                                                  9.83ms
+Mean:                                                 1.18ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <bool::True as core::ops::Not>::not                 9.83ms
+• <set::Cons<T, S> as core::clone::Clone>::clone    583.58µs
+• <set::Cons<T, S> as core::fmt::Debug>::fmt        516.29µs
+• set::Cons::<T, S>::new                            447.36µs
+• <set::Nil as core::fmt::Debug>::fmt               306.22µs
+────────────────────────────────────────────────────────────
+summary. 11 functions processed: 11 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 40.53ms
+warning: `typeflags-util` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights)
+FLUX checking: DefId(0:29 ~ aster_rights_proc[b687]::require_attr::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_attr.rs:20:5: 20:66 (#0)
+FLUX checking: DefId(0:31 ~ aster_rights_proc[b687]::require_attr::{impl#1}::fold_generics) kernel/libs/aster-rights-proc/src/require_attr.rs:32:5: 32:57 (#0)
+FLUX checking: DefId(0:32 ~ aster_rights_proc[b687]::require_attr::expand_require) kernel/libs/aster-rights-proc/src/require_attr.rs:68:1: 68:94 (#0)
+FLUX checking: DefId(0:33 ~ aster_rights_proc[b687]::require_attr::is_generic_param) kernel/libs/aster-rights-proc/src/require_attr.rs:87:1: 87:92 (#0)
+FLUX checking: DefId(0:34 ~ aster_rights_proc[b687]::require_attr::set_contain_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:109:1: 113:17 (#0)
+FLUX checking: DefId(0:35 ~ aster_rights_proc[b687]::require_attr::set_include_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:160:1: 164:17 (#0)
+FLUX checking: DefId(0:50 ~ aster_rights_proc[b687]::require_item::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_item.rs:11:5: 11:66 (#0)
+FLUX checking: DefId(0:51 ~ aster_rights_proc[b687]::require) kernel/libs/aster-rights-proc/src/lib.rs:84:1: 87:29 (#0)
+FLUX checking: DefId(0:54 ~ aster_rights_proc[b687]::_::_DECLS) no-location (#296)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  61.67ms
+Functions checked:                                         9
+Min:                                                371.43µs
+Max:                                                 23.96ms
+Mean:                                                 6.66ms
+Std. Dev.:                                            7.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …attr::RequireAttr as syn::parse::Parse>::parse    23.96ms
+• require_attr::set_include_where_clause             13.50ms
+• require_attr::set_contain_where_clause             11.43ms
+• …RequireAttr as syn::fold::Fold>::fold_generics     3.43ms
+• require_attr::expand_require                        2.94ms
+────────────────────────────────────────────────────────────
+   Compiling short-vis-path v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/short-vis-path)
+FLUX checking: DefId(0:27 ~ short_vis_path[a236]::args::{impl#0}::parse) kernel/libs/short-vis-path/src/args.rs:19:5: 19:56 (#0)
+FLUX checking: DefId(0:31 ~ short_vis_path[a236]::args::{impl#1}::parse) kernel/libs/short-vis-path/src/args.rs:41:5: 41:56 (#0)
+FLUX checking: DefId(0:34 ~ short_vis_path[a236]::args::{impl#2}::visit_visibility_mut) kernel/libs/short-vis-path/src/args.rs:71:5: 71:61 (#0)
+FLUX checking: DefId(0:35 ~ short_vis_path[a236]::args::{impl#2}::visit_item_mut) kernel/libs/short-vis-path/src/args.rs:75:5: 75:50 (#0)
+FLUX checking: DefId(0:37 ~ short_vis_path[a236]::args::{impl#3}::replace_restricted_vis_path) kernel/libs/short-vis-path/src/args.rs:89:5: 89:64 (#0)
+FLUX checking: DefId(0:38 ~ short_vis_path[a236]::args::{impl#3}::replace_verbatim_vis_path) kernel/libs/short-vis-path/src/args.rs:100:5: 100:62 (#0)
+FLUX checking: DefId(0:43 ~ short_vis_path[a236]::args::{impl#4}::new) kernel/libs/short-vis-path/src/args.rs:152:5: 152:21 (#0)
+FLUX checking: DefId(0:45 ~ short_vis_path[a236]::args::{impl#4}::to_syn_path) kernel/libs/short-vis-path/src/args.rs:191:5: 191:55 (#0)
+FLUX checking: DefId(0:48 ~ short_vis_path[a236]::add) kernel/libs/short-vis-path/src/lib.rs:16:1: 16:64 (#0)
+FLUX checking: DefId(0:51 ~ short_vis_path[a236]::_::_DECLS) no-location (#31)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  90.64ms
+Functions checked:                                        10
+Min:                                                349.62µs
+Max:                                                 51.32ms
+Mean:                                                 8.82ms
+Std. Dev.:                                           14.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <args::Argument as syn::parse::Parse>::parse       51.32ms
+• args::AddArguments::replace_verbatim_vis_path      11.03ms
+• args::ExpandedPath::new                            10.20ms
+• …rgs::AddArguments as syn::parse::Parse>::parse     6.20ms
+• args::ExpandedPath::to_syn_path                     4.80ms
+────────────────────────────────────────────────────────────
+summary. 8 functions processed: 9 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 480.14ms
+warning: `aster-rights-proc` (lib) generated 2 warnings (2 duplicates)
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/cpio-decoder)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+   Compiling atomic-integer-wrapper v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/atomic-integer-wrapper)
+summary. 9 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 401.11ms
+warning: `short-vis-path` (lib) generated 2 warnings (2 duplicates)
+    Checking logo-ascii-art v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/logo-ascii-art)
+FLUX checking: DefId(0:3 ~ logo_ascii_art[7dae]::get_black_white_version) kernel/libs/logo-ascii-art/src/lib.rs:18:1: 18:49 (#0)
+FLUX checking: DefId(0:4 ~ logo_ascii_art[7dae]::get_black_white_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:21:5: 21:32 (#0)
+FLUX checking: DefId(0:5 ~ logo_ascii_art[7dae]::get_gradient_color_version) kernel/libs/logo-ascii-art/src/lib.rs:39:1: 39:52 (#0)
+FLUX checking: DefId(0:6 ~ logo_ascii_art[7dae]::get_gradient_color_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:44:5: 44:32 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   1.18ms
+Functions checked:                                         4
+Min:                                                 75.74µs
+Max:                                                370.37µs
+Mean:                                               157.04µs
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• get_black_white_version                           370.37µs
+• get_gradient_color_version                         95.99µs
+• get_gradient_color_version::LOGO_ASCII_ART         86.04µs
+• get_black_white_version::LOGO_ASCII_ART            75.74µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 4 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 16.41ms
+warning: `logo-ascii-art` (lib) generated 2 warnings (2 duplicates)
+    Checking keyable-arc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc)
+FLUX checking: DefId(0:28 ~ atomic_integer_wrapper[82aa]::{impl#0}::parse) kernel/libs/atomic-integer-wrapper/src/lib.rs:67:5: 67:49 (#0)
+FLUX checking: DefId(0:29 ~ atomic_integer_wrapper[82aa]::define_atomic_version_of_integer_like_type) kernel/libs/atomic-integer-wrapper/src/lib.rs:103:1: 103:85 (#0)
+FLUX checking: DefId(0:24 ~ keyable_arc[97ae]::{impl#0}::new) kernel/libs/keyable-arc/src/lib.rs:128:5: 128:32 (#0)
+FLUX checking: DefId(0:27 ~ keyable_arc[97ae]::{impl#1}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:136:5: 136:43 (#0)
+FLUX checking: DefId(0:28 ~ keyable_arc[97ae]::{impl#1}::downgrade) kernel/libs/keyable-arc/src/lib.rs:142:5: 142:52 (#0)
+FLUX checking: DefId(0:29 ~ keyable_arc[97ae]::{impl#1}::strong_count) kernel/libs/keyable-arc/src/lib.rs:148:5: 148:46 (#0)
+FLUX checking: DefId(0:30 ~ keyable_arc[97ae]::{impl#1}::weak_count) kernel/libs/keyable-arc/src/lib.rs:154:5: 154:44 (#0)
+FLUX checking: DefId(0:34 ~ keyable_arc[97ae]::{impl#2}::deref) kernel/libs/keyable-arc/src/lib.rs:163:5: 163:26 (#0)
+FLUX checking: DefId(0:37 ~ keyable_arc[97ae]::{impl#3}::as_ref) kernel/libs/keyable-arc/src/lib.rs:170:5: 170:27 (#0)
+FLUX checking: DefId(0:40 ~ keyable_arc[97ae]::{impl#4}::borrow) kernel/libs/keyable-arc/src/lib.rs:177:5: 177:27 (#0)
+FLUX checking: DefId(0:43 ~ keyable_arc[97ae]::{impl#5}::from) kernel/libs/keyable-arc/src/lib.rs:184:5: 184:33 (#0)
+FLUX checking: DefId(0:46 ~ keyable_arc[97ae]::{impl#6}::from) kernel/libs/keyable-arc/src/lib.rs:191:5: 191:42 (#0)
+FLUX checking: DefId(0:49 ~ keyable_arc[97ae]::{impl#7}::eq) kernel/libs/keyable-arc/src/lib.rs:197:5: 197:39 (#0)
+FLUX checking: DefId(0:54 ~ keyable_arc[97ae]::{impl#9}::cmp) kernel/libs/keyable-arc/src/lib.rs:205:5: 205:44 (#0)
+FLUX checking: DefId(0:57 ~ keyable_arc[97ae]::{impl#10}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:213:5: 213:69 (#0)
+FLUX checking: DefId(0:60 ~ keyable_arc[97ae]::{impl#11}::hash) kernel/libs/keyable-arc/src/lib.rs:219:5: 219:41 (#0)
+FLUX checking: DefId(0:64 ~ keyable_arc[97ae]::{impl#12}::clone) kernel/libs/keyable-arc/src/lib.rs:225:5: 225:28 (#0)
+FLUX checking: DefId(0:67 ~ keyable_arc[97ae]::{impl#13}::fmt) kernel/libs/keyable-arc/src/lib.rs:231:5: 231:61 (#0)
+FLUX checking: DefId(0:74 ~ keyable_arc[97ae]::{impl#14}::new) kernel/libs/keyable-arc/src/lib.rs:252:5: 252:25 (#0)
+FLUX checking: DefId(0:75 ~ keyable_arc[97ae]::{impl#14}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:261:5: 261:37 (#0)
+FLUX checking: DefId(0:78 ~ keyable_arc[97ae]::{impl#15}::upgrade) kernel/libs/keyable-arc/src/lib.rs:272:5: 272:51 (#0)
+FLUX checking: DefId(0:80 ~ keyable_arc[97ae]::{impl#15}::strong_count) kernel/libs/keyable-arc/src/lib.rs:278:5: 278:40 (#0)
+FLUX checking: DefId(0:81 ~ keyable_arc[97ae]::{impl#15}::weak_count) kernel/libs/keyable-arc/src/lib.rs:284:5: 284:38 (#0)
+FLUX checking: DefId(0:84 ~ keyable_arc[97ae]::{impl#16}::eq) kernel/libs/keyable-arc/src/lib.rs:290:5: 290:39 (#0)
+FLUX checking: DefId(0:89 ~ keyable_arc[97ae]::{impl#18}::cmp) kernel/libs/keyable-arc/src/lib.rs:298:5: 298:44 (#0)
+FLUX checking: DefId(0:92 ~ keyable_arc[97ae]::{impl#19}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:307:5: 307:70 (#0)
+FLUX checking: DefId(0:95 ~ keyable_arc[97ae]::{impl#20}::hash) kernel/libs/keyable-arc/src/lib.rs:313:5: 313:41 (#0)
+FLUX checking: DefId(0:99 ~ keyable_arc[97ae]::{impl#21}::from) kernel/libs/keyable-arc/src/lib.rs:320:5: 320:35 (#0)
+FLUX checking: DefId(0:102 ~ keyable_arc[97ae]::{impl#22}::from) kernel/libs/keyable-arc/src/lib.rs:326:5: 326:43 (#0)
+FLUX checking: DefId(0:105 ~ keyable_arc[97ae]::{impl#23}::clone) kernel/libs/keyable-arc/src/lib.rs:332:5: 332:28 (#0)
+FLUX checking: DefId(0:108 ~ keyable_arc[97ae]::{impl#24}::fmt) kernel/libs/keyable-arc/src/lib.rs:338:5: 338:61 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  39.41ms
+Functions checked:                                        29
+Min:                                                230.02µs
+Max:                                                 13.25ms
+Mean:                                                 1.12ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• KeyableArc::<T>::new                               13.25ms
+• <KeyableArc<T> as core::cmp::Ord>::cmp              1.77ms
+• KeyableWeak::<T>::upgrade                           1.73ms
+• <KeyableWeak<T> as core::cmp::Ord>::cmp             1.66ms
+• <KeyableArc<T> as core::cmp::PartialEq>::eq         1.18ms
+────────────────────────────────────────────────────────────
+summary. 29 functions processed: 29 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 71.02ms
+warning: `keyable-arc` (lib) generated 2 warnings (2 duplicates)
+    Checking sparse-id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc)
+FLUX checking: DefId(0:6 ~ sparse_id_alloc[e472]::{impl#0}::new) kernel/libs/sparse-id-alloc/src/lib.rs:37:5: 37:49 (#0)
+FLUX checking: DefId(0:7 ~ sparse_id_alloc[e472]::{impl#0}::alloc) kernel/libs/sparse-id-alloc/src/lib.rs:49:5: 49:43 (#0)
+FLUX checking: DefId(0:11 ~ sparse_id_alloc[e472]::{impl#0}::free) kernel/libs/sparse-id-alloc/src/lib.rs:90:5: 90:36 (#0)
+FLUX checking: DefId(0:19 ~ sparse_id_alloc[e472]::{impl#1}::clone) kernel/libs/sparse-id-alloc/src/lib.rs:21:10: 21:15 (#4)
+FLUX checking: DefId(0:21 ~ sparse_id_alloc[e472]::{impl#2}::fmt) kernel/libs/sparse-id-alloc/src/lib.rs:21:17: 21:22 (#5)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  37.84ms
+Functions checked:                                         5
+Min:                                                526.30µs
+Max:                                                 24.94ms
+Mean:                                                 7.33ms
+Std. Dev.:                                            8.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• SparseIdAlloc::new                                 24.94ms
+• SparseIdAlloc::alloc                                6.30ms
+• SparseIdAlloc::free                                 4.28ms
+• <SparseIdAlloc as core::clone::Clone>::clone      605.39µs
+• <SparseIdAlloc as core::fmt::Debug>::fmt          526.30µs
+────────────────────────────────────────────────────────────
+summary. 5 functions processed: 5 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 63.79ms
+warning: `sparse-id-alloc` (lib) generated 2 warnings (2 duplicates)
+FLUX checking: DefId(0:32 ~ atomic_integer_wrapper[82aa]::_::_DECLS) no-location (#1184)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 550.64ms
+Functions checked:                                         3
+Min:                                                558.70µs
+Max:                                                526.75ms
+Mean:                                               183.15ms
+Std. Dev.:                                          242.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• define_atomic_version_of_integer_like_type        526.75ms
+• <Input as syn::parse::Parse>::parse                22.14ms
+• _::_DECLS                                         558.70µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 3 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 753.59ms
+warning: `atomic-integer-wrapper` (lib) generated 2 warnings (2 duplicates)

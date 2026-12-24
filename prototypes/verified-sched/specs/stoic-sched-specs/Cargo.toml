@@ -1,0 +1,13 @@
+[package]
+name = "stoic-sched-specs"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[dependencies]
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+flux-core = { path = "../flux-core" }
+flux-alloc = { path = "../flux-alloc" }
+aster-util = { path = "/root/no-panic-tools/aster-exp5/kernel/libs/aster-util" }
+ostd = { path = "/root/no-panic-tools/aster-exp5/ostd" }
+[package.metadata.flux]
+enabled = true

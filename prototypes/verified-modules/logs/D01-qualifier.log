@@ -1,0 +1,15 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p jhash --target x86_64-unknown-none --message-format short
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling syn v3.0.10
+   Compiling flux-attrs-impl v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs-impl)
+   Compiling flux-attrs v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/flux-core)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 333.88ms
+    Checking flux-alloc v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/flux-alloc)
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 46.67ms
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs/src/lib.rs:21:5: error[E0999]: invalid impl extern spec: items in this extern spec are not defined in the same extern impl block
+error: could not compile `stoic-core-specs` (lib) due to 1 previous error; 7 warnings emitted
+EXIT: 101
+ELAPSED_SECONDS: 4.113

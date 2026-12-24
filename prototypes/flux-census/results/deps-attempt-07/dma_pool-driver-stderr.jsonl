@@ -1,0 +1,64 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/dma-pool/637963e16b4f3c0c/out/dma_pool-637963e16b4f3c0c.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:52 ~ dma_pool[fcdf]::arena::{impl#0}::new) kernel/libs/dma-pool/src/arena.rs:39:5: 39:59 (#0)
+FLUX checking: DefId(0:53 ~ dma_pool[fcdf]::arena::{impl#0}::alloc) kernel/libs/dma-pool/src/arena.rs:54:5: 54:77 (#0)
+FLUX checking: DefId(0:56 ~ dma_pool[fcdf]::arena::{impl#0}::free) kernel/libs/dma-pool/src/arena.rs:97:5: 97:45 (#0)
+FLUX checking: DefId(0:59 ~ dma_pool[fcdf]::arena::{impl#1}::byte_range) kernel/libs/dma-pool/src/arena.rs:117:5: 117:41 (#0)
+FLUX checking: DefId(0:60 ~ dma_pool[fcdf]::arena::{impl#1}::absolute_byte_range) kernel/libs/dma-pool/src/arena.rs:121:5: 121:84 (#0)
+FLUX checking: DefId(0:61 ~ dma_pool[fcdf]::arena::{impl#1}::sync_from_device) kernel/libs/dma-pool/src/arena.rs:131:5: 131:75 (#0)
+FLUX checking: DefId(0:62 ~ dma_pool[fcdf]::arena::{impl#1}::sync_to_device) kernel/libs/dma-pool/src/arena.rs:138:5: 138:73 (#0)
+FLUX checking: DefId(0:65 ~ dma_pool[fcdf]::arena::{impl#2}::drop) kernel/libs/dma-pool/src/arena.rs:146:5: 146:23 (#0)
+FLUX checking: DefId(0:68 ~ dma_pool[fcdf]::arena::{impl#3}::size) kernel/libs/dma-pool/src/arena.rs:152:5: 152:28 (#0)
+FLUX checking: DefId(0:71 ~ dma_pool[fcdf]::arena::{impl#4}::daddr) kernel/libs/dma-pool/src/arena.rs:158:5: 158:39 (#0)
+FLUX checking: DefId(0:75 ~ dma_pool[fcdf]::arena::{impl#5}::reader) kernel/libs/dma-pool/src/arena.rs:166:5: 166:57 (#0)
+FLUX checking: DefId(0:76 ~ dma_pool[fcdf]::arena::{impl#5}::writer) kernel/libs/dma-pool/src/arena.rs:173:5: 173:57 (#0)
+FLUX checking: DefId(0:99 ~ dma_pool[fcdf]::buffer::{impl#0}::sync_from_device) kernel/libs/dma-pool/src/buffer.rs:29:5: 29:75 (#0)
+FLUX checking: DefId(0:100 ~ dma_pool[fcdf]::buffer::{impl#0}::sync_to_device) kernel/libs/dma-pool/src/buffer.rs:38:5: 38:73 (#0)
+FLUX checking: DefId(0:103 ~ dma_pool[fcdf]::buffer::{impl#1}::daddr) kernel/libs/dma-pool/src/buffer.rs:48:5: 48:29 (#0)
+FLUX checking: DefId(0:106 ~ dma_pool[fcdf]::buffer::{impl#2}::size) kernel/libs/dma-pool/src/buffer.rs:58:5: 58:28 (#0)
+FLUX checking: DefId(0:110 ~ dma_pool[fcdf]::buffer::{impl#3}::reader) kernel/libs/dma-pool/src/buffer.rs:70:5: 70:57 (#0)
+FLUX checking: DefId(0:111 ~ dma_pool[fcdf]::buffer::{impl#3}::writer) kernel/libs/dma-pool/src/buffer.rs:78:5: 78:57 (#0)
+FLUX checking: DefId(0:119 ~ dma_pool[fcdf]::{impl#0}::new) kernel/libs/dma-pool/src/lib.rs:71:5: 76:19 (#0)
+FLUX checking: DefId(0:121 ~ dma_pool[fcdf]::{impl#0}::alloc_segment) kernel/libs/dma-pool/src/lib.rs:105:5: 105:81 (#0)
+FLUX checking: DefId(0:122 ~ dma_pool[fcdf]::{impl#0}::segment_size) kernel/libs/dma-pool/src/lib.rs:139:5: 139:40 (#0)
+FLUX checking: DefId(0:125 ~ dma_pool[fcdf]::{impl#1}::new) kernel/libs/dma-pool/src/lib.rs:158:5: 162:35 (#0)
+FLUX checking: DefId(0:126 ~ dma_pool[fcdf]::{impl#1}::alloc_segment) kernel/libs/dma-pool/src/lib.rs:175:5: 175:64 (#0)
+FLUX checking: DefId(0:127 ~ dma_pool[fcdf]::{impl#1}::nr_blocks_per_page) kernel/libs/dma-pool/src/lib.rs:187:5: 187:48 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible division by zero","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/dma-pool/src/lib.rs","byte_start":6288,"byte_end":6317,"line_start":188,"line_end":188,"column_start":9,"column_end":38,"is_primary":true,"text":[{"text":"        PAGE_SIZE / self.segment_size","highlight_start":9,"highlight_end":38}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p dma-pool --only-check='def:DmaPage::<D>::nr_blocks_per_page'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/dma-pool/src/lib.rs:188:9: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible division by zero\n"}
+FLUX checking: DefId(0:128 ~ dma_pool[fcdf]::{impl#1}::is_full) kernel/libs/dma-pool/src/lib.rs:191:5: 191:30 (#0)
+FLUX checking: DefId(0:129 ~ dma_pool[fcdf]::get_next_free_index) kernel/libs/dma-pool/src/lib.rs:197:1: 197:88 (#0)
+FLUX checking: DefId(0:132 ~ dma_pool[fcdf]::{impl#2}::daddr) kernel/libs/dma-pool/src/lib.rs:219:5: 219:29 (#0)
+FLUX checking: DefId(0:135 ~ dma_pool[fcdf]::{impl#3}::size) kernel/libs/dma-pool/src/lib.rs:225:5: 225:32 (#0)
+FLUX checking: DefId(0:136 ~ dma_pool[fcdf]::{impl#3}::storage) kernel/libs/dma-pool/src/lib.rs:229:5: 229:45 (#0)
+FLUX checking: DefId(0:137 ~ dma_pool[fcdf]::{impl#3}::reader) kernel/libs/dma-pool/src/lib.rs:236:5: 236:74 (#0)
+FLUX checking: DefId(0:138 ~ dma_pool[fcdf]::{impl#3}::writer) kernel/libs/dma-pool/src/lib.rs:245:5: 245:74 (#0)
+FLUX checking: DefId(0:139 ~ dma_pool[fcdf]::{impl#3}::sync_from_device) kernel/libs/dma-pool/src/lib.rs:254:5: 254:88 (#0)
+FLUX checking: DefId(0:140 ~ dma_pool[fcdf]::{impl#3}::sync_to_device) kernel/libs/dma-pool/src/lib.rs:265:5: 265:86 (#0)
+FLUX checking: DefId(0:143 ~ dma_pool[fcdf]::{impl#4}::drop) kernel/libs/dma-pool/src/lib.rs:278:5: 278:23 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible division by zero","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/dma-pool/src/lib.rs","byte_start":9865,"byte_end":9896,"line_start":296,"line_end":296,"column_start":31,"column_end":62,"is_primary":true,"text":[{"text":"            let segment_idx = self.offset / page.segment_size;","highlight_start":31,"highlight_end":62}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p dma-pool --only-check='def:<DmaSegment<D> as core::ops::Drop>::drop'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/dma-pool/src/lib.rs:296:31: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible division by zero\n"}
+{"$message_type":"diagnostic","message":"assertion might fail: possible division by zero","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/dma-pool/src/lib.rs","byte_start":9558,"byte_end":9587,"line_start":290,"line_end":290,"column_start":38,"column_end":67,"is_primary":true,"text":[{"text":"            let nr_blocks_per_page = PAGE_SIZE / page.segment_size;","highlight_start":38,"highlight_end":67}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p dma-pool --only-check='def:<DmaSegment<D> as core::ops::Drop>::drop'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/dma-pool/src/lib.rs:290:38: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible division by zero\n"}
+FLUX checking: DefId(0:152 ~ dma_pool[fcdf]::arena::{impl#6}::fmt) kernel/libs/dma-pool/src/arena.rs:23:10: 23:15 (#14)
+FLUX checking: DefId(0:157 ~ dma_pool[fcdf]::arena::{impl#7}::fmt) kernel/libs/dma-pool/src/arena.rs:29:10: 29:15 (#15)
+FLUX checking: DefId(0:165 ~ dma_pool[fcdf]::arena::{impl#8}::fmt) kernel/libs/dma-pool/src/arena.rs:110:10: 110:15 (#20)
+FLUX checking: DefId(0:179 ~ dma_pool[fcdf]::buffer::{impl#4}::fmt) kernel/libs/dma-pool/src/buffer.rs:17:10: 17:15 (#21)
+FLUX checking: DefId(0:189 ~ dma_pool[fcdf]::{impl#5}::fmt) kernel/libs/dma-pool/src/lib.rs:46:10: 46:15 (#22)
+FLUX checking: DefId(0:199 ~ dma_pool[fcdf]::{impl#6}::fmt) kernel/libs/dma-pool/src/lib.rs:144:10: 144:15 (#31)
+FLUX checking: DefId(0:206 ~ dma_pool[fcdf]::{impl#7}::fmt) kernel/libs/dma-pool/src/lib.rs:212:10: 212:15 (#32)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 646.14ms
+Functions checked:                                        41
+Min:                                                412.49µs
+Max:                                                311.52ms
+Mean:                                                15.47ms
+Std. Dev.:                                           50.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <DmaSegment<D> as core::ops::Drop>::drop          311.52ms
+• arena::DmaArenaPool::<D>::new                     122.16ms
+• DmaPool::<D>::alloc_segment                        29.56ms
+• arena::DmaArenaPool::<D>::alloc                    28.28ms
+• DmaPage::<D>::nr_blocks_per_page                   27.12ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 3 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 3 previous errors\n"}

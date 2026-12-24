@@ -1,0 +1,1 @@
+{"total":37,"functions":[{"def_path":"SparseIdAlloc::new","time_ms":24},{"def_path":"SparseIdAlloc::alloc","time_ms":6},{"def_path":"SparseIdAlloc::free","time_ms":4},{"def_path":"<SparseIdAlloc as core::clone::Clone>::clone","time_ms":0},{"def_path":"<SparseIdAlloc as core::fmt::Debug>::fmt","time_ms":0}],"queries":[]}

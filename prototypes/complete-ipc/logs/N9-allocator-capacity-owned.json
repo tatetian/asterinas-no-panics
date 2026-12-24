@@ -1,0 +1,26 @@
+[
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 142,
+    "column": 12,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 154,
+    "column": 17,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  }
+]

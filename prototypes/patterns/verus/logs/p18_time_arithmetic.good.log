@@ -1,0 +1,2 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p18_time_arithmetic.rs
+verification results:: 4 verified, 0 errors

@@ -1,0 +1,9 @@
+Effect/conditional library sanity checks, whole tiny crate, no trusted/ignored client bodies. The final library state accepts 14 positive functions and rejects four additional bad-feature functions (arbitrary conversion, Clone, atomic ordering, and VM skip length). Earlier direct Release-load control was rejected by rustc invalid_atomic_ordering lint before Flux; it is not counted as a Flux rejection.
+
+Run offline cargo +nightly-2026-11-23 flux check --manifest-path Cargo.toml --target x86_64-unknown-none; add --features bad for the negative control. Set CARGO_TARGET_DIR to a scratch path, CARGO_NET_OFFLINE=true and FLUXFLAGS="-Fcatch-bugs -Fsummary -Ffixpoint-timeout=20". Final specs are required. No claims about the kernel derive from these small probes.
+
+Iterator model control: a zero-state `Infinite` iterator whose `next` returns Some(0) is rejected with two postcondition errors under the imported generic finite-size model; after conservative removal it passes as the twelfth checked client body. This is an overconstraint demonstration, not an executable accepted-panic witness. The Enumerate counter-on-None discrepancy is source-reviewed in rust/library/core/src/iter/adapters/enumerate.rs.
+
+The final OSTD check adds valid slice-backed reader/writer construction and guarded skip clients. VmReader/VmWriter observers must share the original extern impl block because splitting the anonymous-lifetime implementation triggers duplicate extern lifetime specs. The corrected check has 14 checked clients, zero trusted/ignored; bad mode has four Flux errors.
+
+The final delivered paths were rechecked directly: delivered-positive.log.gz records 14 checked functions, zero trusted/ignored and four solved constraints; delivered-negative.log.gz records exactly four Flux errors. Commands and exit codes are in delivered-results.json.

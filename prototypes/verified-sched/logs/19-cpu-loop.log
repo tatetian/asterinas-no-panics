@@ -1,0 +1,16 @@
+COMMAND: ['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20
+Failed to run `cargo-flux`, error=`cargo metadata` exited with an error: error: duplicate key
+  --> core/Cargo.toml:97:1
+   |
+97 | include = ["glob:**/core/src/sched/**"]
+   | ^^^^^^^
+error: failed to load manifest for workspace member `/root/no-panic-tools/aster-exp5/kernel`
+referenced by workspace at `/root/no-panic-tools/aster-exp5/Cargo.toml`
+
+Caused by:
+  failed to load manifest for dependency `aster-core`
+
+
+EXIT: 255
+ELAPSED_SECONDS: 0.041

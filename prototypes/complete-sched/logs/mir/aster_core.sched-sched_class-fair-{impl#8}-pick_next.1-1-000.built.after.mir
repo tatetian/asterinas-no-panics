@@ -1,0 +1,228 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:259:1: 259:34>::pick_next` after built
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:259:1: 259:34>::pick_next(_1: &mut sched::sched_class::fair::FairClassRq) -> core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {
+    debug self => _1;
+    let mut _0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _2: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _3: core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>;
+    let mut _4: core::ops::ControlFlow<core::option::Option<!>, core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+    let mut _5: core::option::Option<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+    let mut _6: &mut alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+    let mut _7: isize;
+    let _8: core::option::Option<!>;
+    let mut _9: !;
+    let mut _10: core::option::Option<!>;
+    let _11: core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>;
+    let mut _13: &thread::Thread;
+    let _14: &thread::Thread;
+    let mut _15: &alloc::sync::Arc<thread::Thread>;
+    let mut _18: (u64, u64);
+    let mut _19: &sched::sched_class::fair::FairAttr;
+    let mut _20: u64;
+    let mut _21: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    scope 1 {
+        debug entity => _2;
+        let _12: &sched::sched_class::SchedAttr;
+        scope 4 {
+            debug sched_attr => _12;
+            let _16: u64;
+            let _17: u64;
+            scope 5 {
+                debug old_weight => _16;
+                debug _weight => _17;
+            }
+        }
+    }
+    scope 2 {
+        debug residual => _8;
+    }
+    scope 3 {
+        debug val => _11;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &mut ((*_1).1: alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>);
+        _5 = alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::pop(move _6) -> [return: bb1, unwind: bb30];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        _4 = <core::option::Option<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>> as core::ops::Try>::branch(move _5) -> [return: bb2, unwind: bb29];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        PlaceMention(_4);
+        _7 = discriminant(_4);
+        switchInt(move _7) -> [0: bb6, 1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        FakeRead(ForMatchedPlace(None), _4);
+        unreachable;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb8, imaginary: bb6];
+    }
+
+    bb5: {
+        goto -> bb3;
+    }
+
+    bb6: {
+        StorageLive(_11);
+        _11 = move ((_4 as Continue).0: core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>);
+        _3 = move _11;
+        drop(_11) -> [return: bb12, unwind: bb28];
+    }
+
+    bb7: {
+        goto -> bb3;
+    }
+
+    bb8: {
+        StorageLive(_8);
+        _8 = copy ((_4 as Break).0: core::option::Option<!>);
+        StorageLive(_10);
+        _10 = copy _8;
+        _0 = <core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> as core::ops::FromResidual<core::option::Option<!>>>::from_residual(move _10) -> [return: bb9, unwind: bb28];
+    }
+
+    bb9: {
+        StorageDead(_10);
+        goto -> bb23;
+    }
+
+    bb10: {
+        unreachable;
+    }
+
+    bb11: {
+        StorageDead(_8);
+        goto -> bb13;
+    }
+
+    bb12: {
+        StorageDead(_11);
+        goto -> bb13;
+    }
+
+    bb13: {
+        PlaceMention(_3);
+        StorageLive(_2);
+        _2 = move ((_3.0: sched::sched_class::fair::FairQueueItem).0: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>));
+        drop(_3) -> [return: bb15, unwind: bb26];
+    }
+
+    bb14: {
+        FakeRead(ForMatchedPlace(None), _3);
+        unreachable;
+    }
+
+    bb15: {
+        drop(_4) -> [return: bb16, unwind: bb27];
+    }
+
+    bb16: {
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = &(_2.1: alloc::sync::Arc<thread::Thread>);
+        _14 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _15) -> [return: bb17, unwind: bb27];
+    }
+
+    bb17: {
+        _13 = &(*_14);
+        StorageDead(_15);
+        _12 = thread::Thread::sched_attr(move _13) -> [return: bb18, unwind: bb27];
+    }
+
+    bb18: {
+        StorageDead(_13);
+        FakeRead(ForLet(None), _12);
+        StorageDead(_14);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = &((*_12).3: sched::sched_class::fair::FairAttr);
+        _18 = sched::sched_class::fair::FairAttr::fetch_weight(move _19) -> [return: bb19, unwind: bb27];
+    }
+
+    bb19: {
+        StorageDead(_19);
+        PlaceMention(_18);
+        StorageLive(_16);
+        _16 = copy (_18.0: u64);
+        StorageLive(_17);
+        _17 = copy (_18.1: u64);
+        StorageDead(_18);
+        StorageLive(_20);
+        _20 = copy _16;
+        ((*_1).3: u64) = Sub(copy ((*_1).3: u64), move _20);
+        StorageDead(_20);
+        StorageLive(_21);
+        _21 = move _2;
+        _0 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::Some(move _21);
+        drop(_21) -> [return: bb21, unwind: bb27];
+    }
+
+    bb20: {
+        FakeRead(ForMatchedPlace(None), _18);
+        unreachable;
+    }
+
+    bb21: {
+        StorageDead(_21);
+        StorageDead(_17);
+        StorageDead(_16);
+        StorageDead(_12);
+        drop(_2) -> [return: bb22, unwind: bb30];
+    }
+
+    bb22: {
+        StorageDead(_2);
+        goto -> bb25;
+    }
+
+    bb23: {
+        StorageDead(_8);
+        drop(_4) -> [return: bb24, unwind: bb30];
+    }
+
+    bb24: {
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb25;
+    }
+
+    bb25: {
+        return;
+    }
+
+    bb26 (cleanup): {
+        drop(_4) -> [return: bb27, unwind terminate(cleanup)];
+    }
+
+    bb27 (cleanup): {
+        drop(_2) -> [return: bb30, unwind terminate(cleanup)];
+    }
+
+    bb28 (cleanup): {
+        drop(_4) -> [return: bb30, unwind terminate(cleanup)];
+    }
+
+    bb29 (cleanup): {
+        drop(_5) -> [return: bb30, unwind terminate(cleanup)];
+    }
+
+    bb30 (cleanup): {
+        resume;
+    }
+}

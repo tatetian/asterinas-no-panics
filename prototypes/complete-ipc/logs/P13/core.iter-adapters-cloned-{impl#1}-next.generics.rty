@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:8163 ~ core[c3cc]::iter::adapters::cloned::{impl#1}),
+    ),
+    parent_count: 3,
+    own_params: [],
+    has_self: false,
+}

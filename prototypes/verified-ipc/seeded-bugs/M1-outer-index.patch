@@ -1,0 +1,11 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -302,7 +302,7 @@
+ fn check_dup_sops(sops: &[SemBuf]) -> bool {
+     fn check_dup_slow(sops: &[SemBuf]) -> bool {
+         let mut i = 0;
+-        while i < sops.len() {
++        while i <= sops.len() {
+             let op_i = &sops[i];
+             if op_i.sem_op != 0 {
+                 let mut j = i + 1;

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3880 ~ core[c3cc]::cmp::Ord),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3880 ~ core[c3cc]::cmp::Ord),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Self[@a], Self[@b]) -> {v. Self[v] | <(Self) as Ord>::max_res(a, b, v) },
+)

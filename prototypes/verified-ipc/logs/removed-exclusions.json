@@ -1,0 +1,3562 @@
+[
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "device::pty::packet::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "device::pty::packet::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "device::pty::packet::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "device::pty::packet::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "device::tty::vt::keyboard::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "device::tty::vt::keyboard::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "device::tty::vt::keyboard::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "device::tty::vt::keyboard::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "device::tty::vt::keyboard::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "device::tty::vt::keyboard::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "device::tty::vt::keyboard::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "device::tty::vt::keyboard::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "events::epoll::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "events::epoll::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "events::epoll::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "events::epoll::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "events::event_file::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "events::event_file::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "events::event_file::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "events::event_file::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "events::io_events::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "events::io_events::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "events::io_events::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "events::io_events::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::file::file_attr::creation_flags::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::file::file_attr::creation_flags::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::file::file_attr::creation_flags::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::file::file_attr::creation_flags::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::file::file_attr::status_flags::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::file::file_attr::status_flags::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::file::file_attr::status_flags::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::file::file_attr::status_flags::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::file::file_table::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::file::file_table::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::file::file_table::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::file::file_table::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::file::inode_attr::mode::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::file::inode_attr::mode::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::file::inode_attr::mode::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::file::inode_attr::mode::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::file::inode_attr::permission::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::file::inode_attr::permission::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::file::inode_attr::permission::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::file::inode_attr::permission::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::cgroupfs::controller::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::cgroupfs::controller::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::cgroupfs::controller::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::cgroupfs::controller::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::exfat::fat::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::exfat::fat::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::exfat::fat::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::exfat::fat::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::exfat::inode::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::exfat::inode::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::exfat::inode::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::exfat::inode::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ext2::super_block::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ext2::super_block::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ext2::super_block::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ext2::super_block::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ext2::super_block::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ext2::super_block::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ext2::super_block::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ext2::super_block::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ext2::super_block::_#2::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ext2::super_block::_#2::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ext2::super_block::_#2::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ext2::super_block::_#2::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ext2::super_block::_#3::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ext2::super_block::_#3::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ext2::super_block::_#3::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ext2::super_block::_#3::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ramfs::memfd::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ramfs::memfd::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ramfs::memfd::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ramfs::memfd::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ramfs::memfd::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ramfs::memfd::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ramfs::memfd::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ramfs::memfd::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::fs_apis::file_system::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::fs_apis::file_system::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::fs_apis::file_system::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::fs_apis::file_system::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::fs_apis::inode::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::fs_apis::inode::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::fs_apis::inode::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::fs_apis::inode::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::fs_apis::registry::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::fs_apis::registry::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::fs_apis::registry::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::fs_apis::registry::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::fs_apis::xattr::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::fs_apis::xattr::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::fs_apis::xattr::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::fs_apis::xattr::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::notify::inotify::_#4::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::notify::inotify::_#4::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::notify::inotify::_#4::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::notify::inotify::_#4::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::notify::inotify::_#5::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::notify::inotify::_#5::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::notify::inotify::_#5::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::notify::inotify::_#5::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::notify::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::notify::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::notify::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::notify::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::path::dentry::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::path::dentry::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::path::dentry::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::path::dentry::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::vfs::path::mount::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::vfs::path::mount::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::vfs::path::mount::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::vfs::path::mount::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "ipc::semaphore::system_v::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "ipc::semaphore::system_v::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "ipc::semaphore::system_v::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "ipc::semaphore::system_v::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "ipc::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "ipc::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "ipc::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "ipc::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::util::message_flags::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::util::message_flags::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::util::message_flags::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::util::message_flags::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::util::message_flags::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::util::message_flags::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::util::message_flags::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::util::message_flags::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::clone::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::clone::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::clone::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::clone::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::credentials::capabilities::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::credentials::capabilities::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::credentials::capabilities::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::credentials::capabilities::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::credentials::file_capabilities::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::credentials::file_capabilities::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::credentials::file_capabilities::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::credentials::file_capabilities::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::credentials::secure_bits::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::credentials::secure_bits::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::credentials::secure_bits::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::credentials::secure_bits::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::posix_thread::futex::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::posix_thread::futex::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::posix_thread::futex::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::posix_thread::futex::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::posix_thread::personality::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::posix_thread::personality::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::posix_thread::personality::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::posix_thread::personality::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::posix_thread::ptrace::util::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::posix_thread::ptrace::util::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::posix_thread::ptrace::util::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::posix_thread::ptrace::util::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::signal::sig_action::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::signal::sig_action::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::signal::sig_action::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::signal::sig_action::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::signal::sig_stack::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::signal::sig_stack::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::signal::sig_stack::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::signal::sig_stack::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "process::wait::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "process::wait::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "process::wait::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "process::wait::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "security::lsm::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "security::lsm::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "security::lsm::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "security::lsm::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::accept::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::accept::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::accept::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::accept::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::access::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::access::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::access::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::access::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::access::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::access::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::access::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::access::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::chmod::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::chmod::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::chmod::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::chmod::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::chown::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::chown::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::chown::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::chown::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::close::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::close::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::close::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::close::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::execve::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::execve::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::execve::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::execve::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::fallocate::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::fallocate::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::fallocate::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::fallocate::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::flock::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::flock::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::flock::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::flock::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::fsmount::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::fsmount::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::fsmount::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::fsmount::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::fsmount::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::fsmount::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::fsmount::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::fsmount::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::fsopen::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::fsopen::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::fsopen::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::fsopen::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::getrandom::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::getrandom::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::getrandom::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::getrandom::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::inotify::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::inotify::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::inotify::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::inotify::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::link::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::link::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::link::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::link::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::mmap::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::mmap::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::mmap::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::mmap::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::mount::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::mount::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::mount::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::mount::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::move_mount::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::move_mount::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::move_mount::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::move_mount::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::mremap::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::mremap::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::mremap::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::mremap::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::msync::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::msync::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::msync::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::msync::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::pidfd_open::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::pidfd_open::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::pidfd_open::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::pidfd_open::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::preadv::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::preadv::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::preadv::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::preadv::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::pwritev::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::pwritev::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::pwritev::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::pwritev::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::rename::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::rename::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::rename::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::rename::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::sigaltstack::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::sigaltstack::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::sigaltstack::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::sigaltstack::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::sigaltstack::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::sigaltstack::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::sigaltstack::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::sigaltstack::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::signalfd::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::signalfd::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::signalfd::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::signalfd::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::stat::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::stat::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::stat::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::stat::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::statfs::_#4::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::statfs::_#4::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::statfs::_#4::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::statfs::_#4::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::statx::_#8::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::statx::_#8::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::statx::_#8::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::statx::_#8::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::statx::_#9::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::statx::_#9::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::statx::_#9::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::statx::_#9::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::umount::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::umount::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::umount::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::umount::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::unlink::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::unlink::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::unlink::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::unlink::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "syscall::utimens::_#4::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "syscall::utimens::_#4::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "syscall::utimens::_#4::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "syscall::utimens::_#4::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "time::timerfd::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "time::timerfd::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "time::timerfd::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "time::timerfd::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "time::timerfd::_#1::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "time::timerfd::_#1::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "time::timerfd::_#1::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "time::timerfd::_#1::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "util::net::socket::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "util::net::socket::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "util::net::socket::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "util::net::socket::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "vm::page_cache::vmo::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "vm::page_cache::vmo::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "vm::page_cache::vmo::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "vm::page_cache::vmo::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "vm::perms::_::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "vm::perms::_::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "vm::perms::_::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "vm::perms::_::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::netlink::message::segment::header::_#4::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::netlink::message::segment::header::_#4::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::netlink::message::segment::header::_#4::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::netlink::message::segment::header::_#4::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::netlink::message::segment::header::_#5::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::netlink::message::segment::header::_#5::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::netlink::message::segment::header::_#5::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::netlink::message::segment::header::_#5::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::netlink::message::segment::header::_#6::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::netlink::message::segment::header::_#6::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::netlink::message::segment::header::_#6::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::netlink::message::segment::header::_#6::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::netlink::message::segment::header::_#7::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::netlink::message::segment::header::_#7::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::netlink::message::segment::header::_#7::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::netlink::message::segment::header::_#7::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "net::socket::netlink::message::segment::header::_#8::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "net::socket::netlink::message::segment::header::_#8::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "net::socket::netlink::message::segment::header::_#8::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "net::socket::netlink::message::segment::header::_#8::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 723,
+    "item": "fs::fs_impls::ext2::inode::_#4::{impl#37}::insert",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 731,
+    "item": "fs::fs_impls::ext2::inode::_#4::{impl#37}::remove",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 736,
+    "item": "fs::fs_impls::ext2::inode::_#4::{impl#37}::toggle",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  },
+  {
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.0/src/lib.rs",
+    "line_before": 741,
+    "item": "fs::fs_impls::ext2::inode::_#4::{impl#37}::set",
+    "attribute": "trusted (macro forwarding method)",
+    "reason": "bitflags forwarding method: associated Internal type mismatch",
+    "feature": "macro-generated mutable access through associated type",
+    "run": "results/inventory/run.log",
+    "macro_patch": "flux-vendor/bitflags/src/public.rs"
+  }
+]

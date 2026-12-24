@@ -1,0 +1,72 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none --message-format short
+   Compiling toml v0.7.8
+    Checking device-id v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/device-id)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 64.08ms
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/cpio-decoder)
+   Compiling component-macro v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/comp-sys/component-macro)
+    Checking component v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/comp-sys/component)
+    Checking aster-softirq v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/softirq)
+    Checking aster-systree v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/systree)
+    Checking aster-console v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/console)
+    Checking aster-cmdline v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/cmdline)
+    Checking aster-input v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/input)
+    Checking aster-time v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/time)
+    Checking aster-framebuffer v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/framebuffer)
+    Checking aster-logger v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/logger)
+    Checking dma-pool v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/dma-pool)
+    Checking aster-device v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/device)
+    Checking aster-bigtcp v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/aster-bigtcp)
+    Checking aster-block v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/block)
+    Checking aster-pci v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/pci)
+    Checking aster-nvme v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/nvme)
+    Checking aster-network v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/network)
+    Checking aster-virtio v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/virtio)
+    Checking aster-core v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core)
+kernel/core/src/process/signal/sig_disposition.rs:30:9: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/core/src/process/signal/sig_disposition.rs:37:9: error[E0999]: call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_disposition.rs:47:36: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/core/src/process/signal/sig_disposition.rs:52:9: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/core/src/process/signal/sig_disposition.rs:60:26: error[E0999]: call to core[c3cc]::array::{impl#14}::into_iter may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_disposition.rs:60:26: error[E0999]: call to core[c3cc]::slice::iter::{impl#178}::next may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_mask.rs:60:31: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:67:22: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:76:31: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:83:22: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:93:31: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:101:22: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:110:32: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:117:23: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:132:9: error[E0999]: call to core[c3cc]::fmt::num::{impl#40}::fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/process/signal/sig_mask.rs:157:9: error[E0999]: call to core[c3cc]::num::{impl#9}::count_ones may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_mask.rs:161:21: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:166:21: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:195:38: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_num.rs:30:13: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/process/signal/sig_num.rs:104:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#38}::load may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_num.rs:109:23: error[E0999]: call to core[c3cc]::sync::atomic::{impl#38}::load may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_num.rs:119:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#38}::store may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_num.rs:124:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#38}::store may panic: MightPanic(Transitive)
+kernel/core/src/power.rs:127:9: error[E0999]: call to inventory[7a0f]::ErasedNode::submit may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/power.rs:141:9: error[E0999]: call to inventory[7a0f]::ErasedNode::submit may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::hash::impls::{impl#9}::hash may panic: MightPanic(UnresolvedCall(DefId(1:14192 ~ core[c3cc]::hash::Hasher::write_u8)))
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to bitflags[63b8]::parser::to_writer may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to bitflags[63b8]::parser::from_str may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to bitflags[63b8]::traits::{impl#0}::value may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::fmt::num::{impl#12}::fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::fmt::num::{impl#14}::fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::fmt::num::{impl#16}::fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::fmt::num::{impl#18}::fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to bitflags[63b8]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error[E0999]: call to bitflags[63b8]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/device/pty/packet.rs:81:1: error: internal compiler error: crates/flux-refineck/src/type_env/place_ty.rs:917:47: Query(Bug { def_id: None, location: "crates/flux-infer/src/infer.rs:1142:22", msg: "incompatible base types: `InternalBitFlags` - `<PacketStatus as PublicFlags>::Internal`" })
+thread 'rustc' (215) panicked at crates/flux-refineck/src/type_env/place_ty.rs:917:47:
+error: could not compile `aster-core` (lib) due to 41 previous errors; 582 warnings emitted
+EXIT: 101
+ELAPSED_SECONDS: 21.520

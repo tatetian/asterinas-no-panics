@@ -1,0 +1,4 @@
+
+thread 'main' (1279) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/cast_usize_isize.rs:10:45:
+assertion failed: (x as isize) >= 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

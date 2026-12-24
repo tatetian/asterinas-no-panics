@@ -1,0 +1,81 @@
+// MIR for `sched::sched_class::init` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(alloc::boxed::Box<^c_0, ^c_1>::leak<'_> at <impl alloc::boxed::<{impl#18}> for alloc::boxed::Box<^c_3, ^c_4>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Region(U0), Ty { ui: U0, sub_root: 3 }, Ty { ui: U0, sub_root: 4 }] }, span: kernel/core/src/sched/sched_class/mod.rs:47:21: 47:30, inferred_ty: fn(alloc::boxed::Box<sched::sched_class::ClassScheduler>) -> &mut sched::sched_class::ClassScheduler {alloc::boxed::Box::<sched::sched_class::ClassScheduler>::leak::<'_>}
+| 1: user_ty: Canonical { value: TypeOf(alloc::boxed::Box<^c_0>::new at <impl alloc::boxed::<{impl#9}> for alloc::boxed::Box<^c_1, ^c_2>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }] }, span: kernel/core/src/sched/sched_class/mod.rs:47:31: 47:39, inferred_ty: fn(sched::sched_class::ClassScheduler) -> alloc::boxed::Box<sched::sched_class::ClassScheduler> {alloc::boxed::Box::<sched::sched_class::ClassScheduler>::new}
+|
+fn sched::sched_class::init() -> () {
+    let mut _0: ();
+    let _1: &mut sched::sched_class::ClassScheduler;
+    let mut _2: alloc::boxed::Box<sched::sched_class::ClassScheduler>;
+    let mut _3: sched::sched_class::ClassScheduler;
+    let _4: ();
+    let mut _5: &dyn ostd::task::scheduler::Scheduler;
+    let mut _6: &sched::sched_class::ClassScheduler;
+    let _7: ();
+    let mut _8: &dyn sched::stats::scheduler_stats::SchedulerStats;
+    let mut _9: &sched::sched_class::ClassScheduler;
+    scope 1 {
+        debug scheduler => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = sched::sched_class::ClassScheduler::new() -> [return: bb1, unwind: bb8];
+    }
+
+    bb1: {
+        _2 = alloc::boxed::Box::<sched::sched_class::ClassScheduler>::new(move _3) -> [return: bb2, unwind: bb7];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        _1 = alloc::boxed::Box::<sched::sched_class::ClassScheduler>::leak::<'_>(move _2) -> [return: bb3, unwind: bb6];
+    }
+
+    bb3: {
+        StorageDead(_2);
+        FakeRead(ForLet(None), _1);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &(*_1);
+        _5 = move _6 as &dyn ostd::task::scheduler::Scheduler (PointerCoercion(Unsize, Implicit));
+        StorageDead(_6);
+        _4 = ostd::task::scheduler::inject_scheduler(move _5) -> [return: bb4, unwind: bb8];
+    }
+
+    bb4: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(*_1);
+        _8 = move _9 as &dyn sched::stats::scheduler_stats::SchedulerStats (PointerCoercion(Unsize, Implicit));
+        StorageDead(_9);
+        _7 = sched::stats::scheduler_stats::set_stats_from_scheduler(move _8) -> [return: bb5, unwind: bb8];
+    }
+
+    bb5: {
+        StorageDead(_8);
+        StorageDead(_7);
+        _0 = const ();
+        StorageDead(_1);
+        return;
+    }
+
+    bb6 (cleanup): {
+        drop(_2) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb7 (cleanup): {
+        drop(_3) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb8 (cleanup): {
+        resume;
+    }
+}

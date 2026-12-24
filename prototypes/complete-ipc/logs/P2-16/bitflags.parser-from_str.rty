@@ -1,0 +1,25 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(16:75 ~ bitflags[9a35]::parser::from_str::B),
+                index: 0,
+                name: "B",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(16:368 ~ bitflags[9a35]::parser::from_str::'_)) } str) -> Result<B, ParseError>,
+)

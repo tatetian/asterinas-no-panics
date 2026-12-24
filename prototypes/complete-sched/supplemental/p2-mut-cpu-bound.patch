@@ -1,0 +1,11 @@
+--- a/sched_class/mod.rs
++++ b/sched_class/mod.rs
+@@ -301,7 +301,7 @@
+         let count = num_cpus();
+         let mut rqs = Vec::new();
+         let mut id = 0;
+-        while id < count {
++        while id <= count {
+             rqs.push(class_rq(CpuId::new(id as u32)));
+             id += 1;
+         }

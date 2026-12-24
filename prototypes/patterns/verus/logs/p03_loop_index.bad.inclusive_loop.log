@@ -1,0 +1,24 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_inclusive_loop /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p03_loop_index.rs
+verification results:: 1 verified, 1 errors
+note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p03_loop_index.rs:98:9
+    |
+ 98 | /         for level in 0..=depth.min(4) {
+ 99 | |             sum += slots[level];
+100 | |         }
+    | |_________^
+
+error: possible arithmetic underflow/overflow
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p03_loop_index.rs:99:13
+   |
+99 |             sum += slots[level];
+   |             ^^^^^^^^^^^^^^^^^^^
+
+error: precondition not met: index in bounds for this access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p03_loop_index.rs:99:20
+   |
+99 |             sum += slots[level];
+   |                    ^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+

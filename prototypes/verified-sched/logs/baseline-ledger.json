@@ -1,0 +1,3931 @@
+[
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "aster_util::ranged_integer::{impl#0}::new",
+    "function": "sched::nice::{impl#1}::default",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 42,
+    "column": 19,
+    "mapped_final_line": 42,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "sched::nice::{impl#2}::from",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 48,
+    "column": 9,
+    "mapped_final_line": 48,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#5}::try_into",
+    "function": "sched::nice::{impl#3}::try_from",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 56,
+    "column": 21,
+    "mapped_final_line": 56,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#0}::new",
+    "function": "sched::sched_class::policy::{impl#4}::new",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 111,
+    "column": 21,
+    "mapped_final_line": 111,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#7}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#7}::deref",
+    "function": "sched::sched_class::policy::{impl#4}::get",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 120,
+    "column": 9,
+    "mapped_final_line": 120,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::policy::{impl#4}::get",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 120,
+    "column": 10,
+    "mapped_final_line": 120,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#1}::disable_irq may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#1}::disable_irq",
+    "function": "sched::sched_class::policy::{impl#4}::get",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 120,
+    "column": 10,
+    "mapped_final_line": 120,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#1}::disable_irq may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#1}::disable_irq",
+    "function": "sched::sched_class::policy::{impl#4}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 151,
+    "column": 21,
+    "mapped_final_line": 159,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "sched::sched_class::policy::{impl#4}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 151,
+    "column": 16,
+    "mapped_final_line": 159,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "sched::sched_class::policy::{impl#4}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 151,
+    "column": 9,
+    "mapped_final_line": 159,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::policy::{impl#4}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 151,
+    "column": 21,
+    "mapped_final_line": 159,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::arch::tsc_freq may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::arch::tsc_freq",
+    "function": "sched::sched_class::time::tsc_factors",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 13,
+    "column": 20,
+    "mapped_final_line": 13,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "spin::once::{impl#4}::call_once",
+    "function": "sched::sched_class::time::tsc_factors",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 12,
+    "column": 6,
+    "mapped_final_line": 12,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible division by zero",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::time::tsc_factors",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 27,
+    "column": 10,
+    "mapped_final_line": 27,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::mem::swap may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::mem::swap",
+    "function": "sched::sched_class::time::tsc_factors",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 18,
+    "column": 13,
+    "mapped_final_line": 18,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "spin::once::{impl#4}::call_once",
+    "function": "sched::sched_class::time::consts",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 39,
+    "column": 6,
+    "mapped_final_line": 39,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible division by zero",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::time::consts",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 41,
+    "column": 10,
+    "mapped_final_line": 41,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::fair::nice_to_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 68,
+    "column": 5,
+    "mapped_final_line": 68,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J4",
+    "technique": "Ranged integer invariant for the weight table; exact bool conversion or bounded collection length elsewhere."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#0}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#0}::get",
+    "function": "sched::sched_class::fair::nice_to_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 68,
+    "column": 21,
+    "mapped_final_line": 68,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#0}::new",
+    "function": "sched::sched_class::fair::{impl#0}::new",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 138,
+    "column": 29,
+    "mapped_final_line": 138,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::load",
+    "function": "sched::sched_class::fair::{impl#0}::update",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 147,
+    "column": 13,
+    "mapped_final_line": 147,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::store",
+    "function": "sched::sched_class::fair::{impl#0}::update",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 146,
+    "column": 9,
+    "mapped_final_line": 146,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "sched::sched_class::fair::{impl#0}::update",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 145,
+    "column": 9,
+    "mapped_final_line": 145,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::fair::{impl#0}::update",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 144,
+    "column": 34,
+    "mapped_final_line": 144,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible division by zero",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::fair::{impl#0}::update_vruntime",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 153,
+    "column": 21,
+    "mapped_final_line": 154,
+    "status": "relocated_precondition",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::fetch_add may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::sync::atomic::{impl#62}::fetch_add",
+    "function": "sched::sched_class::fair::{impl#0}::update_vruntime",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 154,
+    "column": 9,
+    "mapped_final_line": 155,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#7}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#7}::deref",
+    "function": "sched::sched_class::fair::{impl#0}::fetch_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 169,
+    "column": 13,
+    "mapped_final_line": 170,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#7}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#7}::deref",
+    "function": "sched::sched_class::fair::{impl#0}::fetch_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 168,
+    "column": 31,
+    "mapped_final_line": 169,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::load",
+    "function": "sched::sched_class::fair::{impl#0}::fetch_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 160,
+    "column": 22,
+    "mapped_final_line": 161,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::fair::{impl#0}::fetch_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 167,
+    "column": 34,
+    "mapped_final_line": 168,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::store",
+    "function": "sched::sched_class::fair::{impl#0}::fetch_weight",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 168,
+    "column": 13,
+    "mapped_final_line": 169,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::impls::{impl#67}::max may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::cmp::impls::{impl#67}::max",
+    "function": "sched::sched_class::fair::{impl#7}::period",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 265,
+    "column": 13,
+    "mapped_final_line": 266,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::cpu::id::num_cpus may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::cpu::id::num_cpus",
+    "function": "sched::sched_class::fair::{impl#7}::period",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 266,
+    "column": 44,
+    "mapped_final_line": 267,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::num::{impl#11}::ilog2 may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::num::{impl#11}::ilog2",
+    "function": "sched::sched_class::fair::{impl#7}::period",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 266,
+    "column": 39,
+    "mapped_final_line": 267,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#84}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#84}::from",
+    "function": "sched::sched_class::fair::{impl#7}::period",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 266,
+    "column": 29,
+    "mapped_final_line": 267,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "assertion might fail: possible division by zero",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::fair::{impl#7}::vtime_slice",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 271,
+    "column": 9,
+    "mapped_final_line": 272,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Ranged integer invariant for the weight table; exact bool conversion or bounded collection length elsewhere."
+  },
+  {
+    "message": "assertion might fail: possible division by zero",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::fair::{impl#7}::time_slice",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 276,
+    "column": 9,
+    "mapped_final_line": 277,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "sched::sched_class::fair::{impl#8}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 282,
+    "column": 26,
+    "mapped_final_line": 283,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::fetch_max may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#62}::fetch_max",
+    "function": "sched::sched_class::fair::{impl#8}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 289,
+    "column": 24,
+    "mapped_final_line": 290,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to alloc[95af]::collections::binary_heap::{impl#11}::push may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::binary_heap::{impl#11}::push",
+    "function": "sched::sched_class::fair::{impl#8}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 295,
+    "column": 9,
+    "mapped_final_line": 296,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::impls::{impl#67}::max may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::cmp::impls::{impl#67}::max",
+    "function": "sched::sched_class::fair::{impl#8}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 289,
+    "column": 24,
+    "mapped_final_line": 290,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to alloc[95af]::collections::binary_heap::{impl#11}::pop may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::binary_heap::{impl#11}::pop",
+    "function": "sched::sched_class::fair::{impl#8}::pick_next",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 307,
+    "column": 49,
+    "mapped_final_line": 308,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "sched::sched_class::fair::{impl#8}::pick_next",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 309,
+    "column": 26,
+    "mapped_final_line": 310,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::impls::{impl#67}::min may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::cmp::impls::{impl#67}::min",
+    "function": "sched::sched_class::fair::{impl#8}::update_current",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 332,
+    "column": 48,
+    "mapped_final_line": 333,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#84}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#84}::from",
+    "function": "sched::sched_class::real_time::{impl#1}::to_time_slice",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 47,
+    "column": 69,
+    "mapped_final_line": 47,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::map_or may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::map_or",
+    "function": "sched::sched_class::real_time::{impl#1}::to_time_slice",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 46,
+    "column": 23,
+    "mapped_final_line": 46,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#38}::store",
+    "function": "sched::sched_class::real_time::{impl#2}::update",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 84,
+    "column": 9,
+    "mapped_final_line": 84,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::store",
+    "function": "sched::sched_class::real_time::{impl#2}::update",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 85,
+    "column": 9,
+    "mapped_final_line": 85,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::entries may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#8}::entries",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 17,
+    "mapped_final_line": 98,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_list may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_list",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 101,
+    "column": 17,
+    "mapped_final_line": 101,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 104,
+    "column": 41,
+    "mapped_final_line": 104,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::array::ops::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::array::ops::{impl#12}::deref",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 40,
+    "mapped_final_line": 98,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 103,
+    "column": 26,
+    "mapped_final_line": 103,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::{impl#4}::iter_ones may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::slice::{impl#4}::iter_ones",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 40,
+    "mapped_final_line": 98,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "mapped_final_line": 96,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::entries may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#8}::entries",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 101,
+    "column": 17,
+    "mapped_final_line": 101,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#8}::finish",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 101,
+    "column": 17,
+    "mapped_final_line": 101,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_list may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_list",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 17,
+    "mapped_final_line": 98,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::field_with may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::field_with",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "mapped_final_line": 96,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::finish",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "mapped_final_line": 96,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#8}::finish",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 17,
+    "mapped_final_line": 98,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::field_with may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::field_with",
+    "function": "sched::sched_class::real_time::{impl#3}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "mapped_final_line": 96,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::{impl#2}::set may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "bitvec::slice::{impl#2}::set",
+    "function": "sched::sched_class::real_time::{impl#4}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 118,
+    "column": 13,
+    "mapped_final_line": 119,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::array::ops::{impl#13}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::array::ops::{impl#13}::deref_mut",
+    "function": "sched::sched_class::real_time::{impl#4}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 118,
+    "column": 13,
+    "mapped_final_line": 119,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#80}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#80}::from",
+    "function": "sched::sched_class::real_time::{impl#4}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 114,
+    "column": 37,
+    "mapped_final_line": 115,
+    "status": "relocated_precondition",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::real_time::{impl#4}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 114,
+    "column": 26,
+    "mapped_final_line": 115,
+    "status": "relocated_precondition",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to alloc[95af]::collections::vec_deque::{impl#6}::push_back may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "alloc::collections::vec_deque::{impl#6}::push_back",
+    "function": "sched::sched_class::real_time::{impl#4}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 116,
+    "column": 9,
+    "mapped_final_line": 117,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#80}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#80}::from",
+    "function": "sched::sched_class::real_time::{impl#4}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 118,
+    "column": 26,
+    "mapped_final_line": 119,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to alloc[95af]::collections::vec_deque::{impl#6}::pop_front may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "alloc::collections::vec_deque::{impl#6}::pop_front",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 127,
+    "column": 22,
+    "mapped_final_line": 128,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::iter::{impl#15}::next may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::slice::iter::{impl#15}::next",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 124,
+    "column": 20,
+    "mapped_final_line": 125,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 127,
+    "column": 22,
+    "mapped_final_line": 128,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::{impl#2}::set may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "bitvec::slice::{impl#2}::set",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 130,
+    "column": 13,
+    "mapped_final_line": 131,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#80}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#80}::from",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 126,
+    "column": 37,
+    "mapped_final_line": 127,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 126,
+    "column": 26,
+    "mapped_final_line": 127,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::array::ops::{impl#13}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::array::ops::{impl#13}::deref_mut",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 130,
+    "column": 13,
+    "mapped_final_line": 131,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#80}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#80}::from",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 130,
+    "column": 26,
+    "mapped_final_line": 131,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::array::ops::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::array::ops::{impl#12}::deref",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 123,
+    "column": 24,
+    "mapped_final_line": 124,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::{impl#4}::iter_ones may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::slice::{impl#4}::iter_ones",
+    "function": "sched::sched_class::real_time::{impl#4}::pop",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 123,
+    "column": 24,
+    "mapped_final_line": 124,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::array::ops::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::array::ops::{impl#12}::deref",
+    "function": "sched::sched_class::real_time::{impl#4}::peek_prio",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 136,
+    "column": 20,
+    "mapped_final_line": 137,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::iter::{impl#15}::next may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::slice::iter::{impl#15}::next",
+    "function": "sched::sched_class::real_time::{impl#4}::peek_prio",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 136,
+    "column": 20,
+    "mapped_final_line": 137,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to bitvec[3a86]::slice::{impl#4}::iter_ones may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "bitvec::slice::{impl#4}::iter_ones",
+    "function": "sched::sched_class::real_time::{impl#4}::peek_prio",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 136,
+    "column": 20,
+    "mapped_final_line": 137,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::array::from_fn may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::array::from_fn",
+    "function": "sched::sched_class::real_time::{impl#5}::new",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 166,
+    "column": 20,
+    "mapped_final_line": 167,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::real_time::{impl#5}::active_array",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 175,
+    "column": 14,
+    "mapped_final_line": 176,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Ranged integer invariant for the weight table; exact bool conversion or bounded collection length elsewhere."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::real_time::{impl#5}::inactive_array",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 179,
+    "column": 14,
+    "mapped_final_line": 180,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Ranged integer invariant for the weight table; exact bool conversion or bounded collection length elsewhere."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#38}::load",
+    "function": "sched::sched_class::real_time::{impl#6}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 190,
+    "column": 20,
+    "mapped_final_line": 191,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "sched::sched_class::real_time::{impl#6}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 189,
+    "column": 26,
+    "mapped_final_line": 190,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::or_else may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::option::{impl#0}::or_else",
+    "function": "sched::sched_class::real_time::{impl#6}::pick_next",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 208,
+    "column": 9,
+    "mapped_final_line": 209,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::is_some_and may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::is_some_and",
+    "function": "sched::sched_class::real_time::{impl#6}::update_current",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 228,
+    "column": 28,
+    "mapped_final_line": 229,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#38}::load",
+    "function": "sched::sched_class::real_time::{impl#6}::update_current",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 231,
+    "column": 56,
+    "mapped_final_line": 232,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::load",
+    "function": "sched::sched_class::real_time::{impl#6}::update_current",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 225,
+    "column": 61,
+    "mapped_final_line": 226,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to alloc[95af]::boxed::{impl#9}::new may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::boxed::{impl#9}::new",
+    "function": "sched::sched_class::init",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 48,
+    "column": 31,
+    "mapped_final_line": 48,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to alloc[95af]::boxed::{impl#18}::leak may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::boxed::{impl#18}::leak",
+    "function": "sched::sched_class::init",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 48,
+    "column": 21,
+    "mapped_final_line": 48,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::inject_scheduler may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::inject_scheduler",
+    "function": "sched::sched_class::init",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 51,
+    "column": 5,
+    "mapped_final_line": 51,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::enable_preemption_on_cpu may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::enable_preemption_on_cpu",
+    "function": "sched::sched_class::init_on_each_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 60,
+    "column": 5,
+    "mapped_final_line": 60,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::arch::read_tsc may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::arch::read_tsc",
+    "function": "sched::sched_class::{impl#0}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 103,
+    "column": 20,
+    "mapped_final_line": 103,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::arch::read_tsc may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::arch::read_tsc",
+    "function": "sched::sched_class::{impl#0}::update",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 110,
+    "column": 19,
+    "mapped_final_line": 110,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#1}::default may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#1}::default",
+    "function": "sched::sched_class::{impl#1}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 158,
+    "column": 23,
+    "mapped_final_line": 158,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#12}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#12}::get",
+    "function": "sched::sched_class::{impl#1}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 161,
+    "column": 70,
+    "mapped_final_line": 161,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#12}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#12}::get",
+    "function": "sched::sched_class::{impl#1}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 162,
+    "column": 27,
+    "mapped_final_line": 162,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#12}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#12}::get",
+    "function": "sched::sched_class::{impl#1}::set_policy",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 189,
+    "column": 39,
+    "mapped_final_line": 189,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "sched::sched_class::{impl#1}::update_policy",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 198,
+    "column": 23,
+    "mapped_final_line": 200,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#12}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#12}::get",
+    "function": "sched::sched_class::{impl#1}::update_policy",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 201,
+    "column": 43,
+    "mapped_final_line": 203,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::get",
+    "function": "sched::sched_class::{impl#1}::last_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 211,
+    "column": 9,
+    "mapped_final_line": 213,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_anyway may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_anyway",
+    "function": "sched::sched_class::{impl#1}::set_last_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 215,
+    "column": 9,
+    "mapped_final_line": 217,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#2}::cpu may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#2}::cpu",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 226,
+    "column": 39,
+    "mapped_final_line": 228,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::cmp::PartialEq::ne",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 227,
+    "column": 31,
+    "mapped_final_line": 229,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 250,
+    "column": 9,
+    "mapped_final_line": 252,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#2}::cpu may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#2}::cpu",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 237,
+    "column": 27,
+    "mapped_final_line": 239,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::util::id_set::Id::as_usize may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::util::id_set::Id::as_usize",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 234,
+    "column": 31,
+    "mapped_final_line": 236,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 234,
+    "column": 22,
+    "mapped_final_line": 236,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "alloc::rcs::arc::{impl#32}::clone",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 221,
+    "column": 22,
+    "mapped_final_line": 223,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::PartialOrd::lt may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::cmp::PartialOrd::lt",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 246,
+    "column": 17,
+    "mapped_final_line": 248,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#7}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#7}::deref",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 242,
+    "column": 30,
+    "mapped_final_line": 244,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_if_is_none may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_if_is_none",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 226,
+    "column": 39,
+    "mapped_final_line": 228,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_if_is_none may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_if_is_none",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 237,
+    "column": 27,
+    "mapped_final_line": 239,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::is_none_or may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::is_none_or",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 242,
+    "column": 30,
+    "mapped_final_line": 244,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 234,
+    "column": 22,
+    "mapped_final_line": 236,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::cpu::id::all_cpus may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::cpu::id::all_cpus",
+    "function": "sched::sched_class::{impl#3}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 283,
+    "column": 18,
+    "mapped_final_line": 285,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::collect may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::iter::traits::iterator::Iterator::collect",
+    "function": "sched::sched_class::{impl#3}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 283,
+    "column": 18,
+    "mapped_final_line": 285,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#0}::new",
+    "function": "sched::sched_class::{impl#3}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 274,
+    "column": 13,
+    "mapped_final_line": 276,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#1}::default may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#1}::default",
+    "function": "sched::sched_class::{impl#3}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 284,
+    "column": 30,
+    "mapped_final_line": 286,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::map may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::iter::traits::iterator::Iterator::map",
+    "function": "sched::sched_class::{impl#3}::new",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 283,
+    "column": 18,
+    "mapped_final_line": 285,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::{impl#4}::eq may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::{impl#4}::eq",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 293,
+    "column": 23,
+    "mapped_final_line": 295,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::util::id_set::Id::as_usize may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::util::id_set::Id::as_usize",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 303,
+    "column": 26,
+    "mapped_final_line": 327,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 303,
+    "column": 17,
+    "mapped_final_line": 327,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::for_each may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::iter::traits::iterator::Iterator::for_each",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 320,
+    "column": 21,
+    "mapped_final_line": 309,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::cpu::id::current::PinCurrentCpu::current_cpu may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::cpu::id::current::PinCurrentCpu::current_cpu",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 297,
+    "column": 28,
+    "mapped_final_line": 299,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::for_each may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::iter::traits::iterator::Iterator::for_each",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 318,
+    "column": 17,
+    "mapped_final_line": 309,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::get",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 312,
+    "column": 15,
+    "mapped_final_line": 303,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#7}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#7}::deref",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 303,
+    "column": 17,
+    "mapped_final_line": 327,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 303,
+    "column": 17,
+    "mapped_final_line": 327,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::util::id_set::{impl#0}::iter may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::util::id_set::{impl#0}::iter",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 320,
+    "column": 21,
+    "mapped_final_line": 309,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_anyway may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_anyway",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 323,
+    "column": 9,
+    "mapped_final_line": 320,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::irq::guard::disable_local may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::irq::guard::disable_local",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 295,
+    "column": 21,
+    "mapped_final_line": 297,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::util::id_set::{impl#9}::load may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::util::id_set::{impl#9}::load",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 311,
+    "column": 24,
+    "mapped_final_line": 302,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::chain may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::iter::traits::iterator::Iterator::chain",
+    "function": "sched::sched_class::{impl#3}::cycle_after",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 335,
+    "column": 9,
+    "mapped_final_line": 342,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::util::id_set::{impl#0}::iter_in may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::util::id_set::{impl#0}::iter_in",
+    "function": "sched::sched_class::{impl#3}::cycle_after",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 335,
+    "column": 9,
+    "mapped_final_line": 342,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::util::id_set::{impl#0}::iter_in may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::util::id_set::{impl#0}::iter_in",
+    "function": "sched::sched_class::{impl#3}::cycle_after",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 337,
+    "column": 20,
+    "mapped_final_line": 344,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::or_else may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::option::{impl#0}::or_else",
+    "function": "sched::sched_class::{impl#4}::pick_next_entity",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 343,
+    "column": 9,
+    "mapped_final_line": 350,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "alloc::rcs::arc::{impl#32}::clone",
+    "function": "sched::sched_class::{impl#4}::pick_next_entity",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 348,
+    "column": 30,
+    "mapped_final_line": 355,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::or_else may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::option::{impl#0}::or_else",
+    "function": "sched::sched_class::{impl#4}::pick_next_entity",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 343,
+    "column": 9,
+    "mapped_final_line": 350,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::and_then may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::and_then",
+    "function": "sched::sched_class::{impl#4}::pick_next_entity",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 343,
+    "column": 9,
+    "mapped_final_line": 350,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::and_then may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::and_then",
+    "function": "sched::sched_class::{impl#5}::try_pick_next",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 378,
+    "column": 9,
+    "mapped_final_line": 385,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_to_none may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_to_none",
+    "function": "sched::sched_class::{impl#5}::dequeue_current",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 416,
+    "column": 13,
+    "mapped_final_line": 423,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::task::{impl#0}::schedule_info may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::task::{impl#0}::schedule_info",
+    "function": "sched::sched_class::{impl#5}::dequeue_current",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 416,
+    "column": 13,
+    "mapped_final_line": 423,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::map",
+    "function": "sched::sched_class::{impl#5}::dequeue_current",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 415,
+    "column": 9,
+    "mapped_final_line": 422,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "sched::sched_class::{impl#6}::nr_queued_and_running",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 436,
+    "column": 9,
+    "mapped_final_line": 443,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#7}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#7}::deref",
+    "function": "sched::sched_class::{impl#6}::nr_queued_and_running",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 437,
+    "column": 58,
+    "mapped_final_line": 444,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "sched::sched_class::{impl#6}::nr_queued_and_running",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 437,
+    "column": 58,
+    "mapped_final_line": 444,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::fold may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::slice::iter::{impl#171}::fold",
+    "function": "sched::sched_class::{impl#6}::nr_queued_and_running",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 436,
+    "column": 9,
+    "mapped_final_line": 443,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#1}::read may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::rwlock::{impl#1}::read",
+    "function": "sched::stats::loadavg::get_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 40,
+    "column": 6,
+    "mapped_final_line": 40,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#12}::deref",
+    "function": "sched::stats::loadavg::get_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 40,
+    "column": 5,
+    "mapped_final_line": 40,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#17}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#17}::deref_mut",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 69,
+    "column": 5,
+    "mapped_final_line": 71,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::timer::jiffies::{impl#0}::as_u64 may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::timer::jiffies::{impl#0}::as_u64",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 52,
+    "column": 19,
+    "mapped_final_line": 54,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to aster_util[a943]::fixed_point::{impl#1}::saturating_from_num may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::fixed_point::{impl#1}::saturating_from_num",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 63,
+    "column": 20,
+    "mapped_final_line": 65,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#17}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#17}::deref_mut",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 68,
+    "column": 5,
+    "mapped_final_line": 70,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#16}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#16}::deref",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 69,
+    "column": 28,
+    "mapped_final_line": 71,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#16}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#16}::deref",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 70,
+    "column": 28,
+    "mapped_final_line": 72,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::store",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 60,
+    "column": 5,
+    "mapped_final_line": 62,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#16}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#16}::deref",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 68,
+    "column": 28,
+    "mapped_final_line": 70,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::timer::jiffies::{impl#0}::elapsed may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::timer::jiffies::{impl#0}::elapsed",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 52,
+    "column": 19,
+    "mapped_final_line": 54,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::Fn::call may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::Fn::call",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 63,
+    "column": 54,
+    "mapped_final_line": 65,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::load",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 55,
+    "column": 18,
+    "mapped_final_line": 57,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#17}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwlock::{impl#17}::deref_mut",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 70,
+    "column": 5,
+    "mapped_final_line": 72,
+    "status": "no_final_diagnostic_at_mapped_site",
+    "justification_class": "J3",
+    "technique": "Callee effect/postcondition from active extern specifications or existing local contracts."
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwlock::{impl#1}::write may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::rwlock::{impl#1}::write",
+    "function": "sched::stats::loadavg::update_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 65,
+    "column": 20,
+    "mapped_final_line": 67,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::fixed_point::{impl#3}::sub may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::fixed_point::{impl#3}::sub",
+    "function": "sched::stats::loadavg::calc_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 74,
+    "column": 33,
+    "mapped_final_line": 76,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::fixed_point::{impl#4}::mul may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::fixed_point::{impl#4}::mul",
+    "function": "sched::stats::loadavg::calc_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 74,
+    "column": 5,
+    "mapped_final_line": 76,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::fixed_point::{impl#4}::mul may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::fixed_point::{impl#4}::mul",
+    "function": "sched::stats::loadavg::calc_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 74,
+    "column": 22,
+    "mapped_final_line": 76,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::fixed_point::{impl#2}::add may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::fixed_point::{impl#2}::add",
+    "function": "sched::stats::loadavg::calc_loadavg",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 74,
+    "column": 5,
+    "mapped_final_line": 76,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to ostd[379f]::timer::register_callback_on_cpu may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::timer::register_callback_on_cpu",
+    "function": "sched::stats::scheduler_stats::set_stats_from_scheduler",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 20,
+    "column": 5,
+    "mapped_final_line": 20,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "spin::once::{impl#4}::call_once",
+    "function": "sched::stats::scheduler_stats::set_stats_from_scheduler",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 17,
+    "column": 5,
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to spin[deee]::once::{impl#5}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "spin::once::{impl#5}::get",
+    "function": "sched::stats::scheduler_stats::nr_queued_and_running",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 36,
+    "column": 5,
+    "mapped_final_line": 36,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "sched::stats::scheduler_stats::nr_queued_and_running",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 36,
+    "column": 5,
+    "mapped_final_line": 36,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "sched::nice::{impl#7}::fmt",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 12,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 12,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 12,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#8}::cmp may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::ranged_integer::{impl#8}::cmp",
+    "function": "sched::nice::{impl#9}::cmp",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 13,
+    "column": 24,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 12,
+        "column": 34
+      }
+    ],
+    "mapped_final_line": 13,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#10}::eq may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::ranged_integer::{impl#10}::eq",
+    "function": "sched::nice::{impl#11}::eq",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 13,
+    "column": 24,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 12,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 13,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::nice::{impl#13}::new",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "sched::nice::{impl#13}::new",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::nice::{impl#13}::load",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#34}::load",
+    "function": "sched::nice::{impl#13}::load",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#5}::try_into",
+    "function": "sched::nice::{impl#13}::load",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::nice::{impl#13}::store",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "sched::nice::{impl#13}::store",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#34}::store",
+    "function": "sched::nice::{impl#13}::store",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::nice::{impl#13}::swap",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::nice::{impl#13}::swap",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "sched::nice::{impl#13}::swap",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::swap may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::sync::atomic::{impl#34}::swap",
+    "function": "sched::nice::{impl#13}::swap",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#5}::try_into",
+    "function": "sched::nice::{impl#13}::swap",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map_err may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map_err",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::compare_exchange may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#34}::compare_exchange",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#5}::try_into",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::nice::{impl#13}::compare_exchange",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "function": "sched::nice::{impl#13}::update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::nice::{impl#13}::update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#5}::try_into",
+    "function": "sched::nice::{impl#13}::update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "sched::nice::{impl#13}::update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#34}::update",
+    "function": "sched::nice::{impl#13}::update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::map",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#34}::try_update",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#5}::try_into",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map_err may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map_err",
+    "function": "sched::nice::{impl#13}::try_update",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 17,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 17,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "sched::nice::{impl#14}::fmt",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 18,
+    "column": 14,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/nice.rs",
+        "line": 18,
+        "column": 14
+      }
+    ],
+    "mapped_final_line": 18,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "function": "sched::sched_class::policy::{impl#8}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 15,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "sched::sched_class::policy::{impl#8}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 15,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "function": "sched::sched_class::policy::{impl#8}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 15,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::policy::{impl#10}::cmp",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 34,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 34
+      }
+    ],
+    "mapped_final_line": 15,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#20}::cmp may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "aster_util::ranged_integer::{impl#20}::cmp",
+    "function": "sched::sched_class::policy::{impl#10}::cmp",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 20,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 34
+      }
+    ],
+    "mapped_final_line": 20,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::cmp::impls::{impl#9}::eq",
+    "function": "sched::sched_class::policy::{impl#12}::eq",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 20,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 20,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::cmp::impls::{impl#9}::eq",
+    "function": "sched::sched_class::policy::{impl#12}::eq",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 23,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 23,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::policy::{impl#12}::eq",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 39,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 15,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::cmp::impls::{impl#9}::eq",
+    "function": "sched::sched_class::policy::{impl#12}::eq",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 21,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 15,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 21,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_c_like_enum_write_str",
+    "function": "sched::sched_class::policy::{impl#17}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 37,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 37,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 37,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::policy::{impl#19}::cmp",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 37,
+    "column": 34,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 37,
+        "column": 34
+      }
+    ],
+    "mapped_final_line": 37,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::policy::{impl#21}::eq",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 37,
+    "column": 39,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 37,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 37,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "function": "sched::sched_class::policy::{impl#27}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 71,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 71,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 71,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::policy::{impl#29}::cmp",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 71,
+    "column": 34,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 71,
+        "column": 34
+      }
+    ],
+    "mapped_final_line": 71,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::policy::{impl#31}::eq",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 71,
+    "column": 39,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 71,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 71,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::sched_class::policy::{impl#34}::new",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#38}::load",
+    "function": "sched::sched_class::policy::{impl#34}::load",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::sched_class::policy::{impl#34}::load",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#38}::store",
+    "function": "sched::sched_class::policy::{impl#34}::store",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::sched_class::policy::{impl#34}::store",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::swap may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::sync::atomic::{impl#38}::swap",
+    "function": "sched::sched_class::policy::{impl#34}::swap",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::sched_class::policy::{impl#34}::swap",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::sched_class::policy::{impl#34}::swap",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "sched::sched_class::policy::{impl#34}::compare_exchange",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::sched_class::policy::{impl#34}::compare_exchange",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map_err may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map_err",
+    "function": "sched::sched_class::policy::{impl#34}::compare_exchange",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map",
+    "function": "sched::sched_class::policy::{impl#34}::compare_exchange",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::compare_exchange may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#38}::compare_exchange",
+    "function": "sched::sched_class::policy::{impl#34}::compare_exchange",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#38}::update",
+    "function": "sched::sched_class::policy::{impl#34}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::sched_class::policy::{impl#34}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "function": "sched::sched_class::policy::{impl#34}::update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::map",
+    "function": "sched::sched_class::policy::{impl#34}::try_update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#38}::try_update",
+    "function": "sched::sched_class::policy::{impl#34}::try_update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "sched::sched_class::policy::{impl#34}::try_update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map_err may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map_err",
+    "function": "sched::sched_class::policy::{impl#34}::try_update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map",
+    "function": "sched::sched_class::policy::{impl#34}::try_update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "function": "sched::sched_class::policy::{impl#34}::try_update",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 90,
+        "column": 1
+      }
+    ],
+    "mapped_final_line": 90,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "sched::sched_class::policy::{impl#35}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 91,
+    "column": 14,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 91,
+        "column": 14
+      }
+    ],
+    "mapped_final_line": 91,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "function": "sched::sched_class::policy::{impl#36}::fmt",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 101,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/policy.rs",
+        "line": 101,
+        "column": 10
+      }
+    ],
+    "mapped_final_line": 101,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field3_finish",
+    "function": "sched::sched_class::fair::{impl#9}::fmt",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 125,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/fair.rs",
+        "line": 125,
+        "column": 10
+      }
+    ],
+    "mapped_final_line": 125,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field4_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field4_finish",
+    "function": "sched::sched_class::fair::{impl#10}::fmt",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 224,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/fair.rs",
+        "line": 224,
+        "column": 10
+      }
+    ],
+    "mapped_final_line": 225,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "sched::sched_class::real_time::{impl#10}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 25,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 25,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "function": "sched::sched_class::real_time::{impl#10}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 25,
+        "column": 23
+      }
+    ],
+    "mapped_final_line": 25,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::real_time::{impl#12}::cmp",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 34,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 25,
+        "column": 34
+      }
+    ],
+    "mapped_final_line": 25,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "sched::sched_class::real_time::{impl#14}::eq",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 39,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 25,
+        "column": 39
+      }
+    ],
+    "mapped_final_line": 25,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "function": "sched::sched_class::real_time::{impl#16}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 67,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 67,
+        "column": 10
+      }
+    ],
+    "mapped_final_line": 67,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field4_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field4_finish",
+    "function": "sched::sched_class::real_time::{impl#17}::fmt",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 152,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 152,
+        "column": 10
+      }
+    ],
+    "mapped_final_line": 153,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field4_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field4_finish",
+    "function": "sched::sched_class::{impl#8}::fmt",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 145,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/mod.rs",
+        "line": 145,
+        "column": 10
+      }
+    ],
+    "mapped_final_line": 145,
+    "status": "remaining_or_replaced",
+    "justification_class": null,
+    "technique": "Unresolved or replaced; see final diagnostics and required classes."
+  }
+]

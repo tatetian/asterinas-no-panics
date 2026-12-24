@@ -1,0 +1,374 @@
+// MIR for `syscall::sched_getattr::write_linux_sched_attr_to_user` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<^c_0>>::try_from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/syscall/sched_getattr.rs:184:24: 184:50, inferred_ty: fn(u32) -> core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, <sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<u32>>::Error> {<sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<u32>>::try_from}
+|
+fn syscall::sched_getattr::write_linux_sched_attr_to_user(_1: syscall::sched_getattr::LinuxSchedAttr, _2: usize, _3: u32, _4: &context::Context<'_>) -> core::result::Result<(), error::Error> {
+    debug attr => _1;
+    debug addr => _2;
+    debug user_size => _3;
+    debug ctx => _4;
+    let mut _0: core::result::Result<(), error::Error>;
+    let _5: ();
+    let mut _6: bool;
+    let mut _7: u32;
+    let mut _8: bool;
+    let mut _9: u32;
+    let mut _10: u32;
+    let mut _11: !;
+    let mut _12: error::Error;
+    let mut _13: error::Errno;
+    let mut _14: u32;
+    let mut _15: u32;
+    let mut _16: usize;
+    let mut _17: u32;
+    let _18: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _19: core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>;
+    let mut _20: u32;
+    let mut _21: &str;
+    let _22: &str;
+    let mut _24: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _25: u32;
+    let mut _26: &u32;
+    let mut _27: &core::ops::RangeInclusive<u32>;
+    let mut _28: u32;
+    let mut _29: &u32;
+    let mut _30: &core::ops::RangeInclusive<u32>;
+    let _31: ();
+    let mut _32: util::copy_compact::TrailingBytes<'_>;
+    let mut _33: core::ops::ControlFlow<core::result::Result<!, error::Error>, util::copy_compact::TrailingBytes<'_>>;
+    let mut _34: core::result::Result<util::copy_compact::TrailingBytes<'_>, error::Error>;
+    let mut _35: &context::CurrentUserSpace<'_>;
+    let _36: context::CurrentUserSpace<'_>;
+    let mut _37: &context::Context<'_>;
+    let mut _38: usize;
+    let mut _39: usize;
+    let mut _40: u32;
+    let mut _41: &syscall::sched_getattr::LinuxSchedAttr;
+    let _42: &syscall::sched_getattr::LinuxSchedAttr;
+    let mut _43: isize;
+    let mut _45: !;
+    let mut _46: core::result::Result<!, error::Error>;
+    let mut _48: ();
+    scope 1 {
+        debug linux_policy => _18;
+        let _23: core::ops::RangeInclusive<u32>;
+        scope 2 {
+            debug range => _23;
+            let _44: core::result::Result<!, error::Error>;
+            let _47: util::copy_compact::TrailingBytes<'_>;
+            scope 3 {
+                debug residual => _44;
+            }
+            scope 4 {
+                debug val => _47;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _3;
+        _6 = Lt(move _7, const syscall::sched_getattr::SCHED_ATTR_SIZE_VER0);
+        switchInt(move _6) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_7);
+        goto -> bb6;
+    }
+
+    bb2: {
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy _3;
+        StorageLive(_10);
+        _10 = const ostd::mm::PAGE_SIZE as u32 (IntToInt);
+        _8 = Gt(move _9, move _10);
+        switchInt(move _8) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        StorageDead(_10);
+        StorageDead(_9);
+        goto -> bb6;
+    }
+
+    bb5: {
+        goto -> bb10;
+    }
+
+    bb6: {
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = error::Errno::EINVAL;
+        _12 = error::Error::new(move _13) -> [return: bb7, unwind: bb40];
+    }
+
+    bb7: {
+        StorageDead(_13);
+        _0 = core::result::Result::<(), error::Error>::Err(move _12);
+        StorageDead(_12);
+        goto -> bb36;
+    }
+
+    bb8: {
+        unreachable;
+    }
+
+    bb9: {
+        goto -> bb11;
+    }
+
+    bb10: {
+        StorageDead(_10);
+        StorageDead(_9);
+        _5 = const ();
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = core::mem::size_of::<syscall::sched_getattr::LinuxSchedAttr>() -> [return: bb12, unwind: bb40];
+    }
+
+    bb12: {
+        _15 = move _16 as u32 (IntToInt);
+        StorageDead(_16);
+        StorageLive(_17);
+        _17 = copy _3;
+        _14 = <u32 as core::cmp::Ord>::min(move _15, move _17) -> [return: bb13, unwind: bb40];
+    }
+
+    bb13: {
+        StorageDead(_17);
+        StorageDead(_15);
+        (_1.0: u32) = move _14;
+        StorageDead(_14);
+        StorageLive(_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = copy (_1.1: u32);
+        _19 = <sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<u32>>::try_from(move _20) -> [return: bb14, unwind: bb40];
+    }
+
+    bb14: {
+        StorageDead(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = const "all user-visible scheduling policies should be valid";
+        _21 = &(*_22);
+        _18 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::expect(move _19, move _21) -> [return: bb15, unwind: bb40];
+    }
+
+    bb15: {
+        StorageDead(_21);
+        StorageDead(_19);
+        FakeRead(ForLet(None), _18);
+        StorageDead(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = copy _18;
+        _23 = syscall::sched_get_priority_max::sched_priority_range(move _24) -> [return: bb16, unwind: bb40];
+    }
+
+    bb16: {
+        StorageDead(_24);
+        FakeRead(ForLet(None), _23);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = &_23;
+        _26 = core::ops::RangeInclusive::<u32>::start(move _27) -> [return: bb17, unwind: bb40];
+    }
+
+    bb17: {
+        StorageDead(_27);
+        _25 = copy (*_26);
+        (_1.8: u32) = move _25;
+        StorageDead(_25);
+        StorageDead(_26);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = &_23;
+        _29 = core::ops::RangeInclusive::<u32>::end(move _30) -> [return: bb18, unwind: bb40];
+    }
+
+    bb18: {
+        StorageDead(_30);
+        _28 = copy (*_29);
+        (_1.9: u32) = move _28;
+        StorageDead(_28);
+        StorageDead(_29);
+        StorageLive(_31);
+        StorageLive(_32);
+        StorageLive(_33);
+        StorageLive(_34);
+        StorageLive(_35);
+        StorageLive(_36);
+        StorageLive(_37);
+        _37 = &(*_4);
+        _36 = context::Context::<'_>::user_space(move _37) -> [return: bb19, unwind: bb40];
+    }
+
+    bb19: {
+        _35 = &_36;
+        StorageDead(_37);
+        StorageLive(_38);
+        _38 = copy _2;
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = copy _3;
+        _39 = move _40 as usize (IntToInt);
+        StorageDead(_40);
+        StorageLive(_41);
+        StorageLive(_42);
+        _42 = &_1;
+        _41 = &(*_42);
+        _34 = <context::CurrentUserSpace<'_> as util::copy_compact::CopyCompat>::write_val_compat::<syscall::sched_getattr::LinuxSchedAttr>(move _35, move _38, move _39, move _41) -> [return: bb20, unwind: bb39];
+    }
+
+    bb20: {
+        StorageDead(_41);
+        StorageDead(_39);
+        StorageDead(_38);
+        StorageDead(_35);
+        _33 = <core::result::Result<util::copy_compact::TrailingBytes<'_>, error::Error> as core::ops::Try>::branch(move _34) -> [return: bb21, unwind: bb39];
+    }
+
+    bb21: {
+        StorageDead(_34);
+        PlaceMention(_33);
+        _43 = discriminant(_33);
+        switchInt(move _43) -> [0: bb25, 1: bb23, otherwise: bb22];
+    }
+
+    bb22: {
+        FakeRead(ForMatchedPlace(None), _33);
+        unreachable;
+    }
+
+    bb23: {
+        falseEdge -> [real: bb27, imaginary: bb25];
+    }
+
+    bb24: {
+        goto -> bb22;
+    }
+
+    bb25: {
+        StorageLive(_47);
+        _47 = move ((_33 as Continue).0: util::copy_compact::TrailingBytes<'_>);
+        _32 = move _47;
+        StorageDead(_47);
+        goto -> bb31;
+    }
+
+    bb26: {
+        goto -> bb22;
+    }
+
+    bb27: {
+        StorageLive(_44);
+        _44 = copy ((_33 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_46);
+        _46 = copy _44;
+        _0 = <core::result::Result<(), error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _46) -> [return: bb28, unwind: bb39];
+    }
+
+    bb28: {
+        StorageDead(_46);
+        goto -> bb34;
+    }
+
+    bb29: {
+        unreachable;
+    }
+
+    bb30: {
+        StorageDead(_44);
+        goto -> bb31;
+    }
+
+    bb31: {
+        _31 = util::copy_compact::TrailingBytes::<'_>::ignore_trailing(move _32) -> [return: bb32, unwind: bb39];
+    }
+
+    bb32: {
+        StorageDead(_32);
+        StorageDead(_42);
+        drop(_36) -> [return: bb33, unwind: bb40];
+    }
+
+    bb33: {
+        StorageDead(_36);
+        StorageDead(_33);
+        StorageDead(_31);
+        StorageLive(_48);
+        _48 = ();
+        _0 = core::result::Result::<(), error::Error>::Ok(move _48);
+        StorageDead(_48);
+        StorageDead(_23);
+        StorageDead(_18);
+        goto -> bb38;
+    }
+
+    bb34: {
+        StorageDead(_44);
+        StorageDead(_32);
+        StorageDead(_42);
+        drop(_36) -> [return: bb35, unwind: bb40];
+    }
+
+    bb35: {
+        StorageDead(_36);
+        StorageDead(_33);
+        StorageDead(_31);
+        StorageDead(_23);
+        StorageDead(_18);
+        goto -> bb37;
+    }
+
+    bb36: {
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_5);
+        goto -> bb37;
+    }
+
+    bb37: {
+        goto -> bb38;
+    }
+
+    bb38: {
+        return;
+    }
+
+    bb39 (cleanup): {
+        drop(_36) -> [return: bb40, unwind terminate(cleanup)];
+    }
+
+    bb40 (cleanup): {
+        resume;
+    }
+}
+
+alloc56195 (size: 52, align: 1) {
+    0x00 │ 61 6c 6c 20 75 73 65 72 2d 76 69 73 69 62 6c 65 │ all user-visible
+    0x10 │ 20 73 63 68 65 64 75 6c 69 6e 67 20 70 6f 6c 69 │  scheduling poli
+    0x20 │ 63 69 65 73 20 73 68 6f 75 6c 64 20 62 65 20 76 │ cies should be v
+    0x30 │ 61 6c 69 64                                     │ alid
+}

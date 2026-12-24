@@ -1,0 +1,4 @@
+
+thread 'main' (1173) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/overflow_neg.rs:10:39:
+assertion failed: -x > 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3445 ~ core[c3cc]::ptr::mut_ptr::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3445 ~ core[c3cc]::ptr::mut_ptr::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*mut T)[@p], T) -> T requires valid(p, <(T) as Sized>::size_of()) && aligned_to(p, <(T) as Sized>::align_of()),
+)

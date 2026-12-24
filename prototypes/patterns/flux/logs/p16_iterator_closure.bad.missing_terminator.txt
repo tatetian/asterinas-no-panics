@@ -1,0 +1,18 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p16_iterator_closure.rs:86:14
+   |
+86 |         Some(buf[10..].iter().position(|&b| b == 0).unwrap())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to core[223e]::slice::iter::{impl#171}::position may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p16_iterator_closure.rs:86:14
+   |
+86 |         Some(buf[10..].iter().position(|&b| b == 0).unwrap())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

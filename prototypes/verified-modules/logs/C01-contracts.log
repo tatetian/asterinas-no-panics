@@ -1,0 +1,11 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p ring-buffer --target x86_64-unknown-none --message-format short
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+    Checking stoic-ostd-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs/src/lib.rs:33:46: error[E0106]: missing lifetime specifier: expected named lifetime parameter
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs/src/lib.rs:44:46: error[E0106]: missing lifetime specifier: expected named lifetime parameter
+error: could not compile `stoic-ostd-specs` (lib) due to 2 previous errors; 4 warnings emitted
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 39.58ms
+EXIT: 101
+ELAPSED_SECONDS: 0.466

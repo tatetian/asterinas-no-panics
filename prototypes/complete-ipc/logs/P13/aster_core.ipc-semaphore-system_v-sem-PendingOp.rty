@@ -1,0 +1,7 @@
+Transparent(
+    EarlyBinder(
+        [
+            for<?count> (usize[count], Vec<{v. SemBuf[v] | v < SemBuf { count } }>, Arc<AtomicStatus>, Option<Arc<Waker>>, u32) => PendingOp { count },
+        ],
+    ),
+)

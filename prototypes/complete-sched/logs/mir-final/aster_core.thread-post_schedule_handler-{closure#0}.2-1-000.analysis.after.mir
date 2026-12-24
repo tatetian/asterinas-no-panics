@@ -1,0 +1,22 @@
+// MIR for `thread::post_schedule_handler::{closure#0}` after analysis
+
+fn thread::post_schedule_handler::{closure#0}(_1: {closure@kernel/core/src/thread/mod.rs:58:19: 58:34}, _2: &thread::kernel_thread::KernelThread) -> core::option::Option<&alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>> {
+    debug kernel_thread => _2;
+    let mut _0: core::option::Option<&alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>>;
+    let mut _3: &thread::kernel_thread::KernelThread;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &(*_2);
+        _0 = thread::kernel_thread::KernelThread::vmar(move _3) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,193 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::update_policy` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::update_policy(_1: &sched::sched_class::SchedAttr, _2: F) -> T {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: T;
+    let mut _3: ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let mut _4: &sched::sched_class::policy::SchedPolicyState;
+    let mut _6: F;
+    let mut _7: (&mut sched::sched_class::policy::SchedPolicy,);
+    let mut _8: &mut sched::sched_class::policy::SchedPolicy;
+    let mut _9: &mut sched::sched_class::policy::SchedPolicy;
+    let mut _10: &mut ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let mut _11: &mut ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let _12: ();
+    let mut _13: &sched::sched_class::policy::SchedPolicy;
+    let mut _14: &ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let mut _15: isize;
+    let mut _18: &sched::sched_class::real_time::RealTimeAttr;
+    let mut _19: u8;
+    let mut _20: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _21: sched::sched_class::real_time::RealTimePolicy;
+    let mut _23: &sched::sched_class::fair::FairAttr;
+    let mut _24: sched::nice::Nice;
+    scope 1 {
+        debug policy => _3;
+        let _5: T;
+        scope 2 {
+            debug ret => _5;
+            let _16: aster_util::ranged_integer::RangedU8<1, 99>;
+            let _17: sched::sched_class::real_time::RealTimePolicy;
+            let _22: sched::nice::Nice;
+            scope 3 {
+                debug rt_prio => _16;
+                debug rt_policy => _17;
+            }
+            scope 4 {
+                debug nice => _22;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: sched::sched_class::policy::SchedPolicyState);
+        _3 = sched::sched_class::policy::SchedPolicyState::lock_policy(move _4) -> [return: bb1, unwind: bb20];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        FakeRead(ForLet(None), _3);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = move _2;
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &mut _3;
+        _10 = &mut (*_11);
+        _9 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut(move _10) -> [return: bb2, unwind: bb18];
+    }
+
+    bb2: {
+        _8 = &mut (*_9);
+        StorageDead(_10);
+        _7 = (move _8,);
+        _5 = <F as core::ops::FnOnce<(&mut sched::sched_class::policy::SchedPolicy,)>>::call_once(move _6, move _7) -> [return: bb3, unwind: bb18];
+    }
+
+    bb3: {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        FakeRead(ForLet(None), _5);
+        StorageDead(_11);
+        StorageDead(_9);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = &_3;
+        _13 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _14) -> [return: bb4, unwind: bb17];
+    }
+
+    bb4: {
+        StorageDead(_14);
+        PlaceMention((*_13));
+        _15 = discriminant((*_13));
+        switchInt(move _15) -> [1: bb6, 2: bb7, otherwise: bb5];
+    }
+
+    bb5: {
+        _12 = const ();
+        goto -> bb13;
+    }
+
+    bb6: {
+        falseEdge -> [real: bb9, imaginary: bb7];
+    }
+
+    bb7: {
+        falseEdge -> [real: bb8, imaginary: bb5];
+    }
+
+    bb8: {
+        StorageLive(_22);
+        _22 = copy (((*_13) as Fair).0: sched::nice::Nice);
+        StorageLive(_23);
+        _23 = &((*_1).3: sched::sched_class::fair::FairAttr);
+        StorageLive(_24);
+        _24 = copy _22;
+        _12 = sched::sched_class::fair::FairAttr::update(move _23, move _24) -> [return: bb12, unwind: bb17];
+    }
+
+    bb9: {
+        StorageLive(_16);
+        _16 = copy (((*_13) as RealTime).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        StorageLive(_17);
+        _17 = copy (((*_13) as RealTime).1: sched::sched_class::real_time::RealTimePolicy);
+        StorageLive(_18);
+        _18 = &((*_1).2: sched::sched_class::real_time::RealTimeAttr);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = copy _16;
+        _19 = aster_util::ranged_integer::RangedU8::<1, 99>::get(move _20) -> [return: bb10, unwind: bb17];
+    }
+
+    bb10: {
+        StorageDead(_20);
+        StorageLive(_21);
+        _21 = copy _17;
+        _12 = sched::sched_class::real_time::RealTimeAttr::update(move _18, move _19, move _21) -> [return: bb11, unwind: bb17];
+    }
+
+    bb11: {
+        StorageDead(_21);
+        StorageDead(_19);
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageDead(_16);
+        goto -> bb13;
+    }
+
+    bb12: {
+        StorageDead(_24);
+        StorageDead(_23);
+        StorageDead(_22);
+        goto -> bb13;
+    }
+
+    bb13: {
+        StorageDead(_13);
+        StorageDead(_12);
+        _0 = move _5;
+        drop(_5) -> [return: bb14, unwind: bb19];
+    }
+
+    bb14: {
+        StorageDead(_5);
+        drop(_3) -> [return: bb15, unwind: bb20];
+    }
+
+    bb15: {
+        StorageDead(_3);
+        drop(_2) -> [return: bb16, unwind: bb21];
+    }
+
+    bb16: {
+        return;
+    }
+
+    bb17 (cleanup): {
+        drop(_5) -> [return: bb19, unwind terminate(cleanup)];
+    }
+
+    bb18 (cleanup): {
+        drop(_6) -> [return: bb19, unwind terminate(cleanup)];
+    }
+
+    bb19 (cleanup): {
+        drop(_3) -> [return: bb20, unwind terminate(cleanup)];
+    }
+
+    bb20 (cleanup): {
+        drop(_2) -> [return: bb21, unwind terminate(cleanup)];
+    }
+
+    bb21 (cleanup): {
+        resume;
+    }
+}

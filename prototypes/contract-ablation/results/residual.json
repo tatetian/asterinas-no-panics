@@ -1,0 +1,410 @@
+{
+  "stage": "S5",
+  "diagnostics": 14782,
+  "compiler_assertion_details": {
+    "assertion might fail: possible division by zero": 22,
+    "assertion might fail: possible out-of-bounds access": 145,
+    "assertion might fail: possible remainder with a divisor of zero": 4
+  },
+  "categories": {
+    "unknown external effect (unaudited or callback-dependent)": 6657,
+    "indirect/generic effect": 1289,
+    "audited total: missing contract/effect": 1590,
+    "conditional library effect (contract missing)": 1514,
+    "unwrap/expect precondition": 1632,
+    "explicit panic": 279,
+    "other library/refinement precondition": 45,
+    "library bounds/length precondition": 176,
+    "context: requires non-atomic context (ctx-assumption, open)": 575,
+    "compiler assertion (bounds/division/etc.)": 171,
+    "tool limitation": 845,
+    "other refinement obligation": 9
+  },
+  "modules": {
+    "arch": {
+      "unknown external effect (unaudited or callback-dependent)": 119,
+      "indirect/generic effect": 3,
+      "audited total: missing contract/effect": 25,
+      "conditional library effect (contract missing)": 10,
+      "unwrap/expect precondition": 10,
+      "explicit panic": 2,
+      "other library/refinement precondition": 2,
+      "library bounds/length precondition": 4,
+      "tool limitation": 66
+    },
+    "context": {
+      "conditional library effect (contract missing)": 3,
+      "unwrap/expect precondition": 2,
+      "unknown external effect (unaudited or callback-dependent)": 19,
+      "indirect/generic effect": 1
+    },
+    "device": {
+      "unknown external effect (unaudited or callback-dependent)": 506,
+      "unwrap/expect precondition": 94,
+      "audited total: missing contract/effect": 91,
+      "context: requires non-atomic context (ctx-assumption, open)": 13,
+      "conditional library effect (contract missing)": 98,
+      "indirect/generic effect": 49,
+      "library bounds/length precondition": 13,
+      "compiler assertion (bounds/division/etc.)": 15,
+      "other library/refinement precondition": 2,
+      "tool limitation": 133,
+      "explicit panic": 6,
+      "other refinement obligation": 1
+    },
+    "driver": {
+      "audited total: missing contract/effect": 2,
+      "unknown external effect (unaudited or callback-dependent)": 3
+    },
+    "error": {
+      "unknown external effect (unaudited or callback-dependent)": 3,
+      "explicit panic": 1,
+      "indirect/generic effect": 1,
+      "audited total: missing contract/effect": 2
+    },
+    "events": {
+      "unknown external effect (unaudited or callback-dependent)": 58,
+      "context: requires non-atomic context (ctx-assumption, open)": 8,
+      "conditional library effect (contract missing)": 10,
+      "unwrap/expect precondition": 2,
+      "audited total: missing contract/effect": 13,
+      "explicit panic": 1,
+      "indirect/generic effect": 13,
+      "compiler assertion (bounds/division/etc.)": 3
+    },
+    "fs": {
+      "unknown external effect (unaudited or callback-dependent)": 2209,
+      "context: requires non-atomic context (ctx-assumption, open)": 312,
+      "conditional library effect (contract missing)": 584,
+      "audited total: missing contract/effect": 629,
+      "unwrap/expect precondition": 253,
+      "indirect/generic effect": 424,
+      "library bounds/length precondition": 61,
+      "explicit panic": 107,
+      "compiler assertion (bounds/division/etc.)": 64,
+      "other library/refinement precondition": 5,
+      "other refinement obligation": 2,
+      "tool limitation": 194
+    },
+    "init": {
+      "unknown external effect (unaudited or callback-dependent)": 33,
+      "indirect/generic effect": 3,
+      "unwrap/expect precondition": 9,
+      "explicit panic": 1,
+      "audited total: missing contract/effect": 2,
+      "conditional library effect (contract missing)": 6,
+      "tool limitation": 2
+    },
+    "ipc": {
+      "unwrap/expect precondition": 11,
+      "unknown external effect (unaudited or callback-dependent)": 98,
+      "audited total: missing contract/effect": 12,
+      "indirect/generic effect": 25,
+      "context: requires non-atomic context (ctx-assumption, open)": 7,
+      "conditional library effect (contract missing)": 21,
+      "library bounds/length precondition": 1,
+      "compiler assertion (bounds/division/etc.)": 3,
+      "tool limitation": 41
+    },
+    "net": {
+      "unknown external effect (unaudited or callback-dependent)": 728,
+      "unwrap/expect precondition": 112,
+      "audited total: missing contract/effect": 136,
+      "conditional library effect (contract missing)": 176,
+      "indirect/generic effect": 87,
+      "explicit panic": 30,
+      "context: requires non-atomic context (ctx-assumption, open)": 64,
+      "compiler assertion (bounds/division/etc.)": 15,
+      "other library/refinement precondition": 6,
+      "other refinement obligation": 2,
+      "tool limitation": 81,
+      "library bounds/length precondition": 28
+    },
+    "power": {
+      "unknown external effect (unaudited or callback-dependent)": 3
+    },
+    "process": {
+      "unknown external effect (unaudited or callback-dependent)": 604,
+      "conditional library effect (contract missing)": 250,
+      "unwrap/expect precondition": 151,
+      "context: requires non-atomic context (ctx-assumption, open)": 104,
+      "audited total: missing contract/effect": 148,
+      "indirect/generic effect": 141,
+      "library bounds/length precondition": 48,
+      "other library/refinement precondition": 1,
+      "compiler assertion (bounds/division/etc.)": 15,
+      "explicit panic": 56,
+      "other refinement obligation": 2,
+      "tool limitation": 86
+    },
+    "sched": {
+      "conditional library effect (contract missing)": 30,
+      "indirect/generic effect": 40,
+      "audited total: missing contract/effect": 24,
+      "unknown external effect (unaudited or callback-dependent)": 107,
+      "explicit panic": 5,
+      "compiler assertion (bounds/division/etc.)": 12,
+      "unwrap/expect precondition": 16
+    },
+    "security": {
+      "context: requires non-atomic context (ctx-assumption, open)": 8,
+      "indirect/generic effect": 12,
+      "tool limitation": 2,
+      "conditional library effect (contract missing)": 19,
+      "unknown external effect (unaudited or callback-dependent)": 132,
+      "audited total: missing contract/effect": 24,
+      "unwrap/expect precondition": 11,
+      "compiler assertion (bounds/division/etc.)": 1,
+      "library bounds/length precondition": 2
+    },
+    "syscall": {
+      "unknown external effect (unaudited or callback-dependent)": 1156,
+      "conditional library effect (contract missing)": 153,
+      "audited total: missing contract/effect": 281,
+      "context: requires non-atomic context (ctx-assumption, open)": 41,
+      "indirect/generic effect": 349,
+      "unwrap/expect precondition": 764,
+      "explicit panic": 7,
+      "library bounds/length precondition": 5,
+      "compiler assertion (bounds/division/etc.)": 36,
+      "tool limitation": 171
+    },
+    "thread": {
+      "unknown external effect (unaudited or callback-dependent)": 78,
+      "unwrap/expect precondition": 26,
+      "indirect/generic effect": 8,
+      "audited total: missing contract/effect": 34,
+      "conditional library effect (contract missing)": 26,
+      "other library/refinement precondition": 2
+    },
+    "time": {
+      "audited total: missing contract/effect": 55,
+      "unknown external effect (unaudited or callback-dependent)": 137,
+      "other library/refinement precondition": 3,
+      "unwrap/expect precondition": 19,
+      "conditional library effect (contract missing)": 30,
+      "indirect/generic effect": 28,
+      "explicit panic": 3,
+      "compiler assertion (bounds/division/etc.)": 2,
+      "tool limitation": 11
+    },
+    "util": {
+      "unknown external effect (unaudited or callback-dependent)": 228,
+      "audited total: missing contract/effect": 33,
+      "library bounds/length precondition": 13,
+      "unwrap/expect precondition": 81,
+      "indirect/generic effect": 44,
+      "explicit panic": 8,
+      "conditional library effect (contract missing)": 39,
+      "other library/refinement precondition": 14,
+      "tool limitation": 44,
+      "compiler assertion (bounds/division/etc.)": 1
+    },
+    "vdso": {
+      "unknown external effect (unaudited or callback-dependent)": 34,
+      "compiler assertion (bounds/division/etc.)": 1,
+      "other library/refinement precondition": 2,
+      "indirect/generic effect": 1,
+      "audited total: missing contract/effect": 6,
+      "unwrap/expect precondition": 11,
+      "library bounds/length precondition": 1,
+      "explicit panic": 2,
+      "conditional library effect (contract missing)": 7,
+      "tool limitation": 14
+    },
+    "vm": {
+      "unknown external effect (unaudited or callback-dependent)": 402,
+      "audited total: missing contract/effect": 73,
+      "compiler assertion (bounds/division/etc.)": 3,
+      "indirect/generic effect": 60,
+      "conditional library effect (contract missing)": 52,
+      "unwrap/expect precondition": 60,
+      "explicit panic": 50,
+      "context: requires non-atomic context (ctx-assumption, open)": 18,
+      "other library/refinement precondition": 8,
+      "other refinement obligation": 2
+    }
+  },
+  "top40_files": [
+    [
+      "kernel/core/src/context.rs",
+      601
+    ],
+    [
+      "kernel/core/src/process/signal/c_types.rs",
+      306
+    ],
+    [
+      "kernel/core/src/syscall/mod.rs",
+      249
+    ],
+    [
+      "kernel/core/src/syscall/arch/x86.rs",
+      246
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/exfat/dentry.rs",
+      211
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ramfs/fs.rs",
+      188
+    ],
+    [
+      "kernel/core/src/fs/file/file_table.rs",
+      187
+    ],
+    [
+      "kernel/core/src/net/socket/util/ioctl.rs",
+      184
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/exfat/inode.rs",
+      174
+    ],
+    [
+      "kernel/core/src/device/fb.rs",
+      159
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/cgroupfs/systree_node.rs",
+      157
+    ],
+    [
+      "kernel/core/src/vm/page_cache/vmo/mod.rs",
+      153
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ext2/super_block.rs",
+      149
+    ],
+    [
+      "kernel/core/src/device/misc/tdxguest.rs",
+      145
+    ],
+    [
+      "kernel/core/src/fs/vfs/path/mount.rs",
+      139
+    ],
+    [
+      "kernel/core/src/arch/x86/ptrace.rs",
+      132
+    ],
+    [
+      "kernel/core/src/vm/vmar/vm_mapping.rs",
+      131
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ext2/xattr.rs",
+      108
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/virtiofs/inode/ops.rs",
+      108
+    ],
+    [
+      "kernel/core/src/device/tty/termio.rs",
+      105
+    ],
+    [
+      "kernel/core/src/arch/x86/cpu.rs",
+      95
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ext2/block_group.rs",
+      95
+    ],
+    [
+      "kernel/core/src/device/evdev/file.rs",
+      94
+    ],
+    [
+      "kernel/core/src/net/socket/netlink/message/segment/header.rs",
+      94
+    ],
+    [
+      "kernel/core/src/fs/vfs/path/dentry.rs",
+      87
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ext2/inode/block_manager/block_ptr_tree.rs",
+      87
+    ],
+    [
+      "kernel/core/src/syscall/statx.rs",
+      85
+    ],
+    [
+      "kernel/core/src/security/tsm.rs",
+      83
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/virtiofs/inode/mod.rs",
+      80
+    ],
+    [
+      "kernel/core/src/vdso.rs",
+      79
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/cgroupfs/controller/cpu.rs",
+      77
+    ],
+    [
+      "kernel/core/src/fs/vfs/notify/inotify.rs",
+      76
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/cgroupfs/controller/mod.rs",
+      74
+    ],
+    [
+      "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      74
+    ],
+    [
+      "kernel/core/src/fs/vfs/path/mount_propagation.rs",
+      71
+    ],
+    [
+      "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      70
+    ],
+    [
+      "kernel/core/src/process/posix_thread/futex.rs",
+      70
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ext2/inode/mod.rs",
+      69
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/overlayfs/fs/mount/options.rs",
+      69
+    ],
+    [
+      "kernel/core/src/fs/fs_impls/ext2/fs.rs",
+      67
+    ]
+  ],
+  "callee_coverage": {
+    "baseline-final": {
+      "all_call_diagnostics": 20440,
+      "distinct_callees": 1423,
+      "callees_for_percent": {
+        "50": 30,
+        "80": 147,
+        "90": 354
+      }
+    },
+    "S5": {
+      "all_call_diagnostics": 11904,
+      "distinct_callees": 1332,
+      "callees_for_percent": {
+        "50": 44,
+        "80": 230,
+        "90": 485
+      }
+    }
+  }
+}

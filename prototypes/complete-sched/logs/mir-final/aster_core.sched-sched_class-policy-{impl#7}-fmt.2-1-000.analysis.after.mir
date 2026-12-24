@@ -1,0 +1,116 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:189:1: 189:43>::fmt` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:189:1: 189:43>::fmt(_1: &sched::sched_class::policy::SchedPolicyState, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _4: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _5: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _6: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _7: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _8: core::fmt::DebugStruct<'_, '_>;
+    let mut _9: &mut core::fmt::Formatter<'_>;
+    let mut _10: &str;
+    let _11: &str;
+    let mut _12: &str;
+    let _13: &str;
+    let mut _14: &dyn core::fmt::Debug;
+    let mut _15: &sched::sched_class::policy::AtomicSchedPolicyKind;
+    let _16: &sched::sched_class::policy::AtomicSchedPolicyKind;
+    let mut _17: &str;
+    let _18: &str;
+    let mut _19: &dyn core::fmt::Debug;
+    let mut _20: &ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy>;
+    let _21: &ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy>;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &mut (*_2);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = const "SchedPolicyState";
+        _10 = &(*_11);
+        _8 = core::fmt::Formatter::<'_>::debug_struct(move _9, move _10) -> [return: bb1, unwind: bb5];
+    }
+
+    bb1: {
+        _7 = &mut _8;
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = const "kind";
+        _12 = &(*_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = &((*_1).0: sched::sched_class::policy::AtomicSchedPolicyKind);
+        _15 = &(*_16);
+        _14 = move _15 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_15);
+        _6 = core::fmt::DebugStruct::<'_, '_>::field(move _7, move _12, move _14) -> [return: bb2, unwind: bb5];
+    }
+
+    bb2: {
+        _5 = &mut (*_6);
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_7);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = const "policy";
+        _17 = &(*_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &((*_1).1: ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy>);
+        _20 = &(*_21);
+        _19 = move _20 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_20);
+        _4 = core::fmt::DebugStruct::<'_, '_>::field(move _5, move _17, move _19) -> [return: bb3, unwind: bb5];
+    }
+
+    bb3: {
+        _3 = &mut (*_4);
+        StorageDead(_19);
+        StorageDead(_17);
+        StorageDead(_5);
+        _0 = core::fmt::DebugStruct::<'_, '_>::finish(move _3) -> [return: bb4, unwind: bb5];
+    }
+
+    bb4: {
+        StorageDead(_21);
+        StorageDead(_18);
+        StorageDead(_16);
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}
+
+alloc53536 (size: 6, align: 1) {
+    70 6f 6c 69 63 79                               │ policy
+}
+
+alloc53535 (size: 4, align: 1) {
+    6b 69 6e 64                                     │ kind
+}
+
+alloc53534 (size: 16, align: 1) {
+    53 63 68 65 64 50 6f 6c 69 63 79 53 74 61 74 65 │ SchedPolicyState
+}

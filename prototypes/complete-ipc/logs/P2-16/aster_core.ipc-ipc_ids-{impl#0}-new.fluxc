@@ -1,0 +1,78 @@
+∀ .  
+  ∀ a0: RangedU32.  
+    (1 <= a0.0 && a0.0 <= 2147483647) =>  
+      true ~ NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 28:55: 28:67
+      (a0 == a0) ~ Call at 28:55: 28:67
+      (a0.0 >= 0 && a0.0 <= 4294967295) =>  
+        ∀ a1: int.  
+          (a1 >= 0 && a1 <= 18446744073709551615 && (a0.0 + 1 >= 0 && a0.0 + 1 <= 18446744073709551615 => a1 == a0.0 + 1)) =>  
+            true ~ NoPanic(DefId(43:8 ~ id_alloc[8257]::{impl#0}::with_capacity), MightPanic(NoMIRAvailable)) at 28:32: 28:81
+            (a1 <= 2147483648) ~ Call at 28:32: 28:81
+            (a1 == a1) ~ Call at 28:32: 28:81
+            (0 <= 0 && 0 <= a1 && a1 <= 2147483648) =>  
+              true ~ NoPanic(DefId(43:13 ~ id_alloc[8257]::{impl#0}::alloc_specific), MightPanic(NoMIRAvailable)) at 30:9: 30:39
+              (a1 == a1) ~ Call at 30:9: 30:39
+              (0 == 0) ~ Call at 30:9: 30:39
+              (true == true) ~ Call at 30:9: 30:39
+              (0 < a1) ~ Call at 30:9: 30:39
+              true ~ Call at 30:9: 30:39
+              (0 <= if true { 1 } else { 0 } && if true { 1 } else { 0 } <= a1 && a1 <= 2147483648) =>  
+                ∀ a2: Option.  
+                  (true => a2.0) =>  
+                    true ~ NoPanic(DefId(1:11892 ~ core[c3cc]::option::{impl#0}::unwrap), MightPanic(Transitive)) at 30:9: 30:48
+                    ∀ a3: int.  
+                      (a3 == 0) =>  
+                        $k0(a3) ~ Call at 30:9: 30:48
+                        (a3 == a3) ~ Call at 30:9: 30:48
+                    (a2.0 == true) ~ Call at 30:9: 30:48
+                    ∀ a3: int.  
+                      ($k0(a3) && a3 >= 0 && a3 <= 18446744073709551615) =>  
+                        true ~ NoPanic(DefId(3:3504 ~ alloc[95af]::collections::btree::map::{impl#18}::new), WillNotPanic) at 34:35: 34:50
+                        true ~ NoPanic(DefId(9:6188 ~ ostd[0e74]::sync::rwmutex::{impl#0}::new), MightPanic(NoMIRAvailable)) at 34:22: 34:51
+                        $k6() ~ Call at 34:22: 34:51
+                        ∀ a4: RangedU32.  
+                          $k1(a4.0) =>  
+                            $k3(a4.0) ~ Call at 34:22: 34:51
+                            (a4 == a4) ~ Call at 34:22: 34:51
+                        ∀ a4: T::sort.  
+                          $k2(a4) =>  
+                            $k4(a4) ~ Call at 34:22: 34:51
+                            (a4 == a4) ~ Call at 34:22: 34:51
+                        $k5() ~ Call at 34:22: 34:51
+                        true ~ NoPanic(DefId(9:6299 ~ ostd[0e74]::sync::spin::{impl#0}::new), MightPanic(NoMIRAvailable)) at 35:27: 35:54
+                        $k7(a1, if true { 1 } else { 0 }, false) ~ Call at 35:27: 35:54
+                        (a1 == a1) ~ Call at 35:27: 35:54
+                        (if true { 1 } else { 0 } == if true { 1 } else { 0 }) ~ Call at 35:27: 35:54
+                        (false == false) ~ Call at 35:27: 35:54
+                        (a0.0 == a0.0) ~ Call at 32:9: 36:10
+                        $k6() =>  
+                          ∀ a4: RangedU32.  
+                            $k3(a4.0) => (a4 == a4) ~ Call at 32:9: 36:10
+                          ∀ a4: T::sort.  
+                            $k4(a4) =>  
+                              $k9(a4) ~ Call at 32:9: 36:10
+                              (a4 == a4) ~ Call at 32:9: 36:10
+                          $k5() => true
+                        $k6() ~ Call at 32:9: 36:10
+                        ∀ a4: RangedU32.  
+                          $k3(a4.0) ~ Call at 32:9: 36:10
+                          (a4 == a4) ~ Call at 32:9: 36:10
+                        ∀ a4: T::sort.  
+                          $k9(a4) =>  
+                            $k4(a4) ~ Call at 32:9: 36:10
+                            (a4 == a4) ~ Call at 32:9: 36:10
+                        $k5() ~ Call at 32:9: 36:10
+                        ∀ a4: IdAlloc.  
+                          $k7(a4.0, a4.1, a4.2) =>  
+                            (a4 == IdAlloc { a0.0 + 1, 1, false }) ~ Call at 32:9: 36:10
+                            (a4 == a4) ~ Call at 32:9: 36:10
+                        ∀ a4: IdAlloc.  
+                          (a4 == IdAlloc { a0.0 + 1, 1, false }) =>  
+                            $k7(a4.0, a4.1, a4.2) ~ Call at 32:9: 36:10
+                            (a4 == a4) ~ Call at 32:9: 36:10
+                        $k8() => true
+                        ∀ a4: T::sort.  
+                          $k9(a4) => (a4 == a4) ~ Ret at 37:5: 37:6
+                        ∀ a4: T::sort.  
+                          $k9(a4) ~ Ret at 37:5: 37:6
+                          (a4 == a4) ~ Ret at 37:5: 37:6

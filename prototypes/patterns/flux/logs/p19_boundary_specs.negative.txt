@@ -1,0 +1,15 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p19_boundary_specs.rs:40:15
+   |
+40 |     Some(&text[..end])
+   |               ^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p19_boundary_specs.rs:20:55
+   |
+20 | #[flux::assoc(fn in_bounds(r: Self, s: str) -> bool { boundary(s, r.end) })]
+   |                                                       ^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

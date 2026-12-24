@@ -1,0 +1,153 @@
+{
+  "reason": "Finished all Flux verification and controls; remove old Flux-profile artifacts to keep target below 3 GB during ordinary debug-profile check. No debug-profile files or source/evidence removed.",
+  "removed": [
+    {
+      "path": "/root/no-panic-tools/target-flux7/x86_64-unknown-none/flux/build/core/a72e06e6e78b1855",
+      "bytes": 66535783
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/syn/63e62f76b31fd8af",
+      "bytes": 13902856
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/component-macro/0daa14ac8cd394fb",
+      "bytes": 13378908
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/syn/608f8f204cf1df4b",
+      "bytes": 13272907
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/darling_macro/a4ed24005517b6b4",
+      "bytes": 12856029
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/flux-attrs/fcd196572a76a1d4",
+      "bytes": 12041516
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/zerocopy-derive/87c3dd66d62fb945",
+      "bytes": 11490358
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/nougat-proc_macros/ce22a632f46d78db",
+      "bytes": 11485240
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/inherit-methods-macro/bfdaec490db3aba1",
+      "bytes": 11447246
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/thiserror-impl/50ef31453853ce26",
+      "bytes": 11404986
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/syn/f8bf9546aea6cc7f",
+      "bytes": 11137389
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/aster-rights-proc/5bc82da1acc21a14",
+      "bytes": 11036570
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/short-vis-path/bec0c56eeae34fe3",
+      "bytes": 10627081
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/ext-trait-proc_macros/9e1b515f5c35a929",
+      "bytes": 10352917
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/lending-iterator-proc_macros/4c54ed16fdbd8cb1",
+      "bytes": 10335773
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/ostd-macros/4b19d498a1b334bb",
+      "bytes": 10306830
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/getset/e7566c4279e0b88e",
+      "bytes": 10266641
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/typeflags/cac9decdd9421306",
+      "bytes": 10258283
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/ostd-pod-macros/3898c214a72e8168",
+      "bytes": 10225342
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/ptr_meta_derive/7437667f4a9d5dd0",
+      "bytes": 10049142
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/atomic-integer-wrapper/a40bad45639a2223",
+      "bytes": 10007590
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/padding-struct/4c2bf78479f59b67",
+      "bytes": 9851809
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/int-to-c-enum-derive/dbcbe69a8fd40867",
+      "bytes": 9803037
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/toml_edit/7a630e89ba730a4c",
+      "bytes": 9708130
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/zerocopy/1af15b9c6876e11b",
+      "bytes": 8722764
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/x86_64-unknown-none/flux/build/zerocopy/03492b5881705c9b",
+      "bytes": 7413583
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/const_format_proc_macros/e01bf2d411fe74ed",
+      "bytes": 7356644
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/x86_64-unknown-none/flux/build/iced-x86/b64915818b300ca0",
+      "bytes": 6619695
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/darling_core/85674d4975b7fcf4",
+      "bytes": 6386169
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/rustversion/217354da1edf5182",
+      "bytes": 6295736
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/paste/a8ec53840bddd119",
+      "bytes": 6222470
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/macro_rules_attribute-proc_macro/a10e3a251e909ea9",
+      "bytes": 6126616
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/x86_64-unknown-none/flux/build/compiler_builtins/56a00f422e794ef5",
+      "bytes": 6112497
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/const_fn/bfdb0e70ee0cbd8f",
+      "bytes": 6064580
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/x86_64-unknown-none/flux/build/alloc/293fcbdf0a75a5a0",
+      "bytes": 5992616
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/num-traits/2c028b8489576e0b",
+      "bytes": 5080992
+    },
+    {
+      "path": "/root/no-panic-tools/target-flux7/flux/build/memoffset/6c3ebe7eb4c7ca24",
+      "bytes": 5080787
+    }
+  ]
+}

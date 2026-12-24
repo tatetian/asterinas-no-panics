@@ -1,0 +1,2363 @@
+[
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::with_capacity may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::with_capacity",
+    "function": "ipc::ipc_ids::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 23,
+    "column": 32
+  },
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::alloc_specific may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::alloc_specific",
+    "function": "ipc::ipc_ids::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 25,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwmutex::{impl#0}::new",
+    "function": "ipc::ipc_ids::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 28,
+    "column": 22
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#60}::get",
+    "function": "ipc::ipc_ids::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 23,
+    "column": 55
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "ipc::ipc_ids::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 25,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#0}::new",
+    "function": "ipc::ipc_ids::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 29,
+    "column": 27
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#11}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwmutex::{impl#11}::deref",
+    "function": "ipc::ipc_ids::{impl#0}::with",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 40,
+    "column": 28
+  },
+  {
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::get may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::btree::map::{impl#20}::get",
+    "function": "ipc::ipc_ids::{impl#0}::with",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 40,
+    "column": 28
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "ipc::ipc_ids::{impl#0}::with",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 44,
+    "column": 12
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#1}::read may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::rwmutex::{impl#1}::read",
+    "function": "ipc::ipc_ids::{impl#0}::with",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 38,
+    "column": 23
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 63,
+    "column": 9
+  },
+  {
+    "message": "call to alloc[95af]::collections::btree::map::entry::{impl#7}::remove may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::btree::map::entry::{impl#7}::remove",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 61,
+    "column": 9
+  },
+  {
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::entry may panic: MightPanic(UnresolvedCall(DefId(1:3733 ~ core[c3cc]::clone::Clone::clone)))",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::btree::map::{impl#20}::entry",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 56,
+    "column": 38
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 63,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 60,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#1}::write may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::rwmutex::{impl#1}::write",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 54,
+    "column": 27
+  },
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::free",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 63,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#16}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwmutex::{impl#16}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 56,
+    "column": 38
+  },
+  {
+    "message": "call to alloc[95af]::collections::btree::map::entry::{impl#7}::get may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::btree::map::entry::{impl#7}::get",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 60,
+    "column": 20
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#60}::get",
+    "function": "ipc::ipc_ids::{impl#0}::remove",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 63,
+    "column": 39
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 75,
+    "column": 24
+  },
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::alloc may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::alloc",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 75,
+    "column": 24
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 75,
+    "column": 24
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 17
+  },
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::free",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 17
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#60}::get",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 47
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 84,
+    "column": 28
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::map",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 75,
+    "column": 24
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#1}::write may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::rwmutex::{impl#1}::write",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 73,
+    "column": 27
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "aster_util::ranged_integer::{impl#60}::new",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 79,
+    "column": 23
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#16}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwmutex::{impl#16}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 91,
+    "column": 9
+  },
+  {
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::insert may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::btree::map::{impl#20}::insert",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 91,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 17
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#60}::get",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 115,
+    "column": 47
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 112,
+    "column": 28
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 103,
+    "column": 12
+  },
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::alloc_specific may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::alloc_specific",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 103,
+    "column": 12
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 103,
+    "column": 12
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#1}::write may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::rwmutex::{impl#1}::write",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 101,
+    "column": 27
+  },
+  {
+    "message": "call to ostd[379f]::sync::rwmutex::{impl#16}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::rwmutex::{impl#16}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 119,
+    "column": 9
+  },
+  {
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::insert may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::btree::map::{impl#20}::insert",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 119,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 115,
+    "column": 17
+  },
+  {
+    "message": "call to ostd[379f]::sync::spin::{impl#8}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::spin::{impl#8}::deref_mut",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 115,
+    "column": 17
+  },
+  {
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "id_alloc::{impl#0}::free",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 115,
+    "column": 17
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#60}::get",
+    "function": "ipc::ipc_ids::{impl#0}::insert_at",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 106,
+    "column": 29
+  },
+  {
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "spin::once::{impl#4}::call_once",
+    "function": "ipc::ipc_ns::{impl#0}::get_init_singleton",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 55,
+    "column": 9
+  },
+  {
+    "message": "call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "alloc::rcs::arc::{impl#32}::clone",
+    "function": "ipc::ipc_ns::{impl#0}::get_init_singleton",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 56,
+    "column": 25
+  },
+  {
+    "message": "call to alloc[95af]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::rcs::arc::{impl#16}::new",
+    "function": "ipc::ipc_ns::{impl#0}::new",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 70,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "function": "ipc::ipc_ns::{impl#0}::with_sem_set",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 105,
+    "column": 13
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#28}::from_residual",
+    "function": "ipc::ipc_ns::{impl#0}::with_sem_set",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 104,
+    "column": 13,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/ipc_ns.rs",
+        "line": 104,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#28}::from_residual",
+    "function": "ipc::ipc_ns::{impl#0}::with_sem_set",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 103,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/ipc_ns.rs",
+        "line": 103,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "aster_util::ranged_integer::{impl#60}::new",
+    "function": "ipc::ipc_ns::{impl#0}::get_or_create_sem_set",
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 155,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::iter::{impl#171}::next",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 69,
+    "column": 19,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 69,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to alloc[95af]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::rcs::arc::{impl#16}::new",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 81,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 69,
+    "column": 19
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::sops_iter",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 88,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::blocker",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 104,
+    "column": 19
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#92}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#92}::from",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::blocker",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 119,
+    "column": 16
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::iter::{impl#171}::next",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::blocker",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 104,
+    "column": 19,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 104,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::blocker",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 106,
+    "column": 23
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#92}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#92}::from",
+    "function": "ipc::semaphore::system_v::sem::{impl#1}::blocker",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 125,
+    "column": 16
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::finish",
+    "function": "ipc::semaphore::system_v::sem::{impl#2}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 136,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::fmt::{impl#13}::debug_struct",
+    "function": "ipc::semaphore::system_v::sem::{impl#2}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 136,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::field may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::field",
+    "function": "ipc::semaphore::system_v::sem::{impl#2}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 136,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::field may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::field",
+    "function": "ipc::semaphore::system_v::sem::{impl#2}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 136,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::field may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::builders::{impl#4}::field",
+    "function": "ipc::semaphore::system_v::sem::{impl#2}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 136,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::{impl#3}::into",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 276,
+    "column": 48
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 224,
+    "column": 50
+  },
+  {
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::wait::{impl#6}::wake_up",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 227,
+    "column": 25
+  },
+  {
+    "message": "call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "alloc::rcs::arc::{impl#32}::clone",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 238,
+    "column": 22
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#8}::push_back may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#8}::push_back",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 244,
+    "column": 13
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 288,
+    "column": 22
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#31}::next",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 225,
+    "column": 32,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 225,
+        "column": 17
+      }
+    ]
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 246,
+    "column": 13
+  },
+  {
+    "message": "call to ostd[379f]::sync::wait::{impl#4}::new_pair may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::wait::{impl#4}::new_pair",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 239,
+    "column": 31
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#8}::retain may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#8}::retain",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 291,
+    "column": 13
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 286,
+    "column": 22
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 218,
+    "column": 57
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 244,
+    "column": 13
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#8}::push_back may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#8}::push_back",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 246,
+    "column": 13
+  },
+  {
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::cmp::PartialEq::ne",
+    "function": "ipc::semaphore::system_v::sem::sem_op",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 219,
+    "column": 16
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::iter::{impl#171}::next",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 318,
+    "column": 15,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 318,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 318,
+    "column": 15
+  },
+  {
+    "message": "call to core[c3cc]::iter::adapters::enumerate::{impl#1}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::iter::adapters::enumerate::{impl#1}::next",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 304,
+    "column": 26,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 304,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::slice::index::{impl#0}::index may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::slice::index::{impl#0}::index",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 308,
+    "column": 29
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::iter::{impl#171}::next",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 308,
+    "column": 25,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 308,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 308,
+    "column": 25
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 304,
+    "column": 26
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::any may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::slice::iter::{impl#171}::any",
+    "function": "ipc::semaphore::system_v::sem::check_alter_sop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 332,
+    "column": 5
+  },
+  {
+    "message": "call to core[c3cc]::slice::{impl#0}::iter may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::{impl#0}::iter",
+    "function": "ipc::semaphore::system_v::sem::check_alter_sop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 332,
+    "column": 5
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 384,
+    "column": 51
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#7}::append",
+    "function": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 379,
+    "column": 13
+  },
+  {
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::cmp::PartialEq::ne",
+    "function": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 378,
+    "column": 12
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 377,
+    "column": 28
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#7}::append",
+    "function": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 385,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::iter::{impl#171}::next",
+    "function": "ipc::semaphore::system_v::sem::do_smart_wakeup_zero",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 404,
+    "column": 16,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 404,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::do_smart_wakeup_zero",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 405,
+    "column": 12
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::wake_const_ops",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 431,
+    "column": 36
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#7}::append",
+    "function": "ipc::semaphore::system_v::sem::wake_const_ops",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 431,
+    "column": 13
+  },
+  {
+    "message": "assertion might fail: possible out-of-bounds access",
+    "kind": "assert",
+    "callee": null,
+    "function": "ipc::semaphore::system_v::sem::perform_atomic_semop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 456,
+    "column": 24
+  },
+  {
+    "message": "call to core[c3cc]::convert::num::{impl#92}::from may panic: MightPanic(Transitive)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::num::{impl#92}::from",
+    "function": "ipc::semaphore::system_v::sem::perform_atomic_semop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 457,
+    "column": 20
+  },
+  {
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::slice::iter::{impl#171}::next",
+    "function": "ipc::semaphore::system_v::sem::perform_atomic_semop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 455,
+    "column": 15,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 455,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 135,
+    "column": 38
+  },
+  {
+    "message": "call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::iter::adapters::filter::{impl#3}::count",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 132,
+    "column": 27
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 140,
+    "column": 38
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::mutex::{impl#1}::lock",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 131,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::iter::adapters::filter::{impl#3}::count",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 137,
+    "column": 27
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 132,
+    "column": 27
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#34}::eq",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 135,
+    "column": 26
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 137,
+    "column": 27
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#34}::eq",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 140,
+    "column": 26
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_decrease_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 156,
+    "column": 38
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_decrease_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 153,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::iter::adapters::filter::{impl#3}::count",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_decrease_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 153,
+    "column": 21
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::mutex::{impl#1}::lock",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_decrease_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 152,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#34}::eq",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_decrease_count",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 156,
+    "column": 26
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#31}::next",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::setval",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 187,
+    "column": 24,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 187,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::wait::{impl#6}::wake_up",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::setval",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 189,
+    "column": 17
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#7}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#7}::deref_mut",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::setval",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 171,
+    "column": 52
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#6}::deref may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#6}::deref",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::get",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 203,
+    "column": 25
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::store",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::update_ctime",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 216,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::store",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::update_otime",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 223,
+    "column": 9
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-conditional",
+    "callee": "ostd::sync::mutex::{impl#1}::lock",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::inner",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 230,
+    "column": 9
+  },
+  {
+    "message": "call to core[c3cc]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::iter::range::{impl#6}::next",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 247,
+    "column": 18,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 247,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to alloc[95af]::vec::{impl#45}::push may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "alloc::vec::{impl#45}::push",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 248,
+    "column": 13
+  },
+  {
+    "message": "call to alloc[95af]::vec::{impl#0}::with_capacity may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "alloc::vec::{impl#0}::with_capacity",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 246,
+    "column": 24
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#0}::new may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "ostd::sync::mutex::{impl#0}::new",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 256,
+    "column": 20
+  },
+  {
+    "message": "call to alloc[95af]::vec::{impl#1}::into_boxed_slice may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::vec::{impl#1}::into_boxed_slice",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 257,
+    "column": 23
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::load",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::semid_ds",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 280,
+    "column": 24
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#62}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#62}::load",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#1}::semid_ds",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 281,
+    "column": 24
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#16}::next",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#2}::drop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 293,
+    "column": 30,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 293,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::wait::{impl#6}::wake_up",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#2}::drop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 296,
+    "column": 17
+  },
+  {
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::wait::{impl#6}::wake_up",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#2}::drop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 305,
+    "column": 17
+  },
+  {
+    "message": "call to ostd[379f]::sync::mutex::{impl#1}::get_mut may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "ostd::sync::mutex::{impl#1}::get_mut",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#2}::drop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 290,
+    "column": 21
+  },
+  {
+    "message": "call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "alloc::collections::linked_list::{impl#16}::next",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#2}::drop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 302,
+    "column": 30,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 302,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#28}::from_residual",
+    "function": "syscall::semctl::sys_semctl",
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 42,
+    "column": 20,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/syscall/semctl.rs",
+        "line": 42,
+        "column": 20
+      }
+    ]
+  },
+  {
+    "message": "call to ostd[379f]::mm::io::VmIo::write_val may panic: MightPanic(NoMIRAvailable)",
+    "kind": "dyn/indirect",
+    "callee": "ostd::mm::io::VmIo::write_val",
+    "function": "syscall::semctl::sys_semctl",
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 42,
+    "column": 20
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#62}::try_from may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#62}::try_from",
+    "function": "syscall::semctl::sys_semctl",
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 22,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#28}::from_residual",
+    "function": "syscall::semctl::sys_semctl",
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 25,
+    "column": 15,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/syscall/semctl.rs",
+        "line": 25,
+        "column": 15
+      }
+    ]
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#60}::get may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#60}::get",
+    "function": "syscall::semget::sys_semget",
+    "file": "kernel/core/src/syscall/semget.rs",
+    "line": 27,
+    "column": 30
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#28}::from_residual",
+    "function": "syscall::semop::sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 40,
+    "column": 13,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/syscall/semop.rs",
+        "line": 40,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to ostd[379f]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)",
+    "kind": "dyn/indirect",
+    "callee": "ostd::mm::io::VmIo::read_val",
+    "function": "syscall::semop::sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 40,
+    "column": 13
+  },
+  {
+    "message": "call to ostd[379f]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)",
+    "kind": "dyn/indirect",
+    "callee": "ostd::mm::io::VmIo::read_val",
+    "function": "syscall::semop::do_sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 73,
+    "column": 21
+  },
+  {
+    "message": "call to alloc[95af]::vec::{impl#45}::push may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "alloc::vec::{impl#45}::push",
+    "function": "syscall::semop::do_sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 73,
+    "column": 9
+  },
+  {
+    "message": "call to alloc[95af]::vec::{impl#0}::with_capacity may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "alloc::vec::{impl#0}::with_capacity",
+    "function": "syscall::semop::do_sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 71,
+    "column": 22
+  },
+  {
+    "message": "call to aster_util[a943]::ranged_integer::{impl#62}::try_from may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "aster_util::ranged_integer::{impl#62}::try_from",
+    "function": "syscall::semop::do_sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 59,
+    "column": 21
+  },
+  {
+    "message": "call to core[c3cc]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::iter::range::{impl#6}::next",
+    "function": "syscall::semop::do_sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 72,
+    "column": 14,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/syscall/semop.rs",
+        "line": 72,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::result::{impl#28}::from_residual",
+    "function": "syscall::semop::do_sys_semtimedop",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 73,
+    "column": 21,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/syscall/semop.rs",
+        "line": 73,
+        "column": 21
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "function": "ipc::ipc_ids::{impl#2}::fmt",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 125,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/ipc_ids.rs",
+        "line": 125,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field3_finish",
+    "function": "ipc::semaphore::system_v::sem::{impl#7}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::ptr::non_null::{impl#3}::new_unchecked",
+    "function": "ipc::semaphore::system_v::sem::_#3::_::{impl#0}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#6::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#6::{impl#0}::raw_from_ptr_len",
+    "function": "ipc::semaphore::system_v::sem::_#3::_::{impl#0}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#6::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#6::{impl#0}::pointer_to_metadata",
+    "function": "ipc::semaphore::system_v::sem::_#3::_::{impl#0}::pointer_to_metadata",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::ptr::non_null::{impl#3}::new_unchecked",
+    "function": "ipc::semaphore::system_v::sem::_#3::_::{impl#4}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#34::{impl#0}::raw_from_ptr_len",
+    "function": "ipc::semaphore::system_v::sem::_#3::_::{impl#4}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#34::{impl#0}::pointer_to_metadata",
+    "function": "ipc::semaphore::system_v::sem::_#3::_::{impl#4}::pointer_to_metadata",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 23,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_c_like_enum_write_str",
+    "function": "ipc::semaphore::system_v::sem::{impl#11}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 31,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 31,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "ipc::semaphore::system_v::sem::{impl#13}::eq",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 31,
+    "column": 30,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 31,
+        "column": 30
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::load",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::load may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#46}::load",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::load",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::store",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::store may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#46}::store",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::store",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::swap",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::swap",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::swap may panic: MightPanic(Transitive)",
+    "kind": "callee-total",
+    "callee": "core::sync::atomic::{impl#46}::swap",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::swap",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::compare_exchange",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map_err may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map_err",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::compare_exchange",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::compare_exchange",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::convert::Into::into",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::compare_exchange",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::compare_exchange may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::sync::atomic::{impl#46}::compare_exchange",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::compare_exchange",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#46}::update",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::unwrap",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map_err may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map_err",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "kind": "callee-unknown",
+    "callee": "core::sync::atomic::{impl#46}::try_update",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "kind": "dyn/indirect",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::option::{impl#0}::map",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::result::{impl#0}::map may panic: MightPanic(UnresolvedCall(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once)))",
+    "kind": "callee-conditional",
+    "callee": "core::result::{impl#0}::map",
+    "function": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 48,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 48,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "function": "ipc::semaphore::system_v::sem::{impl#20}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 60,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 60,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "ipc::semaphore::system_v::sem::{impl#20}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 60,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 60,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-total",
+    "callee": "core::intrinsics::discriminant_value",
+    "function": "ipc::semaphore::system_v::sem::{impl#22}::eq",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 60,
+    "column": 30,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 60,
+        "column": 30
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "function": "ipc::semaphore::system_v::sem::{impl#24}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 144,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 144,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field5_finish",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#3}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 34,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 34,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_fields_finish",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#7}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#39::{impl#0}::raw_from_ptr_len",
+    "function": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#0}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::ptr::non_null::{impl#3}::new_unchecked",
+    "function": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#0}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#39::{impl#0}::pointer_to_metadata",
+    "function": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#0}::pointer_to_metadata",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#34::{impl#0}::raw_from_ptr_len",
+    "function": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#23}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::ptr::non_null::{impl#3}::new_unchecked",
+    "function": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#23}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#34::{impl#0}::pointer_to_metadata",
+    "function": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#23}::pointer_to_metadata",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 51,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 51,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_fields_finish",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#12}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#39::{impl#0}::raw_from_ptr_len",
+    "function": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#0}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::ptr::non_null::{impl#3}::new_unchecked",
+    "function": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#0}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#39::{impl#0}::pointer_to_metadata",
+    "function": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#0}::pointer_to_metadata",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#34::{impl#0}::raw_from_ptr_len",
+    "function": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#17}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "kind": "callee-conditional",
+    "callee": "core::ptr::non_null::{impl#3}::new_unchecked",
+    "function": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#17}::raw_from_ptr_len",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "zerocopy::_#34::{impl#0}::pointer_to_metadata",
+    "function": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#17}::pointer_to_metadata",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 72,
+    "column": 1,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 72,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field3_finish",
+    "function": "ipc::semaphore::system_v::sem_set::{impl#14}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 97,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 97,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "ipc::semaphore::system_v::{impl#3}::fmt",
+    "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+    "line": 11,
+    "column": 27,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+        "line": 11,
+        "column": 27
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "function": "ipc::{impl#4}::fmt",
+    "file": "kernel/core/src/ipc/mod.rs",
+    "line": 27,
+    "column": 27,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/mod.rs",
+        "line": 27,
+        "column": 27
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_c_like_enum_write_str",
+    "function": "ipc::{impl#8}::fmt",
+    "file": "kernel/core/src/ipc/mod.rs",
+    "line": 43,
+    "column": 23,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/mod.rs",
+        "line": 43,
+        "column": 23
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::debug_struct_fields_finish",
+    "function": "ipc::{impl#10}::fmt",
+    "file": "kernel/core/src/ipc/mod.rs",
+    "line": 58,
+    "column": 10,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/ipc/mod.rs",
+        "line": 58,
+        "column": 10
+      }
+    ]
+  }
+]

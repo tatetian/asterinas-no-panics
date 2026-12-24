@@ -1,0 +1,11 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:70:10: 70:15>::clone` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:70:10: 70:15>::clone(_1: &sched::sched_class::policy::SchedPolicyKind) -> sched::sched_class::policy::SchedPolicyKind {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicyKind;
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}

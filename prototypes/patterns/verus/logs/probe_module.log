@@ -1,0 +1,11 @@
+verification results:: 0 verified, 1 errors
+[rust_verify/src/verifier.rs:129:17] &note = "failed precondition"
+[rust_verify/src/verifier.rs:129:17] &sp.as_string = "std_specs/core.rs:261:9: 261:14 (#0)"
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:95:19
+   |
+95 |     fn hidden() { panic!("module verification must check this"); }
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

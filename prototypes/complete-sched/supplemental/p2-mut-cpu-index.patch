@@ -1,0 +1,11 @@
+--- a/sched_class/mod.rs
++++ b/sched_class/mod.rs
+@@ -232,7 +232,7 @@
+             }
+         };
+ 
+-        let mut rq = self.rqs[u32::from(cpu) as usize].lock();
++        let mut rq = self.rqs[u32::from(cpu) as usize + 1].lock();
+ 
+         // Note: call set_if_is_none again to prevent a race condition.
+         if still_in_rq && task.cpu().set_if_is_none(cpu).is_err() {

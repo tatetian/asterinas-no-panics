@@ -1,0 +1,45 @@
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:17:41
+   |
+17 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:18:9
+   |
+18 |         panic!("sleep in atomic context");
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:17:8
+   |
+17 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:25:9
+   |
+25 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:31:9
+   |
+31 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:41:26
+   |
+41 |             was_enabled: IRQ_ENABLED.with(|enabled| enabled.replace(false)),
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs:48:9
+   |
+48 |         IRQ_ENABLED.with(|enabled| enabled.set(self.was_enabled));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 7 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

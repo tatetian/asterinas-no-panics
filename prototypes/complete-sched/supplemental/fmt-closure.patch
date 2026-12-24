@@ -1,0 +1,11 @@
+--- a/real_time.rs
++++ b/real_time.rs
+@@ -114,7 +114,7 @@
+                     .queue
+                     .iter()
+                     .flatten()
+-                    .map(|entity| entity.1.sched_attr()),
++                    .map(|entity| { assert!(false); entity.1.sched_attr() }),
+             )
+             .finish()
+     }

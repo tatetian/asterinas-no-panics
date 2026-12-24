@@ -1,0 +1,184 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:106:1: 106:14>::fetch_weight` after built
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:106:1: 106:14>::fetch_weight(_1: &sched::sched_class::fair::FairAttr) -> (u64, u64) {
+    debug self => _1;
+    let mut _0: (u64, u64);
+    let _2: u64;
+    let mut _3: &core::sync::atomic::Atomic<u64>;
+    let mut _4: core::sync::atomic::Ordering;
+    let _5: ();
+    let mut _6: bool;
+    let mut _7: u64;
+    let mut _8: !;
+    let mut _9: u64;
+    let mut _10: u64;
+    let mut _13: &ostd::sync::SpinLock<sched::sched_class::fair::FairWeight>;
+    let _14: ();
+    let mut _15: &core::sync::atomic::Atomic<u64>;
+    let mut _16: u64;
+    let mut _17: &sched::sched_class::fair::FairWeight;
+    let mut _18: &ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled>;
+    let mut _19: core::sync::atomic::Ordering;
+    let mut _20: &sched::sched_class::fair::FairWeight;
+    let mut _21: &ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled>;
+    let mut _23: u64;
+    let mut _24: u64;
+    let mut _25: u64;
+    scope 1 {
+        debug weight => _2;
+        let _11: u64;
+        let _12: ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled>;
+        scope 2 {
+            debug new_weight => _11;
+            let _22: u64;
+            scope 4 {
+                debug old_weight => _22;
+            }
+        }
+        scope 3 {
+            debug pending_weight => _12;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &((*_1).0: core::sync::atomic::Atomic<u64>);
+        StorageLive(_4);
+        _4 = core::sync::atomic::Ordering::Relaxed;
+        _2 = core::sync::atomic::Atomic::<u64>::load(move _3, move _4) -> [return: bb1, unwind: bb16];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _2;
+        _6 = Lt(move _7, const sched::sched_class::fair::HAS_PENDING);
+        switchInt(move _6) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        StorageLive(_9);
+        _9 = copy _2;
+        StorageLive(_10);
+        _10 = copy _2;
+        _0 = (move _9, move _10);
+        StorageDead(_10);
+        StorageDead(_9);
+        goto -> bb13;
+    }
+
+    bb3: {
+        goto -> bb6;
+    }
+
+    bb4: {
+        unreachable;
+    }
+
+    bb5: {
+        goto -> bb7;
+    }
+
+    bb6: {
+        StorageDead(_7);
+        _5 = const ();
+        goto -> bb7;
+    }
+
+    bb7: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &((*_1).1: ostd::sync::SpinLock<sched::sched_class::fair::FairWeight>);
+        _12 = ostd::sync::SpinLock::<sched::sched_class::fair::FairWeight>::lock(move _13) -> [return: bb8, unwind: bb16];
+    }
+
+    bb8: {
+        StorageDead(_13);
+        FakeRead(ForLet(None), _12);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = &((*_1).0: core::sync::atomic::Atomic<u64>);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &_12;
+        _17 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled> as core::ops::Deref>::deref(move _18) -> [return: bb9, unwind: bb15];
+    }
+
+    bb9: {
+        StorageDead(_18);
+        _16 = copy ((*_17).0: u64);
+        StorageLive(_19);
+        _19 = core::sync::atomic::Ordering::Relaxed;
+        _14 = core::sync::atomic::Atomic::<u64>::store(move _15, move _16, move _19) -> [return: bb10, unwind: bb15];
+    }
+
+    bb10: {
+        StorageDead(_19);
+        StorageDead(_16);
+        StorageDead(_15);
+        StorageDead(_17);
+        StorageDead(_14);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &_12;
+        _20 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled> as core::ops::Deref>::deref(move _21) -> [return: bb11, unwind: bb15];
+    }
+
+    bb11: {
+        StorageDead(_21);
+        _11 = copy ((*_20).0: u64);
+        StorageDead(_20);
+        drop(_12) -> [return: bb12, unwind: bb16];
+    }
+
+    bb12: {
+        StorageDead(_12);
+        FakeRead(ForLet(None), _11);
+        StorageLive(_22);
+        StorageLive(_23);
+        _23 = copy _2;
+        _22 = Sub(move _23, const sched::sched_class::fair::HAS_PENDING);
+        StorageDead(_23);
+        FakeRead(ForLet(None), _22);
+        StorageLive(_24);
+        _24 = copy _22;
+        StorageLive(_25);
+        _25 = copy _11;
+        _0 = (move _24, move _25);
+        StorageDead(_25);
+        StorageDead(_24);
+        StorageDead(_22);
+        StorageDead(_11);
+        StorageDead(_2);
+        goto -> bb14;
+    }
+
+    bb13: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_2);
+        goto -> bb14;
+    }
+
+    bb14: {
+        return;
+    }
+
+    bb15 (cleanup): {
+        drop(_12) -> [return: bb16, unwind terminate(cleanup)];
+    }
+
+    bb16 (cleanup): {
+        resume;
+    }
+}

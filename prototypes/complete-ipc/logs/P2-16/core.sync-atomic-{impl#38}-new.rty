@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:54952 ~ core[c3cc]::sync::atomic::{impl#38}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:54952 ~ core[c3cc]::sync::atomic::{impl#38}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(u8) -> Atomic<u8>,
+)

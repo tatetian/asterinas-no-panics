@@ -1,0 +1,17 @@
+{
+  "elf_sha256": "ac574fe615994e70f1c42944d320d2046ee7a72a3e33302a657cc8f1bab6a53e",
+  "audit_script_sha256": "1c588edd91093e0d66385ff7ac0f0bd92064fc7b389c2055eedba0e13dd4ab27",
+  "validation_script_sha256": "e4cae6fa1119308b891141c645e1bce9e248cf1c18eb6dfafd6ad38f88dbd208",
+  "checks": {
+    "readobj function aliases / distinct entries": "12338 / 10515 matched",
+    "readobj .text bytes": "4572350 matched",
+    "Direct-transfer targets decoded from ELF bytes": "All 10535 matched",
+    "Independent fresh objdump site census": "All 10535 matched; no missing/extra entries",
+    "Independent indirect call / jump census": "5632 / 2004 matched",
+    "Forward-edge reachability fixed points": "Both allocation modes matched reverse-BFS results",
+    "Strict clean sets": "Closed under direct edges; no local indirect/unknown/trap hazards",
+    "Metrics and table partitions": "Consistent",
+    "Source sample": "15 reviewed excerpts match current files",
+    "Regression tests": "13 passed"
+  }
+}

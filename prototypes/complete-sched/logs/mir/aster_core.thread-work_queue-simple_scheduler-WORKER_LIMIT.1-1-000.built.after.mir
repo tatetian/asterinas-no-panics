@@ -1,0 +1,10 @@
+// MIR for `thread::work_queue::simple_scheduler::WORKER_LIMIT` after built
+
+const thread::work_queue::simple_scheduler::WORKER_LIMIT: u16 = {
+    let mut _0: u16;
+
+    bb0: {
+        _0 = const 16_u16;
+        return;
+    }
+}

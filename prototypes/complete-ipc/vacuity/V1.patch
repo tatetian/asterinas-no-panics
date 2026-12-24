@@ -1,0 +1,10 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -73,6 +73,7 @@
+ impl PendingOp {
+     #[cfg_attr(flux, flux::sig(fn(Vec<SemBuf>{v: v.len <= 500}, Pid, usize[@n]) -> Result<PendingOp[n]>))]
+     fn new(sops: Vec<SemBuf>, pid: Pid, num_sems: usize) -> Result<Self> {
++        assert!(false);
+         let mut validated = Vec::new();
+         let mut i = 0;
+         while i < sops.len() {

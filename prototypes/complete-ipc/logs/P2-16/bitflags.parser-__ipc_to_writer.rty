@@ -1,0 +1,33 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(16:103 ~ bitflags[9a35]::parser::__ipc_to_writer::B),
+                index: 0,
+                name: "B",
+            },
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(16:104 ~ bitflags[9a35]::parser::__ipc_to_writer::W),
+                index: 1,
+                name: "W",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(16:384 ~ bitflags[9a35]::parser::__ipc_to_writer::'_)) } B, W) -> Result<(), Error>,
+)

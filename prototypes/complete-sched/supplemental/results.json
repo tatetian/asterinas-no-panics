@@ -1,0 +1,52 @@
+[
+  {
+    "probe": "atomic_nice",
+    "file": "nice.rs",
+    "line": 28,
+    "rejected": true,
+    "diagnostics": [
+      "kernel/core/src/sched/nice.rs:28:9: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "qualifies_for_A7": false
+  },
+  {
+    "probe": "rt_update",
+    "file": "sched_class/real_time.rs",
+    "line": 84,
+    "rejected": true,
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/real_time.rs:84:9: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "qualifies_for_A7": false
+  },
+  {
+    "probe": "vruntime",
+    "file": "sched_class/fair.rs",
+    "line": 130,
+    "rejected": true,
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/fair.rs:130:9: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "qualifies_for_A7": false
+  },
+  {
+    "probe": "tsc",
+    "file": "sched_class/time.rs",
+    "line": 17,
+    "rejected": true,
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/time.rs:17:9: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "qualifies_for_A7": false
+  },
+  {
+    "probe": "cpu",
+    "file": "sched_class/mod.rs",
+    "line": 343,
+    "rejected": true,
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/mod.rs:343:9: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "qualifies_for_A7": false
+  }
+]

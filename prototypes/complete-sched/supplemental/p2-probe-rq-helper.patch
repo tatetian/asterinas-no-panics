@@ -1,0 +1,10 @@
+--- a/sched_class/mod.rs
++++ b/sched_class/mod.rs
+@@ -276,6 +276,7 @@
+     #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
+     #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
+     fn with_local_rq_mut<T, F: FnOnce(&mut PerCpuClassRqSet) -> T>(&self, f: F) -> T {
++        assert!(false);
+         let _guard = disable_local();
+         let mut lock = self.rqs[u32::from(CpuId::current_racy()) as usize].lock();
+         f(&mut *lock)

@@ -1,0 +1,33 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/io-util/9c1e092d0b0c97e6/out/io_util-9c1e092d0b0c97e6.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:14 ~ io_util[738b]::batch::{impl#0}::downcast_ref) kernel/libs/io-util/src/batch.rs:89:5: 89:72 (#0)
+FLUX checking: DefId(0:21 ~ io_util[738b]::batch::{impl#1}::new) kernel/libs/io-util/src/batch.rs:119:5: 119:25 (#0)
+FLUX checking: DefId(0:22 ~ io_util[738b]::batch::{impl#1}::with_capacity) kernel/libs/io-util/src/batch.rs:126:5: 126:50 (#0)
+FLUX checking: DefId(0:23 ~ io_util[738b]::batch::{impl#1}::push) kernel/libs/io-util/src/batch.rs:133:5: 133:62 (#0)
+{"$message_type":"diagnostic","message":"internal flux error: crates/flux-refineck/src/checker.rs:1739:17","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/io-util/src/batch.rs","byte_start":4104,"byte_end":4114,"line_start":134,"line_end":134,"column_start":31,"column_end":41,"is_primary":true,"text":[{"text":"        self.completions.push(completion);","highlight_start":31,"highlight_end":41}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"unsupported unsize cast from `Arc<dyn IoCompletion + '?12>` to `batch::alloc::sync::Arc<dyn batch::IoCompletion + '?5, batch::alloc::alloc::Global>`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/io-util/src/batch.rs:134:31: \u001b[1m\u001b[91merror[E0999]\u001b[0m: internal flux error: crates/flux-refineck/src/checker.rs:1739:17\n"}
+FLUX checking: DefId(0:24 ~ io_util[738b]::batch::{impl#1}::len) kernel/libs/io-util/src/batch.rs:138:5: 138:31 (#0)
+FLUX checking: DefId(0:25 ~ io_util[738b]::batch::{impl#1}::is_empty) kernel/libs/io-util/src/batch.rs:143:5: 143:35 (#0)
+FLUX checking: DefId(0:26 ~ io_util[738b]::batch::{impl#1}::wait_all) kernel/libs/io-util/src/batch.rs:151:5: 151:50 (#0)
+FLUX checking: DefId(0:28 ~ io_util[738b]::batch::{impl#2}::default) kernel/libs/io-util/src/batch.rs:168:5: 168:25 (#0)
+FLUX checking: DefId(0:31 ~ io_util[738b]::batch::{impl#3}::index) kernel/libs/io-util/src/batch.rs:176:5: 176:51 (#0)
+FLUX checking: DefId(0:41 ~ io_util[738b]::{impl#1}::clone) kernel/libs/io-util/src/lib.rs:10:10: 10:15 (#5)
+FLUX checking: DefId(0:44 ~ io_util[738b]::{impl#3}::fmt) kernel/libs/io-util/src/lib.rs:10:23: 10:28 (#7)
+FLUX checking: DefId(0:48 ~ io_util[738b]::{impl#6}::eq) kernel/libs/io-util/src/lib.rs:10:34: 10:43 (#9)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  19.99ms
+Functions checked:                                        12
+Min:                                                 80.55µs
+Max:                                                 10.19ms
+Mean:                                                 1.48ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• … batch::IoCompletion + 'static)>::downcast_ref    10.19ms
+• batch::IoBatch::wait_all                            3.71ms
+• …ch::IoBatch as core::ops::Index<usize>>::index   939.78µs
+• <IoError as core::fmt::Debug>::fmt                497.51µs
+• <IoError as core::cmp::PartialEq>::eq             448.95µs
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 1 previous error","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 1 previous error\n"}

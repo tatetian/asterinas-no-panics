@@ -1,0 +1,22 @@
+[
+  {
+    "name": "V1-count-invariant",
+    "assertion_line": 166,
+    "diagnostics": [
+      "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:166:9: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "rejected_at_assertion": true,
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "V2-id-invariant",
+    "assertion_line": 63,
+    "diagnostics": [
+      "kernel/core/src/syscall/semop.rs:63:5: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "rejected_at_assertion": true,
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  }
+]

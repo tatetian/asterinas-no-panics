@@ -1,0 +1,149 @@
+--- a/kernel/core/src/sched/nice.rs
++++ b/kernel/core/src/sched/nice.rs
+@@ -3,7 +3,6 @@
+ use core::sync::atomic::AtomicI8;
+ 
+ use aster_util::ranged_integer::RangedI8;
+-use atomic_integer_wrapper::define_atomic_version_of_integer_like_type;
+ 
+ /// The process scheduling nice value.
+ ///
+@@ -14,10 +13,23 @@
+ 
+ pub(crate) type NiceValue = RangedI8<-20, 19>;
+ 
+-define_atomic_version_of_integer_like_type!(Nice, try_from = true, {
+-    #[derive(Debug)]
+-    pub(crate) struct AtomicNice(AtomicI8);
+-});
++// Keep this internal wrapper limited to the operations used by its callers.
++#[derive(Debug)]
++pub(crate) struct AtomicNice(AtomicI8);
++
++impl AtomicNice {
++    pub(crate) fn new(value: Nice) -> Self {
++        Self(AtomicI8::new(value.into()))
++    }
++
++    pub(crate) fn load(&self) -> Nice {
++        self.0.load(core::sync::atomic::Ordering::Relaxed).try_into().unwrap()
++    }
++
++    pub(crate) fn store(&self, value: Nice) {
++        self.0.store(value.into(), core::sync::atomic::Ordering::Relaxed);
++    }
++}
+ 
+ impl Nice {
+     pub(crate) const MIN: Self = Nice::new(NiceValue::MIN);
+--- a/kernel/core/src/sched/sched_class/policy.rs
++++ b/kernel/core/src/sched/sched_class/policy.rs
+@@ -1,8 +1,7 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::sync::atomic::{AtomicU8, Ordering::Relaxed};
++use core::sync::atomic::AtomicU8;
+ 
+-use atomic_integer_wrapper::define_atomic_version_of_integer_like_type;
+ use int_to_c_enum::TryFromInt;
+ use ostd::sync::SpinLock;
+ 
+@@ -87,10 +86,23 @@
+     }
+ }
+ 
+-define_atomic_version_of_integer_like_type!(SchedPolicyKind, try_from = true, {
+-    #[derive(Debug)]
+-    pub(crate) struct AtomicSchedPolicyKind(AtomicU8);
+-});
++// Keep this internal wrapper limited to the operations used by its callers.
++#[derive(Debug)]
++pub(crate) struct AtomicSchedPolicyKind(AtomicU8);
++
++impl AtomicSchedPolicyKind {
++    pub(crate) fn new(value: SchedPolicyKind) -> Self {
++        Self(AtomicU8::new(value.into()))
++    }
++
++    pub(crate) fn load(&self) -> SchedPolicyKind {
++        self.0.load(core::sync::atomic::Ordering::Relaxed).try_into().unwrap()
++    }
++
++    pub(crate) fn store(&self, value: SchedPolicyKind) {
++        self.0.store(value.into(), core::sync::atomic::Ordering::Relaxed);
++    }
++}
+ 
+ impl From<SchedPolicyKind> for u8 {
+     fn from(value: SchedPolicyKind) -> Self {
+@@ -113,7 +125,7 @@
+     }
+ 
+     pub(crate) fn kind(&self) -> SchedPolicyKind {
+-        self.kind.load(Relaxed)
++        self.kind.load()
+     }
+ 
+     pub(crate) fn get(&self) -> SchedPolicy {
+@@ -143,7 +155,7 @@
+         }
+ 
+         update(policy);
+-        self.kind.store(policy.kind(), Relaxed);
++        self.kind.store(policy.kind());
+         *this = policy;
+     }
+ 
+--- a/kernel/core/src/syscall/get_priority.rs
++++ b/kernel/core/src/syscall/get_priority.rs
+@@ -17,7 +17,7 @@
+     let highest_prio = {
+         let mut nice = Nice::MAX.value().get();
+         for process in processes.iter() {
+-            let proc_nice = process.nice().load(Ordering::Relaxed).value().get();
++            let proc_nice = process.nice().load().value().get();
+             // Returns the highest priority (i.e., the lowest numerical value)
+             // enjoyed by the processes.
+             if proc_nice < nice {
+--- a/kernel/core/src/syscall/set_priority.rs
++++ b/kernel/core/src/syscall/set_priority.rs
+@@ -53,7 +53,7 @@
+ 
+     let rlimit = process.resource_limits();
+     let limit = rlimit.get_rlimit(RLIMIT_NICE).get_cur();
+-    if new_nice < process.nice().load(Ordering::Relaxed)
++    if new_nice < process.nice().load()
+         && (20 - new_nice.value().get()) as u64 > limit
+         && check_nice_capability(ctx).is_err()
+     {
+@@ -63,7 +63,7 @@
+     // FIXME: `setpriority` updates only the per-process nice value. Fair
+     // scheduler state is kept in each thread's `SchedPolicy::Fair`, so it
+     // should be updated from the same source of truth.
+-    process.nice().store(new_nice, Ordering::Relaxed);
++    process.nice().store(new_nice);
+ 
+     Ok(())
+ }
+--- a/kernel/core/src/process/clone.rs
++++ b/kernel/core/src/process/clone.rs
+@@ -559,7 +559,7 @@
+     let child_resource_limits = process.resource_limits().clone();
+ 
+     // Inherit the parent's nice value
+-    let child_nice = process.nice().load(Ordering::Relaxed);
++    let child_nice = process.nice().load();
+ 
+     // Inherit the parent's OOM score adjustment
+     let child_oom_score_adj = process.oom_score_adj().load(Ordering::Relaxed);
+--- a/kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs
++++ b/kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs
+@@ -200,7 +200,7 @@
+         };
+ 
+         let (priority, rt_priority, policy) = sched_values(&thread);
+-        let nice = process.nice().load(Ordering::Relaxed).value().get();
++        let nice = process.nice().load().value().get();
+         let num_threads = process.tasks().lock().as_slice().len();
+         let itrealvalue =
+             duration_to_jiffies(process.timer_manager().alarm_timer().lock().remain());

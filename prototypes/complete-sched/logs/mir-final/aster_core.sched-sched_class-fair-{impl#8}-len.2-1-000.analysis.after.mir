@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:259:1: 259:34>::len` after analysis
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:259:1: 259:34>::len(_1: &sched::sched_class::fair::FairClassRq) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let mut _2: &alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).1: alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>);
+        _0 = alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::len(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

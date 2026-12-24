@@ -1,0 +1,198 @@
+[
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 50,
+    "column": 17,
+    "message": "call to aster_core[272c]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 60,
+    "column": 17,
+    "message": "call to aster_core[272c]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 76,
+    "column": 9,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 99,
+    "column": 17,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 94,
+    "column": 18,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 94,
+    "column": 18,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 99,
+    "column": 17,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 96,
+    "column": 28,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 90,
+    "column": 28,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 130,
+    "column": 28,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 121,
+    "column": 12,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 133,
+    "column": 17,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 107,
+    "column": 13,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 235,
+    "column": 16,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 405,
+    "column": 12,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::update_pending_alter'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 225,
+    "column": 44,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::from_name",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::InternalBitFlags::from_name'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 225,
+    "column": 44,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "owner": "ipc::_::InternalBitFlags::from_name",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::InternalBitFlags::from_name'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  }
+]

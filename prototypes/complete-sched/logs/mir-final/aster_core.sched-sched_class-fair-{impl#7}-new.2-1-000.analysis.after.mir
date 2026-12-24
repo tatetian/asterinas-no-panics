@@ -1,0 +1,33 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:213:1: 213:17>::new` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(alloc::collections::BinaryHeap<^c_0>::new at <impl alloc::collections::binary_heap::<{impl#9}> for alloc::collections::BinaryHeap<^c_1, ^c_2>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }] }, span: kernel/core/src/sched/sched_class/fair.rs:217:23: 217:38, inferred_ty: fn() -> alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>> {alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::new}
+|
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:213:1: 213:17>::new(_1: ostd::cpu::CpuId) -> sched::sched_class::fair::FairClassRq {
+    debug cpu => _1;
+    let mut _0: sched::sched_class::fair::FairClassRq;
+    let mut _2: ostd::cpu::CpuId;
+    let mut _3: alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        StorageLive(_3);
+        _3 = alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::new() -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _0 = sched::sched_class::fair::FairClassRq { cpu: move _2, entities: move _3, min_vruntime: const 0_u64, total_weight: const 0_u64 };
+        drop(_3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

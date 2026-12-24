@@ -1,0 +1,4 @@
+
+thread 'main' (1335594) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p01_cfg_shadow.rs:11:43:
+index out of bounds: the len is 64 but the index is 94
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

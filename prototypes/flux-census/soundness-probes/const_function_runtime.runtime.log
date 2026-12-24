@@ -1,0 +1,4 @@
+
+thread 'main' (290) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/const_function_runtime.rs:10:39:
+index out of bounds: the len is 1 but the index is 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(2:11252 ~ alloc[95af]::vec::{impl#45}),
+    ),
+    parent_count: 2,
+    own_params: [],
+    has_self: false,
+}

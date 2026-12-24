@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fair-queue-capacity",
+    "file": "sched_class/fair.rs",
+    "line": 274,
+    "diagnostics": 2,
+    "statement": "Before every BinaryHeap::push, n < usize::MAX and (n+1)*size_of::<FairQueueItem>() <= isize::MAX/2.",
+    "reason": "The mutable queue interface carries no upper bound or resource budget across enqueue operations. Finite current length does not establish spare capacity for another insertion.",
+    "status": "closed_under_project_assumption",
+    "module_prefix": "kernel/core/src/sched/",
+    "resolution": "A3/P2 amortised growth"
+  },
+  {
+    "id": "rt-queue-capacity",
+    "file": "sched_class/real_time.rs",
+    "line": 128,
+    "diagnostics": 2,
+    "statement": "Before every VecDeque::push_back, n < usize::MAX and (n+1)*size_of::<SchedEntity>() <= isize::MAX/2.",
+    "reason": "No queue-length bound is preserved across the trait and per-priority queue updates. Allocation failure and capacity overflow are different conditions; excluding OOM does not prove the explicit capacity precondition.",
+    "status": "closed_under_project_assumption",
+    "module_prefix": "kernel/core/src/sched/",
+    "resolution": "A3/P2 amortised growth"
+  },
+  {
+    "id": "idle-slot-empty",
+    "file": "sched_class/idle.rs",
+    "line": 34,
+    "diagnostics": 1,
+    "statement": "IdleClassRq::enqueue is called only when self.entity is None.",
+    "reason": "The SchedClassRq trait permits enqueue on arbitrary mutable receiver state. A trial refined precondition moved failures to trait compatibility and callers; it did not prove the scheduler lifecycle.",
+    "status": "closed_under_project_assumption",
+    "module_prefix": "kernel/core/src/sched/",
+    "resolution": "CFG/P1 debug assertion absent from release image"
+  },
+  {
+    "id": "stop-slot-empty",
+    "file": "sched_class/stop.rs",
+    "line": 35,
+    "diagnostics": 1,
+    "statement": "StopClassRq::enqueue is called only when self.entity is None.",
+    "reason": "The SchedClassRq trait does not expose the required slot typestate; scheduler scheduling transitions are not modeled relationally.",
+    "status": "closed_under_project_assumption",
+    "module_prefix": "kernel/core/src/sched/",
+    "resolution": "CFG/P1 debug assertion absent from release image"
+  },
+  {
+    "id": "spawn-cpu-unassigned",
+    "file": "sched_class/mod.rs",
+    "line": 228,
+    "diagnostics": 1,
+    "statement": "If task.cpu().set_if_is_none fails, EnqueueFlags is not Spawn.",
+    "reason": "This relates the enqueue flag to external task lifecycle and concurrent CPU-assignment state. Neither the Scheduler interface nor AtomicCpuId contract expresses it.",
+    "status": "closed_under_project_assumption",
+    "module_prefix": "kernel/core/src/sched/",
+    "resolution": "CFG/P1 debug assertion absent from release image"
+  },
+  {
+    "id": "missing-last-cpu-means-spawn",
+    "file": "sched_class/mod.rs",
+    "line": 307,
+    "diagnostics": 1,
+    "statement": "If thread.sched_attr().last_cpu() is None at select_cpu entry, EnqueueFlags is Spawn.",
+    "reason": "This is a relation between a shared optional field and an API argument across lifecycle transitions; the current local field refinements do not establish it.",
+    "status": "closed_under_project_assumption",
+    "module_prefix": "kernel/core/src/sched/",
+    "resolution": "CFG/P1 debug assertion absent from release image"
+  }
+]

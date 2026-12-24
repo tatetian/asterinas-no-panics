@@ -1,0 +1,10 @@
+// MIR for `sched::stats::loadavg::LOAD_AVG::{constant#0}` after built
+
+sched::stats::loadavg::LOAD_AVG::{constant#0}: usize = {
+    let mut _0: usize;
+
+    bb0: {
+        _0 = const 3_usize;
+        return;
+    }
+}

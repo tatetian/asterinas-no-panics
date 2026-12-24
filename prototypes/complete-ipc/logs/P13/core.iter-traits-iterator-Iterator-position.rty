@@ -1,0 +1,29 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:11076 ~ core[c3cc]::iter::traits::iterator::Iterator),
+        ),
+        parent_count: 1,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:11246 ~ core[c3cc]::iter::traits::iterator::Iterator::position::P),
+                index: 1,
+                name: "P",
+            },
+        ],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:11076 ~ core[c3cc]::iter::traits::iterator::Iterator),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:77600 ~ core[c3cc]::iter::traits::iterator::Iterator::position::'_)) } mut Self[@s], P) -> Option<{n. usize[n] | n < <(Self) as Iterator>::size(s) }>,
+)

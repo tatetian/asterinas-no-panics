@@ -1,0 +1,9 @@
+$ /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/logs/p10_refcell_borrow.test-bin
+
+running 3 tests
+test tests::callback_alias - should panic ... ok
+test tests::scoped_borrows ... ok
+test tests::shared_then_exclusive - should panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

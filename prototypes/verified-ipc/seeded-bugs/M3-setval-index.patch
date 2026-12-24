@@ -1,0 +1,13 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem_set.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem_set.rs
+@@ -173,9 +173,7 @@
+ 
+         let mut inner = self.inner();
+         let (sems, pending_alter, pending_const) = inner.field_mut();
+-        let Some(sem) = sems.get_mut(sem_num) else {
+-            return Err(errno!(EINVAL, "the semaphore number is out of bounds"));
+-        };
++        let sem = sems.get_mut(sem_num).unwrap();
+ 
+         sem.set_val(val);
+         sem.set_latest_modified_pid(pid);

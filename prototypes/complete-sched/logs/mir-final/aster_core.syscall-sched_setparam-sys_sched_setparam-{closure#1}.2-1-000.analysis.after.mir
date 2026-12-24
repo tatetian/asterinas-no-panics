@@ -1,0 +1,27 @@
+// MIR for `syscall::sched_setparam::sys_sched_setparam::{closure#1}` after analysis
+
+fn syscall::sched_setparam::sys_sched_setparam::{closure#1}(_1: {closure@kernel/core/src/syscall/sched_setparam.rs:28:38: 28:44}, _2: &sched::sched_class::SchedAttr) -> core::result::Result<(), error::Error> {
+    debug attr => _2;
+    debug update => (*(_1.0: &{closure@kernel/core/src/syscall/sched_setparam.rs:15:18: 15:44}));
+    let mut _0: core::result::Result<(), error::Error>;
+    let mut _3: &sched::sched_class::SchedAttr;
+    let mut _4: {closure@kernel/core/src/syscall/sched_setparam.rs:15:18: 15:44};
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &(*_2);
+        StorageLive(_4);
+        _4 = copy (*(_1.0: &{closure@kernel/core/src/syscall/sched_setparam.rs:15:18: 15:44}));
+        _0 = sched::sched_class::SchedAttr::update_policy::<core::result::Result<(), error::Error>, {closure@kernel/core/src/syscall/sched_setparam.rs:15:18: 15:44}>(move _3, move _4) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

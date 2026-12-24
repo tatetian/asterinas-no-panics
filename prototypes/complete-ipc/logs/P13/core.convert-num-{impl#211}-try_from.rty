@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:41722 ~ core[c3cc]::convert::num::{impl#211}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:41722 ~ core[c3cc]::convert::num::{impl#211}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(usize[@x]) -> Result<{b0. isize[b0] | b0 == x }, <isize as TryFrom<usize>>::Error>[Result { x <= core::num::<impl isize>::MAX }],
+)

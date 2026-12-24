@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:5895 ~ alloc[95af]::collections::linked_list::{impl#7}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:5895 ~ alloc[95af]::collections::linked_list::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:12822 ~ alloc[95af]::collections::linked_list::{impl#7}::append::'_)) } mut LinkedList<T>, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(2:12823 ~ alloc[95af]::collections::linked_list::{impl#7}::append::'_#1)) } mut LinkedList<T>) -> (),
+)

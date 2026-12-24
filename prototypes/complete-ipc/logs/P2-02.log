@@ -1,0 +1,194 @@
+COMMAND: ['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P2-02 
+CONFIG: [package.aster-core]
+fluxflags = ["-Finclude=def:ipc::", "-Finclude=def:syscall::semget::", "-Finclude=def:syscall::semop::", "-Finclude=def:syscall::semctl::"]
+
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+   |
+warning: `stoic-core-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-ostd-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ enabled = true
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ enabled = true
+15 + [lints]
+   |
+warning: `stoic-ostd-specs` (manifest) generated 1 warning
+    Checking bitflags v2.13.0 (/root/no-panic-tools/aster-exp8/flux-vendor/bitflags)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+    Checking x86_64 v0.15.5
+    Checking uefi-raw v0.14.0
+    Checking uefi-raw v0.12.0
+    Checking acpi v5.2.0
+    Checking uart_16550 v0.10.0
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp8/kernel/libs/aster-rights)
+kernel/libs/aster-rights/src/lib.rs:7:1: error[E0277]: the trait bound `InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/ptr/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/ptr/non_null.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/allocator.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/mod.rs:4:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/layout.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+error: could not compile `aster-rights` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:197:1: error[E0277]: the trait bound `spcr::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:169:1: error[E0277]: the trait bound `spcr::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:186:1: error[E0277]: the trait bound `spcr::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:244:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:283:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:478:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+error: could not compile `acpi` (lib) due to 3 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:970:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:616:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:872:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:824:5: error[E0277]: the trait bound `registers::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  96.71ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 588.41ms
+warning: `flux-core` (lib) generated 27 warnings
+error: could not compile `uart_16550` (lib) due to 7 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/paging/page_table.rs:136:1: error[E0277]: the trait bound `page_table::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:10:1: error[E0277]: the trait bound `control::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:64:1: error[E0277]: the trait bound `control::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:82:1: error[E0277]: the trait bound `control::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:128:28: error[E0599]: no associated function or constant named `TRAP0` found for struct `debug::_::InternalBitFlags` in the current scope: associated function or constant not found in `debug::_::InternalBitFlags`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:128:49: error[E0599]: no associated function or constant named `TRAP1` found for struct `debug::_::InternalBitFlags` in the current scope: associated function or constant not found in `debug::_::InternalBitFlags`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:128:70: error[E0599]: no associated function or constant named `TRAP2` found for struct `debug::_::InternalBitFlags` in the current scope: associated function or constant not found in `debug::_::InternalBitFlags`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:128:91: error[E0599]: no associated function or constant named `TRAP3` found for struct `debug::_::InternalBitFlags` in the current scope: associated function or constant not found in `debug::_::InternalBitFlags`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:110:1: error[E0277]: the trait bound `debug::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/idt.rs:1163:1: error[E0277]: the trait bound `idt::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:165:1: error[E0277]: the trait bound `debug::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:127:1: error[E0277]: the trait bound `model_specific::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/gdt.rs:291:1: error[E0277]: the trait bound `gdt::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:151:1: error[E0277]: the trait bound `model_specific::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:176:1: error[E0277]: the trait bound `model_specific::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/xcontrol.rs:8:1: error[E0277]: the trait bound `xcontrol::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/rflags.rs:8:1: error[E0277]: the trait bound `rflags::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/mxcsr.rs:8:1: error[E0277]: the trait bound `mxcsr::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/time.rs:129:1: error[E0277]: the trait bound `time::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/capsule.rs:31:1: error[E0277]: the trait bound `capsule::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/runtime.rs:123:1: error[E0277]: the trait bound `runtime::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:293:1: error[E0277]: the trait bound `boot::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/firmware_storage.rs:40:1: error[E0277]: the trait bound `firmware_storage::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:248:1: error[E0277]: the trait bound `boot::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/ata.rs:8:1: error[E0277]: the trait bound `ata::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/mod.rs:30:1: error[E0277]: the trait bound `usb::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console/serial.rs:6:1: error[E0277]: the trait bound `serial::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:80:1: error[E0277]: the trait bound `host_controller::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console.rs:9:1: error[E0277]: the trait bound `console::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:63:1: error[E0277]: the trait bound `host_controller::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:20:1: error[E0277]: the trait bound `host_controller::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:113:1: error[E0277]: the trait bound `v2::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:381:5: error[E0277]: the trait bound `messaging::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+error: could not compile `x86_64` (lib) due to 18 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:46:1: error[E0277]: the trait bound `v2::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:397:5: error[E0277]: the trait bound `messaging::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:30:1: error[E0277]: the trait bound `v2::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/shell.rs:35:1: error[E0277]: the trait bound `shell::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:93:1: error[E0277]: the trait bound `file_system::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:118:1: error[E0277]: the trait bound `file_system::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/nvme.rs:8:1: error[E0277]: the trait bound `nvme::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/capsule.rs:31:1: error[E0277]: the trait bound `capsule::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/time.rs:129:1: error[E0277]: the trait bound `time::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:9:1: error[E0277]: the trait bound `firmware_volume::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:104:1: error[E0277]: the trait bound `snp::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:66:1: error[E0277]: the trait bound `firmware_volume::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/runtime.rs:123:1: error[E0277]: the trait bound `runtime::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:86:1: error[E0277]: the trait bound `snp::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/firmware_storage.rs:40:1: error[E0277]: the trait bound `firmware_storage::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:293:1: error[E0277]: the trait bound `boot::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/ata.rs:8:1: error[E0277]: the trait bound `ata::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:296:1: error[E0277]: the trait bound `pxe::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:72:1: error[E0277]: the trait bound `iommu::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:248:1: error[E0277]: the trait bound `boot::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:178:1: error[E0277]: the trait bound `pxe::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:99:1: error[E0277]: the trait bound `iommu::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console/serial.rs:6:1: error[E0277]: the trait bound `serial::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/mod.rs:30:1: error[E0277]: the trait bound `usb::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console.rs:9:1: error[E0277]: the trait bound `console::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:80:1: error[E0277]: the trait bound `host_controller::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:63:1: error[E0277]: the trait bound `host_controller::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:20:1: error[E0277]: the trait bound `host_controller::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:381:5: error[E0277]: the trait bound `messaging::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:397:5: error[E0277]: the trait bound `messaging::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:113:1: error[E0277]: the trait bound `v2::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:46:1: error[E0277]: the trait bound `v2::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:30:1: error[E0277]: the trait bound `v2::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:93:1: error[E0277]: the trait bound `file_system::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:118:1: error[E0277]: the trait bound `file_system::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/shell.rs:35:1: error[E0277]: the trait bound `shell::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:8:1: error[E0277]: the trait bound `firmware_management::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/nvme.rs:8:1: error[E0277]: the trait bound `nvme::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:77:1: error[E0277]: the trait bound `firmware_management::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:90:1: error[E0277]: the trait bound `firmware_management::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:101:1: error[E0277]: the trait bound `firmware_management::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:113:1: error[E0277]: the trait bound `firmware_management::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:104:1: error[E0277]: the trait bound `snp::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:86:1: error[E0277]: the trait bound `snp::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:296:1: error[E0277]: the trait bound `pxe::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:9:1: error[E0277]: the trait bound `firmware_volume::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:178:1: error[E0277]: the trait bound `pxe::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:66:1: error[E0277]: the trait bound `firmware_volume::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:22:1: error[E0277]: the trait bound `font::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:40:1: error[E0277]: the trait bound `font::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:99:1: error[E0277]: the trait bound `iommu::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:78:1: error[E0277]: the trait bound `font::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:72:1: error[E0277]: the trait bound `iommu::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:18:35: error[E0599]: no associated function or constant named `FORCE_TRANS` found for struct `image::_::InternalBitFlags` in the current scope: associated function or constant not found in `image::_::InternalBitFlags`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:18:62: error[E0599]: no associated function or constant named `FORCE_OPAQUE` found for struct `image::_::InternalBitFlags` in the current scope: associated function or constant not found in `image::_::InternalBitFlags`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:10:1: error[E0277]: the trait bound `image::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:27:1: error[E0277]: the trait bound `image::_::InternalBitFlags: Flags` is not satisfied: unsatisfied trait bound, required by a bound introduced by this call
+error: could not compile `uefi-raw` (lib) due to 31 previous errors
+error: could not compile `uefi-raw` (lib) due to 43 previous errors
+
+EXIT: 101
+ELAPSED_SECONDS: 2.507

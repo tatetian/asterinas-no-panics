@@ -1,0 +1,16 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80840 ~ core[c3cc]::str::converts::from_utf8::'_)) } [u8]) -> Result<&DebruijnIndex(2)BoundRegion { var: 0, kind: Named(DefId(1:80840 ~ core[c3cc]::str::converts::from_utf8::'_)) } str, Utf8Error>,
+)

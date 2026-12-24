@@ -1,0 +1,41 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/device-id/8948d72e2bb8d41e/out/device_id-8948d72e2bb8d41e.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["spin"]}
+FLUX checking: DefId(0:7 ~ device_id[5f75]::{impl#0}::new) kernel/libs/device-id/src/lib.rs:23:5: 23:61 (#0)
+FLUX checking: DefId(0:8 ~ device_id[5f75]::{impl#0}::null) kernel/libs/device-id/src/lib.rs:28:5: 28:32 (#0)
+FLUX checking: DefId(0:9 ~ device_id[5f75]::{impl#0}::to_raw) kernel/libs/device-id/src/lib.rs:33:5: 33:32 (#0)
+FLUX checking: DefId(0:10 ~ device_id[5f75]::{impl#0}::major) kernel/libs/device-id/src/lib.rs:38:5: 38:35 (#0)
+FLUX checking: DefId(0:11 ~ device_id[5f75]::{impl#0}::minor) kernel/libs/device-id/src/lib.rs:43:5: 43:35 (#0)
+FLUX checking: DefId(0:12 ~ device_id[5f75]::{impl#0}::is_null) kernel/libs/device-id/src/lib.rs:50:5: 50:33 (#0)
+FLUX checking: DefId(0:13 ~ device_id[5f75]::{impl#0}::is_anonymous) kernel/libs/device-id/src/lib.rs:57:5: 57:38 (#0)
+FLUX checking: DefId(0:15 ~ device_id[5f75]::{impl#1}::from_encoded_u64) kernel/libs/device-id/src/lib.rs:66:5: 66:54 (#0)
+FLUX checking: DefId(0:16 ~ device_id[5f75]::{impl#1}::as_encoded_u64) kernel/libs/device-id/src/lib.rs:74:5: 74:40 (#0)
+FLUX checking: DefId(0:17 ~ device_id[5f75]::decode_device_numbers) kernel/libs/device-id/src/lib.rs:82:1: 82:53 (#0)
+FLUX checking: DefId(0:18 ~ device_id[5f75]::encode_device_numbers) kernel/libs/device-id/src/lib.rs:99:1: 99:60 (#0)
+FLUX checking: DefId(0:30 ~ device_id[5f75]::{impl#3}::clone) kernel/libs/device-id/src/lib.rs:18:10: 18:15 (#11)
+FLUX checking: DefId(0:33 ~ device_id[5f75]::{impl#5}::fmt) kernel/libs/device-id/src/lib.rs:18:23: 18:28 (#13)
+FLUX checking: DefId(0:35 ~ device_id[5f75]::{impl#6}::assert_fields_are_eq) kernel/libs/device-id/src/lib.rs:18:30: 18:32 (#14)
+FLUX checking: DefId(0:38 ~ device_id[5f75]::{impl#8}::eq) kernel/libs/device-id/src/lib.rs:18:34: 18:43 (#15)
+FLUX checking: DefId(0:40 ~ device_id[5f75]::{impl#9}::hash) kernel/libs/device-id/src/lib.rs:18:45: 18:49 (#16)
+FLUX checking: DefId(0:43 ~ device_id[5f75]::{impl#10}::partial_cmp) kernel/libs/device-id/src/lib.rs:18:51: 18:61 (#17)
+FLUX checking: DefId(0:45 ~ device_id[5f75]::{impl#11}::cmp) kernel/libs/device-id/src/lib.rs:18:63: 18:66 (#18)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  30.28ms
+Functions checked:                                        18
+Min:                                                112.74µs
+Max:                                                 15.06ms
+Mean:                                                 1.51ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• DeviceId::new                                      15.06ms
+• DeviceId::from_encoded_u64                          6.66ms
+• <DeviceId as core::fmt::Debug>::fmt               652.85µs
+• DeviceId::as_encoded_u64                          632.59µs
+• DeviceId::is_anonymous                            565.28µs
+────────────────────────────────────────────────────────────
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/device-id/8948d72e2bb8d41e/out/libdevice_id-8948d72e2bb8d41e.rmeta","emit":"metadata"}
+{"$message_type":"diagnostic","message":"feature `custom_inner_attributes` is declared but not used","code":{"code":"unused_features","explanation":null},"level":"warning","spans":[{"file_name":"<crate attribute>","byte_start":26,"byte_end":49,"line_start":1,"line_end":1,"column_start":27,"column_end":50,"is_primary":true,"text":[{"text":"#![feature(register_tool, custom_inner_attributes)]","highlight_start":27,"highlight_end":50}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"`#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"<crate attribute>:1:27: \u001b[1m\u001b[33mwarning\u001b[0m: feature `custom_inner_attributes` is declared but not used\n"}
+{"$message_type":"diagnostic","message":"1 warning emitted","code":null,"level":"warning","spans":[],"children":[],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: 1 warning emitted\n"}
+[1msummary.[0m 18 functions processed: 18 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 83.08ms[0m

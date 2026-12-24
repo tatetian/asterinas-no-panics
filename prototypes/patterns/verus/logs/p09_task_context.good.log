@@ -1,0 +1,189 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:25:9
+   |
+25 |         CURRENT.with(|slot| slot.borrow().clone())
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::RefCell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:25:9
+   |
+25 |         CURRENT.with(|slot| slot.borrow().clone())
+   |         -------^^^^^^----------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExRefCell<T>(std::cell::RefCell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:25:9
+   |
+25 |         CURRENT.with(|slot| slot.borrow().clone())
+   |         ^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p09_task_context::CURRENT` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:25:9
+   |
+25 |         CURRENT.with(|slot| slot.borrow().clone())
+   |         ^^^^^^^
+
+error: `core::cell::Ref` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:25:29
+   |
+25 |         CURRENT.with(|slot| slot.borrow().clone())
+   |                             ^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExRef<'b, T>(std::cell::Ref<'b, T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `core::cell::impl&%31::borrow` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:25:29
+   |
+25 |         CURRENT.with(|slot| slot.borrow().clone())
+   |                             ^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::RefCell::<T>::borrow] (_0: &std::cell::RefCell<T>) -> std::cell::Ref<'_, T>
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: a `Drop` implementation must be marked `opens_invariants none`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:37:5
+   |
+37 |     fn drop(&mut self) {
+   |     ^^^^^^^^^^^^^^^^^^
+
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:38:9
+   |
+38 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::RefCell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:38:9
+   |
+38 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |         -------^^^^^^-----------------------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExRefCell<T>(std::cell::RefCell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:38:9
+   |
+38 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |         ^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p09_task_context::CURRENT` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:38:9
+   |
+38 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |         ^^^^^^^
+
+error: `core::cell::RefMut` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:38:29
+   |
+38 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |                             ^-----------------
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExRefMut<'b, T>(std::cell::RefMut<'b, T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `core::cell::impl&%31::borrow_mut` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:38:30
+   |
+38 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |                              ^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::RefCell::<T>::borrow_mut] (_0: &std::cell::RefCell<T>) -> std::cell::RefMut<'_, T>
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:43:20
+   |
+43 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::RefCell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:43:20
+   |
+43 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                    -------^^^^^^-------------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExRefCell<T>(std::cell::RefCell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:43:20
+   |
+43 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                    ^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p09_task_context::CURRENT` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:43:20
+   |
+43 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                    ^^^^^^^
+
+error: `core::cell::impl&%30::replace` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p09_task_context.rs:43:40
+   |
+43 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::RefCell::<T>::replace] (_0: &std::cell::RefCell<T>, _1: T) -> T;
+
+error: aborting due to 18 previous errors
+

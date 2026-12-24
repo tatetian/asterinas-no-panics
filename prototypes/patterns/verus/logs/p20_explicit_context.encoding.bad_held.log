@@ -1,0 +1,13 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_held /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p20_explicit_context.rs
+verification results:: 5 verified, 1 errors
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p20_explicit_context.rs:49:9
+   |
+26 |     requires p.id() == c.id(), p.value().preempt == 0, p.value().irq,
+   |                                ---------------------- failed precondition
+...
+49 |         wait(&c, Tracked(&p));
+   |         ^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,15 @@
+error: `core::cell::RefCell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p12_ostd_contract.rs:19:1
+   |
+19 | struct Segment(RefCell<[u8; 8]>);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExRefCell<T>(std::cell::RefCell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: aborting due to 1 previous error
+

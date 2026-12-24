@@ -1,0 +1,146 @@
+[
+  {
+    "file": "p05_p10_permissions.rs",
+    "good": {
+      "status": "VERIFIED",
+      "seconds": 1.422,
+      "exit": 0,
+      "log": "p05_p10_permissions.encoding.good.log",
+      "verified": 3
+    },
+    "bad": [
+      {
+        "status": "REJECTED",
+        "seconds": 1.186,
+        "exit": 1,
+        "log": "p05_p10_permissions.encoding.bad_lifecycle.log",
+        "verified": 3,
+        "case": "bad_lifecycle"
+      },
+      {
+        "status": "BORROW_REJECTED",
+        "seconds": 0.911,
+        "exit": 1,
+        "log": "p05_p10_permissions.encoding.bad_borrow.log",
+        "verified": 0,
+        "case": "bad_borrow"
+      }
+    ]
+  },
+  {
+    "file": "p06_typed_payload.rs",
+    "good": {
+      "status": "VERIFIED",
+      "seconds": 1.096,
+      "exit": 0,
+      "log": "p06_typed_payload.encoding.good.log",
+      "verified": 2
+    },
+    "bad": [
+      {
+        "status": "REJECTED",
+        "seconds": 1.075,
+        "exit": 1,
+        "log": "p06_typed_payload.encoding.bad_type.log",
+        "verified": 2,
+        "case": "bad_type"
+      }
+    ]
+  },
+  {
+    "file": "p07_live_owner.rs",
+    "good": {
+      "status": "VERIFIED",
+      "seconds": 0.944,
+      "exit": 0,
+      "log": "p07_live_owner.encoding.good.log",
+      "verified": 1
+    },
+    "bad": [
+      {
+        "status": "BORROW_REJECTED",
+        "seconds": 0.965,
+        "exit": 1,
+        "log": "p07_live_owner.encoding.bad_orphan.log",
+        "verified": 0,
+        "case": "bad_orphan"
+      }
+    ]
+  },
+  {
+    "file": "p08_p11_invariant_lock.rs",
+    "good": {
+      "status": "VERIFIED",
+      "seconds": 1.141,
+      "exit": 0,
+      "log": "p08_p11_invariant_lock.encoding.good.log",
+      "verified": 3
+    },
+    "bad": [
+      {
+        "status": "REJECTED",
+        "seconds": 1.119,
+        "exit": 1,
+        "log": "p08_p11_invariant_lock.encoding.bad_init.log",
+        "verified": 3,
+        "case": "bad_init"
+      },
+      {
+        "status": "REJECTED",
+        "seconds": 1.093,
+        "exit": 1,
+        "log": "p08_p11_invariant_lock.encoding.bad_lock.log",
+        "verified": 3,
+        "case": "bad_lock"
+      }
+    ]
+  },
+  {
+    "file": "p09_context_permission.rs",
+    "good": {
+      "status": "VERIFIED",
+      "seconds": 1.407,
+      "exit": 0,
+      "log": "p09_context_permission.encoding.good.log",
+      "verified": 2
+    },
+    "bad": [
+      {
+        "status": "REJECTED",
+        "seconds": 2.045,
+        "exit": 1,
+        "log": "p09_context_permission.encoding.bad_task.log",
+        "verified": 2,
+        "case": "bad_task"
+      }
+    ]
+  },
+  {
+    "file": "p20_explicit_context.rs",
+    "good": {
+      "status": "VERIFIED",
+      "seconds": 1.984,
+      "exit": 0,
+      "log": "p20_explicit_context.encoding.good.log",
+      "verified": 5
+    },
+    "bad": [
+      {
+        "status": "REJECTED",
+        "seconds": 2.349,
+        "exit": 1,
+        "log": "p20_explicit_context.encoding.bad_held.log",
+        "verified": 5,
+        "case": "bad_held"
+      },
+      {
+        "status": "REJECTED",
+        "seconds": 1.732,
+        "exit": 1,
+        "log": "p20_explicit_context.encoding.bad_irq.log",
+        "verified": 5,
+        "case": "bad_irq"
+      }
+    ]
+  }
+]

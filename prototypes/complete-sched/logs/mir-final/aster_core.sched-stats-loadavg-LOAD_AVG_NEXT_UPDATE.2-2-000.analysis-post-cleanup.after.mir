@@ -1,0 +1,17 @@
+// MIR for `sched::stats::loadavg::LOAD_AVG_NEXT_UPDATE` after analysis-post-cleanup
+
+static sched::stats::loadavg::LOAD_AVG_NEXT_UPDATE: core::sync::atomic::Atomic<u64> = {
+    let mut _0: core::sync::atomic::Atomic<u64>;
+
+    bb0: {
+        _0 = core::sync::atomic::Atomic::<u64>::new(const 0_u64) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,67 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:103:1: 103:43>::fmt` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:103:1: 103:43>::fmt(_1: &sched::sched_class::real_time::PrioMapDebug<'_>, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::DebugList<'_, '_>;
+    let mut _4: &mut core::fmt::DebugList<'_, '_>;
+    let mut _5: &mut core::fmt::DebugList<'_, '_>;
+    let mut _6: core::fmt::DebugList<'_, '_>;
+    let mut _7: &mut core::fmt::Formatter<'_>;
+    let mut _8: bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>;
+    let mut _9: &bitvec::slice::BitSlice;
+    let _10: &bitvec::slice::BitSlice;
+    let mut _11: &bitvec::array::BitArray<[usize; 2]>;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &mut (*_2);
+        _6 = core::fmt::Formatter::<'_>::debug_list(move _7) -> [return: bb1, unwind: bb6];
+    }
+
+    bb1: {
+        _5 = &mut _6;
+        StorageDead(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &((*((*_1).0: &sched::sched_class::real_time::PrioArray)).0: bitvec::array::BitArray<[usize; 2]>);
+        _10 = <bitvec::array::BitArray<[usize; 2]> as core::ops::Deref>::deref(move _11) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        _9 = &(*_10);
+        StorageDead(_11);
+        _8 = bitvec::slice::BitSlice::iter_ones(move _9) -> [return: bb3, unwind: bb6];
+    }
+
+    bb3: {
+        StorageDead(_9);
+        _4 = core::fmt::DebugList::<'_, '_>::entries::<usize, bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>>(move _5, move _8) -> [return: bb4, unwind: bb6];
+    }
+
+    bb4: {
+        _3 = &mut (*_4);
+        StorageDead(_8);
+        StorageDead(_5);
+        _0 = core::fmt::DebugList::<'_, '_>::finish(move _3) -> [return: bb5, unwind: bb6];
+    }
+
+    bb5: {
+        StorageDead(_10);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb6 (cleanup): {
+        resume;
+    }
+}

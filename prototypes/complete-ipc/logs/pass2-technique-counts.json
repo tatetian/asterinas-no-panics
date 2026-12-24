@@ -1,0 +1,17 @@
+{
+  "indexed allocator/fresh state and scalar field relations": 3,
+  "declared LIB contract": 17,
+  "declared GEN contract": 29,
+  "declared CTX contract": 10,
+  "checked callback effect via constant normalization / closure refactoring": 5,
+  "declared INV contract": 3,
+  "declared FMT contract": 22,
+  "DERIVE: unsafe macro-provider bodies": 59,
+  "concrete generated argument plus GEN conversion bound": 2,
+  "atomic ordering proof plus isolated round-trip INV": 3,
+  "atomic ordering precondition proved": 2,
+  "GEN: unused generated API removed": 13,
+  "checked enum pattern match": 2,
+  "generated bitflags bounds check": 2,
+  "explicit str comparison plus LIB contract": 2
+}

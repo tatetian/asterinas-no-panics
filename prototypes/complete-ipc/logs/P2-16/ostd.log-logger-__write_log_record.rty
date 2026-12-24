@@ -1,0 +1,16 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(7:18695 ~ ostd[0e74]::log::logger::__write_log_record::'_)) } Record<DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(7:18696 ~ ostd[0e74]::log::logger::__write_log_record::'_#1)) }>) -> (),
+)

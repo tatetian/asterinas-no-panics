@@ -1,0 +1,7 @@
+Transparent(
+    EarlyBinder(
+        [
+            (<AtomicLink as DefaultLinkOps>::Ops, DefaultPointerOps<Arc<WorkItem>>) => WorkItemAdapter {  },
+        ],
+    ),
+)

@@ -1,0 +1,12 @@
+verification results:: 0 verified, 1 errors
+error: cannot show this call will not unwind, in function marked `no_unwind`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:52:13
+   |
+46 | fn external() { panic!("unverified"); }
+   | ------------- perhaps you need to mark this function as `no_unwind`?
+...
+52 | fn test() { external(); }
+   |             ^^^^^^^^^^ call to semantics::external might unwind
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,950 @@
+   Compiling int-to-c-enum-derive v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum/derive)
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/id-alloc)
+warning: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS="-j --jobserver-fds=3,5 --jobserver-auth=3,5"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)
+FLUX checking: DefId(0:8 ~ id_alloc[5a2b]::{impl#0}::with_capacity) ostd/libs/id-alloc/src/lib.rs:20:5: 20:50 (#0)
+FLUX checking: DefId(0:9 ~ id_alloc[5a2b]::{impl#0}::alloc) ostd/libs/id-alloc/src/lib.rs:32:5: 32:45 (#0)
+FLUX checking: DefId(0:10 ~ id_alloc[5a2b]::{impl#0}::alloc_consecutive) ostd/libs/id-alloc/src/lib.rs:50:5: 50:78 (#0)
+FLUX checking: DefId(0:24 ~ int_to_c_enum_derive[8541]::derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:16:1: 16:92 (#0)
+FLUX checking: DefId(0:11 ~ id_alloc[5a2b]::{impl#0}::free_consecutive) ostd/libs/id-alloc/src/lib.rs:98:5: 98:60 (#0)
+FLUX checking: DefId(0:12 ~ id_alloc[5a2b]::{impl#0}::free) ostd/libs/id-alloc/src/lib.rs:119:5: 119:38 (#0)
+FLUX checking: DefId(0:13 ~ id_alloc[5a2b]::{impl#0}::alloc_specific) ostd/libs/id-alloc/src/lib.rs:136:5: 136:65 (#0)
+FLUX checking: DefId(0:14 ~ id_alloc[5a2b]::{impl#0}::is_allocated) ostd/libs/id-alloc/src/lib.rs:152:5: 152:50 (#0)
+FLUX checking: DefId(0:15 ~ id_alloc[5a2b]::{impl#0}::update_first_available_id) ostd/libs/id-alloc/src/lib.rs:157:5: 157:58 (#0)
+FLUX checking: DefId(0:18 ~ id_alloc[5a2b]::{impl#1}::fmt) ostd/libs/id-alloc/src/lib.rs:171:5: 171:69 (#0)
+FLUX checking: DefId(0:23 ~ id_alloc[5a2b]::{impl#2}::clone) ostd/libs/id-alloc/src/lib.rs:12:10: 12:15 (#4)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  66.31ms
+Functions checked:                                        10
+FLUX checking: DefId(0:25 ~ int_to_c_enum_derive[8541]::expand_derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:23:1: 23:78 (#0)
+Min:                                                704.37µs
+Max:                                                 37.83ms
+Mean:                                                 6.43ms
+Std. Dev.:                                           10.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• IdAlloc::with_capacity                             37.83ms
+• IdAlloc::alloc_consecutive                         10.74ms
+• IdAlloc::update_first_available_id                  3.60ms
+• IdAlloc::free_consecutive                           2.78ms
+• IdAlloc::alloc_specific                             2.58ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:26 ~ int_to_c_enum_derive[8541]::impl_try_from) ostd/libs/int-to-c-enum/derive/src/lib.rs:37:1: 42:30 (#0)
+<crate attribute>:1:27: warning: feature `custom_inner_attributes` is declared but not used
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 104.77ms
+warning: `id-alloc` (lib) generated 2 warnings (1 duplicate)
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/align_ext)
+FLUX checking: DefId(0:27 ~ int_to_c_enum_derive[8541]::parse_error_config) ostd/libs/int-to-c-enum/derive/src/lib.rs:90:1: 93:46 (#0)
+FLUX checking: DefId(0:8 ~ align_ext[7085]::{impl#0}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:29 ~ int_to_c_enum_derive[8541]::fn_body_tokens) ostd/libs/int-to-c-enum/derive/src/lib.rs:144:1: 150:17 (#0)
+FLUX checking: DefId(0:9 ~ align_ext[7085]::{impl#0}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:11 ~ align_ext[7085]::{impl#1}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:12 ~ align_ext[7085]::{impl#1}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:14 ~ align_ext[7085]::{impl#2}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:15 ~ align_ext[7085]::{impl#2}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:17 ~ align_ext[7085]::{impl#3}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:18 ~ align_ext[7085]::{impl#3}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:20 ~ align_ext[7085]::{impl#4}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:21 ~ align_ext[7085]::{impl#4}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  14.39ms
+Functions checked:                                        10
+Min:                                                349.10µs
+Max:                                                  7.77ms
+Mean:                                                 1.25ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <u8 as AlignExt>::align_up                          7.77ms
+• <u16 as AlignExt>::align_up                       699.62µs
+• <usize as AlignExt>::align_up                     663.73µs
+• <u32 as AlignExt>::align_up                       661.38µs
+• <u64 as AlignExt>::align_up                       650.40µs
+────────────────────────────────────────────────────────────
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 35.12ms
+FLUX checking: DefId(0:30 ~ int_to_c_enum_derive[8541]::has_valid_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:179:1: 179:63 (#0)
+FLUX checking: DefId(0:31 ~ int_to_c_enum_derive[8541]::parse_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:188:1: 188:56 (#0)
+warning: `align_ext` (lib) generated 2 warnings (2 duplicates)
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp/ostd/libs/linux-bzimage/boot-params)
+FLUX checking: DefId(0:35 ~ int_to_c_enum_derive[8541]::_::_DECLS) no-location (#321)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 151.37ms
+Functions checked:                                         8
+Min:                                                828.97µs
+Max:                                                 55.88ms
+Mean:                                                18.78ms
+Std. Dev.:                                           18.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• impl_try_from                                      55.88ms
+• parse_error_config                                 37.20ms
+• derive_try_from_num                                23.24ms
+• fn_body_tokens                                     22.34ms
+• parse_repr                                          6.82ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:70 ~ linux_boot_params[c154]::{impl#3}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:10: 21:15 (#3)
+FLUX checking: DefId(0:86 ~ linux_boot_params[c154]::{impl#5}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:23: 21:28 (#5)
+FLUX checking: DefId(0:129 ~ linux_boot_params[c154]::{impl#7}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:10: 65:15 (#6)
+FLUX checking: DefId(0:132 ~ linux_boot_params[c154]::{impl#9}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:23: 65:28 (#8)
+FLUX checking: DefId(0:173 ~ linux_boot_params[c154]::{impl#11}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:10: 109:15 (#9)
+FLUX checking: DefId(0:177 ~ linux_boot_params[c154]::{impl#13}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:23: 109:28 (#11)
+FLUX checking: DefId(0:190 ~ linux_boot_params[c154]::{impl#15}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:10: 152:15 (#12)
+FLUX checking: DefId(0:193 ~ linux_boot_params[c154]::{impl#17}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:23: 152:28 (#14)
+FLUX checking: DefId(0:201 ~ linux_boot_params[c154]::{impl#19}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:10: 166:15 (#15)
+FLUX checking: DefId(0:204 ~ linux_boot_params[c154]::{impl#21}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:23: 166:28 (#17)
+FLUX checking: DefId(0:211 ~ linux_boot_params[c154]::{impl#23}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:10: 175:15 (#18)
+FLUX checking: DefId(0:215 ~ linux_boot_params[c154]::{impl#25}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:23: 175:28 (#20)
+FLUX checking: DefId(0:223 ~ linux_boot_params[c154]::{impl#27}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:10: 182:15 (#21)
+FLUX checking: DefId(0:226 ~ linux_boot_params[c154]::{impl#29}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:23: 182:28 (#23)
+FLUX checking: DefId(0:232 ~ linux_boot_params[c154]::{impl#31}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:10: 191:15 (#24)
+FLUX checking: DefId(0:236 ~ linux_boot_params[c154]::{impl#33}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:23: 191:28 (#26)
+FLUX checking: DefId(0:248 ~ linux_boot_params[c154]::{impl#35}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:10: 197:15 (#27)
+FLUX checking: DefId(0:251 ~ linux_boot_params[c154]::{impl#37}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:23: 197:28 (#29)
+FLUX checking: DefId(0:257 ~ linux_boot_params[c154]::{impl#39}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:10: 224:15 (#30)
+FLUX checking: DefId(0:260 ~ linux_boot_params[c154]::{impl#41}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:23: 224:28 (#32)
+FLUX checking: DefId(0:262 ~ linux_boot_params[c154]::{impl#42}::assert_fields_are_eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:30: 224:32 (#33)
+FLUX checking: DefId(0:265 ~ linux_boot_params[c154]::{impl#44}::eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:34: 224:43 (#34)
+FLUX checking: DefId(0:272 ~ linux_boot_params[c154]::{impl#46}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:10: 240:15 (#35)
+FLUX checking: DefId(0:275 ~ linux_boot_params[c154]::{impl#48}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:23: 240:28 (#37)
+FLUX checking: DefId(0:281 ~ linux_boot_params[c154]::{impl#50}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:10: 250:15 (#38)
+FLUX checking: DefId(0:285 ~ linux_boot_params[c154]::{impl#52}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:23: 250:28 (#40)
+FLUX checking: DefId(0:296 ~ linux_boot_params[c154]::{impl#54}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:10: 260:15 (#41)
+FLUX checking: DefId(0:299 ~ linux_boot_params[c154]::{impl#56}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:23: 260:28 (#43)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  54.77ms
+Functions checked:                                        28
+Min:                                                 95.97µs
+Max:                                                 16.80ms
+Mean:                                                 1.59ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <BootParams as core::fmt::Debug>::fmt              16.80ms
+• <BootParams as core::clone::Clone>::clone           5.98ms
+• <SetupHeader as core::fmt::Debug>::fmt              3.91ms
+• <ScreenInfo as core::fmt::Debug>::fmt               3.72ms
+• <EfiInfo as core::fmt::Debug>::fmt                  1.54ms
+────────────────────────────────────────────────────────────
+summary. 28 functions processed: 28 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 116.59ms
+warning: `linux-boot-params` (lib) generated 2 warnings (2 duplicates)
+   Compiling component-macro v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component-macro)
+summary. 7 functions processed: 8 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 450.30ms
+warning: `int-to-c-enum-derive` (lib) generated 2 warnings (1 duplicate)
+    Checking int-to-c-enum v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum)
+FLUX checking: DefId(0:8 ~ int_to_c_enum[2050]::{impl#1}::clone) ostd/libs/int-to-c-enum/src/lib.rs:7:10: 7:15 (#4)
+FLUX checking: DefId(0:11 ~ int_to_c_enum[2050]::{impl#3}::fmt) ostd/libs/int-to-c-enum/src/lib.rs:7:23: 7:28 (#6)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   9.87ms
+Functions checked:                                         2
+Min:                                                  1.98ms
+Max:                                                  6.26ms
+Mean:                                                 4.12ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <TryFromIntError as core::clone::Clone>::clone      6.26ms
+• <TryFromIntError as core::fmt::Debug>::fmt          1.98ms
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 2 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 31.07ms
+FLUX checking: DefId(0:15 ~ component_macro[c789]::init_comp::{impl#0}::parse) kernel/libs/comp-sys/component-macro/src/init_comp.rs:14:5: 14:66 (#0)
+warning: `int-to-c-enum` (lib) generated 2 warnings (2 duplicates)
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp/ostd)
+FLUX checking: DefId(0:17 ~ component_macro[c789]::init_comp::{impl#1}::to_tokens) kernel/libs/comp-sys/component-macro/src/init_comp.rs:30:5: 30:50 (#0)
+FLUX checking: DefId(0:36 ~ component_macro[c789]::priority::{impl#0}::to_tokens) kernel/libs/comp-sys/component-macro/src/priority.rs:23:5: 23:50 (#0)
+FLUX checking: DefId(0:37 ~ component_macro[c789]::priority::component_generate) kernel/libs/comp-sys/component-macro/src/priority.rs:33:1: 33:57 (#0)
+FLUX checking: DefId(0:38 ~ component_macro[c789]::priority::get_component_toml_path) kernel/libs/comp-sys/component-macro/src/priority.rs:110:1: 110:55 (#0)
+FLUX checking: DefId(0:39 ~ component_macro[c789]::priority::is_component) kernel/libs/comp-sys/component-macro/src/priority.rs:123:1: 123:45 (#0)
+FLUX checking: DefId(0:40 ~ component_macro[c789]::priority::get_components_name) kernel/libs/comp-sys/component-macro/src/priority.rs:133:1: 133:82 (#0)
+FLUX checking: DefId(0:41 ~ component_macro[c789]::priority::read_component_file) kernel/libs/comp-sys/component-macro/src/priority.rs:155:1: 155:60 (#0)
+FLUX checking: DefId(0:44 ~ component_macro[c789]::priority::calculate_priority) kernel/libs/comp-sys/component-macro/src/priority.rs:187:1: 191:9 (#0)
+FLUX checking: DefId(0:45 ~ component_macro[c789]::priority::metadata) kernel/libs/comp-sys/component-macro/src/priority.rs:212:1: 212:27 (#0)
+FLUX checking: DefId(0:51 ~ component_macro[c789]::init_component) kernel/libs/comp-sys/component-macro/src/lib.rs:43:1: 43:76 (#0)
+FLUX checking: DefId(0:52 ~ component_macro[c789]::parse_metadata) kernel/libs/comp-sys/component-macro/src/lib.rs:77:1: 77:53 (#0)
+FLUX checking: DefId(0:58 ~ component_macro[c789]::priority::{impl#1}::fmt) kernel/libs/comp-sys/component-macro/src/priority.rs:14:10: 14:15 (#10)
+FLUX checking: DefId(0:64 ~ component_macro[c789]::_::_DECLS) no-location (#228)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 141.25ms
+Functions checked:                                        14
+Min:                                                912.10µs
+Max:                                                 42.77ms
+Mean:                                                 9.87ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …onentInitFunction as syn::parse::Parse>::parse    42.77ms
+• priority::component_generate                       31.90ms
+• priority::get_components_name                      10.80ms
+• parse_metadata                                     10.69ms
+• init_component                                     10.51ms
+────────────────────────────────────────────────────────────
+summary. 13 functions processed: 14 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 507.14ms
+warning: `component-macro` (lib) generated 2 warnings (2 duplicates)
+    Checking component v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component)
+   Compiling typeflags v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags)
+FLUX checking: DefId(0:18 ~ typeflags[390e]::flag_set::{impl#0}::new) kernel/libs/typeflags/src/flag_set.rs:20:5: 20:21 (#0)
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+FLUX checking: DefId(0:19 ~ typeflags[390e]::flag_set::{impl#0}::push_item) kernel/libs/typeflags/src/flag_set.rs:25:5: 25:49 (#0)
+FLUX checking: DefId(0:20 ~ typeflags[390e]::flag_set::{impl#0}::type_name_tokens) kernel/libs/typeflags/src/flag_set.rs:30:5: 30:57 (#0)
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+FLUX checking: DefId(0:21 ~ typeflags[390e]::flag_set::{impl#0}::len) kernel/libs/typeflags/src/flag_set.rs:47:5: 47:38 (#0)
+FLUX checking: DefId(0:22 ~ typeflags[390e]::flag_set::{impl#0}::impl_main_trait_tokens) kernel/libs/typeflags/src/flag_set.rs:52:5: 52:93 (#0)
+FLUX checking: DefId(0:23 ~ typeflags[390e]::flag_set::{impl#0}::inner_tokens) kernel/libs/typeflags/src/flag_set.rs:63:5: 63:72 (#0)
+FLUX checking: DefId(0:25 ~ typeflags[390e]::flag_set::{impl#0}::contains_type) kernel/libs/typeflags/src/flag_set.rs:90:5: 90:67 (#0)
+FLUX checking: DefId(0:27 ~ typeflags[390e]::flag_set::{impl#0}::contains_set) kernel/libs/typeflags/src/flag_set.rs:95:5: 95:67 (#0)
+FLUX checking: DefId(0:28 ~ typeflags[390e]::flag_set::{impl#0}::macro_item_tokens) kernel/libs/typeflags/src/flag_set.rs:106:5: 106:63 (#0)
+FLUX checking: DefId(0:32 ~ typeflags[390e]::flag_set::{impl#1}::fmt) kernel/libs/typeflags/src/flag_set.rs:133:5: 133:71 (#0)
+FLUX checking: DefId(0:33 ~ typeflags[390e]::flag_set::generate_flag_sets) kernel/libs/typeflags/src/flag_set.rs:141:1: 141:78 (#0)
+FLUX checking: DefId(0:57 ~ typeflags[390e]::type_flag::{impl#0}::parse) kernel/libs/typeflags/src/type_flag.rs:30:5: 30:54 (#0)
+FLUX checking: DefId(0:59 ~ typeflags[390e]::type_flag::{impl#1}::parse) kernel/libs/typeflags/src/type_flag.rs:55:5: 55:54 (#0)
+FLUX checking: DefId(0:61 ~ typeflags[390e]::type_flag::{impl#2}::trait_def_tokens) kernel/libs/typeflags/src/type_flag.rs:74:5: 74:57 (#0)
+FLUX checking: DefId(0:62 ~ typeflags[390e]::type_flag::{impl#2}::items_def_tokens) kernel/libs/typeflags/src/type_flag.rs:91:5: 91:62 (#0)
+FLUX checking: DefId(0:64 ~ typeflags[390e]::type_flag::{impl#2}::items_iter) kernel/libs/typeflags/src/type_flag.rs:99:5: 99:79 (#0)
+FLUX checking: DefId(0:65 ~ typeflags[390e]::type_flag::{impl#2}::item_num) kernel/libs/typeflags/src/type_flag.rs:104:5: 104:43 (#0)
+FLUX checking: DefId(0:66 ~ typeflags[390e]::type_flag::{impl#2}::get_item) kernel/libs/typeflags/src/type_flag.rs:109:5: 109:72 (#0)
+FLUX checking: DefId(0:67 ~ typeflags[390e]::type_flag::{impl#2}::trait_ident) kernel/libs/typeflags/src/type_flag.rs:114:5: 114:46 (#0)
+FLUX checking: DefId(0:68 ~ typeflags[390e]::type_flag::{impl#2}::val_type) kernel/libs/typeflags/src/type_flag.rs:119:5: 119:42 (#0)
+FLUX checking: DefId(0:70 ~ typeflags[390e]::type_flag::{impl#3}::item_def_tokens) kernel/libs/typeflags/src/type_flag.rs:126:5: 126:45 (#0)
+FLUX checking: DefId(0:71 ~ typeflags[390e]::type_flag::{impl#3}::ident) kernel/libs/typeflags/src/type_flag.rs:138:5: 138:40 (#0)
+FLUX checking: DefId(0:72 ~ typeflags[390e]::type_flag::{impl#3}::val) kernel/libs/typeflags/src/type_flag.rs:143:5: 143:37 (#0)
+FLUX checking: DefId(0:85 ~ typeflags[390e]::util::expand_type_flag) kernel/libs/typeflags/src/util.rs:11:1: 11:76 (#0)
+FLUX checking: DefId(0:87 ~ typeflags[390e]::util::import_util) kernel/libs/typeflags/src/util.rs:38:1: 38:43 (#0)
+FLUX checking: DefId(0:88 ~ typeflags[390e]::util::trait_and_items_def) kernel/libs/typeflags/src/util.rs:46:1: 46:79 (#0)
+FLUX checking: DefId(0:89 ~ typeflags[390e]::util::impl_same_as) kernel/libs/typeflags/src/util.rs:56:1: 56:72 (#0)
+FLUX checking: DefId(0:90 ~ typeflags[390e]::util::impl_set_extend) kernel/libs/typeflags/src/util.rs:81:1: 81:98 (#0)
+FLUX checking: DefId(0:92 ~ typeflags[390e]::util::extent_one_type) kernel/libs/typeflags/src/util.rs:121:1: 125:25 (#0)
+FLUX checking: DefId(0:95 ~ typeflags[390e]::util::export_declarive_macro) kernel/libs/typeflags/src/util.rs:132:1: 135:17 (#0)
+FLUX checking: DefId(0:98 ~ typeflags[390e]::typeflags) kernel/libs/typeflags/src/lib.rs:62:1: 62:76 (#0)
+FLUX checking: DefId(0:102 ~ typeflags[390e]::flag_set::{impl#2}::fmt) kernel/libs/typeflags/src/flag_set.rs:13:10: 13:15 (#8)
+FLUX checking: DefId(0:113 ~ typeflags[390e]::flag_set::{impl#3}::clone) kernel/libs/typeflags/src/flag_set.rs:124:10: 124:15 (#255)
+FLUX checking: DefId(0:120 ~ typeflags[390e]::type_flag::{impl#4}::clone) kernel/libs/typeflags/src/type_flag.rs:21:10: 21:15 (#257)
+FLUX checking: DefId(0:132 ~ typeflags[390e]::_::_DECLS) no-location (#591)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 188.51ms
+Functions checked:                                        35
+Min:                                                284.02µs
+Max:                                                 32.01ms
+Mean:                                                 5.24ms
+Std. Dev.:                                            6.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• flag_set::FlagSet::new                             32.01ms
+• util::impl_set_extend                              16.62ms
+• …flag::TypeFlagDef as syn::parse::Parse>::parse    14.48ms
+• flag_set::FlagSet::inner_tokens                    14.10ms
+• util::export_declarive_macro                       11.59ms
+────────────────────────────────────────────────────────────
+summary. 34 functions processed: 35 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 560.39ms
+warning: `typeflags` (lib) generated 2 warnings (2 duplicates)
+    Checking typeflags-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags-util)
+FLUX checking: DefId(0:24 ~ typeflags_util[c1b6]::bool::{impl#2}::not) kernel/libs/typeflags-util/src/bool.rs:22:5: 22:33 (#0)
+FLUX checking: DefId(0:27 ~ typeflags_util[c1b6]::bool::{impl#3}::not) kernel/libs/typeflags-util/src/bool.rs:30:5: 30:33 (#0)
+FLUX checking: DefId(0:31 ~ typeflags_util[c1b6]::bool::{impl#4}::bitand) kernel/libs/typeflags-util/src/bool.rs:38:5: 38:45 (#0)
+FLUX checking: DefId(0:35 ~ typeflags_util[c1b6]::bool::{impl#5}::bitand) kernel/libs/typeflags-util/src/bool.rs:46:5: 46:45 (#0)
+FLUX checking: DefId(0:39 ~ typeflags_util[c1b6]::bool::{impl#6}::bitor) kernel/libs/typeflags-util/src/bool.rs:54:5: 54:44 (#0)
+FLUX checking: DefId(0:43 ~ typeflags_util[c1b6]::bool::{impl#7}::bitor) kernel/libs/typeflags-util/src/bool.rs:62:5: 62:44 (#0)
+FLUX checking: DefId(0:126 ~ typeflags_util[c1b6]::set::{impl#0}::new) kernel/libs/typeflags-util/src/set.rs:21:5: 21:25 (#0)
+FLUX checking: DefId(0:202 ~ typeflags_util[c1b6]::set::{impl#9}::clone) kernel/libs/typeflags-util/src/set.rs:16:10: 16:15 (#40)
+FLUX checking: DefId(0:209 ~ typeflags_util[c1b6]::set::{impl#11}::fmt) kernel/libs/typeflags-util/src/set.rs:16:23: 16:28 (#42)
+FLUX checking: DefId(0:214 ~ typeflags_util[c1b6]::set::{impl#13}::clone) kernel/libs/typeflags-util/src/set.rs:27:10: 27:15 (#43)
+FLUX checking: DefId(0:217 ~ typeflags_util[c1b6]::set::{impl#15}::fmt) kernel/libs/typeflags-util/src/set.rs:27:23: 27:28 (#45)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  29.52ms
+Functions checked:                                        11
+Min:                                                255.38µs
+Max:                                                 14.23ms
+Mean:                                                 2.01ms
+Std. Dev.:                                            4.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <bool::True as core::ops::Not>::not                14.23ms
+• <set::Cons<T, S> as core::clone::Clone>::clone      2.17ms
+• <set::Cons<T, S> as core::fmt::Debug>::fmt          1.07ms
+• set::Cons::<T, S>::new                            819.64µs
+• <set::Nil as core::fmt::Debug>::fmt               633.33µs
+────────────────────────────────────────────────────────────
+summary. 11 functions processed: 11 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 64.33ms
+warning: `typeflags-util` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights)
+   Compiling aster-rights-proc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights-proc)
+FLUX checking: DefId(0:29 ~ aster_rights_proc[081a]::require_attr::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_attr.rs:20:5: 20:66 (#0)
+FLUX checking: DefId(0:31 ~ aster_rights_proc[081a]::require_attr::{impl#1}::fold_generics) kernel/libs/aster-rights-proc/src/require_attr.rs:32:5: 32:57 (#0)
+FLUX checking: DefId(0:32 ~ aster_rights_proc[081a]::require_attr::expand_require) kernel/libs/aster-rights-proc/src/require_attr.rs:68:1: 68:94 (#0)
+FLUX checking: DefId(0:33 ~ aster_rights_proc[081a]::require_attr::is_generic_param) kernel/libs/aster-rights-proc/src/require_attr.rs:87:1: 87:92 (#0)
+FLUX checking: DefId(0:34 ~ aster_rights_proc[081a]::require_attr::set_contain_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:109:1: 113:17 (#0)
+FLUX checking: DefId(0:35 ~ aster_rights_proc[081a]::require_attr::set_include_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:160:1: 164:17 (#0)
+FLUX checking: DefId(0:50 ~ aster_rights_proc[081a]::require_item::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_item.rs:11:5: 11:66 (#0)
+FLUX checking: DefId(0:51 ~ aster_rights_proc[081a]::require) kernel/libs/aster-rights-proc/src/lib.rs:84:1: 87:29 (#0)
+FLUX checking: DefId(0:54 ~ aster_rights_proc[081a]::_::_DECLS) no-location (#296)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  97.76ms
+Functions checked:                                         9
+Min:                                                742.55µs
+Max:                                                 35.96ms
+Mean:                                                10.59ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …attr::RequireAttr as syn::parse::Parse>::parse    35.96ms
+• require_attr::set_include_where_clause             22.66ms
+• require_attr::set_contain_where_clause             18.37ms
+• …RequireAttr as syn::fold::Fold>::fold_generics     5.54ms
+• require_attr::expand_require                        4.67ms
+────────────────────────────────────────────────────────────
+summary. 8 functions processed: 9 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 654.95ms
+warning: `aster-rights-proc` (lib) generated 2 warnings (2 duplicates)
+   Compiling short-vis-path v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/short-vis-path)
+FLUX checking: DefId(0:27 ~ short_vis_path[a3f1]::args::{impl#0}::parse) kernel/libs/short-vis-path/src/args.rs:19:5: 19:56 (#0)
+FLUX checking: DefId(0:31 ~ short_vis_path[a3f1]::args::{impl#1}::parse) kernel/libs/short-vis-path/src/args.rs:41:5: 41:56 (#0)
+FLUX checking: DefId(0:34 ~ short_vis_path[a3f1]::args::{impl#2}::visit_visibility_mut) kernel/libs/short-vis-path/src/args.rs:71:5: 71:61 (#0)
+FLUX checking: DefId(0:35 ~ short_vis_path[a3f1]::args::{impl#2}::visit_item_mut) kernel/libs/short-vis-path/src/args.rs:75:5: 75:50 (#0)
+FLUX checking: DefId(0:37 ~ short_vis_path[a3f1]::args::{impl#3}::replace_restricted_vis_path) kernel/libs/short-vis-path/src/args.rs:89:5: 89:64 (#0)
+FLUX checking: DefId(0:38 ~ short_vis_path[a3f1]::args::{impl#3}::replace_verbatim_vis_path) kernel/libs/short-vis-path/src/args.rs:100:5: 100:62 (#0)
+FLUX checking: DefId(0:43 ~ short_vis_path[a3f1]::args::{impl#4}::new) kernel/libs/short-vis-path/src/args.rs:152:5: 152:21 (#0)
+FLUX checking: DefId(0:45 ~ short_vis_path[a3f1]::args::{impl#4}::to_syn_path) kernel/libs/short-vis-path/src/args.rs:191:5: 191:55 (#0)
+FLUX checking: DefId(0:48 ~ short_vis_path[a3f1]::add) kernel/libs/short-vis-path/src/lib.rs:16:1: 16:64 (#0)
+FLUX checking: DefId(0:51 ~ short_vis_path[a3f1]::_::_DECLS) no-location (#31)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 103.05ms
+Functions checked:                                        10
+Min:                                                382.52µs
+Max:                                                 55.90ms
+Mean:                                                10.03ms
+Std. Dev.:                                           15.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <args::Argument as syn::parse::Parse>::parse       55.90ms
+• args::ExpandedPath::new                            12.40ms
+• args::AddArguments::replace_verbatim_vis_path      11.93ms
+• args::ExpandedPath::to_syn_path                     7.19ms
+• …rgs::AddArguments as syn::parse::Parse>::parse     7.04ms
+────────────────────────────────────────────────────────────
+summary. 9 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 504.10ms
+warning: `short-vis-path` (lib) generated 2 warnings (2 duplicates)
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/cpio-decoder)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+   Compiling atomic-integer-wrapper v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/atomic-integer-wrapper)
+FLUX checking: DefId(0:28 ~ atomic_integer_wrapper[8e2a]::{impl#0}::parse) kernel/libs/atomic-integer-wrapper/src/lib.rs:67:5: 67:49 (#0)
+FLUX checking: DefId(0:29 ~ atomic_integer_wrapper[8e2a]::define_atomic_version_of_integer_like_type) kernel/libs/atomic-integer-wrapper/src/lib.rs:103:1: 103:85 (#0)
+FLUX checking: DefId(0:32 ~ atomic_integer_wrapper[8e2a]::_::_DECLS) no-location (#1184)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 870.16ms
+Functions checked:                                         3
+Min:                                                683.14µs
+Max:                                                834.54ms
+Mean:                                               289.48ms
+Std. Dev.:                                          385.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• define_atomic_version_of_integer_like_type        834.54ms
+• <Input as syn::parse::Parse>::parse                33.21ms
+• _::_DECLS                                         683.14µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 3 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 1.15s
+warning: `atomic-integer-wrapper` (lib) generated 2 warnings (2 duplicates)
+    Checking logo-ascii-art v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/logo-ascii-art)
+FLUX checking: DefId(0:3 ~ logo_ascii_art[77d6]::get_black_white_version) kernel/libs/logo-ascii-art/src/lib.rs:18:1: 18:49 (#0)
+FLUX checking: DefId(0:4 ~ logo_ascii_art[77d6]::get_black_white_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:21:5: 21:32 (#0)
+FLUX checking: DefId(0:5 ~ logo_ascii_art[77d6]::get_gradient_color_version) kernel/libs/logo-ascii-art/src/lib.rs:39:1: 39:52 (#0)
+FLUX checking: DefId(0:6 ~ logo_ascii_art[77d6]::get_gradient_color_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:44:5: 44:32 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   1.52ms
+Functions checked:                                         4
+Min:                                                 93.50µs
+Max:                                                460.00µs
+Mean:                                               194.88µs
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• get_black_white_version                           460.00µs
+• get_gradient_color_version                        120.41µs
+• get_gradient_color_version::LOGO_ASCII_ART        105.59µs
+• get_black_white_version::LOGO_ASCII_ART            93.50µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 4 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 18.24ms
+warning: `logo-ascii-art` (lib) generated 2 warnings (2 duplicates)
+    Checking keyable-arc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc)
+FLUX checking: DefId(0:24 ~ keyable_arc[07a8]::{impl#0}::new) kernel/libs/keyable-arc/src/lib.rs:128:5: 128:32 (#0)
+FLUX checking: DefId(0:27 ~ keyable_arc[07a8]::{impl#1}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:136:5: 136:43 (#0)
+FLUX checking: DefId(0:28 ~ keyable_arc[07a8]::{impl#1}::downgrade) kernel/libs/keyable-arc/src/lib.rs:142:5: 142:52 (#0)
+FLUX checking: DefId(0:29 ~ keyable_arc[07a8]::{impl#1}::strong_count) kernel/libs/keyable-arc/src/lib.rs:148:5: 148:46 (#0)
+FLUX checking: DefId(0:30 ~ keyable_arc[07a8]::{impl#1}::weak_count) kernel/libs/keyable-arc/src/lib.rs:154:5: 154:44 (#0)
+FLUX checking: DefId(0:34 ~ keyable_arc[07a8]::{impl#2}::deref) kernel/libs/keyable-arc/src/lib.rs:163:5: 163:26 (#0)
+FLUX checking: DefId(0:37 ~ keyable_arc[07a8]::{impl#3}::as_ref) kernel/libs/keyable-arc/src/lib.rs:170:5: 170:27 (#0)
+FLUX checking: DefId(0:40 ~ keyable_arc[07a8]::{impl#4}::borrow) kernel/libs/keyable-arc/src/lib.rs:177:5: 177:27 (#0)
+FLUX checking: DefId(0:43 ~ keyable_arc[07a8]::{impl#5}::from) kernel/libs/keyable-arc/src/lib.rs:184:5: 184:33 (#0)
+FLUX checking: DefId(0:46 ~ keyable_arc[07a8]::{impl#6}::from) kernel/libs/keyable-arc/src/lib.rs:191:5: 191:42 (#0)
+FLUX checking: DefId(0:49 ~ keyable_arc[07a8]::{impl#7}::eq) kernel/libs/keyable-arc/src/lib.rs:197:5: 197:39 (#0)
+FLUX checking: DefId(0:54 ~ keyable_arc[07a8]::{impl#9}::cmp) kernel/libs/keyable-arc/src/lib.rs:205:5: 205:44 (#0)
+FLUX checking: DefId(0:57 ~ keyable_arc[07a8]::{impl#10}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:213:5: 213:69 (#0)
+FLUX checking: DefId(0:60 ~ keyable_arc[07a8]::{impl#11}::hash) kernel/libs/keyable-arc/src/lib.rs:219:5: 219:41 (#0)
+warning: `ostd` (lib) generated 32 warnings
+    Checking osdk-heap-allocator v0.19.0 (/root/no-panic-tools/aster-exp/osdk/deps/heap-allocator)
+FLUX checking: DefId(0:64 ~ keyable_arc[07a8]::{impl#12}::clone) kernel/libs/keyable-arc/src/lib.rs:225:5: 225:28 (#0)
+FLUX checking: DefId(0:67 ~ keyable_arc[07a8]::{impl#13}::fmt) kernel/libs/keyable-arc/src/lib.rs:231:5: 231:61 (#0)
+FLUX checking: DefId(0:74 ~ keyable_arc[07a8]::{impl#14}::new) kernel/libs/keyable-arc/src/lib.rs:252:5: 252:25 (#0)
+FLUX checking: DefId(0:75 ~ keyable_arc[07a8]::{impl#14}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:261:5: 261:37 (#0)
+FLUX checking: DefId(0:78 ~ keyable_arc[07a8]::{impl#15}::upgrade) kernel/libs/keyable-arc/src/lib.rs:272:5: 272:51 (#0)
+FLUX checking: DefId(0:80 ~ keyable_arc[07a8]::{impl#15}::strong_count) kernel/libs/keyable-arc/src/lib.rs:278:5: 278:40 (#0)
+FLUX checking: DefId(0:81 ~ keyable_arc[07a8]::{impl#15}::weak_count) kernel/libs/keyable-arc/src/lib.rs:284:5: 284:38 (#0)
+FLUX checking: DefId(0:84 ~ keyable_arc[07a8]::{impl#16}::eq) kernel/libs/keyable-arc/src/lib.rs:290:5: 290:39 (#0)
+FLUX checking: DefId(0:89 ~ keyable_arc[07a8]::{impl#18}::cmp) kernel/libs/keyable-arc/src/lib.rs:298:5: 298:44 (#0)
+FLUX checking: DefId(0:92 ~ keyable_arc[07a8]::{impl#19}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:307:5: 307:70 (#0)
+FLUX checking: DefId(0:95 ~ keyable_arc[07a8]::{impl#20}::hash) kernel/libs/keyable-arc/src/lib.rs:313:5: 313:41 (#0)
+FLUX checking: DefId(0:99 ~ keyable_arc[07a8]::{impl#21}::from) kernel/libs/keyable-arc/src/lib.rs:320:5: 320:35 (#0)
+FLUX checking: DefId(0:102 ~ keyable_arc[07a8]::{impl#22}::from) kernel/libs/keyable-arc/src/lib.rs:326:5: 326:43 (#0)
+FLUX checking: DefId(0:105 ~ keyable_arc[07a8]::{impl#23}::clone) kernel/libs/keyable-arc/src/lib.rs:332:5: 332:28 (#0)
+FLUX checking: DefId(0:108 ~ keyable_arc[07a8]::{impl#24}::fmt) kernel/libs/keyable-arc/src/lib.rs:338:5: 338:61 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  35.92ms
+Functions checked:                                        29
+Min:                                                170.66µs
+Max:                                                 12.96ms
+Mean:                                                 1.01ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• KeyableArc::<T>::new                               12.96ms
+• <KeyableWeak<T> as core::cmp::Ord>::cmp             1.66ms
+• KeyableArc::<T>::downgrade                          1.27ms
+• KeyableWeak::<T>::upgrade                           1.24ms
+• <KeyableArc<T> as core::cmp::Ord>::cmp              1.17ms
+────────────────────────────────────────────────────────────
+summary. 29 functions processed: 29 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 75.55ms
+warning: `keyable-arc` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-console v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/console)
+    Checking aster-cmdline v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/cmdline)
+    Checking aster-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-util)
+kernel/core/comps/cmdline/src/lib.rs:52:12: warning: the feature `int_from_ascii` has been stable since 1.102.0-nightly and no longer requires an attribute to enable
+warning: `aster-cmdline` (lib) generated 1 warning
+    Checking aster-fuse v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-fuse)
+    Checking aster-softirq v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/softirq)
+    Checking dma-pool v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/dma-pool)
+    Checking device-id v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/device-id)
+FLUX checking: DefId(0:7 ~ device_id[23c0]::{impl#0}::new) kernel/libs/device-id/src/lib.rs:23:5: 23:61 (#0)
+FLUX checking: DefId(0:8 ~ device_id[23c0]::{impl#0}::null) kernel/libs/device-id/src/lib.rs:28:5: 28:32 (#0)
+FLUX checking: DefId(0:9 ~ device_id[23c0]::{impl#0}::to_raw) kernel/libs/device-id/src/lib.rs:33:5: 33:32 (#0)
+FLUX checking: DefId(0:10 ~ device_id[23c0]::{impl#0}::major) kernel/libs/device-id/src/lib.rs:38:5: 38:35 (#0)
+FLUX checking: DefId(0:11 ~ device_id[23c0]::{impl#0}::minor) kernel/libs/device-id/src/lib.rs:43:5: 43:35 (#0)
+FLUX checking: DefId(0:12 ~ device_id[23c0]::{impl#0}::is_null) kernel/libs/device-id/src/lib.rs:50:5: 50:33 (#0)
+FLUX checking: DefId(0:13 ~ device_id[23c0]::{impl#0}::is_anonymous) kernel/libs/device-id/src/lib.rs:57:5: 57:38 (#0)
+FLUX checking: DefId(0:15 ~ device_id[23c0]::{impl#1}::from_encoded_u64) kernel/libs/device-id/src/lib.rs:66:5: 66:54 (#0)
+FLUX checking: DefId(0:16 ~ device_id[23c0]::{impl#1}::as_encoded_u64) kernel/libs/device-id/src/lib.rs:74:5: 74:40 (#0)
+FLUX checking: DefId(0:17 ~ device_id[23c0]::decode_device_numbers) kernel/libs/device-id/src/lib.rs:82:1: 82:53 (#0)
+FLUX checking: DefId(0:18 ~ device_id[23c0]::encode_device_numbers) kernel/libs/device-id/src/lib.rs:99:1: 99:60 (#0)
+FLUX checking: DefId(0:30 ~ device_id[23c0]::{impl#3}::clone) kernel/libs/device-id/src/lib.rs:18:10: 18:15 (#11)
+FLUX checking: DefId(0:33 ~ device_id[23c0]::{impl#5}::fmt) kernel/libs/device-id/src/lib.rs:18:23: 18:28 (#13)
+FLUX checking: DefId(0:35 ~ device_id[23c0]::{impl#6}::assert_fields_are_eq) kernel/libs/device-id/src/lib.rs:18:30: 18:32 (#14)
+FLUX checking: DefId(0:38 ~ device_id[23c0]::{impl#8}::eq) kernel/libs/device-id/src/lib.rs:18:34: 18:43 (#15)
+FLUX checking: DefId(0:40 ~ device_id[23c0]::{impl#9}::hash) kernel/libs/device-id/src/lib.rs:18:45: 18:49 (#16)
+FLUX checking: DefId(0:43 ~ device_id[23c0]::{impl#10}::partial_cmp) kernel/libs/device-id/src/lib.rs:18:51: 18:61 (#17)
+FLUX checking: DefId(0:45 ~ device_id[23c0]::{impl#11}::cmp) kernel/libs/device-id/src/lib.rs:18:63: 18:66 (#18)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  31.03ms
+Functions checked:                                        18
+Min:                                                113.25µs
+Max:                                                 15.13ms
+Mean:                                                 1.55ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• DeviceId::new                                      15.13ms
+• DeviceId::from_encoded_u64                          6.83ms
+• <DeviceId as core::fmt::Debug>::fmt               803.10µs
+• DeviceId::as_encoded_u64                          709.84µs
+• DeviceId::is_anonymous                            614.84µs
+────────────────────────────────────────────────────────────
+summary. 18 functions processed: 18 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 84.04ms
+warning: `device-id` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-systree v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/systree)
+kernel/libs/aster-fuse/src/attr.rs:10:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:12:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:32:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:34:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:124:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:126:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:128:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:130:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:132:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:134:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:136:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:13:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/forget.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:77:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:79:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:81:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:85:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:87:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/link.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/release.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/rename.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/write.rs:45:5: warning: identifier contains an uncommon character: 'ẕ'
+    Checking aster-device v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/device)
+warning: `aster-fuse` (lib) generated 72 warnings
+    Checking aster-block v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/block)
+    Checking aster-pci v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/pci)
+kernel/core/comps/block/src/partition.rs:46:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:48:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:49:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:50:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:65:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:66:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:67:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:68:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:108:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:109:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:110:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:112:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:113:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:114:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:115:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:116:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:117:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:119:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:120:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:121:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:138:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:141:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:142:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:143:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:145:5: warning: identifier contains an uncommon character: 'ẕ'
+    Checking aster-bigtcp v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-bigtcp)
+warning: `aster-block` (lib) generated 29 warnings
+    Checking aster-input v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/input)
+kernel/core/comps/input/src/input_dev.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:78:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:68:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:164:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:165:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:166:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:167:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:168:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:169:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:170:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:259:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:260:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:261:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:262:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:258:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:259:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:260:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:261:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:262:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:264:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/utils.rs:141:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `aster-input` (lib) generated 4 warnings
+    Checking aster-nvme v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/nvme)
+kernel/core/comps/nvme/src/device/block_device.rs:878:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:879:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:880:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:881:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:882:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:883:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:884:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:890:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:902:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:904:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:906:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:908:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:910:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:912:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:919:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:19:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:29:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:31:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:33:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:35:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:58:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:61:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:67:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `aster-nvme` (lib) generated 33 warnings
+    Checking aster-time v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/time)
+    Checking aster-logger v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/logger)
+FLUX checking: DefId(0:17 ~ aster_logger[5c0c]::aster_logger::LOGGER) kernel/core/comps/logger/src/aster_logger.rs:13:1: 13:27 (#0)
+FLUX checking: DefId(0:19 ~ aster_logger[5c0c]::aster_logger::{impl#0}::log) kernel/core/comps/logger/src/aster_logger.rs:16:5: 16:35 (#0)
+warning: `aster-bigtcp` (lib) generated 34 warnings
+    Checking aster-network v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/network)
+FLUX checking: DefId(0:20 ~ aster_logger[5c0c]::aster_logger::print_logs) kernel/core/comps/logger/src/aster_logger.rs:23:1: 23:53 (#0)
+FLUX checking: DefId(0:22 ~ aster_logger[5c0c]::aster_logger::init) kernel/core/comps/logger/src/aster_logger.rs:64:1: 64:21 (#0)
+FLUX checking: DefId(0:34 ~ aster_logger[5c0c]::console::_print) kernel/core/comps/logger/src/console.rs:15:1: 15:36 (#0)
+FLUX checking: DefId(0:40 ~ aster_logger[5c0c]::console::_print::{impl#0}::write_str) kernel/core/comps/logger/src/console.rs:27:9: 27:56 (#0)
+FLUX checking: DefId(0:44 ~ aster_logger[5c0c]::init) kernel/core/comps/logger/src/lib.rs:34:1: 34:44 (#0)
+FLUX checking: DefId(0:46 ~ aster_logger[5c0c]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#23)
+FLUX checking: DefId(0:47 ~ aster_logger[5c0c]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#23)
+FLUX checking: DefId(0:48 ~ aster_logger[5c0c]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#23)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  44.51ms
+Functions checked:                                        10
+Min:                                                 92.63µs
+Max:                                                 21.86ms
+Mean:                                                 4.26ms
+Std. Dev.:                                            6.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …er_logger::AsterLogger as ostd::log::Log>::log    21.86ms
+• …t::Printer<'_> as core::fmt::Write>::write_str     8.31ms
+• aster_logger::print_logs                            7.32ms
+• console::_print                                     1.59ms
+• _::__INVENTORY                                      1.34ms
+────────────────────────────────────────────────────────────
+summary. 7 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 106.91ms
+warning: `aster-logger` (lib) generated 2 warnings (2 duplicates)
+    Checking xarray v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/xarray)
+    Checking aster-virtio v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/virtio)
+    Checking osdk-frame-allocator v0.19.0 (/root/no-panic-tools/aster-exp/osdk/deps/frame-allocator)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer)
+FLUX checking: DefId(0:44 ~ ring_buffer[9ffb]::{impl#0}::new) kernel/libs/ring-buffer/src/lib.rs:91:5: 91:40 (#0)
+FLUX checking: DefId(0:45 ~ ring_buffer[9ffb]::{impl#0}::split) kernel/libs/ring-buffer/src/lib.rs:119:5: 119:57 (#0)
+FLUX checking: DefId(0:46 ~ ring_buffer[9ffb]::{impl#0}::capacity) kernel/libs/ring-buffer/src/lib.rs:132:5: 132:36 (#0)
+FLUX checking: DefId(0:47 ~ ring_buffer[9ffb]::{impl#0}::segment) kernel/libs/ring-buffer/src/lib.rs:139:5: 139:42 (#0)
+FLUX checking: DefId(0:48 ~ ring_buffer[9ffb]::{impl#0}::is_empty) kernel/libs/ring-buffer/src/lib.rs:144:5: 144:35 (#0)
+FLUX checking: DefId(0:49 ~ ring_buffer[9ffb]::{impl#0}::is_full) kernel/libs/ring-buffer/src/lib.rs:149:5: 149:34 (#0)
+FLUX checking: DefId(0:50 ~ ring_buffer[9ffb]::{impl#0}::len) kernel/libs/ring-buffer/src/lib.rs:154:5: 154:31 (#0)
+FLUX checking: DefId(0:51 ~ ring_buffer[9ffb]::{impl#0}::free_len) kernel/libs/ring-buffer/src/lib.rs:163:5: 163:36 (#0)
+FLUX checking: DefId(0:52 ~ ring_buffer[9ffb]::{impl#0}::head) kernel/libs/ring-buffer/src/lib.rs:171:5: 171:42 (#0)
+FLUX checking: DefId(0:53 ~ ring_buffer[9ffb]::{impl#0}::tail) kernel/libs/ring-buffer/src/lib.rs:179:5: 179:42 (#0)
+FLUX checking: DefId(0:54 ~ ring_buffer[9ffb]::{impl#0}::advance_tail) kernel/libs/ring-buffer/src/lib.rs:187:5: 187:77 (#0)
+FLUX checking: DefId(0:55 ~ ring_buffer[9ffb]::{impl#0}::advance_head) kernel/libs/ring-buffer/src/lib.rs:196:5: 196:77 (#0)
+FLUX checking: DefId(0:56 ~ ring_buffer[9ffb]::{impl#0}::reset_head) kernel/libs/ring-buffer/src/lib.rs:204:5: 204:36 (#0)
+FLUX checking: DefId(0:57 ~ ring_buffer[9ffb]::{impl#0}::clear) kernel/libs/ring-buffer/src/lib.rs:213:5: 213:28 (#0)
+FLUX checking: DefId(0:59 ~ ring_buffer[9ffb]::{impl#1}::commit_read) kernel/libs/ring-buffer/src/lib.rs:229:5: 229:46 (#0)
+FLUX checking: DefId(0:62 ~ ring_buffer[9ffb]::{impl#2}::push) kernel/libs/ring-buffer/src/lib.rs:243:5: 243:50 (#0)
+FLUX checking: DefId(0:63 ~ ring_buffer[9ffb]::{impl#2}::push_slice) kernel/libs/ring-buffer/src/lib.rs:256:5: 256:60 (#0)
+FLUX checking: DefId(0:64 ~ ring_buffer[9ffb]::{impl#2}::pop) kernel/libs/ring-buffer/src/lib.rs:267:5: 267:39 (#0)
+FLUX checking: DefId(0:65 ~ ring_buffer[9ffb]::{impl#2}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:280:5: 280:63 (#0)
+FLUX checking: DefId(0:70 ~ ring_buffer[9ffb]::{impl#3}::push) kernel/libs/ring-buffer/src/lib.rs:295:5: 295:50 (#0)
+FLUX checking: DefId(0:71 ~ ring_buffer[9ffb]::{impl#3}::push_slice) kernel/libs/ring-buffer/src/lib.rs:318:5: 318:60 (#0)
+FLUX checking: DefId(0:75 ~ ring_buffer[9ffb]::{impl#4}::commit_write) kernel/libs/ring-buffer/src/lib.rs:368:5: 368:43 (#0)
+FLUX checking: DefId(0:80 ~ ring_buffer[9ffb]::{impl#5}::pop) kernel/libs/ring-buffer/src/lib.rs:384:5: 384:39 (#0)
+FLUX checking: DefId(0:81 ~ ring_buffer[9ffb]::{impl#5}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:407:5: 407:63 (#0)
+FLUX checking: DefId(0:82 ~ ring_buffer[9ffb]::{impl#5}::skip) kernel/libs/ring-buffer/src/lib.rs:439:5: 439:41 (#0)
+FLUX checking: DefId(0:83 ~ ring_buffer[9ffb]::{impl#5}::clear) kernel/libs/ring-buffer/src/lib.rs:451:5: 451:28 (#0)
+FLUX checking: DefId(0:87 ~ ring_buffer[9ffb]::{impl#6}::ring_buffer) kernel/libs/ring-buffer/src/lib.rs:470:5: 470:48 (#0)
+FLUX checking: DefId(0:88 ~ ring_buffer[9ffb]::{impl#6}::commit_read) kernel/libs/ring-buffer/src/lib.rs:483:5: 483:46 (#0)
+FLUX checking: DefId(0:92 ~ ring_buffer[9ffb]::{impl#7}::capacity) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:93 ~ ring_buffer[9ffb]::{impl#7}::is_empty) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:94 ~ ring_buffer[9ffb]::{impl#7}::is_full) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:95 ~ ring_buffer[9ffb]::{impl#7}::len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:96 ~ ring_buffer[9ffb]::{impl#7}::free_len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:97 ~ ring_buffer[9ffb]::{impl#7}::head) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:98 ~ ring_buffer[9ffb]::{impl#7}::tail) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:99 ~ ring_buffer[9ffb]::{impl#7}::segment) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:103 ~ ring_buffer[9ffb]::{impl#8}::capacity) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:104 ~ ring_buffer[9ffb]::{impl#8}::is_empty) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:105 ~ ring_buffer[9ffb]::{impl#8}::is_full) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:106 ~ ring_buffer[9ffb]::{impl#8}::len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:107 ~ ring_buffer[9ffb]::{impl#8}::free_len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:108 ~ ring_buffer[9ffb]::{impl#8}::head) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:109 ~ ring_buffer[9ffb]::{impl#8}::tail) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:110 ~ ring_buffer[9ffb]::{impl#8}::segment) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  72.08ms
+Functions checked:                                        44
+Min:                                                199.13µs
+Max:                                                 21.13ms
+Mean:                                                 1.54ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• RingBuffer::<T>::new                               21.13ms
+• Producer::<T, R>::push_slice                        8.00ms
+• Consumer::<T, R>::pop_slice                         7.80ms
+• Producer::<T, R>::push                              3.76ms
+• Consumer::<T, R>::pop                               3.33ms
+────────────────────────────────────────────────────────────
+summary. 44 functions processed: 44 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 143.96ms
+warning: `ring-buffer` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-framebuffer v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/framebuffer)
+    Checking sparse-id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc)
+kernel/core/comps/virtio/src/device/block/mod.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:77:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:78:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:79:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:81:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:83:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:84:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:85:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:86:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:87:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:88:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:89:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:90:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:91:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:92:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:93:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:94:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:95:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:96:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:97:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:98:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:100:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:101:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:103:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:104:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:110:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:111:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:112:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:119:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:121:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:123:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/mod.rs:125:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/device.rs:505:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/device.rs:506:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/device.rs:507:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/block/device.rs:516:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/console/config.rs:27:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/console/config.rs:28:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/console/config.rs:29:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/console/config.rs:30:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/filesystem/config.rs:32:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/filesystem/config.rs:33:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:77:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:78:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:94:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:95:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:96:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:97:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:98:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:107:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:109:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/input/mod.rs:111:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:77:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:79:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:80:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:81:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:82:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:83:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:84:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/config.rs:85:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:10:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:11:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:12:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:13:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/network/header.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/config.rs:13:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/config.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:52:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:54:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:56:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:58:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:60:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:64:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:68:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:70:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/device/socket/header.rs:123:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/queue.rs:548:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/queue.rs:551:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/queue.rs:601:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/queue.rs:602:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/queue.rs:603:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/queue.rs:616:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:9:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:11:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:13:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:15:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:21:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:23:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:31:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:33:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:43:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:45:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:48:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:50:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:52:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:54:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:56:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:62:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:64:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:70:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:79:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:81:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:83:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:88:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:91:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:92:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:94:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:97:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:98:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:100:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:103:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:104:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:106:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/mmio/layout.rs:109:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:12:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:14:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:16:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:18:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:21:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:22:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:23:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:24:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:25:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:26:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:27:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:28:9: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:46:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/virtio/src/transport/pci/common_cfg.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+FLUX checking: DefId(0:6 ~ sparse_id_alloc[c67b]::{impl#0}::new) kernel/libs/sparse-id-alloc/src/lib.rs:37:5: 37:49 (#0)
+FLUX checking: DefId(0:7 ~ sparse_id_alloc[c67b]::{impl#0}::alloc) kernel/libs/sparse-id-alloc/src/lib.rs:49:5: 49:43 (#0)
+FLUX checking: DefId(0:11 ~ sparse_id_alloc[c67b]::{impl#0}::free) kernel/libs/sparse-id-alloc/src/lib.rs:90:5: 90:36 (#0)
+FLUX checking: DefId(0:19 ~ sparse_id_alloc[c67b]::{impl#1}::clone) kernel/libs/sparse-id-alloc/src/lib.rs:21:10: 21:15 (#4)
+FLUX checking: DefId(0:21 ~ sparse_id_alloc[c67b]::{impl#2}::fmt) kernel/libs/sparse-id-alloc/src/lib.rs:21:17: 21:22 (#5)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  51.02ms
+Functions checked:                                         5
+Min:                                                879.24µs
+Max:                                                 29.58ms
+Mean:                                                 9.89ms
+Std. Dev.:                                           10.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• SparseIdAlloc::new                                 29.58ms
+• SparseIdAlloc::alloc                               10.51ms
+• SparseIdAlloc::free                                 7.29ms
+• <SparseIdAlloc as core::clone::Clone>::clone        1.17ms
+• <SparseIdAlloc as core::fmt::Debug>::fmt          879.24µs
+────────────────────────────────────────────────────────────
+summary. 5 functions processed: 5 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 90.32ms
+warning: `sparse-id-alloc` (lib) generated 2 warnings (2 duplicates)
+kernel/core/comps/virtio/src/lib.rs:6:12: error: the feature `custom_inner_attributes` has already been enabled
+warning: `aster-virtio` (lib) generated 143 warnings (3 duplicates)
+error: could not compile `aster-virtio` (lib) due to 1 previous error; 143 warnings emitted

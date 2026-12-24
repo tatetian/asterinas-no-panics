@@ -1,0 +1,29 @@
+(
+    Generics {
+        parent: Some(
+            DefId(7:4570 ~ ostd[0e74]::mm::io::VmIo),
+        ),
+        parent_count: 1,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(7:4574 ~ ostd[0e74]::mm::io::VmIo::read_val::T),
+                index: 1,
+                name: "T",
+            },
+        ],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(7:4570 ~ ostd[0e74]::mm::io::VmIo),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(7:18959 ~ ostd[0e74]::mm::io::VmIo::read_val::'_)) } Self, usize) -> Result<T, Error>,
+)

@@ -1,0 +1,470 @@
+diff --git a/specs/README.md b/specs/README.md
+--- a/specs/README.md
++++ b/specs/README.md
+@@ -1,16 +1,20 @@
+ # Active IPC specification crates
+ 
+-These four crates are copies of `verified-ipc/specs`, with Round 3 changes.
+-The clone's `kernel/core/Cargo.toml` points here; `stoic-ostd-specs` points at
+-`/root/no-panic-tools/aster-exp8`, not the preserved previous clone.
++The clone at `/root/no-panic-tools/aster-exp8` points to these four crates.
++`../trust-ledger.json` records every active external declaration/model item,
++including expanded integer and atomic macro instances, plus module invariants,
++derive exclusions, and separately scoped inherited outside-module exclusions.
+ 
+-New or strengthened contracts are catalogued in `../trust-ledger.json`.
+-This ledger is incomplete for inherited contracts; see
+-`../inherited-spec-inventory.json` and the A3 assessment in `../REPORT.md`.
+-`../patches/specs.patch` records the precise changes from the copied spec seed.
++Contracts are declarations, not library implementation proofs. Conditions that
++Flux does not encode are explicit in `condition_not_modelled`. Generic formatting,
++allocation, comparison, conversion, callback and destruction effects remain
++conditional. The source is pinned to the installed nightly-2026-11-23 rust-src.
+ 
+-The Rust source citations use nightly-2026-11-23's locally installed rust-src.
+-The OSTD citations use the new clone. These are declared contracts: compiling
+-an extern-spec crate does not verify the external implementation.
++The inherited pointer, allocator and task spec modules and iterator adapters
++remain on disk for provenance but are not imported by flux-core. The corresponding
++Iterator adapter method specifications were removed. The Range size model now
++returns zero for reversed ranges. See `../trust-ledger-audit.md`.
+ 
++`../patches/specs.patch` is relative to the original verified-ipc seed;
++`../patches/specs-pass2.patch` is relative to the first Round 3 pass.
+ `LICENSE.flux` is retained from the copied Flux specification source.
+diff --git a/specs/flux-alloc/src/ipc.rs b/specs/flux-alloc/src/ipc.rs
+--- a/specs/flux-alloc/src/ipc.rs
++++ b/specs/flux-alloc/src/ipc.rs
+@@ -22,3 +22,31 @@
+     #[assume_parametric(T)]
+     fn clone(&self) -> Arc<T, A>;
+ }
++
++#[cfg(flux)]
++mod btree_completion {
++ use flux_attrs::*;
++ use core::{borrow::Borrow, alloc::{Allocator, AllocatorClone}};
++ use alloc::collections::{BTreeMap, btree_map::{Entry, OccupiedEntry}};
++ #[extern_spec]
++ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
++  #[no_panic]
++  #[assume_parametric(K, V)]
++  fn get<'b, Q: ?Sized>(&'b self, key: &Q) -> Option<&'b V> where K: Borrow<Q> + Ord, Q: Ord;
++  #[no_panic]
++  #[assume_parametric(K, V)]
++  fn insert(&mut self, key: K, value: V) -> Option<V> where K: Ord;
++  #[no_panic]
++  #[assume_parametric(K, V)]
++  fn entry<'b>(&'b mut self, key: K) -> Entry<'b, K, V, A> where K: Ord;
++ }
++ #[extern_spec]
++ impl<'a, K: Ord, V, A: AllocatorClone> OccupiedEntry<'a, K, V, A> {
++  #[no_panic]
++  #[assume_parametric(K, V)]
++  fn get<'b>(&'b self) -> &'b V;
++  #[no_panic]
++  #[assume_parametric(K, V)]
++  fn remove(self) -> V;
++ }
++}
+diff --git a/specs/flux-alloc/src/lib.rs b/specs/flux-alloc/src/lib.rs
+--- a/specs/flux-alloc/src/lib.rs
++++ b/specs/flux-alloc/src/lib.rs
+@@ -1,7 +1,7 @@
+ #![no_std]
+ #![cfg_attr(doc, deny(rustdoc::broken_intra_doc_links))]
+ #![cfg_attr(flux, allow(internal_features))]
+-#![cfg_attr(flux, feature(allocator_ext, liballoc_internals, linked_list_cursors))]
++#![cfg_attr(flux, feature(allocator_ext, liballoc_internals, linked_list_cursors, linked_list_retain))]
+ #![cfg_attr(flux, flux::no_suggestions)]
+ 
+ #[cfg(any(flux, doc))]
+diff --git a/specs/flux-alloc/src/list.rs b/specs/flux-alloc/src/list.rs
+--- a/specs/flux-alloc/src/list.rs
++++ b/specs/flux-alloc/src/list.rs
+@@ -55,6 +55,11 @@
+     #[assume_parametric(T)]
+     #[no_panic]
+     fn push_back(&mut self, elt: T);
++    #[assume_parametric(T)]
++    #[no_panic_if(F::no_panic())]
++    #[sig(fn(&mut LinkedList<T, A>, F))]
++    fn retain<F>(&mut self, f: F) where F: FnMut(&mut T) -> bool;
++
+ }
+ #[extern_spec]
+ impl<'a, T, A: Allocator> CursorMut<'a, T, A> {
+diff --git a/specs/flux-core/src/iter/mod.rs b/specs/flux-core/src/iter/mod.rs
+--- a/specs/flux-core/src/iter/mod.rs
++++ b/specs/flux-core/src/iter/mod.rs
+@@ -1,4 +1,4 @@
+-mod adapters;
++// Unused adapter specifications are deliberately not imported.
+ #[cfg(any(flux, doc))]
+ mod range;
+ mod traits;
+diff --git a/specs/flux-core/src/iter/range.rs b/specs/flux-core/src/iter/range.rs
+--- a/specs/flux-core/src/iter/range.rs
++++ b/specs/flux-core/src/iter/range.rs
+@@ -44,7 +44,7 @@
+ #[extern_spec(core::ops)]
+ #[assoc(
+     fn valid_item(self: Range<A>, item: A) -> bool { self.start <= item && item < self.end }
+-    fn size(self: Range<A>) -> int { <A as Step>::size(self.start, self.end) }
++    fn size(self: Range<A>) -> int { if self.start < self.end { <A as Step>::size(self.start, self.end) } else { 0 } }
+     fn done(self: Range<A>) -> bool { <A as Step>::size(self.start, self.end) <= 0 }
+ )]
+ impl<A: Step> Iterator for ops::Range<A> {
+diff --git a/specs/flux-core/src/iter/traits/iterator.rs b/specs/flux-core/src/iter/traits/iterator.rs
+--- a/specs/flux-core/src/iter/traits/iterator.rs
++++ b/specs/flux-core/src/iter/traits/iterator.rs
+@@ -28,59 +28,4 @@
+     )]
+     fn next(&mut self) -> Option<Self::Item>;
+ 
+-    #[spec(fn(Self[@s]) -> Enumerate<Self>[0, s])]
+-    fn enumerate(self) -> Enumerate<Self>
+-    where
+-        Self: Sized;
+-
+-    #[spec(
+-        fn(Self[@s], f: F) -> Map<Self, F>[s]
+-        where
+-            F: FnMut(Self::Item{item: <Self as Iterator>::valid_item(s, item)}) -> B
+-    )]
+-    fn map<B, F>(self, f: F) -> Map<Self, F>
+-    where
+-        Self: Sized,
+-        F: FnMut(Self::Item) -> B;
+-
+-    #[spec(fn(Self[@s]) -> Cloned<Self>[s])]
+-    fn cloned<'a, T>(self) -> Cloned<Self>
+-    where
+-        T: 'a + Clone,
+-        Self: Sized + Iterator<Item = &'a T>;
+-
+-    #[spec(fn(Self[@s]) -> Copied<Self>[s])]
+-    fn copied<'a, T>(self) -> Copied<Self>
+-    where
+-        T: 'a + Copy,
+-        Self: Sized + Iterator<Item = &'a T>;
+-
+-    #[spec(fn(Self[@s], n: usize) -> Skip<Self>[max(0, <Self as Iterator>::size(s) - n)])]
+-    fn skip(self, n: usize) -> Skip<Self>
+-    where
+-        Self: Sized;
+-
+-    #[spec(fn(Self[@s], n: usize) -> Take<Self>[n, s])]
+-    fn take(self, n: usize) -> Take<Self>
+-    where
+-        Self: Sized;
+-
+-    #[spec(fn(Self[@s], f: F) where F: FnMut(Self::Item{item: <Self as Iterator>::valid_item(s, item)}) -> () )]
+-    fn for_each<F>(self, f: F)
+-    where
+-        Self: Sized,
+-        F: FnMut(Self::Item);
+-
+-    #[spec(fn (Self[@s]) -> B{v: <B as FromIterator<Self::Item>>::with_size(v, <Self as Iterator>::size(s))})]
+-    fn collect<B: FromIterator<Self::Item>>(self) -> B
+-    where
+-        Self: Sized;
+-
+-    /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/iter/traits/iterator.rs#L3049
+-    #[spec(fn(self: &mut Self[@s], P) -> Option<usize{n: n < <Self as Iterator>::size(s)}>
+-           where P: FnMut(Self::Item) -> bool)]
+-    fn position<P>(&mut self, predicate: P) -> Option<usize>
+-    where
+-        Self: Sized,
+-        P: FnMut(Self::Item) -> bool;
+ }
+diff --git a/specs/flux-core/src/lib.rs b/specs/flux-core/src/lib.rs
+--- a/specs/flux-core/src/lib.rs
++++ b/specs/flux-core/src/lib.rs
+@@ -32,17 +32,14 @@
+ #[cfg(any(flux, doc))]
+ pub mod num;
+ 
+-#[cfg(any(flux, doc))]
+-pub mod ptr;
++// Inactive for the IPC experiment: inherited ptr specifications are not imported.
+ 
+ #[cfg(any(flux, doc))]
+ pub mod convert;
+ 
+-#[cfg(any(flux, doc))]
+-pub mod alloc;
++// Inactive for the IPC experiment: inherited alloc specifications are not imported.
+ 
+-#[cfg(any(flux, doc))]
+-pub mod task;
++// Inactive for the IPC experiment: inherited task specifications are not imported.
+ 
+ // -------------------------------------------------------------------
+ 
+diff --git a/specs/flux-core/src/result.rs b/specs/flux-core/src/result.rs
+--- a/specs/flux-core/src/result.rs
++++ b/specs/flux-core/src/result.rs
+@@ -33,6 +33,7 @@
+ impl<T, E, F: From<E>> core::ops::FromResidual<Result<core::convert::Infallible, E>>
+     for Result<T, F>
+ {
++    #[no_panic]
+     #[spec(fn(Result<core::convert::Infallible, E>) -> Result<T, F>[false])]
+     fn from_residual(residual: Result<core::convert::Infallible, E>) -> Result<T, F>;
+ }
+diff --git a/specs/stoic-core-specs/src/lib.rs b/specs/stoic-core-specs/src/lib.rs
+--- a/specs/stoic-core-specs/src/lib.rs
++++ b/specs/stoic-core-specs/src/lib.rs
+@@ -1,5 +1,5 @@
+ #![no_std]
+-#![cfg_attr(flux, feature(generic_atomic, atomic_internals))]
++#![cfg_attr(flux, feature(generic_atomic, atomic_internals, fmt_helpers_for_derive, core_intrinsics, discriminant_kind, sized_hierarchy))]
+ extern crate alloc;
+ #[cfg(flux)]
+ extern crate flux_core;
+@@ -131,6 +131,20 @@
+     #[extern_spec]
+     impl<'a> Formatter<'a> {
+         #[no_panic]
++        fn debug_struct_field1_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug) -> Result;
++        #[no_panic]
++        fn debug_struct_field2_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug) -> Result;
++        #[no_panic]
++        fn debug_struct_field3_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug, value3: &dyn Debug) -> Result;
++        #[no_panic]
++        fn debug_struct_field4_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug, value3: &dyn Debug, value4: &dyn Debug) -> Result;
++        #[no_panic]
++        fn debug_struct_field5_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug, value3: &dyn Debug, value4: &dyn Debug, value5: &dyn Debug) -> Result;
++        #[no_panic]
++        fn debug_struct_fields_finish<'b>(&'b mut self, names: &str, values: &[&dyn Debug]) -> Result;
++        #[no_panic]
++        fn debug_c_like_enum_write_str<'b>(&'b mut self, names: &str, start_index: usize) -> Result;
++        #[no_panic]
+         fn debug_struct<'b>(&'b mut self, name: &str) -> DebugStruct<'b, 'a>;
+         #[no_panic]
+         fn write_str(&mut self, data: &str) -> Result;
+@@ -145,3 +159,79 @@
+         fn finish(&mut self) -> Result;
+     }
+ }
++
++
++#[cfg(flux)]
++mod primitive_formatting_hash {
++ use flux_attrs::*;
++ use core::{fmt, hash::{Hash, Hasher}};
++ #[extern_spec]
++ impl fmt::Binary for u16 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec]
++ impl fmt::Octal for u16 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec]
++ impl fmt::LowerHex for u16 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec]
++ impl fmt::UpperHex for u16 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec(core::hash)]
++ impl Hash for u16 {
++ #[no_panic]
++ fn hash<H: Hasher>(&self, state: &mut H);
++ }
++ #[extern_spec]
++ impl fmt::Binary for u32 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec]
++ impl fmt::Octal for u32 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec]
++ impl fmt::LowerHex for u32 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec]
++ impl fmt::UpperHex for u32 {
++ #[no_panic]
++ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;
++ }
++ #[extern_spec(core::hash)]
++ impl Hash for u32 {
++ #[no_panic]
++ fn hash<H: Hasher>(&self, state: &mut H);
++ }
++ #[extern_spec(core::str)]
++ impl PartialEq for str {
++ #[no_panic]
++ fn eq(&self, other: &str) -> bool;
++ }
++}
++
++#[cfg(flux)]
++mod forwarding_effects {
++ use flux_attrs::*;
++ use core::marker::{PointeeSized, DiscriminantKind};
++ #[extern_spec(core::intrinsics)]
++ #[no_panic]
++ fn discriminant_value<T>(v: &T) -> <T as DiscriminantKind>::Discriminant;
++ #[extern_spec(core::convert)]
++ impl<T, U> Into<U> for T where U: From<T> {
++  #[no_panic]
++  fn into(self) -> U;
++ }
++}
+diff --git a/specs/stoic-ostd-specs/Cargo.toml b/specs/stoic-ostd-specs/Cargo.toml
+--- a/specs/stoic-ostd-specs/Cargo.toml
++++ b/specs/stoic-ostd-specs/Cargo.toml
+@@ -9,5 +9,9 @@
+ flux-alloc = { path = "../flux-alloc" }
+ ostd = { path = "/root/no-panic-tools/aster-exp8/ostd" }
+ aster-util = { path = "/root/no-panic-tools/aster-exp8/kernel/libs/aster-util" }
++bitflags = { path = "/root/no-panic-tools/aster-exp8/flux-vendor/bitflags" }
++id-alloc = { path = "/root/no-panic-tools/aster-exp8/ostd/libs/id-alloc" }
++spin = "0.9.9"
++ostd-pod = { path = "/root/no-panic-tools/aster-exp8/ostd/libs/ostd-pod" }
+ [package.metadata.flux]
+ enabled = true
+diff --git a/specs/stoic-ostd-specs/src/lib.rs b/specs/stoic-ostd-specs/src/lib.rs
+--- a/specs/stoic-ostd-specs/src/lib.rs
++++ b/specs/stoic-ostd-specs/src/lib.rs
+@@ -72,12 +72,14 @@
+     #[extern_spec]
+     impl<'a, T: ?Sized, G: SpinGuardian> Deref for SpinLockGuard<'a, T, G> {
+         // ostd/src/sync/spin.rs:151: dereferences locked UnsafeCell, no guardian callback.
++        #[assume_parametric(T)]
+         #[no_panic]
+         fn deref<'b>(&'b self) -> &'b T;
+     }
+     #[extern_spec]
+     impl<'a, T: ?Sized, G: SpinGuardian> DerefMut for SpinLockGuard<'a, T, G> {
+         // ostd/src/sync/spin.rs:158: dereferences locked UnsafeCell, no guardian callback.
++        #[assume_parametric(T)]
+         #[no_panic]
+         fn deref_mut<'b>(&'b mut self) -> &'b mut <SpinLockGuard<'a, T, G> as Deref>::Target;
+     }
+@@ -162,3 +164,112 @@
+     #[no_panic]
+     fn __write_log_record(record: &ostd::log::Record<'_>);
+ }
++
++#[cfg(flux)]
++mod bitflags_completion {
++ use flux_attrs::*;
++ use bitflags::{Flag, Flags, iter::{Iter, IterNames}, parser::{ParseError, ParseHex, WriteHex}};
++ #[extern_spec]
++ impl<B: 'static> Iter<B> {
++ #[no_panic]
++ fn __private_const_new(flags: &'static [Flag<B>], source: B, remaining: B) -> Iter<B>;
++ }
++ #[extern_spec]
++ impl<B: 'static> IterNames<B> {
++ #[no_panic]
++ fn __private_const_new(flags: &'static [Flag<B>], source: B, remaining: B) -> IterNames<B>;
++ }
++ #[extern_spec]
++ impl<B> Flag<B> {
++ #[no_panic]
++ fn value(&self) -> &B;
++ }
++ #[extern_spec(bitflags::parser)]
++ #[no_panic]
++ fn __ipc_to_writer<B: Flags, W: core::fmt::Write>(flags: &B, writer: W) -> Result<(), core::fmt::Error> where B::Bits: WriteHex;
++ #[extern_spec(bitflags::parser)]
++ #[no_panic]
++ fn from_str<B: Flags>(input: &str) -> Result<B, ParseError> where B::Bits: ParseHex;
++}
++
++#[cfg(flux)]
++mod bitflags_iterator_effect {
++ use flux_attrs::*;
++ #[extern_spec(bitflags)]
++ #[no_panic]
++ fn __ipc_extend<B, T: IntoIterator<Item = B>, F: FnMut(&mut B, B)>(flags: &mut B, iterator: T, insert: F);
++}
++
++#[cfg(flux)]
++mod allocator_completion {
++ use flux_attrs::*;
++ use id_alloc::IdAlloc;
++ #[extern_spec(id_alloc)]
++ #[refined_by(capacity: int, floor: int, fresh: bool)]
++ #[invariant(0 <= floor && floor <= capacity && capacity <= 2147483648)]
++ struct IdAlloc;
++ #[extern_spec]
++ impl IdAlloc {
++  #[no_panic]
++  #[sig(fn(n: usize{n <= 2147483648}) -> IdAlloc[n, 0, true])]
++  fn with_capacity(n: usize) -> IdAlloc;
++  #[no_panic]
++  #[sig(fn(&mut IdAlloc[@s]) -> Option<usize{v: s.floor <= v && v < s.capacity}> requires !s.fresh)]
++  fn alloc(&mut self) -> Option<usize>;
++  #[no_panic]
++  #[sig(fn(a: &mut IdAlloc[@s], id: usize{id < s.capacity}) -> Option<usize[id]>{o: s.fresh => o.is_some} ensures a: IdAlloc[s.capacity, if s.fresh && id == 0 { 1 } else { s.floor }, false])]
++  fn alloc_specific(&mut self, id: usize) -> Option<usize>;
++  #[no_panic]
++  #[sig(fn(&mut IdAlloc[@s], usize{v: s.floor <= v && v < s.capacity}) requires !s.fresh)]
++  fn free(&mut self, id: usize);
++ }
++}
++
++#[cfg(flux)]
++mod spin_acquisition {
++ use flux_attrs::*;
++ use ostd::sync::{SpinLock, SpinLockGuard, SpinGuardian};
++ #[extern_spec]
++ impl<T: ?Sized, G: SpinGuardian> SpinLock<T, G> {
++  #[no_panic]
++  #[assume_parametric(T)]
++  fn lock(&self) -> SpinLockGuard<'_, T, G>;
++ }
++}
++
++#[cfg(flux)]
++mod wait_completion {
++ use flux_attrs::*;
++ use alloc::sync::Arc;
++ use ostd::sync::{Waiter, Waker};
++ #[extern_spec]
++ impl Waiter {
++  #[no_panic]
++  fn new_pair() -> (Waiter, Arc<Waker>);
++ }
++ #[extern_spec]
++ impl Waker {
++  #[no_panic]
++  fn wake_up(&self) -> bool;
++ }
++ #[extern_spec]
++ impl<T, R: spin::RelaxStrategy> spin::once::Once<T, R> {
++  #[no_panic_if(F::no_panic())]
++  #[sig(fn(&Self, F) -> &T where F: FnOnce() -> T)]
++  fn call_once<F: FnOnce() -> T>(&self, f: F) -> &T;
++ }
++}
++
++#[cfg(flux)]
++mod vm_value_effects {
++ use flux_attrs::*;
++ use ostd::Result;
++ use ostd_pod::Pod;
++ #[extern_spec(ostd::mm)]
++ trait VmIo {
++  #[no_panic]
++  fn read_val<T: Pod>(&self, offset: usize) -> Result<T>;
++  #[no_panic]
++  fn write_val<T: Pod>(&self, offset: usize, value: &T) -> Result<()>;
++ }
++}

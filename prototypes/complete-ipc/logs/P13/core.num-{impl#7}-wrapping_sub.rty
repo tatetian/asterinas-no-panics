@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1339 ~ core[c3cc]::num::{impl#7}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1339 ~ core[c3cc]::num::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(u16[@num], u16[@rhs]) -> u16[wrap_once(num - rhs, 0, core::num::<impl u16>::MAX)],
+)

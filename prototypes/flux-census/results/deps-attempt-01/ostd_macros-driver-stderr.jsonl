@@ -1,0 +1,42 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/flux/build/ostd-macros/3940789792fb5e5a/out/ostd_macros-3940789792fb5e5a.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:17 ~ ostd_macros[174c]::main) ostd/libs/ostd-macros/src/lib.rs:77:1: 77:66 (#0)
+FLUX checking: DefId(0:18 ~ ostd_macros[174c]::test_main) ostd/libs/ostd-macros/src/lib.rs:102:1: 102:71 (#0)
+FLUX checking: DefId(0:19 ~ ostd_macros[174c]::ostd_main_body) ostd/libs/ostd-macros/src/lib.rs:119:1: 119:68 (#0)
+FLUX checking: DefId(0:20 ~ ostd_macros[174c]::global_frame_allocator) ostd/libs/ostd-macros/src/lib.rs:157:1: 157:84 (#0)
+FLUX checking: DefId(0:21 ~ ostd_macros[174c]::global_heap_allocator) ostd/libs/ostd-macros/src/lib.rs:206:1: 206:83 (#0)
+FLUX checking: DefId(0:22 ~ ostd_macros[174c]::global_heap_allocator_slot_map) ostd/libs/ostd-macros/src/lib.rs:240:1: 240:92 (#0)
+FLUX checking: DefId(0:23 ~ ostd_macros[174c]::early_cmdline_parser) ostd/libs/ostd-macros/src/lib.rs:278:1: 278:82 (#0)
+FLUX checking: DefId(0:24 ~ ostd_macros[174c]::panic_handler) ostd/libs/ostd-macros/src/lib.rs:308:1: 308:75 (#0)
+FLUX checking: DefId(0:25 ~ ostd_macros[174c]::test_panic_handler) ostd/libs/ostd-macros/src/lib.rs:332:1: 332:80 (#0)
+FLUX checking: DefId(0:26 ~ ostd_macros[174c]::ktest) ostd/libs/ostd-macros/src/lib.rs:376:1: 376:66 (#0)
+FLUX checking: DefId(0:27 ~ ostd_macros[174c]::emit_redundant_test_prefix_warnings) ostd/libs/ostd-macros/src/lib.rs:461:1: 461:73 (#0)
+FLUX checking: DefId(0:28 ~ ostd_macros[174c]::emit_redundant_test_prefix_warnings::should_deny_warnings) ostd/libs/ostd-macros/src/lib.rs:474:5: 474:53 (#0)
+FLUX checking: DefId(0:29 ~ ostd_macros[174c]::generate_panic_expectation_tokens) ostd/libs/ostd-macros/src/lib.rs:546:1: 546:91 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-refineck/src/type_env/place_ty.rs:917:47: Query(Bug { def_id: None, location: \"crates/flux-infer/src/infer.rs:961:22\", msg: \"incompatible types: `uninit` - `Expr`\" })","code":null,"level":"error: internal compiler error","spans":[{"file_name":"ostd/libs/ostd-macros/src/lib.rs","byte_start":18914,"byte_end":18915,"line_start":572,"line_end":572,"column_start":13,"column_end":14,"is_primary":true,"text":[{"text":"            }","highlight_start":13,"highlight_end":14}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"ostd/libs/ostd-macros/src/lib.rs:572:13: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-refineck/src/type_env/place_ty.rs:917:47: Query(Bug { def_id: None, location: \"crates/flux-infer/src/infer.rs:961:22\", msg: \"incompatible types: `uninit` - `Expr`\" })\n"}
+
+thread 'rustc' (105) panicked at crates/flux-refineck/src/type_env/place_ty.rs:917:47:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:29 ~ ostd_macros[174c]::generate_panic_expectation_tokens), span: ostd/libs/ostd-macros/src/lib.rs:546:1: 546:91 (#0)]
+
+FLUX checking: DefId(0:30 ~ ostd_macros[174c]::generate_panic_expectation_tokens::is_should_panic_attr) ostd/libs/ostd-macros/src/lib.rs:547:5: 547:59 (#0)
+FLUX checking: DefId(0:35 ~ ostd_macros[174c]::_::_DECLS) no-location (#1249)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 181.18ms
+Functions checked:                                        14
+Min:                                                  1.17ms
+Max:                                                 89.11ms
+Mean:                                                12.58ms
+Std. Dev.:                                           21.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• ktest                                              89.11ms
+• main                                               24.42ms
+• panic_handler                                       9.40ms
+• global_heap_allocator_slot_map                      9.38ms
+• ostd_main_body                                      8.25ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 1 previous error","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 1 previous error\n"}

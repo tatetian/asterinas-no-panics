@@ -1,0 +1,24 @@
+// MIR for `sched::stats::loadavg::LOAD_AVG` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(ostd::sync::RwLock<^c_0, ^c_1>::new at <impl ostd::sync::rwlock::<{impl#0}> for ostd::sync::RwLock<^c_2, ^c_3>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }, Ty { ui: U0, sub_root: 3 }] }, span: kernel/core/src/sched/stats/loadavg.rs:33:64: 33:75, inferred_ty: fn([aster_util::fixed_point::FixedU32<11>; 3]) -> ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> {ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::new}
+|
+static sched::stats::loadavg::LOAD_AVG: ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> = {
+    let mut _0: ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let mut _1: [aster_util::fixed_point::FixedU32<11>; 3];
+
+    bb0: {
+        StorageLive(_1);
+        _1 = [const aster_util::fixed_point::FixedU32::<11>::ZERO; 3];
+        _0 = ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::new(move _1) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

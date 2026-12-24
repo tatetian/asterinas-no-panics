@@ -1,0 +1,31 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::set_last_cpu` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::set_last_cpu(_1: &sched::sched_class::SchedAttr, _2: ostd::cpu::CpuId) -> () {
+    debug self => _1;
+    debug cpu_id => _2;
+    let mut _0: ();
+    let _3: ();
+    let mut _4: &ostd::task::AtomicCpuId;
+    let mut _5: ostd::cpu::CpuId;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).1: ostd::task::AtomicCpuId);
+        StorageLive(_5);
+        _5 = copy _2;
+        _3 = ostd::task::AtomicCpuId::set_anyway(move _4, move _5) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        _0 = const ();
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

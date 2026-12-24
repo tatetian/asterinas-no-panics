@@ -1,0 +1,79 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:364:1: 364:22>::pick_next_entity` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:364:1: 364:22>::pick_next_entity(_1: &mut sched::sched_class::PerCpuClassRqSet) -> core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {
+    debug self => _1;
+    let mut _0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _2: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _3: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _4: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _5: &mut sched::sched_class::stop::StopClassRq;
+    let mut _6: {closure@kernel/core/src/sched/sched_class/mod.rs:367:22: 367:24};
+    let mut _7: &mut sched::sched_class::real_time::RealTimeClassRq;
+    let mut _8: {closure@kernel/core/src/sched/sched_class/mod.rs:368:22: 368:24};
+    let mut _9: &mut sched::sched_class::fair::FairClassRq;
+    let mut _10: {closure@kernel/core/src/sched/sched_class/mod.rs:369:22: 369:24};
+    let mut _11: &mut sched::sched_class::idle::IdleClassRq;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &mut ((*_1).0: sched::sched_class::stop::StopClassRq);
+        _4 = <sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::pick_next(move _5) -> [return: bb1, unwind: bb8];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &mut ((*_1).1: sched::sched_class::real_time::RealTimeClassRq);
+        _6 = {closure@kernel/core/src/sched/sched_class/mod.rs:367:22: 367:24} { self__real_time: move _7 };
+        StorageDead(_7);
+        _3 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::or_else::<{closure@kernel/core/src/sched/sched_class/mod.rs:367:22: 367:24}>(move _4, move _6) -> [return: bb2, unwind: bb7];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &mut ((*_1).2: sched::sched_class::fair::FairClassRq);
+        _8 = {closure@kernel/core/src/sched/sched_class/mod.rs:368:22: 368:24} { self__fair: move _9 };
+        StorageDead(_9);
+        _2 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::or_else::<{closure@kernel/core/src/sched/sched_class/mod.rs:368:22: 368:24}>(move _3, move _8) -> [return: bb3, unwind: bb6];
+    }
+
+    bb3: {
+        StorageDead(_8);
+        StorageDead(_3);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &mut ((*_1).3: sched::sched_class::idle::IdleClassRq);
+        _10 = {closure@kernel/core/src/sched/sched_class/mod.rs:369:22: 369:24} { self__idle: move _11 };
+        StorageDead(_11);
+        _0 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::or_else::<{closure@kernel/core/src/sched/sched_class/mod.rs:369:22: 369:24}>(move _2, move _10) -> [return: bb4, unwind: bb5];
+    }
+
+    bb4: {
+        StorageDead(_10);
+        StorageDead(_2);
+        return;
+    }
+
+    bb5 (cleanup): {
+        drop(_2) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb6 (cleanup): {
+        drop(_3) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb7 (cleanup): {
+        drop(_4) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb8 (cleanup): {
+        resume;
+    }
+}

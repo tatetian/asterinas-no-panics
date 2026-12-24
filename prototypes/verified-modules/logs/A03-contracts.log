@@ -1,0 +1,8 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p cpio-decoder --target x86_64-unknown-none --message-format short
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 427.07ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 50.21ms
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs/src/lib.rs:48:39: error[E0309]: the parameter type `T` may not live long enough: ...so that the type `[T]` will meet its required lifetime bounds
+error: could not compile `stoic-core-specs` (lib) due to 1 previous error; 4 warnings emitted
+EXIT: 101
+ELAPSED_SECONDS: 0.358

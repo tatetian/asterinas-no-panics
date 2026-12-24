@@ -1,0 +1,2405 @@
+[
+  {
+    "path": "ipc::ipc_ids::{impl#0}::new",
+    "def_id": 9305,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 22,
+    "expansion": 0,
+    "errors": 6,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ids::{impl#0}::with",
+    "def_id": 9306,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 34,
+    "expansion": 0,
+    "errors": 4,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ids::{impl#0}::remove",
+    "def_id": 9309,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 48,
+    "expansion": 0,
+    "errors": 10,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ids::{impl#0}::insert_auto",
+    "def_id": 9312,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 69,
+    "expansion": 0,
+    "errors": 13,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ids::{impl#0}::insert_at",
+    "def_id": 9315,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 97,
+    "expansion": 0,
+    "errors": 12,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ids::{impl#1}::from",
+    "def_id": 9318,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 130,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::get_init_singleton",
+    "def_id": 9350,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 52,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::get_init_singleton::INIT",
+    "def_id": 9351,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 53,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "static"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::new",
+    "def_id": 9353,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 61,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::new_clone",
+    "def_id": 9355,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 80,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::with_sem_set",
+    "def_id": 9356,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 94,
+    "expansion": 0,
+    "errors": 3,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::remove_sem_set",
+    "def_id": 9360,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 114,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::get_or_create_sem_set",
+    "def_id": 9362,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 140,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::validate_sem_set",
+    "def_id": 9366,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 199,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#0}::create_sem_set",
+    "def_id": 9367,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 209,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#1}::owner_user_ns",
+    "def_id": 9371,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 223,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#1}::parent",
+    "def_id": 9372,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 227,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ns::{impl#1}::stashed_dentry",
+    "def_id": 9373,
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "signature_line": 234,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#0}::from",
+    "def_id": 9402,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 43,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#1}::new",
+    "def_id": 9409,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 68,
+    "expansion": 0,
+    "errors": 3,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#1}::sops_iter",
+    "def_id": 9410,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 87,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#1}::set_status",
+    "def_id": 9411,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 91,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#1}::waker",
+    "def_id": 9412,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 95,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#1}::blocker",
+    "def_id": 9413,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 103,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#2}::fmt",
+    "def_id": 9415,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 135,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#3}::set_val",
+    "def_id": 9417,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 157,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#3}::val",
+    "def_id": 9418,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 161,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#3}::set_latest_modified_pid",
+    "def_id": 9419,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 165,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#3}::latest_modified_pid",
+    "def_id": 9420,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 169,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#3}::new",
+    "def_id": 9421,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 173,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::sem_op",
+    "def_id": 9422,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 181,
+    "expansion": 0,
+    "errors": 25,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::sem_op::map_status_to_result",
+    "def_id": 9430,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 252,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::check_dup_sops",
+    "def_id": 9433,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 302,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "def_id": 9434,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 303,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::check_alter_sop",
+    "def_id": 9435,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 331,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::do_smart_update",
+    "def_id": 9437,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 339,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "def_id": 9438,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 361,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::do_smart_wakeup_zero",
+    "def_id": 9439,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 398,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::wake_const_ops",
+    "def_id": 9440,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 419,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::perform_atomic_semop",
+    "def_id": 9441,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 447,
+    "expansion": 0,
+    "errors": 3,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#0}::field_mut",
+    "def_id": 9470,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 108,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_zero_count",
+    "def_id": 9472,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 126,
+    "expansion": 0,
+    "errors": 9,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::pending_decrease_count",
+    "def_id": 9475,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 147,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::num_sems",
+    "def_id": 9477,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 161,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::setval",
+    "def_id": 9478,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 165,
+    "expansion": 0,
+    "errors": 3,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::get",
+    "def_id": 9479,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 201,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::permission",
+    "def_id": 9481,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 211,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::update_ctime",
+    "def_id": 9482,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 215,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::update_otime",
+    "def_id": 9483,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 222,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::inner",
+    "def_id": 9484,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 229,
+    "expansion": 0,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::new",
+    "def_id": 9485,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 233,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#1}::semid_ds",
+    "def_id": 9486,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 267,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#2}::drop",
+    "def_id": 9488,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 289,
+    "expansion": 0,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::key",
+    "def_id": 9494,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 74,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::uid",
+    "def_id": 9495,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 79,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::gid",
+    "def_id": 9496,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 84,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::cuid",
+    "def_id": 9497,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 89,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::cguid",
+    "def_id": 9498,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 94,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::mode",
+    "def_id": 9499,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 99,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#0}::new_sem_perm",
+    "def_id": 9500,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 103,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semctl::sys_semctl",
+    "def_id": 18417,
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "signature_line": 15,
+    "expansion": 0,
+    "errors": 9,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semctl::sys_semctl::sem_pid",
+    "def_id": 18419,
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "signature_line": 46,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semctl::sys_semctl::sem_val",
+    "def_id": 18421,
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "signature_line": 56,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semget::sys_semget",
+    "def_id": 18431,
+    "file": "kernel/core/src/syscall/semget.rs",
+    "signature_line": 6,
+    "expansion": 0,
+    "errors": 6,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semop::sys_semop",
+    "def_id": 18446,
+    "file": "kernel/core/src/syscall/semop.rs",
+    "signature_line": 20,
+    "expansion": 0,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semop::sys_semtimedop",
+    "def_id": 18447,
+    "file": "kernel/core/src/syscall/semop.rs",
+    "signature_line": 29,
+    "expansion": 0,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "syscall::semop::do_sys_semtimedop",
+    "def_id": 18448,
+    "file": "kernel/core/src/syscall/semop.rs",
+    "signature_line": 47,
+    "expansion": 0,
+    "errors": 11,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::ipc_ids::{impl#2}::fmt",
+    "def_id": 49274,
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "signature_line": 125,
+    "expansion": 14060,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#5}::clone",
+    "def_id": 49282,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14084,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#7}::fmt",
+    "def_id": 49285,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14086,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49289,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::{impl#0}::is_bit_valid",
+    "def_id": 49290,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::{impl#0}::is_bit_valid::assert_is_from_bytes",
+    "def_id": 49292,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49300,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49307,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#1::{impl#0}::project",
+    "def_id": 49309,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49318,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49325,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#2::{impl#0}::project",
+    "def_id": 49327,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49336,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49343,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#3::{impl#0}::project",
+    "def_id": 49345,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49354,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49359,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49362,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14088,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49367,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14112,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49371,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14116,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49375,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14119,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#3::_::{impl#0}::raw_from_ptr_len",
+    "def_id": 49379,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14119,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#3::_::{impl#0}::pointer_to_metadata",
+    "def_id": 49380,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14119,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#3::_::{impl#4}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49399,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14119,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#3::_::{impl#4}::raw_from_ptr_len",
+    "def_id": 49403,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14119,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::_#3::_::{impl#4}::pointer_to_metadata",
+    "def_id": 49404,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 23,
+    "expansion": 14119,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#9}::clone",
+    "def_id": 49423,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 31,
+    "expansion": 14124,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#11}::fmt",
+    "def_id": 49426,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 31,
+    "expansion": 14126,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#13}::eq",
+    "def_id": 49429,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 31,
+    "expansion": 14127,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#15}::try_from",
+    "def_id": 49433,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 31,
+    "expansion": 14130,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::new",
+    "def_id": 49443,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::load",
+    "def_id": 49445,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::store",
+    "def_id": 49446,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::swap",
+    "def_id": 49448,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 3,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::compare_exchange",
+    "def_id": 49450,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 5,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::update",
+    "def_id": 49455,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 3,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#16}::try_update",
+    "def_id": 49458,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 48,
+    "expansion": 14133,
+    "errors": 6,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#18}::clone",
+    "def_id": 49474,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 60,
+    "expansion": 14138,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#20}::fmt",
+    "def_id": 49477,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 60,
+    "expansion": 14140,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#22}::eq",
+    "def_id": 49480,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 60,
+    "expansion": 14141,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#23}::assert_fields_are_eq",
+    "def_id": 49482,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 60,
+    "expansion": 14142,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem::{impl#24}::fmt",
+    "def_id": 49487,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "signature_line": 144,
+    "expansion": 14148,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#3}::fmt",
+    "def_id": 49497,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 34,
+    "expansion": 14175,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#5}::clone",
+    "def_id": 49553,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14182,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#7}::fmt",
+    "def_id": 49588,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14205,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#8}::default",
+    "def_id": 49590,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14206,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49605,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::{impl#0}::is_bit_valid",
+    "def_id": 49606,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::{impl#0}::is_bit_valid::assert_is_from_bytes",
+    "def_id": 49608,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49635,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49642,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#1::{impl#0}::project",
+    "def_id": 49644,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49653,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49660,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#2::{impl#0}::project",
+    "def_id": 49663,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49672,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49679,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#3::{impl#0}::project",
+    "def_id": 49681,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49690,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#4::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49697,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#4::{impl#0}::project",
+    "def_id": 49700,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49709,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#5::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49716,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#5::{impl#0}::project",
+    "def_id": 49718,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49727,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#6::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49734,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#6::{impl#0}::project",
+    "def_id": 49737,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49746,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#7::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49753,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#7::{impl#0}::project",
+    "def_id": 49755,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49764,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#8::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49771,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#8::{impl#0}::project",
+    "def_id": 49774,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49783,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#9::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49790,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#9::{impl#0}::project",
+    "def_id": 49792,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#9::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49801,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#10::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49808,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#10::{impl#0}::project",
+    "def_id": 49811,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#10::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49820,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#11::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49827,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#11::{impl#0}::project",
+    "def_id": 49829,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#11::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49838,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#12::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49845,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#12::{impl#0}::project",
+    "def_id": 49848,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#12::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49857,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#13::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49864,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#13::{impl#0}::project",
+    "def_id": 49866,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#13::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49875,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#14::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49882,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#14::{impl#0}::project",
+    "def_id": 49885,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#14::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49894,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#15::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49901,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#15::{impl#0}::project",
+    "def_id": 49903,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#15::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49912,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#16::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49919,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#16::{impl#0}::project",
+    "def_id": 49922,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#16::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49931,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#17::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49938,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#17::{impl#0}::project",
+    "def_id": 49940,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#17::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49949,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#18::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49956,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#18::{impl#0}::project",
+    "def_id": 49959,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#18::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49968,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#19::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49975,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#19::{impl#0}::project",
+    "def_id": 49977,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#19::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49986,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#20::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 49993,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#20::{impl#0}::project",
+    "def_id": 49996,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#20::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50005,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#21::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50012,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#21::{impl#0}::project",
+    "def_id": 50014,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#21::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50023,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#22::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50030,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#22::{impl#0}::project",
+    "def_id": 50033,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_::_::_#22::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50042,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50058,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#1::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50072,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14208,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50172,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14449,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50240,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14495,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50266,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14519,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#0}::raw_from_ptr_len",
+    "def_id": 50282,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14519,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#0}::pointer_to_metadata",
+    "def_id": 50284,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14519,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#23}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50410,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14519,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#23}::raw_from_ptr_len",
+    "def_id": 50414,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14519,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#4::_::{impl#23}::pointer_to_metadata",
+    "def_id": 50415,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 51,
+    "expansion": 14519,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#10}::clone",
+    "def_id": 50526,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14594,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#12}::fmt",
+    "def_id": 50552,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14611,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#13}::default",
+    "def_id": 50554,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14612,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50566,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::{impl#0}::is_bit_valid",
+    "def_id": 50567,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::{impl#0}::is_bit_valid::assert_is_from_bytes",
+    "def_id": 50569,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50590,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50597,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#1::{impl#0}::project",
+    "def_id": 50599,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50608,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50615,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#2::{impl#0}::project",
+    "def_id": 50618,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50627,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50634,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#3::{impl#0}::project",
+    "def_id": 50636,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50645,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#4::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50652,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#4::{impl#0}::project",
+    "def_id": 50655,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50664,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#5::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50671,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#5::{impl#0}::project",
+    "def_id": 50673,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50682,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#6::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50689,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#6::{impl#0}::project",
+    "def_id": 50692,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50701,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#7::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50708,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#7::{impl#0}::project",
+    "def_id": 50710,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50719,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#8::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50726,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#8::{impl#0}::project",
+    "def_id": 50729,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50738,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#9::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50745,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#9::{impl#0}::project",
+    "def_id": 50747,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#9::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50756,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#10::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50763,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#10::{impl#0}::project",
+    "def_id": 50766,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#10::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50775,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#11::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50782,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#11::{impl#0}::project",
+    "def_id": 50784,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#11::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50793,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#12::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50800,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#12::{impl#0}::project",
+    "def_id": 50803,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#12::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50812,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#13::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50819,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#13::{impl#0}::project",
+    "def_id": 50821,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#13::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50830,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#14::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50837,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#14::{impl#0}::project",
+    "def_id": 50840,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#14::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50849,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#15::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50856,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#15::{impl#0}::project",
+    "def_id": 50858,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#15::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50867,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#16::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50874,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#16::{impl#0}::project",
+    "def_id": 50877,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_::_::_#16::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50886,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50899,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#6::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50910,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14614,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 50983,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14789,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 51033,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14823,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 51053,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14841,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#0}::raw_from_ptr_len",
+    "def_id": 51066,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14841,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#0}::pointer_to_metadata",
+    "def_id": 51068,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14841,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#17}::only_derive_is_allowed_to_implement_this_trait",
+    "def_id": 51161,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14841,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#17}::raw_from_ptr_len",
+    "def_id": 51165,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14841,
+    "errors": 2,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::_#9::_::{impl#17}::pointer_to_metadata",
+    "def_id": 51166,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 72,
+    "expansion": 14841,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::sem_set::{impl#14}::fmt",
+    "def_id": 51221,
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "signature_line": 97,
+    "expansion": 14895,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::{impl#1}::clone",
+    "def_id": 51228,
+    "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+    "signature_line": 11,
+    "expansion": 14908,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::semaphore::system_v::{impl#3}::fmt",
+    "def_id": 51231,
+    "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+    "signature_line": 11,
+    "expansion": 14910,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#2}::clone",
+    "def_id": 51429,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 27,
+    "expansion": 14988,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#4}::fmt",
+    "def_id": 51432,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 27,
+    "expansion": 14990,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#6}::clone",
+    "def_id": 51651,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 43,
+    "expansion": 15110,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#8}::fmt",
+    "def_id": 51654,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 43,
+    "expansion": 15112,
+    "errors": 1,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#9}::try_from",
+    "def_id": 51657,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 43,
+    "expansion": 15114,
+    "errors": 0,
+    "body_kind": "function"
+  },
+  {
+    "path": "ipc::{impl#10}::fmt",
+    "def_id": 51673,
+    "file": "kernel/core/src/ipc/mod.rs",
+    "signature_line": 58,
+    "expansion": 15119,
+    "errors": 1,
+    "body_kind": "function"
+  }
+]

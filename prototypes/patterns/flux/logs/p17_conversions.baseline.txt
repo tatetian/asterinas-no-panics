@@ -1,0 +1,47 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:19:18
+   |
+19 |             bytes[offset..offset + size_of::<usize>()]
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:52:56
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:19:13
+   |
+19 | /             bytes[offset..offset + size_of::<usize>()]
+20 | |                 .try_into()
+21 | |                 .unwrap(),
+   | |_________________________^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/result.rs:91:27
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:19:18
+   |
+19 |             bytes[offset..offset + size_of::<usize>()]
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:52:76
+
+error[E0999]: call to core[223e]::cmp::impls::{impl#79}::clamp may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:25:22
+   |
+25 |         i8::try_from(priority.clamp(-20, 19)).unwrap()
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:25:9
+   |
+25 |         i8::try_from(priority.clamp(-20, 19)).unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/result.rs:91:27
+
+error: aborting due to 5 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

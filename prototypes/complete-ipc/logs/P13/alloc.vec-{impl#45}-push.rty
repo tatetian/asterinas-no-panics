@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:11252 ~ alloc[95af]::vec::{impl#45}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:11252 ~ alloc[95af]::vec::{impl#45}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:14657 ~ alloc[95af]::vec::{impl#45}::push::'_)) } strg Vec<T, A>[@n], T) -> () requires n < Vec { 18446744073709551615 } && (2 * n.0 + 1) * <(T) as Sized>::size_of() <= 9223372036854775807 ensures self: Vec<T, A>[Vec { n.0 + 1 }],
+)

@@ -1,0 +1,52 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/keyable-arc/fc0227b1fc7cc204/out/keyable_arc-fc0227b1fc7cc204.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:24 ~ keyable_arc[1e42]::{impl#0}::new) kernel/libs/keyable-arc/src/lib.rs:128:5: 128:32 (#0)
+FLUX checking: DefId(0:27 ~ keyable_arc[1e42]::{impl#1}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:136:5: 136:43 (#0)
+FLUX checking: DefId(0:28 ~ keyable_arc[1e42]::{impl#1}::downgrade) kernel/libs/keyable-arc/src/lib.rs:142:5: 142:52 (#0)
+FLUX checking: DefId(0:29 ~ keyable_arc[1e42]::{impl#1}::strong_count) kernel/libs/keyable-arc/src/lib.rs:148:5: 148:46 (#0)
+FLUX checking: DefId(0:30 ~ keyable_arc[1e42]::{impl#1}::weak_count) kernel/libs/keyable-arc/src/lib.rs:154:5: 154:44 (#0)
+FLUX checking: DefId(0:34 ~ keyable_arc[1e42]::{impl#2}::deref) kernel/libs/keyable-arc/src/lib.rs:163:5: 163:26 (#0)
+FLUX checking: DefId(0:37 ~ keyable_arc[1e42]::{impl#3}::as_ref) kernel/libs/keyable-arc/src/lib.rs:170:5: 170:27 (#0)
+FLUX checking: DefId(0:40 ~ keyable_arc[1e42]::{impl#4}::borrow) kernel/libs/keyable-arc/src/lib.rs:177:5: 177:27 (#0)
+FLUX checking: DefId(0:43 ~ keyable_arc[1e42]::{impl#5}::from) kernel/libs/keyable-arc/src/lib.rs:184:5: 184:33 (#0)
+FLUX checking: DefId(0:46 ~ keyable_arc[1e42]::{impl#6}::from) kernel/libs/keyable-arc/src/lib.rs:191:5: 191:42 (#0)
+FLUX checking: DefId(0:49 ~ keyable_arc[1e42]::{impl#7}::eq) kernel/libs/keyable-arc/src/lib.rs:197:5: 197:39 (#0)
+FLUX checking: DefId(0:54 ~ keyable_arc[1e42]::{impl#9}::cmp) kernel/libs/keyable-arc/src/lib.rs:205:5: 205:44 (#0)
+FLUX checking: DefId(0:57 ~ keyable_arc[1e42]::{impl#10}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:213:5: 213:69 (#0)
+FLUX checking: DefId(0:60 ~ keyable_arc[1e42]::{impl#11}::hash) kernel/libs/keyable-arc/src/lib.rs:219:5: 219:41 (#0)
+FLUX checking: DefId(0:64 ~ keyable_arc[1e42]::{impl#12}::clone) kernel/libs/keyable-arc/src/lib.rs:225:5: 225:28 (#0)
+FLUX checking: DefId(0:67 ~ keyable_arc[1e42]::{impl#13}::fmt) kernel/libs/keyable-arc/src/lib.rs:231:5: 231:61 (#0)
+FLUX checking: DefId(0:74 ~ keyable_arc[1e42]::{impl#14}::new) kernel/libs/keyable-arc/src/lib.rs:252:5: 252:25 (#0)
+FLUX checking: DefId(0:75 ~ keyable_arc[1e42]::{impl#14}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:261:5: 261:37 (#0)
+FLUX checking: DefId(0:78 ~ keyable_arc[1e42]::{impl#15}::upgrade) kernel/libs/keyable-arc/src/lib.rs:272:5: 272:51 (#0)
+FLUX checking: DefId(0:80 ~ keyable_arc[1e42]::{impl#15}::strong_count) kernel/libs/keyable-arc/src/lib.rs:278:5: 278:40 (#0)
+FLUX checking: DefId(0:81 ~ keyable_arc[1e42]::{impl#15}::weak_count) kernel/libs/keyable-arc/src/lib.rs:284:5: 284:38 (#0)
+FLUX checking: DefId(0:84 ~ keyable_arc[1e42]::{impl#16}::eq) kernel/libs/keyable-arc/src/lib.rs:290:5: 290:39 (#0)
+FLUX checking: DefId(0:89 ~ keyable_arc[1e42]::{impl#18}::cmp) kernel/libs/keyable-arc/src/lib.rs:298:5: 298:44 (#0)
+FLUX checking: DefId(0:92 ~ keyable_arc[1e42]::{impl#19}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:307:5: 307:70 (#0)
+FLUX checking: DefId(0:95 ~ keyable_arc[1e42]::{impl#20}::hash) kernel/libs/keyable-arc/src/lib.rs:313:5: 313:41 (#0)
+FLUX checking: DefId(0:99 ~ keyable_arc[1e42]::{impl#21}::from) kernel/libs/keyable-arc/src/lib.rs:320:5: 320:35 (#0)
+FLUX checking: DefId(0:102 ~ keyable_arc[1e42]::{impl#22}::from) kernel/libs/keyable-arc/src/lib.rs:326:5: 326:43 (#0)
+FLUX checking: DefId(0:105 ~ keyable_arc[1e42]::{impl#23}::clone) kernel/libs/keyable-arc/src/lib.rs:332:5: 332:28 (#0)
+FLUX checking: DefId(0:108 ~ keyable_arc[1e42]::{impl#24}::fmt) kernel/libs/keyable-arc/src/lib.rs:338:5: 338:61 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  49.75ms
+Functions checked:                                        29
+Min:                                                188.88µs
+Max:                                                 17.88ms
+Mean:                                                 1.44ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• KeyableArc::<T>::new                               17.88ms
+• <KeyableArc<T> as core::cmp::Ord>::cmp              2.85ms
+• KeyableWeak::<T>::upgrade                           1.76ms
+• <KeyableWeak<T> as core::cmp::Ord>::cmp             1.68ms
+• <KeyableArc<T> as core::cmp::PartialEq>::eq         1.16ms
+────────────────────────────────────────────────────────────
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/keyable-arc/fc0227b1fc7cc204/out/libkeyable_arc-fc0227b1fc7cc204.rmeta","emit":"metadata"}
+{"$message_type":"diagnostic","message":"feature `custom_inner_attributes` is declared but not used","code":{"code":"unused_features","explanation":null},"level":"warning","spans":[{"file_name":"<crate attribute>","byte_start":26,"byte_end":49,"line_start":1,"line_end":1,"column_start":27,"column_end":50,"is_primary":true,"text":[{"text":"#![feature(register_tool, custom_inner_attributes)]","highlight_start":27,"highlight_end":50}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"`#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"<crate attribute>:1:27: \u001b[1m\u001b[33mwarning\u001b[0m: feature `custom_inner_attributes` is declared but not used\n"}
+{"$message_type":"diagnostic","message":"1 warning emitted","code":null,"level":"warning","spans":[],"children":[],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: 1 warning emitted\n"}
+[1msummary.[0m 29 functions processed: 29 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 94.45ms[0m

@@ -1,0 +1,58 @@
+// MIR for `sched::sched_class::fair::nice_to_weight` after analysis-post-cleanup
+
+fn sched::sched_class::fair::nice_to_weight(_1: sched::nice::Nice) -> u64 {
+    debug nice => _1;
+    let mut _0: u64;
+    let _2: [u64; 40];
+    let _3: usize;
+    let mut _4: i8;
+    let mut _5: i8;
+    let mut _6: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _7: &aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _8: &sched::nice::Nice;
+    let mut _9: bool;
+    scope 1 {
+        debug nice_to_weight => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = [const 88817_u64, const 71054_u64, const 56843_u64, const 45474_u64, const 36379_u64, const 29103_u64, const 23283_u64, const 18626_u64, const 14901_u64, const 11920_u64, const 9536_u64, const 7629_u64, const 6103_u64, const 4882_u64, const 3906_u64, const 3125_u64, const 2500_u64, const 2000_u64, const 1600_u64, const 1280_u64, const 1024_u64, const 819_u64, const 655_u64, const 524_u64, const 419_u64, const 335_u64, const 268_u64, const 214_u64, const 171_u64, const 137_u64, const 109_u64, const 87_u64, const 70_u64, const 56_u64, const 45_u64, const 36_u64, const 28_u64, const 23_u64, const 18_u64, const 14_u64];
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = &_1;
+        _7 = sched::nice::Nice::value(move _8) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        _6 = copy (*_7);
+        StorageDead(_8);
+        _5 = aster_util::ranged_integer::RangedI8::<-20, 19>::get(move _6) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        _4 = Add(move _5, const 20_i8);
+        StorageDead(_5);
+        _3 = move _4 as usize (IntToInt);
+        StorageDead(_4);
+        _9 = Lt(copy _3, const 40_usize);
+        assert(move _9, "index out of bounds: the length is {} but the index is {}", const 40_usize, copy _3) -> [success: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        _0 = copy _2[_3];
+        StorageDead(_7);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

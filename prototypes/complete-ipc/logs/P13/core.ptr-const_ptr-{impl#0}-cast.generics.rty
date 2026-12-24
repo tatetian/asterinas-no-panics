@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(1:3340 ~ core[c3cc]::ptr::const_ptr::{impl#0}),
+    ),
+    parent_count: 1,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:3344 ~ core[c3cc]::ptr::const_ptr::{impl#0}::cast::U),
+            index: 1,
+            name: "U",
+        },
+    ],
+    has_self: false,
+}

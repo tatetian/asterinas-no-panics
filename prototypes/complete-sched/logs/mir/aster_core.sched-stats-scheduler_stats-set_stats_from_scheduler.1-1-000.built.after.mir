@@ -1,0 +1,54 @@
+// MIR for `sched::stats::scheduler_stats::set_stats_from_scheduler` after built
+
+fn sched::stats::scheduler_stats::set_stats_from_scheduler(_1: &dyn sched::stats::scheduler_stats::SchedulerStats) -> () {
+    debug scheduler => _1;
+    let mut _0: ();
+    let _2: &&dyn sched::stats::scheduler_stats::SchedulerStats;
+    let mut _3: &spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>;
+    let _4: &spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>;
+    let mut _5: {closure@kernel/core/src/sched/stats/scheduler_stats.rs:17:31: 17:33};
+    let mut _6: &dyn sched::stats::scheduler_stats::SchedulerStats;
+    let _7: ();
+    let mut _8: {closure@kernel/core/src/sched/stats/scheduler_stats.rs:20:37: 20:39};
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = const {alloc30296: &spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>};
+        _3 = &(*_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &(*_1);
+        _5 = {closure@kernel/core/src/sched/stats/scheduler_stats.rs:17:31: 17:33} { scheduler: move _6 };
+        StorageDead(_6);
+        _2 = spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::call_once::<{closure@kernel/core/src/sched/stats/scheduler_stats.rs:17:31: 17:33}>(move _3, move _5) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_3);
+        StorageDead(_4);
+        StorageDead(_2);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = {closure@kernel/core/src/sched/stats/scheduler_stats.rs:20:37: 20:39};
+        _7 = ostd::timer::register_callback_on_cpu::<{closure@kernel/core/src/sched/stats/scheduler_stats.rs:20:37: 20:39}>(move _8) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_8);
+        StorageDead(_7);
+        _0 = const ();
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}
+
+alloc30296 (static: sched::stats::scheduler_stats::SCHEDULER_STATS, size: 24, align: 8) {
+    0x00 │ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ │ ░░░░░░░░░░░░░░░░
+    0x10 │ 00 __ __ __ __ __ __ __                         │ .░░░░░░░
+}

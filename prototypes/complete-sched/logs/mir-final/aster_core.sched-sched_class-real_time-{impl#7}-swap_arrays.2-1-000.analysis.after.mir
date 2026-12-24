@@ -1,0 +1,16 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:178:1: 178:21>::swap_arrays` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:178:1: 178:21>::swap_arrays(_1: &mut sched::sched_class::real_time::RealTimeClassRq) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let mut _2: bool;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy ((*_1).1: bool);
+        ((*_1).1: bool) = Not(move _2);
+        StorageDead(_2);
+        _0 = const ();
+        return;
+    }
+}

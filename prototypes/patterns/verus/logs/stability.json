@@ -1,0 +1,134 @@
+[
+  {
+    "file": "p01_guarded_index.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.09
+  },
+  {
+    "file": "p01_guarded_index.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.029
+  },
+  {
+    "file": "p02_newtype_index.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.634
+  },
+  {
+    "file": "p02_newtype_index.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.735
+  },
+  {
+    "file": "p03_loop_index.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.342
+  },
+  {
+    "file": "p03_loop_index.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.281
+  },
+  {
+    "file": "p04_nonzero_divisor.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 0.998
+  },
+  {
+    "file": "p04_nonzero_divisor.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 0.974
+  },
+  {
+    "file": "p12_ostd_contract.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.5
+  },
+  {
+    "file": "p12_ostd_contract.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.451
+  },
+  {
+    "file": "p13_caller_assert.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.335
+  },
+  {
+    "file": "p13_caller_assert.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.562
+  },
+  {
+    "file": "p14_range_unreachable.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.571
+  },
+  {
+    "file": "p14_range_unreachable.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.39
+  },
+  {
+    "file": "p15_trait_dispatch.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 2.468
+  },
+  {
+    "file": "p15_trait_dispatch.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.969
+  },
+  {
+    "file": "p16_iterator_closure.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 1.457
+  },
+  {
+    "file": "p16_iterator_closure.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.327
+  },
+  {
+    "file": "p17_conversions.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 2.12
+  },
+  {
+    "file": "p17_conversions.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.806
+  },
+  {
+    "file": "p18_time_arithmetic.rs",
+    "seed": 7,
+    "exit": 0,
+    "seconds": 0.973
+  },
+  {
+    "file": "p18_time_arithmetic.rs",
+    "seed": 42,
+    "exit": 0,
+    "seconds": 1.135
+  }
+]

@@ -1,0 +1,61 @@
+--- a/kernel/libs/ring-buffer/src/lib.rs
++++ b/kernel/libs/ring-buffer/src/lib.rs
+@@ -90,31 +90,38 @@
+ 
+     /// Creates a new ring buffer with the specified capacity.
+     ///
+-    /// # Panics
+-    ///
+-    /// Panics if `capacity` is not a power of two.
+-    pub fn new(capacity: usize) -> Self {
+-        assert!(
+-            capacity.is_power_of_two(),
+-            "capacity must be a power of two"
+-        );
+-
+-        let nframes = capacity
+-            .checked_mul(Self::T_SIZE)
+-            .unwrap()
+-            .div_ceil(PAGE_SIZE);
+-        let segment = FrameAllocOptions::new()
+-            .zeroed(false)
+-            .alloc_segment(nframes)
+-            .unwrap();
+-
+-        Self {
++    /// # Errors
++    ///
++    /// Returns an error for invalid capacity, zero-sized items, size overflow,
++    /// or allocation failure. Requires an initialized OSTD frame allocator.
++    pub fn new(capacity: usize) -> Result<Self, ostd::Error> {
++        let valid_capacity = capacity.is_power_of_two();
++        if !valid_capacity || Self::T_SIZE == 0 {
++            return Err(ostd::Error::InvalidArgs);
++        }
++        assert!(valid_capacity, "capacity must be a power of two");
++
++        let bytes = match capacity.checked_mul(Self::T_SIZE) {
++            Some(bytes) => bytes,
++            None => return Err(ostd::Error::Overflow),
++        };
++        let nframes = bytes.div_ceil(PAGE_SIZE);
++        // Layout::from_size_align requires the rounded byte size to fit isize.
++        if nframes == 0 || nframes > (isize::MAX as usize) / PAGE_SIZE {
++            return Err(ostd::Error::InvalidArgs);
++        }
++        let segment = match FrameAllocOptions::new().zeroed(false).alloc_segment(nframes) {
++            Ok(segment) => segment,
++            Err(err) => return Err(err),
++        };
++
++        Ok(Self {
+             segment,
+             capacity,
+             tail: AtomicUsize::new(0),
+             head: AtomicUsize::new(0),
+             phantom: PhantomData,
+-        }
++        })
+     }
+ 
+     /// Splits the ring buffer into a producer and consumer pair.

@@ -1,0 +1,49 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 264,
+    "column": 13,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 262,
+    "column": 24,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 270,
+    "column": 12,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 197,
+    "column": 1,
+    "message": "fixpoint query timed out",
+    "owner": "",
+    "notes": [
+      "the timeout is set to 20s with `-Ffixpoint-timeout`"
+    ],
+    "expansion_target": null
+  }
+]

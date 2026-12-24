@@ -1,0 +1,31 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::local_rq_with` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::local_rq_with(_1: &sched::sched_class::ClassScheduler, _2: &mut dyn for<'a> core::ops::FnMut(&'a (dyn ostd::task::scheduler::LocalRunQueue + 'a))) -> () {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: ();
+    let mut _3: &sched::sched_class::ClassScheduler;
+    let mut _4: {closure@kernel/core/src/sched/sched_class/mod.rs:271:28: 271:32};
+    let mut _5: &mut dyn for<'a> core::ops::FnMut(&'a (dyn ostd::task::scheduler::LocalRunQueue + 'a));
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &(*_1);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &mut (*_2);
+        _4 = {closure@kernel/core/src/sched/sched_class/mod.rs:271:28: 271:32} { f: move _5 };
+        StorageDead(_5);
+        _0 = sched::sched_class::ClassScheduler::with_local_rq::<(), {closure@kernel/core/src/sched/sched_class/mod.rs:271:28: 271:32}>(move _3, move _4) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

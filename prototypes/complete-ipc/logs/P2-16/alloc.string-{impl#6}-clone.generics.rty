@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(2:8724 ~ alloc[95af]::string::{impl#6}),
+    ),
+    parent_count: 0,
+    own_params: [],
+    has_self: false,
+}

@@ -1,0 +1,20 @@
+// MIR for `syscall::sched_affinity::CPUS_IN_PART` before SimplifyCfg-post-analysis
+
+const syscall::sched_affinity::CPUS_IN_PART: usize = {
+    let mut _0: usize;
+    let mut _1: (usize, bool);
+
+    bb0: {
+        _1 = MulWithOverflow(const syscall::sched_affinity::SIZE_OF_PART, const 8_usize);
+        assert(!move (_1.1: bool), "attempt to compute `{} * {}`, which would overflow", const syscall::sched_affinity::SIZE_OF_PART, const 8_usize) -> [success: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _0 = move (_1.0: usize);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

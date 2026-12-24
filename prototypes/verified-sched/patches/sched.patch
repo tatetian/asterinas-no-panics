@@ -1,0 +1,174 @@
+diff --git a/kernel/core/src/sched/nice.rs b/kernel/core/src/sched/nice.rs
+index 057242a..8e10f39 100644
+--- a/kernel/core/src/sched/nice.rs
++++ b/kernel/core/src/sched/nice.rs
+@@ -45,7 +45,7 @@ impl Default for Nice {
+ 
+ impl From<Nice> for i8 {
+     fn from(value: Nice) -> Self {
+-        value.0.into()
++        value.0.get()
+     }
+ }
+ 
+@@ -53,7 +53,7 @@ impl TryFrom<i8> for Nice {
+     type Error = <NiceValue as TryFrom<i8>>::Error;
+ 
+     fn try_from(value: i8) -> Result<Self, Self::Error> {
+-        let range = value.try_into()?;
++        let range = NiceValue::try_from(value)?;
+         Ok(Self::new(range))
+     }
+ }
+diff --git a/kernel/core/src/sched/sched_class/fair.rs b/kernel/core/src/sched/sched_class/fair.rs
+index 66165c7..6ed1a1f 100644
+--- a/kernel/core/src/sched/sched_class/fair.rs
++++ b/kernel/core/src/sched/sched_class/fair.rs
+@@ -149,6 +149,7 @@ impl FairAttr {
+         );
+     }
+ 
++    #[cfg_attr(flux, flux::sig(fn(&Self, u64, u64{w: w > 0}) -> u64))]
+     fn update_vruntime(&self, delta: u64, weight: u64) -> u64 {
+         let delta = delta * WEIGHT_0 / weight;
+         self.vruntime.fetch_add(delta, Ordering::Relaxed) + delta
+diff --git a/kernel/core/src/sched/sched_class/mod.rs b/kernel/core/src/sched/sched_class/mod.rs
+index 3c88f6a..3a8f786 100644
+--- a/kernel/core/src/sched/sched_class/mod.rs
++++ b/kernel/core/src/sched/sched_class/mod.rs
+@@ -193,7 +193,9 @@ impl SchedAttr {
+         });
+     }
+ 
+-    pub(crate) fn update_policy<T>(&self, f: impl FnOnce(&mut SchedPolicy) -> T) -> T {
++    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
++    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
++    pub(crate) fn update_policy<T, F: FnOnce(&mut SchedPolicy) -> T>(&self, f: F) -> T {
+         self.policy.update(|policy| {
+             let ret = f(policy);
+             match *policy {
+@@ -297,17 +299,6 @@ impl ClassScheduler {
+         let mut selected = guard.current_cpu();
+         let mut minimum_load = u32::MAX;
+ 
+-        // Set `selected` as `candidate` if the candidate's load is smaller.
+-        let test_candidate = |candidate: CpuId| {
+-            let PerCpuLoadStats { queue_len, .. } =
+-                self.rqs[candidate.as_usize()].lock().load_stats();
+-            let load = queue_len;
+-            if load < minimum_load {
+-                minimum_load = load;
+-                selected = candidate;
+-            }
+-        };
+-
+         let affinity = thread.atomic_cpu_affinity().load(Ordering::Relaxed);
+         match self.last_chosen_cpu.get() {
+             Some(cpu) => {
+@@ -315,15 +306,31 @@ impl ClassScheduler {
+                 //
+                 // It still checks every CPU in the affinity set to find the one with the
+                 // minimum load, but avoids selecting the same CPU again in case of a tie.
+-                Self::cycle_after(cpu, &affinity).for_each(test_candidate)
++                for candidate in Self::cycle_after(cpu, &affinity) {
++                    self.consider_cpu(candidate, &mut minimum_load, &mut selected);
++                }
++            }
++            None => {
++                for candidate in affinity.iter() {
++                    self.consider_cpu(candidate, &mut minimum_load, &mut selected);
++                }
+             }
+-            None => affinity.iter().for_each(test_candidate),
+         }
+ 
+         self.last_chosen_cpu.set_anyway(selected);
+         selected
+     }
+ 
++    // Evaluate a candidate independently of the iterator that visits it.
++    fn consider_cpu(&self, candidate: CpuId, minimum_load: &mut u32, selected: &mut CpuId) {
++        let PerCpuLoadStats { queue_len, .. } =
++            self.rqs[candidate.as_usize()].lock().load_stats();
++        if queue_len < *minimum_load {
++            *minimum_load = queue_len;
++            *selected = candidate;
++        }
++    }
++
+     /// Returns a cycling iterator over the CPUs in the [`CpuSet`], starting *after*
+     /// the given [`CpuId`].
+     ///
+diff --git a/kernel/core/src/sched/sched_class/policy.rs b/kernel/core/src/sched/sched_class/policy.rs
+index e381322..41f2ff9 100644
+--- a/kernel/core/src/sched/sched_class/policy.rs
++++ b/kernel/core/src/sched/sched_class/policy.rs
+@@ -120,8 +120,9 @@ impl SchedPolicyState {
+         *self.policy.disable_irq().lock()
+     }
+ 
+-    #[cfg_attr(flux, flux::trusted)]
+-    pub(crate) fn set(&self, mut policy: SchedPolicy, update: impl FnOnce(SchedPolicy)) {
++    #[cfg_attr(flux, flux::sig(fn(&Self, SchedPolicy, F)))]
++    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
++    pub(crate) fn set<F: FnOnce(SchedPolicy)>(&self, mut policy: SchedPolicy, update: F) {
+         let mut this = self.policy.disable_irq().lock();
+ 
+         // Keep the old base slice factor if the new policy doesn't specify one.
+@@ -134,12 +135,17 @@ impl SchedPolicyState {
+                 ..
+             },
+             SchedPolicy::RealTime {
++                rt_prio,
+                 rt_policy: RealTimePolicy::RoundRobin { base_slice_factor },
+-                ..
+             },
+-        ) = (*this, &mut policy)
++        ) = (*this, policy)
+         {
+-            *base_slice_factor = slot.or(*base_slice_factor);
++            policy = SchedPolicy::RealTime {
++                rt_prio,
++                rt_policy: RealTimePolicy::RoundRobin {
++                    base_slice_factor: slot.or(base_slice_factor),
++                },
++            };
+         }
+ 
+         update(policy);
+@@ -147,7 +153,9 @@ impl SchedPolicyState {
+         *this = policy;
+     }
+ 
+-    pub(crate) fn update<T>(&self, update: impl FnOnce(&mut SchedPolicy) -> T) -> T {
++    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
++    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
++    pub(crate) fn update<T, F: FnOnce(&mut SchedPolicy) -> T>(&self, update: F) -> T {
+         update(&mut self.policy.disable_irq().lock())
+     }
+ }
+diff --git a/kernel/core/src/sched/sched_class/real_time.rs b/kernel/core/src/sched/sched_class/real_time.rs
+index 15ad057..14aba79 100644
+--- a/kernel/core/src/sched/sched_class/real_time.rs
++++ b/kernel/core/src/sched/sched_class/real_time.rs
+@@ -110,6 +110,7 @@ impl core::fmt::Debug for PrioArray {
+ }
+ 
+ impl PrioArray {
++    #[cfg_attr(flux, flux::sig(fn(&mut Self, Arc<Task>, u8{p: 1 <= p && p <= 99})))]
+     fn enqueue(&mut self, thread: Arc<Task>, prio: u8) {
+         let queue = &mut self.queue[usize::from(prio)];
+         let is_empty = queue.is_empty();
+diff --git a/kernel/core/src/sched/stats/loadavg.rs b/kernel/core/src/sched/stats/loadavg.rs
+index 2df4351..6c308a8 100644
+--- a/kernel/core/src/sched/stats/loadavg.rs
++++ b/kernel/core/src/sched/stats/loadavg.rs
+@@ -45,6 +45,8 @@ pub(crate) fn get_loadavg() -> [LoadAvgFixed; 3] {
+ /// This function should be called periodically to update the load average.
+ /// The `get_load` function should return the load (the number of queued tasks) of the system.
+ /// See `sched::stats::scheduler_stats::set_stats_from_scheduler()` for an example.
++#[cfg_attr(flux, flux::sig(fn(F)))]
++#[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
+ pub(crate) fn update_loadavg<F>(get_load: F)
+ where
+     F: Fn() -> u32,

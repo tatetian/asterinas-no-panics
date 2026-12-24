@@ -1,0 +1,10 @@
+// MIR for `syscall::sched_getattr::_::_::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::project::{constant#0}` after built
+
+syscall::sched_getattr::_::_::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::project::{constant#0}: i128 = {
+    let mut _0: i128;
+
+    bb0: {
+        _0 = const zerocopy::STRUCT_VARIANT_ID;
+        return;
+    }
+}

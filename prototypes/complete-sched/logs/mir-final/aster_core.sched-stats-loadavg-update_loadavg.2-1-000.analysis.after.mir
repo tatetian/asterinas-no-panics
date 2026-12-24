@@ -1,0 +1,357 @@
+// MIR for `sched::stats::loadavg::update_loadavg` after analysis
+
+fn sched::stats::loadavg::update_loadavg(_1: F) -> () {
+    debug get_load => _1;
+    let mut _0: ();
+    let _2: u64;
+    let mut _3: ostd::timer::Jiffies;
+    let _4: ();
+    let mut _5: bool;
+    let mut _6: u64;
+    let mut _7: u64;
+    let mut _8: &core::sync::atomic::Atomic<u64>;
+    let _9: &core::sync::atomic::Atomic<u64>;
+    let mut _10: core::sync::atomic::Ordering;
+    let mut _11: !;
+    let _12: ();
+    let mut _13: &core::sync::atomic::Atomic<u64>;
+    let _14: &core::sync::atomic::Atomic<u64>;
+    let mut _15: u64;
+    let mut _16: u64;
+    let mut _17: core::sync::atomic::Ordering;
+    let mut _19: u32;
+    let mut _20: &F;
+    let mut _21: ();
+    let mut _23: &ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _24: &ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let mut _25: aster_util::fixed_point::FixedU32<11>;
+    let mut _26: aster_util::fixed_point::FixedU32<11>;
+    let mut _27: &[aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _28: &ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _29: usize;
+    let mut _30: bool;
+    let mut _31: aster_util::fixed_point::FixedU32<11>;
+    let mut _32: &mut [aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _33: &mut ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _34: usize;
+    let mut _35: bool;
+    let mut _36: aster_util::fixed_point::FixedU32<11>;
+    let mut _37: aster_util::fixed_point::FixedU32<11>;
+    let mut _38: &[aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _39: &ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _40: usize;
+    let mut _41: bool;
+    let mut _42: aster_util::fixed_point::FixedU32<11>;
+    let mut _43: &mut [aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _44: &mut ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _45: usize;
+    let mut _46: bool;
+    let mut _47: aster_util::fixed_point::FixedU32<11>;
+    let mut _48: aster_util::fixed_point::FixedU32<11>;
+    let mut _49: &[aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _50: &ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _51: usize;
+    let mut _52: bool;
+    let mut _53: aster_util::fixed_point::FixedU32<11>;
+    let mut _54: &mut [aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _55: &mut ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _56: usize;
+    let mut _57: bool;
+    scope 1 {
+        debug jiffies => _2;
+        let _18: aster_util::fixed_point::FixedU32<11>;
+        scope 2 {
+            debug new_load => _18;
+            let mut _22: ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+            scope 3 {
+                debug load => _22;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = ostd::timer::Jiffies::elapsed() -> [return: bb1, unwind: bb28];
+    }
+
+    bb1: {
+        _2 = ostd::timer::Jiffies::as_u64(move _3) -> [return: bb2, unwind: bb28];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = const {alloc30293: &core::sync::atomic::Atomic<u64>};
+        _8 = &(*_9);
+        StorageLive(_10);
+        _10 = core::sync::atomic::Ordering::Relaxed;
+        _7 = core::sync::atomic::Atomic::<u64>::load(move _8, move _10) -> [return: bb3, unwind: bb28];
+    }
+
+    bb3: {
+        StorageDead(_10);
+        StorageDead(_8);
+        _5 = Lt(move _6, move _7);
+        switchInt(move _5) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_6);
+        _0 = const ();
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_2);
+        drop(_1) -> [return: bb26, unwind: bb29];
+    }
+
+    bb5: {
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_6);
+        _4 = const ();
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = const {alloc30293: &core::sync::atomic::Atomic<u64>};
+        _13 = &(*_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = copy _2;
+        _15 = Add(move _16, const sched::stats::loadavg::LOAD_FREQ);
+        StorageDead(_16);
+        StorageLive(_17);
+        _17 = core::sync::atomic::Ordering::Relaxed;
+        _12 = core::sync::atomic::Atomic::<u64>::store(move _13, move _15, move _17) -> [return: bb6, unwind: bb28];
+    }
+
+    bb6: {
+        StorageDead(_17);
+        StorageDead(_15);
+        StorageDead(_13);
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageLive(_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = &_1;
+        StorageLive(_21);
+        _21 = ();
+        _19 = <F as core::ops::Fn<()>>::call(move _20, move _21) -> [return: bb7, unwind: bb28];
+    }
+
+    bb7: {
+        StorageDead(_21);
+        StorageDead(_20);
+        _18 = aster_util::fixed_point::FixedU32::<11>::saturating_from_num(move _19) -> [return: bb8, unwind: bb28];
+    }
+
+    bb8: {
+        StorageDead(_19);
+        FakeRead(ForLet(None), _18);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = const {alloc30279: &ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>};
+        _23 = &(*_24);
+        _22 = ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::write(move _23) -> [return: bb9, unwind: bb28];
+    }
+
+    bb9: {
+        StorageDead(_23);
+        FakeRead(ForLet(None), _22);
+        StorageDead(_24);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        _28 = &_22;
+        _27 = <ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _28) -> [return: bb10, unwind: bb27];
+    }
+
+    bb10: {
+        StorageDead(_28);
+        StorageLive(_29);
+        _29 = const 0_usize;
+        FakeRead(ForIndex, (*_27));
+        _30 = Lt(copy _29, const 3_usize);
+        assert(move _30, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _29) -> [success: bb11, unwind: bb27];
+    }
+
+    bb11: {
+        _26 = copy (*_27)[_29];
+        StorageLive(_31);
+        _31 = copy _18;
+        _25 = sched::stats::loadavg::calc_loadavg(move _26, const sched::stats::loadavg::EXP_1, move _31) -> [return: bb12, unwind: bb27];
+    }
+
+    bb12: {
+        StorageDead(_31);
+        StorageDead(_26);
+        StorageLive(_32);
+        StorageLive(_33);
+        _33 = &mut _22;
+        _32 = <ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut(move _33) -> [return: bb13, unwind: bb27];
+    }
+
+    bb13: {
+        StorageDead(_33);
+        StorageLive(_34);
+        _34 = const 0_usize;
+        FakeRead(ForIndex, (*_32));
+        _35 = Lt(copy _34, const 3_usize);
+        assert(move _35, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _34) -> [success: bb14, unwind: bb27];
+    }
+
+    bb14: {
+        (*_32)[_34] = move _25;
+        StorageDead(_25);
+        StorageDead(_34);
+        StorageDead(_32);
+        StorageDead(_29);
+        StorageDead(_27);
+        StorageLive(_36);
+        StorageLive(_37);
+        StorageLive(_38);
+        StorageLive(_39);
+        _39 = &_22;
+        _38 = <ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _39) -> [return: bb15, unwind: bb27];
+    }
+
+    bb15: {
+        StorageDead(_39);
+        StorageLive(_40);
+        _40 = const 1_usize;
+        FakeRead(ForIndex, (*_38));
+        _41 = Lt(copy _40, const 3_usize);
+        assert(move _41, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _40) -> [success: bb16, unwind: bb27];
+    }
+
+    bb16: {
+        _37 = copy (*_38)[_40];
+        StorageLive(_42);
+        _42 = copy _18;
+        _36 = sched::stats::loadavg::calc_loadavg(move _37, const sched::stats::loadavg::EXP_5, move _42) -> [return: bb17, unwind: bb27];
+    }
+
+    bb17: {
+        StorageDead(_42);
+        StorageDead(_37);
+        StorageLive(_43);
+        StorageLive(_44);
+        _44 = &mut _22;
+        _43 = <ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut(move _44) -> [return: bb18, unwind: bb27];
+    }
+
+    bb18: {
+        StorageDead(_44);
+        StorageLive(_45);
+        _45 = const 1_usize;
+        FakeRead(ForIndex, (*_43));
+        _46 = Lt(copy _45, const 3_usize);
+        assert(move _46, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _45) -> [success: bb19, unwind: bb27];
+    }
+
+    bb19: {
+        (*_43)[_45] = move _36;
+        StorageDead(_36);
+        StorageDead(_45);
+        StorageDead(_43);
+        StorageDead(_40);
+        StorageDead(_38);
+        StorageLive(_47);
+        StorageLive(_48);
+        StorageLive(_49);
+        StorageLive(_50);
+        _50 = &_22;
+        _49 = <ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _50) -> [return: bb20, unwind: bb27];
+    }
+
+    bb20: {
+        StorageDead(_50);
+        StorageLive(_51);
+        _51 = const 2_usize;
+        FakeRead(ForIndex, (*_49));
+        _52 = Lt(copy _51, const 3_usize);
+        assert(move _52, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _51) -> [success: bb21, unwind: bb27];
+    }
+
+    bb21: {
+        _48 = copy (*_49)[_51];
+        StorageLive(_53);
+        _53 = copy _18;
+        _47 = sched::stats::loadavg::calc_loadavg(move _48, const sched::stats::loadavg::EXP_15, move _53) -> [return: bb22, unwind: bb27];
+    }
+
+    bb22: {
+        StorageDead(_53);
+        StorageDead(_48);
+        StorageLive(_54);
+        StorageLive(_55);
+        _55 = &mut _22;
+        _54 = <ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut(move _55) -> [return: bb23, unwind: bb27];
+    }
+
+    bb23: {
+        StorageDead(_55);
+        StorageLive(_56);
+        _56 = const 2_usize;
+        FakeRead(ForIndex, (*_54));
+        _57 = Lt(copy _56, const 3_usize);
+        assert(move _57, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _56) -> [success: bb24, unwind: bb27];
+    }
+
+    bb24: {
+        (*_54)[_56] = move _47;
+        StorageDead(_47);
+        StorageDead(_56);
+        StorageDead(_54);
+        StorageDead(_51);
+        StorageDead(_49);
+        _0 = const ();
+        drop(_22) -> [return: bb25, unwind: bb28];
+    }
+
+    bb25: {
+        StorageDead(_22);
+        StorageDead(_18);
+        StorageDead(_2);
+        drop(_1) -> [return: bb26, unwind: bb29];
+    }
+
+    bb26: {
+        return;
+    }
+
+    bb27 (cleanup): {
+        drop(_22) -> [return: bb28, unwind terminate(cleanup)];
+    }
+
+    bb28 (cleanup): {
+        drop(_1) -> [return: bb29, unwind terminate(cleanup)];
+    }
+
+    bb29 (cleanup): {
+        resume;
+    }
+}
+
+alloc30293 (static: sched::stats::loadavg::LOAD_AVG_NEXT_UPDATE, size: 8, align: 8) {
+    00 00 00 00 00 00 00 00                         │ ........
+}
+
+alloc30279 (static: sched::stats::loadavg::LOAD_AVG, size: 24, align: 8) {
+    0x00 │ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 │ ................
+    0x10 │ 00 00 00 00 __ __ __ __                         │ ....░░░░
+}

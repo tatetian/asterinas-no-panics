@@ -1,0 +1,4 @@
+
+thread 'main' (1120) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/overflow_shift.rs:10:35:
+assertion failed: x << 1 >= x
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,37 @@
+(
+    Generics {
+        parent: Some(
+            DefId(0:9302 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(0:49293 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}::with::R),
+                index: 1,
+                name: "R",
+            },
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(0:49294 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}::with::F),
+                index: 2,
+                name: "F",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(0:9302 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:99571 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}::with::'_#1)) } IpcIds<T>, RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>, F) -> Result<R, IdNotExistError>,
+)

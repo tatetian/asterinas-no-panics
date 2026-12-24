@@ -1,0 +1,21 @@
+{
+  "elf_sha256": "ac574fe615994e70f1c42944d320d2046ee7a72a3e33302a657cc8f1bab6a53e",
+  "seed": 20261223,
+  "constructs": {
+    "0xffffffff882da7a3": "todo!() for an unhandled TdCallError variant.",
+    "0xffffffff88293ea0": "Bounds check for lower_layers[layer_index - 1].",
+    "0xffffffff8823ddbe": "panic!(\"invalid signal number\") in SigNum::from_u8.",
+    "0xffffffff880f8194": "Bounds check for self.queue[usize::from(prio)].",
+    "0xffffffff8829a592": "unreachable!() when target_opaque_needed has no visible target inode.",
+    "0xffffffff882f796e": "Bounds check for indirect_blocks[indirect_blk_idx + 1].",
+    "0xffffffff88301157": "unreachable!() after the has_zero byte search.",
+    "0xffffffff88105522": "assert!(signalled_waker.is_none()); lowered to core::panicking::panic (explicit kind).",
+    "0xffffffff88104bb5": "The same assert!(signalled_waker.is_none()), in a different instantiated caller.",
+    "0xffffffff881080b1": "The same assert!(signalled_waker.is_none()), in another instantiated caller.",
+    "0xffffffff88110c47": "unreachable!() for an unsupported overlay xattr namespace/type combination.",
+    "0xffffffff8829990e": "unreachable!() for an unexpected debug-register index.",
+    "0xffffffff882d4d86": "Bounds check for self.state.gens[target.to_zero_based()] on the read side of wrapping_add.",
+    "0xffffffff88187f83": "Integer division by self.fs().sector_size(); sink is panic_const_div_by_zero.",
+    "0xffffffff88254e16": "parent.upgrade().unwrap().fs(): this instruction calls panic_arc_overflow from Weak::upgrade strong-count checking; the Option unwrap failure is a separate site."
+  }
+}

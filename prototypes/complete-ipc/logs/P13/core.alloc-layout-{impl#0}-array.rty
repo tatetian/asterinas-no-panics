@@ -1,0 +1,29 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+        ),
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:17960 ~ core[c3cc]::alloc::layout::{impl#0}::array::T),
+                index: 0,
+                name: "T",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(usize[@n]) -> Result<{b0. Layout[b0] | b0 == Layout { n * <(T) as Sized>::size_of(), <(T) as Sized>::align_of() } }, LayoutError>[Result { is_valid_array_layout(n, <(T) as Sized>::size_of(), <(T) as Sized>::align_of()) }],
+)

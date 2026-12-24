@@ -1,0 +1,31 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:13141 ~ core[c3cc]::result::{impl#28}::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:13142 ~ core[c3cc]::result::{impl#28}::E),
+            index: 1,
+            name: "E",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:13143 ~ core[c3cc]::result::{impl#28}::F),
+            index: 2,
+            name: "F",
+        },
+    ],
+    has_self: false,
+}

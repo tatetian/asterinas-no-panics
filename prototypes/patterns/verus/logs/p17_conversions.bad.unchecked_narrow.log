@@ -1,0 +1,14 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_unchecked_narrow /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p17_conversions.rs
+verification results:: 0 verified, 1 errors
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p17_conversions.rs:80:9
+   |
+80 |         i8::try_from(priority).unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  --> std_specs/result.rs:181:8
+   |
+   = note: failed precondition
+
+error: aborting due to 1 previous error
+

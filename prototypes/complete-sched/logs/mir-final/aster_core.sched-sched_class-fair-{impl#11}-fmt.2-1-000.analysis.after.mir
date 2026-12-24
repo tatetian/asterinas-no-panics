@@ -1,0 +1,85 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:349:1: 349:37>::fmt` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(core::fmt::rt::Argument<'_>::new_debug<^c_1> at <impl core::fmt::rt::<{impl#0}> for core::fmt::rt::Argument<'_>>), max_universe: U0, var_kinds: [Region(U0), Ty { ui: U0, sub_root: 1 }, Region(U0)] }, span: kernel/core/src/sched/sched_class/fair.rs:351:20: 351:24, inferred_ty: for<'a> fn(&'a u64) -> core::fmt::rt::Argument<'a> {core::fmt::rt::Argument::<'_>::new_debug::<u64>}
+| 1: user_ty: Canonical { value: TypeOf(core::fmt::Arguments<'_>::new<^c_BoundConst { var: 1, .. }, ^c_BoundConst { var: 2, .. }> at <impl core::fmt::<{impl#5}> for core::fmt::Arguments<'_>>), max_universe: U0, var_kinds: [Region(U0), Const(U0), Const(U0), Region(U0)] }, span: /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:610:24: 610:54, inferred_ty: unsafe fn(&[u8; 2], &[core::fmt::rt::Argument<'_>; 1]) -> core::fmt::Arguments<'_> {core::fmt::Arguments::<'_>::new::<2, 1>}
+|
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:349:1: 349:37>::fmt(_1: &sched::sched_class::fair::FairWeight, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::Formatter<'_>;
+    let mut _4: core::fmt::Arguments<'_>;
+    let _5: (&u64,);
+    let mut _6: &u64;
+    let mut _8: core::fmt::rt::Argument<'_>;
+    let mut _9: &u64;
+    let mut _10: &[u8; 2];
+    let _11: &[u8; 2];
+    let mut _12: &[core::fmt::rt::Argument<'_>; 1];
+    let _13: &[core::fmt::rt::Argument<'_>; 1];
+    scope 1 {
+        debug args => _5;
+        let _7: [core::fmt::rt::Argument<'_>; 1];
+        scope 2 {
+            debug args => _7;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &mut (*_2);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &((*_1).0: u64);
+        _5 = (move _6,);
+        StorageDead(_6);
+        FakeRead(ForLet(None), _5);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(*(_5.0: &u64));
+        _8 = core::fmt::rt::Argument::<'_>::new_debug::<u64>(move _9) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_9);
+        _7 = [move _8];
+        StorageDead(_8);
+        FakeRead(ForLet(None), _7);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = const b"\xc0\x00";
+        _10 = &(*_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &_7;
+        _12 = &(*_13);
+        _4 = core::fmt::Arguments::<'_>::new::<2, 1>(move _10, move _12) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        _0 = core::fmt::Formatter::<'_>::write_fmt(move _3, move _4) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}
+
+alloc40607 (size: 2, align: 1) {
+    c0 00                                           │ ..
+}

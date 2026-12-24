@@ -1,0 +1,31 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:21:43: 21:53>::partial_cmp` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:21:43: 21:53>::partial_cmp(_1: &sched::sched_class::real_time::RealTimePolicy, _2: &sched::sched_class::real_time::RealTimePolicy) -> core::option::Option<core::cmp::Ordering> {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: core::option::Option<core::cmp::Ordering>;
+    let mut _3: core::cmp::Ordering;
+    let mut _4: &sched::sched_class::real_time::RealTimePolicy;
+    let mut _5: &sched::sched_class::real_time::RealTimePolicy;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &(*_1);
+        StorageLive(_5);
+        _5 = &(*_2);
+        _3 = <sched::sched_class::real_time::RealTimePolicy as core::cmp::Ord>::cmp(move _4, move _5) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = core::option::Option::<core::cmp::Ordering>::Some(move _3);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

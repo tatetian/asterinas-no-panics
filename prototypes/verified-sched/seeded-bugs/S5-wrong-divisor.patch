@@ -1,0 +1,11 @@
+--- a/kernel/core/src/sched/sched_class/fair.rs
++++ b/kernel/core/src/sched/sched_class/fair.rs
+@@ -151,7 +151,7 @@
+ 
+     #[cfg_attr(flux, flux::sig(fn(&Self, u64, u64{w: w > 0}) -> u64))]
+     fn update_vruntime(&self, delta: u64, weight: u64) -> u64 {
+-        let delta = delta * WEIGHT_0 / weight;
++        let delta = delta * WEIGHT_0 / delta;
+         self.vruntime.fetch_add(delta, Ordering::Relaxed) + delta
+     }
+ 

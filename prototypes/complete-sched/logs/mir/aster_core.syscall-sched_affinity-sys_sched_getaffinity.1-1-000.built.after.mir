@@ -1,0 +1,393 @@
+// MIR for `syscall::sched_affinity::sys_sched_getaffinity` after built
+
+fn syscall::sched_affinity::sys_sched_getaffinity(_1: u32, _2: usize, _3: usize, _4: &context::Context<'_>) -> core::result::Result<syscall::SyscallReturn, error::Error> {
+    debug tid => _1;
+    debug cpuset_size => _2;
+    debug cpu_set_ptr => _3;
+    debug ctx => _4;
+    let mut _0: core::result::Result<syscall::SyscallReturn, error::Error>;
+    let _5: ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _6: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let _7: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let mut _8: &thread::Thread;
+    let mut _9: core::sync::atomic::Ordering;
+    let mut _10: core::option::Option<alloc::sync::Arc<thread::Thread>>;
+    let mut _11: &process::pid_table::PidTable;
+    let _12: &process::pid_table::PidTable;
+    let mut _13: &ostd::sync::MutexGuard<'_, process::pid_table::PidTable>;
+    let _14: ostd::sync::MutexGuard<'_, process::pid_table::PidTable>;
+    let mut _15: u32;
+    let mut _16: isize;
+    let _17: alloc::sync::Arc<thread::Thread>;
+    let mut _18: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let _19: &ostd::util::id_set::AtomicIdSet<ostd::cpu::CpuId>;
+    let mut _20: &thread::Thread;
+    let _21: &thread::Thread;
+    let mut _22: &alloc::sync::Arc<thread::Thread>;
+    let mut _23: core::sync::atomic::Ordering;
+    let mut _24: !;
+    let mut _25: error::Error;
+    let mut _26: error::Errno;
+    let mut _28: core::ops::ControlFlow<core::result::Result<!, error::Error>, usize>;
+    let mut _29: core::result::Result<usize, error::Error>;
+    let mut _30: context::CurrentUserSpace<'_>;
+    let mut _31: &context::Context<'_>;
+    let mut _32: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let _33: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _34: usize;
+    let mut _35: usize;
+    let mut _36: isize;
+    let mut _38: !;
+    let mut _39: core::result::Result<!, error::Error>;
+    let mut _41: syscall::SyscallReturn;
+    let mut _42: isize;
+    let mut _43: usize;
+    scope 1 {
+        debug cpu_set => _5;
+        let _27: usize;
+        let _37: core::result::Result<!, error::Error>;
+        let _40: usize;
+        scope 3 {
+            debug bytes_written => _27;
+        }
+        scope 4 {
+            debug residual => _37;
+        }
+        scope 5 {
+            debug val => _40;
+        }
+    }
+    scope 2 {
+        debug thread => _17;
+    }
+
+    bb0: {
+        StorageLive(_5);
+        PlaceMention(_1);
+        switchInt(copy _1) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = process::pid_table::pid_table_mut() -> [return: bb8, unwind: bb53];
+    }
+
+    bb2: {
+        falseEdge -> [real: bb5, imaginary: bb1];
+    }
+
+    bb3: {
+        goto -> bb1;
+    }
+
+    bb4: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb5: {
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = &(*((*_4).3: &thread::Thread));
+        _7 = thread::Thread::atomic_cpu_affinity(move _8) -> [return: bb6, unwind: bb53];
+    }
+
+    bb6: {
+        _6 = &(*_7);
+        StorageDead(_8);
+        StorageLive(_9);
+        _9 = core::sync::atomic::Ordering::Relaxed;
+        _5 = ostd::util::id_set::AtomicIdSet::<ostd::cpu::CpuId>::load(move _6, move _9) -> [return: bb7, unwind: bb53];
+    }
+
+    bb7: {
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_7);
+        goto -> bb27;
+    }
+
+    bb8: {
+        _13 = &_14;
+        _12 = <ostd::sync::MutexGuard<'_, process::pid_table::PidTable> as core::ops::Deref>::deref(move _13) -> [return: bb9, unwind: bb52];
+    }
+
+    bb9: {
+        _11 = &(*_12);
+        StorageDead(_13);
+        StorageLive(_15);
+        _15 = copy _1;
+        _10 = process::pid_table::PidTable::get_thread(move _11, move _15) -> [return: bb10, unwind: bb52];
+    }
+
+    bb10: {
+        StorageDead(_15);
+        StorageDead(_11);
+        PlaceMention(_10);
+        _16 = discriminant(_10);
+        switchInt(move _16) -> [0: bb14, 1: bb12, otherwise: bb11];
+    }
+
+    bb11: {
+        FakeRead(ForMatchedPlace(None), _10);
+        unreachable;
+    }
+
+    bb12: {
+        falseEdge -> [real: bb16, imaginary: bb14];
+    }
+
+    bb13: {
+        goto -> bb11;
+    }
+
+    bb14: {
+        StorageLive(_25);
+        StorageLive(_26);
+        _26 = error::Errno::ESRCH;
+        _25 = error::Error::new(move _26) -> [return: bb21, unwind: bb51];
+    }
+
+    bb15: {
+        goto -> bb11;
+    }
+
+    bb16: {
+        StorageLive(_17);
+        _17 = move ((_10 as Some).0: alloc::sync::Arc<thread::Thread>);
+        StorageLive(_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = &_17;
+        _21 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _22) -> [return: bb17, unwind: bb50];
+    }
+
+    bb17: {
+        _20 = &(*_21);
+        StorageDead(_22);
+        _19 = thread::Thread::atomic_cpu_affinity(move _20) -> [return: bb18, unwind: bb50];
+    }
+
+    bb18: {
+        _18 = &(*_19);
+        StorageDead(_20);
+        StorageLive(_23);
+        _23 = core::sync::atomic::Ordering::Relaxed;
+        _5 = ostd::util::id_set::AtomicIdSet::<ostd::cpu::CpuId>::load(move _18, move _23) -> [return: bb19, unwind: bb50];
+    }
+
+    bb19: {
+        StorageDead(_23);
+        StorageDead(_18);
+        StorageDead(_21);
+        StorageDead(_19);
+        drop(_17) -> [return: bb20, unwind: bb51];
+    }
+
+    bb20: {
+        StorageDead(_17);
+        goto -> bb24;
+    }
+
+    bb21: {
+        StorageDead(_26);
+        _0 = core::result::Result::<syscall::SyscallReturn, error::Error>::Err(move _25);
+        StorageDead(_25);
+        goto -> bb43;
+    }
+
+    bb22: {
+        unreachable;
+    }
+
+    bb23: {
+        goto -> bb24;
+    }
+
+    bb24: {
+        drop(_10) -> [return: bb25, unwind: bb52];
+    }
+
+    bb25: {
+        drop(_14) -> [return: bb26, unwind: bb53];
+    }
+
+    bb26: {
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_10);
+        goto -> bb27;
+    }
+
+    bb27: {
+        FakeRead(ForLet(None), _5);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        StorageLive(_31);
+        _31 = &(*_4);
+        _30 = context::Context::<'_>::user_space(move _31) -> [return: bb28, unwind: bb49];
+    }
+
+    bb28: {
+        StorageDead(_31);
+        StorageLive(_32);
+        StorageLive(_33);
+        _33 = &_5;
+        _32 = &(*_33);
+        StorageLive(_34);
+        _34 = copy _2;
+        StorageLive(_35);
+        _35 = copy _3;
+        _29 = syscall::sched_affinity::write_cpu_set_to(move _30, move _32, move _34, move _35) -> [return: bb29, unwind: bb48];
+    }
+
+    bb29: {
+        StorageDead(_35);
+        StorageDead(_34);
+        StorageDead(_32);
+        StorageDead(_30);
+        _28 = <core::result::Result<usize, error::Error> as core::ops::Try>::branch(move _29) -> [return: bb30, unwind: bb49];
+    }
+
+    bb30: {
+        StorageDead(_29);
+        PlaceMention(_28);
+        _36 = discriminant(_28);
+        switchInt(move _36) -> [0: bb34, 1: bb32, otherwise: bb31];
+    }
+
+    bb31: {
+        FakeRead(ForMatchedPlace(None), _28);
+        unreachable;
+    }
+
+    bb32: {
+        falseEdge -> [real: bb36, imaginary: bb34];
+    }
+
+    bb33: {
+        goto -> bb31;
+    }
+
+    bb34: {
+        StorageLive(_40);
+        _40 = copy ((_28 as Continue).0: usize);
+        _27 = copy _40;
+        StorageDead(_40);
+        goto -> bb40;
+    }
+
+    bb35: {
+        goto -> bb31;
+    }
+
+    bb36: {
+        StorageLive(_37);
+        _37 = copy ((_28 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_39);
+        _39 = copy _37;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _39) -> [return: bb37, unwind: bb49];
+    }
+
+    bb37: {
+        StorageDead(_39);
+        goto -> bb42;
+    }
+
+    bb38: {
+        unreachable;
+    }
+
+    bb39: {
+        StorageDead(_37);
+        goto -> bb40;
+    }
+
+    bb40: {
+        FakeRead(ForLet(None), _27);
+        StorageDead(_33);
+        StorageDead(_28);
+        StorageLive(_41);
+        StorageLive(_42);
+        StorageLive(_43);
+        _43 = copy _27;
+        _42 = move _43 as isize (IntToInt);
+        StorageDead(_43);
+        _41 = syscall::SyscallReturn::Return(move _42);
+        StorageDead(_42);
+        _0 = core::result::Result::<syscall::SyscallReturn, error::Error>::Ok(move _41);
+        StorageDead(_41);
+        StorageDead(_27);
+        drop(_5) -> [return: bb41, unwind: bb53];
+    }
+
+    bb41: {
+        StorageDead(_5);
+        goto -> bb47;
+    }
+
+    bb42: {
+        StorageDead(_37);
+        StorageDead(_33);
+        StorageDead(_28);
+        StorageDead(_27);
+        drop(_5) -> [return: bb46, unwind: bb53];
+    }
+
+    bb43: {
+        drop(_10) -> [return: bb44, unwind: bb52];
+    }
+
+    bb44: {
+        drop(_14) -> [return: bb45, unwind: bb53];
+    }
+
+    bb45: {
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_10);
+        goto -> bb46;
+    }
+
+    bb46: {
+        StorageDead(_5);
+        goto -> bb47;
+    }
+
+    bb47: {
+        return;
+    }
+
+    bb48 (cleanup): {
+        drop(_30) -> [return: bb49, unwind terminate(cleanup)];
+    }
+
+    bb49 (cleanup): {
+        drop(_5) -> [return: bb53, unwind terminate(cleanup)];
+    }
+
+    bb50 (cleanup): {
+        drop(_17) -> [return: bb51, unwind terminate(cleanup)];
+    }
+
+    bb51 (cleanup): {
+        drop(_10) -> [return: bb52, unwind terminate(cleanup)];
+    }
+
+    bb52 (cleanup): {
+        drop(_14) -> [return: bb53, unwind terminate(cleanup)];
+    }
+
+    bb53 (cleanup): {
+        resume;
+    }
+}

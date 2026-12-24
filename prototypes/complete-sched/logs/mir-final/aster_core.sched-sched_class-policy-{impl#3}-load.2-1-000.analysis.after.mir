@@ -1,0 +1,76 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::load` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::load(_1: &sched::sched_class::policy::AtomicSchedPolicyKind) -> sched::sched_class::policy::SchedPolicyKind {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicyKind;
+    let mut _2: u8;
+    let mut _3: &core::sync::atomic::Atomic<u8>;
+    let mut _4: core::sync::atomic::Ordering;
+    let mut _5: !;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &((*_1).0: core::sync::atomic::Atomic<u8>);
+        StorageLive(_4);
+        _4 = core::sync::atomic::Ordering::Relaxed;
+        _2 = core::sync::atomic::Atomic::<u8>::load(move _3, move _4) -> [return: bb1, unwind: bb12];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        PlaceMention(_2);
+        switchInt(copy _2) -> [0: bb3, 1: bb4, 2: bb5, 3: bb6, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageLive(_5);
+        _5 = core::panicking::unreachable_default_msg() -> bb12;
+    }
+
+    bb3: {
+        falseEdge -> [real: bb10, imaginary: bb4];
+    }
+
+    bb4: {
+        falseEdge -> [real: bb9, imaginary: bb5];
+    }
+
+    bb5: {
+        falseEdge -> [real: bb8, imaginary: bb6];
+    }
+
+    bb6: {
+        falseEdge -> [real: bb7, imaginary: bb2];
+    }
+
+    bb7: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Idle;
+        goto -> bb11;
+    }
+
+    bb8: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Fair;
+        goto -> bb11;
+    }
+
+    bb9: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::RealTime;
+        goto -> bb11;
+    }
+
+    bb10: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Stop;
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb12 (cleanup): {
+        resume;
+    }
+}

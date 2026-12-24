@@ -1,0 +1,36 @@
+// MIR for `sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:32:1: 32:34>::len` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<usize as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/stop.rs:42:9: 42:20, inferred_ty: fn(bool) -> usize {<usize as core::convert::From<bool>>::from}
+|
+fn sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:32:1: 32:34>::len(_1: &sched::sched_class::stop::StopClassRq) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let mut _2: bool;
+    let mut _3: bool;
+    let mut _4: &sched::sched_class::stop::StopClassRq;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &(*_1);
+        _3 = <sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::is_empty(move _4) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _2 = Not(move _3);
+        StorageDead(_3);
+        _0 = <usize as core::convert::From<bool>>::from(move _2) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

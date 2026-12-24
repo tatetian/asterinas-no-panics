@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:41803 ~ core[c3cc]::convert::num::ptr_try_from_impls::{impl#25}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:41803 ~ core[c3cc]::convert::num::ptr_try_from_impls::{impl#25}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(i32[@x]) -> Result<{b0. usize[b0] | b0 == x }, <usize as TryFrom<i32>>::Error>[Result { x >= 0 }],
+)

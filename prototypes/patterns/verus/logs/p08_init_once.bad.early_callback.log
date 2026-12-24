@@ -1,0 +1,48 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_early_callback /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs
+error: `std::sync::once_lock::OnceLock` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:66:13
+   |
+66 |         let clock = OnceLock::new();
+   |             ^^^^^   ---------------
+67 |         let callback = || *clock.get().unwrap();
+   |                            -----
+68 |         let value = callback();
+69 |         clock.get_or_init(|| seed);
+   |         -----
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExOnceLock<T>(std::sync::OnceLock<T>);
+
+error: `std::sync::once_lock::impl&%0::new` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:66:21
+   |
+66 |         let clock = OnceLock::new();
+   |                     ^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::sync::OnceLock::<T>::new] () -> std::sync::OnceLock<T>;
+
+error: `std::sync::once_lock::impl&%0::get` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:67:28
+   |
+67 |         let callback = || *clock.get().unwrap();
+   |                            ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::sync::OnceLock::<T>::get] (_0: &std::sync::OnceLock<T>) -> std::option::Option<&T>;
+
+error: `std::sync::once_lock::impl&%0::get_or_init` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:69:9
+   |
+69 |         clock.get_or_init(|| seed);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F> [std::sync::OnceLock::<T>::get_or_init] (_0: &std::sync::OnceLock<T>, _1: F) -> &T
+           where
+           F: std::ops::FnOnce() -> T,;
+
+error: aborting due to 4 previous errors
+

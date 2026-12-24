@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:13995 ~ core[c3cc]::fmt::{impl#13}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:13995 ~ core[c3cc]::fmt::{impl#13}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:14038 ~ core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str::'b)) } mut Formatter<'a>, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:79393 ~ core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str::'_)) } str, usize) -> Result<(), Error>,
+)

@@ -1,0 +1,23 @@
+{
+  "label": "FINAL",
+  "mode": "full",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-23",
+    "flux",
+    "check",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "flags": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/logs/FINAL -Fflux-verbose",
+  "config": "",
+  "exit_code": 101,
+  "wall_seconds": 625.7871211841702,
+  "max_rss_kib": 6997576,
+  "disk_free_bytes": 18252259328,
+  "target_bytes": 1562381833
+}

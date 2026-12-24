@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:16714 ~ core[c3cc]::str::traits::{impl#1}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:16714 ~ core[c3cc]::str::traits::{impl#1}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:81093 ~ core[c3cc]::str::traits::{impl#1}::eq::'_)) } str, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:81094 ~ core[c3cc]::str::traits::{impl#1}::eq::'_#1)) } str) -> bool,
+)

@@ -1,0 +1,177 @@
+# H. Reproducing the Experiments
+
+All experiments ran on copies of the tree; the main worktree's kernel sources were not
+modified. Paths below are relative to the repository root unless absolute.
+
+## H.1 Environment
+
+| Item | Version / location |
+|---|---|
+| Asterinas | commit `b995536e3`, tool chain `nightly-2026-11-16` |
+| Flux | commit `94a2273` (2026-12-17), installed with its own tool chain `nightly-2026-11-23`; needs the `rust-src` component and the `x86_64-unknown-none` target for that tool chain |
+| Verus | release `0.2026.12.20.7c69201` (Rust 1.100.1) |
+| Solvers | Z3 and liquid-fixpoint as required by Flux |
+| Binary tools | `llvm-objdump`, `llvm-nm`, `llvm-readobj` (from the Rust tool chain's `llvm-tools`), GNU `addr2line` |
+| Machine | 8 cores, 31 GiB RAM; the largest job peaks at about 7 GiB |
+
+## H.2 Building the release kernel with line tables
+
+```sh
+cd kernel
+CARGO_PROFILE_RELEASE_DEBUG=line-tables-only \
+  cargo osdk build --release
+# → target/x86_64-unknown-none/release/asterinas-osdk-bin
+```
+
+Line tables do not change generated code; they are needed only for attribution in the
+binary audit.
+
+## H.3 Binary audit
+
+```sh
+python3 no-panic/prototypes/panic-audit/panic_audit.py          # writes results/
+python3 -B no-panic/prototypes/panic-audit/validate_results.py  # independent re-checks
+```
+
+## H.4 Source census and taxonomy
+
+```sh
+cd no-panic/prototypes/taxonomy
+python3 collect_sites.py     # sites.jsonl (all candidates), sample.jsonl (stratified sample)
+python3 summarize.py         # results-*.md from classified-*.jsonl
+```
+
+The classification files `classified-*.jsonl` were produced by agents from `sample.jsonl`.
+The briefs given to the agents for this and all other experiments are kept in
+`no-panic/prototypes/briefs/`.
+
+## H.5 Flux on a kernel crate
+
+Flux checks a package only if its manifest opts in:
+
+```toml
+[package.metadata.flux]
+enabled = true
+no-panic = true
+check-overflow = "lazy"
+```
+
+In a *copy* of the tree, add this to the crate's `Cargo.toml`
+(for `aster-core`, also change `#![feature(custom_inner_attributes)]` in
+`kernel/core/src/lib.rs` to `#![cfg_attr(not(flux), feature(custom_inner_attributes))]`), then:
+
+```sh
+cd <copy>/kernel
+export CARGO_TARGET_DIR=<scratch>/target-flux
+export CARGO_UNSTABLE_BUILD_STD=core,alloc,compiler_builtins
+export CARGO_UNSTABLE_BUILD_STD_FEATURES=compiler-builtins-mem
+export RUSTFLAGS="--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb"
+FLUXFLAGS="-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20" \
+  cargo flux check -p aster-core --target x86_64-unknown-none --message-format short
+```
+
+Notes:
+
+* `cargo flux` does not accept `-Zbuild-std`; pass it through the `CARGO_UNSTABLE_*`
+  variables as shown.
+* Flux's bundled specifications for `core`/`alloc` (`-Fstd-extern-specs`) are built for the
+  host only. For the kernel target, use the `no_std` ports under
+  `no-panic/prototypes/verified-modules/specs/` as path dependencies.
+* Without the exclusions recorded in `no-panic/prototypes/flux-census/results/exclusions.json`,
+  the run on `aster-core` aborts; `prototypes/flux-census/scripts/` contains the tooling that
+  applies them, and `prototypes/flux-census/census.py` classifies the diagnostics.
+
+Single files (as in the pattern suite and the soundness probes):
+
+```sh
+flux --edition 2024 --crate-type=lib -Fno-panic -Fcheck-overflow=lazy file.rs
+```
+
+with `extern crate flux_core; extern crate flux_alloc;` after the file's inner attributes.
+
+## H.6 Pattern suite
+
+```sh
+cd no-panic/prototypes/patterns
+models/run_tests.sh
+(cd flux  && ./run_all.sh && python3 runtime_tests.py && python3 soundness/reproduce.py)
+(cd verus && VERUS=<path-to-verus> ./run_all.sh)
+```
+
+## H.7 Soundness probes
+
+```sh
+cd no-panic/prototypes/flux-census/soundness-probes
+python3 ../scripts/probes.py     # runs Flux on each probe, then compiles and runs it
+```
+
+## H.8 In-place module verification
+
+| Experiment | Directory | Start here |
+|---|---|---|
+| Round 1: four small targets | `prototypes/verified-modules/` | `README.md`, `REPORT.md` |
+| Round 2: scheduler, IPC, nothing assumed | `prototypes/verified-sched/`, `verified-ipc/` | `REPORT.md` |
+| Round 3: the same under an explicit ledger | `prototypes/complete-sched/`, `complete-ipc/` | `REPORT.md` (final), `REPORT-pass1.md`, `trust-ledger.json`; for the scheduler also `ledger-scheduler.json` |
+| Contract-library ablation, ledger and ratchet tools | `prototypes/contract-ablation/` | `REPORT.md`, `ledger.py`, `ratchet.py`, `trust_ledger.py` |
+
+Each report gives its exact commands, the patches to apply to a copy of the tree
+(`patches/`), the specification crates used (`specs/`), the seeded defects, and hashes of
+the sources the final run saw. The briefs the agents worked from are in
+`prototypes/briefs/`. Raw logs above a few megabytes are stored gzip-compressed, so some
+paths quoted in the reports need a `.gz` suffix.
+
+To re-run a final result: copy the tree, apply the experiment's patches, point the
+specification path dependencies at its `specs/`, and run
+
+```sh
+cd kernel
+VDSO_LIBRARY_DIR=/root/linux_vdso \
+CARGO_UNSTABLE_BUILD_STD=core,alloc,compiler_builtins \
+CARGO_UNSTABLE_BUILD_STD_FEATURES=compiler-builtins-mem \
+RUSTFLAGS="--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb" \
+cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none --message-format short
+```
+
+and count the diagnostics whose location is in the module. The run exits with an error
+because the rest of the crate is not verified; the result is the absence of diagnostics
+*in the module*.
+
+## H.9 Ghost-context prototype
+
+```sh
+cd no-panic/prototypes/ctx-effects        # first iteration
+python3 run.py                             # builds the driver, extracts facts, analyses
+```
+
+and likewise in `ctx-effects-v2/` for the second iteration. The driver is a
+`rustc_private` program built against the kernel's pinned nightly; it is interposed with
+`RUSTC_WRAPPER` on an ordinary `cargo check` of the kernel.
+
+## H.10 This book
+
+```sh
+cd no-panic
+python3 tools/gen_includes.py    # regenerate data-driven tables from prototype results
+mdbook-mermaid install .         # once: installs mermaid.min.js and mermaid-init.js
+mdbook build                     # or: mdbook serve
+```
+
+`tools/gen_includes.py` writes the tables that are computed from prototype data
+(`flux-*.md`, `contract-demand.md`, `exclusion-count.md` in `src/appendix/generated/`)
+and derives `status-table-root.md` from `status-table.md` (same table, links adjusted for
+the book's front page).
+The other files in that directory — the status and criteria tables, the round 2/3 and
+ablation write-ups, the context-prototype summaries — are written by hand from the agents'
+reports and are kept there only because several chapters include them.
+`prototypes/taxonomy/weighted.py` recomputes the weighted census estimates.
+
+## H.11 Disk and time budget
+
+| Job | Time | Disk |
+|---|---|---|
+| Release kernel build | ~1 min (warm) | existing `target/` |
+| Binary audit | minutes | ~110 MB temporary |
+| Flux on `aster-core`, whole crate | 6–7 min | ~1 GB target directory |
+| Flux on a small crate or a filtered module | seconds | — |
+| Pattern suite, both tools | a few minutes | negligible |
+| Ghost-context extraction + analysis | minutes | ~0.5 GB target directory |

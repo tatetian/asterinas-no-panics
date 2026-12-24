@@ -1,0 +1,446 @@
+// MIR for `syscall::sched_setscheduler::sys_sched_setscheduler` after built
+
+fn syscall::sched_setscheduler::sys_sched_setscheduler(_1: u32, _2: i32, _3: usize, _4: &context::Context<'_>) -> core::result::Result<syscall::SyscallReturn, error::Error> {
+    debug tid => _1;
+    debug policy => _2;
+    debug addr => _3;
+    debug ctx => _4;
+    let mut _0: core::result::Result<syscall::SyscallReturn, error::Error>;
+    let _5: ();
+    let mut _6: bool;
+    let mut _7: usize;
+    let mut _8: !;
+    let mut _9: error::Error;
+    let mut _10: error::Errno;
+    let _11: u32;
+    let mut _12: core::ops::ControlFlow<core::result::Result<!, ostd::Error>, u32>;
+    let mut _13: core::result::Result<u32, ostd::Error>;
+    let mut _14: &context::CurrentUserSpace<'_>;
+    let _15: context::CurrentUserSpace<'_>;
+    let mut _16: &context::Context<'_>;
+    let mut _17: usize;
+    let mut _18: isize;
+    let _19: core::result::Result<!, ostd::Error>;
+    let mut _20: !;
+    let mut _21: core::result::Result<!, ostd::Error>;
+    let _22: u32;
+    let mut _24: u32;
+    let mut _25: i32;
+    let mut _26: u32;
+    let mut _27: syscall::sched_getattr::LinuxSchedAttr;
+    let mut _29: core::ops::ControlFlow<core::result::Result<!, error::Error>, sched::sched_class::policy::SchedPolicy>;
+    let mut _30: core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error>;
+    let mut _31: syscall::sched_getattr::LinuxSchedAttr;
+    let mut _32: isize;
+    let mut _34: !;
+    let mut _35: core::result::Result<!, error::Error>;
+    let _37: ();
+    let mut _38: core::ops::ControlFlow<core::result::Result<!, error::Error>>;
+    let mut _39: core::result::Result<(), error::Error>;
+    let mut _40: u32;
+    let mut _41: &context::Context<'_>;
+    let mut _42: {closure@kernel/core/src/syscall/sched_setscheduler.rs:27:38: 27:44};
+    let mut _43: &sched::sched_class::policy::SchedPolicy;
+    let mut _44: isize;
+    let mut _46: !;
+    let mut _47: core::result::Result<!, error::Error>;
+    let mut _49: syscall::SyscallReturn;
+    scope 1 {
+        debug prio => _11;
+        let _23: syscall::sched_getattr::LinuxSchedAttr;
+        scope 4 {
+            debug attr => _23;
+            let _28: sched::sched_class::policy::SchedPolicy;
+            let _33: core::result::Result<!, error::Error>;
+            let _36: sched::sched_class::policy::SchedPolicy;
+            scope 5 {
+                debug policy => _28;
+                let _45: core::result::Result<!, error::Error>;
+                let _48: ();
+                scope 8 {
+                    debug residual => _45;
+                }
+                scope 9 {
+                    debug val => _48;
+                }
+            }
+            scope 6 {
+                debug residual => _33;
+            }
+            scope 7 {
+                debug val => _36;
+            }
+        }
+    }
+    scope 2 {
+        debug residual => _19;
+    }
+    scope 3 {
+        debug val => _22;
+    }
+
+    bb0: {
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _3;
+        _6 = Eq(move _7, const 0_usize);
+        switchInt(move _6) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_7);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = error::Errno::EINVAL;
+        _9 = error::Error::new(move _10) -> [return: bb3, unwind: bb57];
+    }
+
+    bb2: {
+        goto -> bb6;
+    }
+
+    bb3: {
+        StorageDead(_10);
+        _0 = core::result::Result::<syscall::SyscallReturn, error::Error>::Err(move _9);
+        StorageDead(_9);
+        goto -> bb53;
+    }
+
+    bb4: {
+        unreachable;
+    }
+
+    bb5: {
+        goto -> bb7;
+    }
+
+    bb6: {
+        StorageDead(_7);
+        _5 = const ();
+        goto -> bb7;
+    }
+
+    bb7: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = &(*_4);
+        _15 = context::Context::<'_>::user_space(move _16) -> [return: bb8, unwind: bb57];
+    }
+
+    bb8: {
+        _14 = &_15;
+        StorageDead(_16);
+        StorageLive(_17);
+        _17 = copy _3;
+        _13 = <context::CurrentUserSpace<'_> as ostd::mm::VmIo>::read_val::<u32>(move _14, move _17) -> [return: bb9, unwind: bb56];
+    }
+
+    bb9: {
+        StorageDead(_17);
+        StorageDead(_14);
+        _12 = <core::result::Result<u32, ostd::Error> as core::ops::Try>::branch(move _13) -> [return: bb10, unwind: bb56];
+    }
+
+    bb10: {
+        StorageDead(_13);
+        PlaceMention(_12);
+        _18 = discriminant(_12);
+        switchInt(move _18) -> [0: bb14, 1: bb12, otherwise: bb11];
+    }
+
+    bb11: {
+        FakeRead(ForMatchedPlace(None), _12);
+        unreachable;
+    }
+
+    bb12: {
+        falseEdge -> [real: bb16, imaginary: bb14];
+    }
+
+    bb13: {
+        goto -> bb11;
+    }
+
+    bb14: {
+        StorageLive(_22);
+        _22 = copy ((_12 as Continue).0: u32);
+        _11 = copy _22;
+        StorageDead(_22);
+        goto -> bb20;
+    }
+
+    bb15: {
+        goto -> bb11;
+    }
+
+    bb16: {
+        StorageLive(_19);
+        _19 = copy ((_12 as Break).0: core::result::Result<!, ostd::Error>);
+        StorageLive(_21);
+        _21 = copy _19;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, ostd::Error>>>::from_residual(move _21) -> [return: bb17, unwind: bb56];
+    }
+
+    bb17: {
+        StorageDead(_21);
+        goto -> bb50;
+    }
+
+    bb18: {
+        unreachable;
+    }
+
+    bb19: {
+        StorageDead(_19);
+        goto -> bb20;
+    }
+
+    bb20: {
+        FakeRead(ForLet(None), _11);
+        drop(_15) -> [return: bb21, unwind: bb57];
+    }
+
+    bb21: {
+        StorageDead(_15);
+        StorageDead(_12);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = copy _2;
+        _24 = move _25 as u32 (IntToInt);
+        StorageDead(_25);
+        StorageLive(_26);
+        _26 = copy _11;
+        StorageLive(_27);
+        _27 = <syscall::sched_getattr::LinuxSchedAttr as core::default::Default>::default() -> [return: bb22, unwind: bb57];
+    }
+
+    bb22: {
+        _23 = syscall::sched_getattr::LinuxSchedAttr { size: copy (_27.0: u32), sched_policy: move _24, sched_flags: copy (_27.2: u64), sched_nice: copy (_27.3: i32), sched_priority: move _26, sched_runtime: copy (_27.5: u64), sched_deadline: copy (_27.6: u64), sched_period: copy (_27.7: u64), sched_util_min: copy (_27.8: u32), sched_util_max: copy (_27.9: u32) };
+        StorageDead(_26);
+        StorageDead(_24);
+        FakeRead(ForLet(None), _23);
+        StorageDead(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        StorageLive(_31);
+        _31 = copy _23;
+        _30 = <syscall::sched_getattr::LinuxSchedAttr as core::convert::TryInto<sched::sched_class::policy::SchedPolicy>>::try_into(move _31) -> [return: bb23, unwind: bb57];
+    }
+
+    bb23: {
+        StorageDead(_31);
+        _29 = <core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error> as core::ops::Try>::branch(move _30) -> [return: bb24, unwind: bb57];
+    }
+
+    bb24: {
+        StorageDead(_30);
+        PlaceMention(_29);
+        _32 = discriminant(_29);
+        switchInt(move _32) -> [0: bb28, 1: bb26, otherwise: bb25];
+    }
+
+    bb25: {
+        FakeRead(ForMatchedPlace(None), _29);
+        unreachable;
+    }
+
+    bb26: {
+        falseEdge -> [real: bb30, imaginary: bb28];
+    }
+
+    bb27: {
+        goto -> bb25;
+    }
+
+    bb28: {
+        StorageLive(_36);
+        _36 = copy ((_29 as Continue).0: sched::sched_class::policy::SchedPolicy);
+        _28 = copy _36;
+        StorageDead(_36);
+        goto -> bb34;
+    }
+
+    bb29: {
+        goto -> bb25;
+    }
+
+    bb30: {
+        StorageLive(_33);
+        _33 = copy ((_29 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_35);
+        _35 = copy _33;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _35) -> [return: bb31, unwind: bb57];
+    }
+
+    bb31: {
+        StorageDead(_35);
+        goto -> bb48;
+    }
+
+    bb32: {
+        unreachable;
+    }
+
+    bb33: {
+        StorageDead(_33);
+        goto -> bb34;
+    }
+
+    bb34: {
+        FakeRead(ForLet(None), _28);
+        StorageDead(_29);
+        StorageLive(_37);
+        StorageLive(_38);
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = copy _1;
+        StorageLive(_41);
+        _41 = &(*_4);
+        StorageLive(_42);
+        StorageLive(_43);
+        _43 = &_28;
+        _42 = {closure@kernel/core/src/syscall/sched_setscheduler.rs:27:38: 27:44} { policy: move _43 };
+        StorageDead(_43);
+        _39 = syscall::sched_setattr::update_sched_attr_with::<(), {closure@kernel/core/src/syscall/sched_setscheduler.rs:27:38: 27:44}>(move _40, move _41, move _42) -> [return: bb35, unwind: bb57];
+    }
+
+    bb35: {
+        StorageDead(_42);
+        StorageDead(_41);
+        StorageDead(_40);
+        _38 = <core::result::Result<(), error::Error> as core::ops::Try>::branch(move _39) -> [return: bb36, unwind: bb57];
+    }
+
+    bb36: {
+        StorageDead(_39);
+        PlaceMention(_38);
+        _44 = discriminant(_38);
+        switchInt(move _44) -> [0: bb40, 1: bb38, otherwise: bb37];
+    }
+
+    bb37: {
+        FakeRead(ForMatchedPlace(None), _38);
+        unreachable;
+    }
+
+    bb38: {
+        falseEdge -> [real: bb42, imaginary: bb40];
+    }
+
+    bb39: {
+        goto -> bb37;
+    }
+
+    bb40: {
+        StorageLive(_48);
+        _48 = copy ((_38 as Continue).0: ());
+        _37 = copy _48;
+        StorageDead(_48);
+        goto -> bb46;
+    }
+
+    bb41: {
+        goto -> bb37;
+    }
+
+    bb42: {
+        StorageLive(_45);
+        _45 = copy ((_38 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_47);
+        _47 = copy _45;
+        _0 = <core::result::Result<syscall::SyscallReturn, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _47) -> [return: bb43, unwind: bb57];
+    }
+
+    bb43: {
+        StorageDead(_47);
+        goto -> bb47;
+    }
+
+    bb44: {
+        unreachable;
+    }
+
+    bb45: {
+        StorageDead(_45);
+        goto -> bb46;
+    }
+
+    bb46: {
+        StorageDead(_38);
+        StorageDead(_37);
+        StorageLive(_49);
+        _49 = syscall::SyscallReturn::Return(const 0_isize);
+        _0 = core::result::Result::<syscall::SyscallReturn, error::Error>::Ok(move _49);
+        StorageDead(_49);
+        StorageDead(_28);
+        StorageDead(_23);
+        StorageDead(_11);
+        goto -> bb55;
+    }
+
+    bb47: {
+        StorageDead(_45);
+        StorageDead(_38);
+        StorageDead(_37);
+        goto -> bb49;
+    }
+
+    bb48: {
+        StorageDead(_33);
+        StorageDead(_29);
+        goto -> bb49;
+    }
+
+    bb49: {
+        StorageDead(_28);
+        StorageDead(_23);
+        goto -> bb52;
+    }
+
+    bb50: {
+        StorageDead(_19);
+        drop(_15) -> [return: bb51, unwind: bb57];
+    }
+
+    bb51: {
+        StorageDead(_15);
+        StorageDead(_12);
+        goto -> bb52;
+    }
+
+    bb52: {
+        StorageDead(_11);
+        goto -> bb54;
+    }
+
+    bb53: {
+        StorageDead(_6);
+        StorageDead(_5);
+        goto -> bb54;
+    }
+
+    bb54: {
+        goto -> bb55;
+    }
+
+    bb55: {
+        return;
+    }
+
+    bb56 (cleanup): {
+        drop(_15) -> [return: bb57, unwind terminate(cleanup)];
+    }
+
+    bb57 (cleanup): {
+        resume;
+    }
+}

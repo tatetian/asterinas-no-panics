@@ -1,0 +1,12 @@
+{
+  "target_bodies_checked": 451,
+  "target_internal_failures": 0,
+  "mutations_detected": 7,
+  "vacuity_rejections": 2,
+  "ordinary_check_exit": 0,
+  "patch_application_checks_passed": 5,
+  "syscall_sources_match_seed": true,
+  "mutations_restored": true,
+  "log_bytes": 8317169,
+  "note": "Post-run spec edits corrected source-citation comments only; Rust/refinement tokens were unchanged."
+}

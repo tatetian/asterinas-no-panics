@@ -1,0 +1,18 @@
+{
+  "final-full": {
+    "errors_with_debug_assert_expansion": 215,
+    "macro_counts": {
+      "debug_assert!": 163,
+      "debug_assert_eq!": 43,
+      "debug_assert_ne!": 9
+    }
+  },
+  "p2-full-clean": {
+    "errors_with_debug_assert_expansion": 0,
+    "macro_counts": {}
+  },
+  "p2-final-full": {
+    "errors_with_debug_assert_expansion": 0,
+    "macro_counts": {}
+  }
+}

@@ -1,0 +1,1379 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 92740de..2216ac5 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -299,7 +299,9 @@ syn = { version = "2.0.77", features = ["full", "parsing", "fold", "visit-mut"]
+ # Cargo only looks at the profile settings
+ # in the Cargo.toml manifest at the root of the workspace
+ 
++# P1: verify the release image's assertion configuration without optimization.
+ [profile.dev]
++debug-assertions = false
+ panic = "unwind"
+ 
+ [profile.release]
+diff --git a/Cargo.lock b/Cargo.lock
+index bbc6c9d..6802230 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1863,10 +1863,12 @@ name = "stoic-sched-specs"
+ version = "0.1.0"
+ dependencies = [
+  "aster-util",
++ "bitvec",
+  "flux-alloc",
+  "flux-attrs",
+  "flux-core",
+  "ostd",
++ "spin",
+ ]
+ 
+ [[package]]
+diff --git a/kernel/core/Cargo.toml b/kernel/core/Cargo.toml
+index 605aefd..c5e762d 100644
+--- a/kernel/core/Cargo.toml
++++ b/kernel/core/Cargo.toml
+@@ -6,7 +6,7 @@ edition.workspace = true
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+ 
+ [dependencies]
+-stoic-sched-specs = { path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs" }
++stoic-sched-specs = { path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs" }
+ align_ext.workspace = true
+ aster-bigtcp.workspace = true
+ aster-block.workspace = true
+diff --git a/kernel/core/src/process/clone.rs b/kernel/core/src/process/clone.rs
+index 8694bea..6705138 100644
+--- a/kernel/core/src/process/clone.rs
++++ b/kernel/core/src/process/clone.rs
+@@ -559,7 +559,7 @@ fn clone_child_process(
+     let child_resource_limits = process.resource_limits().clone();
+ 
+     // Inherit the parent's nice value
+-    let child_nice = process.nice().load(Ordering::Relaxed);
++    let child_nice = process.nice().load();
+ 
+     // Inherit the parent's OOM score adjustment
+     let child_oom_score_adj = process.oom_score_adj().load(Ordering::Relaxed);
+diff --git a/kernel/core/src/sched/nice.rs b/kernel/core/src/sched/nice.rs
+index 8e10f39..e9f84a5 100644
+--- a/kernel/core/src/sched/nice.rs
++++ b/kernel/core/src/sched/nice.rs
+@@ -3,21 +3,36 @@
+ use core::sync::atomic::AtomicI8;
+ 
+ use aster_util::ranged_integer::RangedI8;
+-use atomic_integer_wrapper::define_atomic_version_of_integer_like_type;
+ 
+ /// The process scheduling nice value.
+ ///
+ /// It is an integer in the range of [-20, 19]. Process with a smaller nice
+ /// value is more favorable in scheduling.
+-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
++#[derive(Clone, Copy, Eq, Ord, PartialEq, PartialOrd)]
+ pub(crate) struct Nice(NiceValue);
+ 
+ pub(crate) type NiceValue = RangedI8<-20, 19>;
+ 
+-define_atomic_version_of_integer_like_type!(Nice, try_from = true, {
+-    #[derive(Debug)]
+-    pub(crate) struct AtomicNice(AtomicI8);
+-});
++// Keep this internal wrapper limited to the operations used by its callers.
++
++pub(crate) struct AtomicNice(
++    #[cfg_attr(flux, flux::field(AtomicI8[|v| -20 <= v && v <= 19]))] AtomicI8,
++);
++
++impl AtomicNice {
++    pub(crate) fn new(value: Nice) -> Self {
++        Self(AtomicI8::new(value.value().get()))
++    }
++
++    pub(crate) fn load(&self) -> Nice {
++        Nice::try_from(self.0.load(core::sync::atomic::Ordering::Relaxed)).unwrap()
++    }
++
++    pub(crate) fn store(&self, value: Nice) {
++        self.0
++            .store(value.value().get(), core::sync::atomic::Ordering::Relaxed);
++    }
++}
+ 
+ impl Nice {
+     pub(crate) const MIN: Self = Nice::new(NiceValue::MIN);
+@@ -52,8 +67,21 @@ impl From<Nice> for i8 {
+ impl TryFrom<i8> for Nice {
+     type Error = <NiceValue as TryFrom<i8>>::Error;
+ 
++    #[cfg_attr(flux, flux::sig(fn(i8[@v]) -> Result<Nice, _>[-20 <= v && v <= 19]))]
+     fn try_from(value: i8) -> Result<Self, Self::Error> {
+         let range = NiceValue::try_from(value)?;
+         Ok(Self::new(range))
+     }
+ }
++
++impl core::fmt::Debug for Nice {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_tuple("Nice").field(&self.0).finish()
++    }
++}
++
++impl core::fmt::Debug for AtomicNice {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_tuple("AtomicNice").field(&self.0).finish()
++    }
++}
+diff --git a/kernel/core/src/syscall/set_priority.rs b/kernel/core/src/syscall/set_priority.rs
+index 98f492b..b5fc676 100644
+--- a/kernel/core/src/syscall/set_priority.rs
++++ b/kernel/core/src/syscall/set_priority.rs
+@@ -1,6 +1,5 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::sync::atomic::Ordering;
+ 
+ use super::SyscallReturn;
+ use crate::{
+@@ -53,7 +52,7 @@ fn set_priority_one(new_nice: Nice, process: &Process, ctx: &Context) -> Result<
+ 
+     let rlimit = process.resource_limits();
+     let limit = rlimit.get_rlimit(RLIMIT_NICE).get_cur();
+-    if new_nice < process.nice().load(Ordering::Relaxed)
++    if new_nice < process.nice().load()
+         && (20 - new_nice.value().get()) as u64 > limit
+         && check_nice_capability(ctx).is_err()
+     {
+@@ -63,7 +62,7 @@ fn set_priority_one(new_nice: Nice, process: &Process, ctx: &Context) -> Result<
+     // FIXME: `setpriority` updates only the per-process nice value. Fair
+     // scheduler state is kept in each thread's `SchedPolicy::Fair`, so it
+     // should be updated from the same source of truth.
+-    process.nice().store(new_nice, Ordering::Relaxed);
++    process.nice().store(new_nice);
+ 
+     Ok(())
+ }
+diff --git a/kernel/core/src/syscall/get_priority.rs b/kernel/core/src/syscall/get_priority.rs
+index c355a42..a514210 100644
+--- a/kernel/core/src/syscall/get_priority.rs
++++ b/kernel/core/src/syscall/get_priority.rs
+@@ -1,6 +1,5 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::sync::atomic::Ordering;
+ 
+ use super::SyscallReturn;
+ use crate::{
+@@ -17,7 +16,7 @@ pub(super) fn sys_get_priority(which: i32, who: u32, ctx: &Context) -> Result<Sy
+     let highest_prio = {
+         let mut nice = Nice::MAX.value().get();
+         for process in processes.iter() {
+-            let proc_nice = process.nice().load(Ordering::Relaxed).value().get();
++            let proc_nice = process.nice().load().value().get();
+             // Returns the highest priority (i.e., the lowest numerical value)
+             // enjoyed by the processes.
+             if proc_nice < nice {
+diff --git a/kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs b/kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs
+index 3672cf7..dc07652 100644
+--- a/kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs
++++ b/kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs
+@@ -200,7 +200,7 @@ impl ProcFileOps for StatFileOps {
+         };
+ 
+         let (priority, rt_priority, policy) = sched_values(&thread);
+-        let nice = process.nice().load(Ordering::Relaxed).value().get();
++        let nice = process.nice().load().value().get();
+         let num_threads = process.tasks().lock().as_slice().len();
+         let itrealvalue =
+             duration_to_jiffies(process.timer_manager().alarm_timer().lock().remain());
+diff --git a/kernel/core/src/sched/sched_class/time.rs b/kernel/core/src/sched/sched_class/time.rs
+index 1832434..8b0f5aa 100644
+--- a/kernel/core/src/sched/sched_class/time.rs
++++ b/kernel/core/src/sched/sched_class/time.rs
+@@ -1,31 +1,31 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::mem;
+-
+ use spin::Once;
+ 
+ /// Returns the numerator and denominator of the ratio R:
+ ///
+ ///     R = 10^9 (ns in a sec) / TSC clock frequency
++#[cfg_attr(flux, flux::sig(fn() -> (u64{v: v > 0}, u64)))]
+ fn tsc_factors() -> (u64, u64) {
++    #[cfg_attr(flux, flux::spec(Once<(u64{v: v > 0}, u64)>))]
+     static FACTORS: Once<(u64, u64)> = Once::new();
+-    *FACTORS.call_once(|| {
+-        let freq = ostd::arch::tsc_freq();
+-        assert_ne!(freq, 0);
+-        let mut a = 1_000_000_000;
+-        let mut b = freq;
+-        if a < b {
+-            mem::swap(&mut a, &mut b);
+-        }
+-        while a > 1 && b > 1 {
+-            let t = a;
+-            a = b;
+-            b = t % b;
+-        }
+-
+-        let gcd = if a <= 1 { b } else { a };
+-        (1_000_000_000 / gcd, freq / gcd)
+-    })
++    *FACTORS.call_once(|| compute_tsc_factors(ostd::arch::tsc_freq()))
++}
++
++#[cfg_attr(flux, flux::sig(fn(u64{f: f > 0}) -> (u64{v: v > 0}, u64)))]
++fn compute_tsc_factors(freq: u64) -> (u64, u64) {
++    let mut state = GcdState {
++        a: 1_000_000_000,
++        b: freq % 1_000_000_000,
++    };
++    while state.b != 0 {
++        let remainder = state.a % state.b;
++        state = GcdState {
++            a: state.b,
++            b: remainder,
++        };
++    }
++    (1_000_000_000 / state.a, freq / state.a)
+ }
+ 
+ /// The base time slice allocated for every thread, measured in nanoseconds.
+@@ -51,3 +51,10 @@ pub(crate) fn base_slice_clocks() -> u64 {
+ pub(crate) fn min_period_clocks() -> u64 {
+     consts().1
+ }
++
++struct GcdState {
++    #[cfg_attr(flux, flux::field(u64{a: 0 < a && a <= 1000000000}))]
++    a: u64,
++    #[cfg_attr(flux, flux::field(u64{b: b < 1000000000}))]
++    b: u64,
++}
+diff --git a/kernel/core/src/sched/sched_class/mod.rs b/kernel/core/src/sched/sched_class/mod.rs
+index 3a8f786..232eec5 100644
+--- a/kernel/core/src/sched/sched_class/mod.rs
++++ b/kernel/core/src/sched/sched_class/mod.rs
+@@ -4,12 +4,12 @@
+ 
+ #![warn(unused)]
+ 
+-use alloc::{boxed::Box, sync::Arc};
+-use core::{fmt, ops::Bound, sync::atomic::Ordering};
++use alloc::{boxed::Box, sync::Arc, vec::Vec};
++use core::{fmt, sync::atomic::Ordering};
+ 
+ use ostd::{
+     arch::read_tsc as sched_clock,
+-    cpu::{CpuId, CpuSet, PinCurrentCpu, all_cpus},
++    cpu::{CpuId, num_cpus},
+     irq::disable_local,
+     sync::{LocalIrqDisabled, SpinLock},
+     task::{
+@@ -19,7 +19,6 @@ use ostd::{
+             info::CommonSchedInfo, inject_scheduler,
+         },
+     },
+-    util::id_set::Id,
+ };
+ 
+ use super::{
+@@ -69,6 +68,7 @@ pub(crate) struct ClassScheduler {
+     /// We use the `LocalIrqDisabled` marker for this spinlock to ensure local IRQs are always disabled,
+     /// preventing potential deadlocks due to the fact that
+     /// the runqueues may be accessed in both the task and interrupt context (L1 and L2).
++    #[cfg_attr(flux, flux::field(Box<[SpinLock<PerCpuClassRqSet, LocalIrqDisabled>][stoic_sched_specs::cpu_count()]>))]
+     rqs: Box<[SpinLock<PerCpuClassRqSet, LocalIrqDisabled>]>,
+     last_chosen_cpu: AtomicCpuId,
+ }
+@@ -117,7 +117,7 @@ impl CurrentRuntime {
+ /// should implement this trait to function as expected.
+ trait SchedClassRq: Send + fmt::Debug {
+     /// Enqueues a task into the run queue.
+-    fn enqueue(&mut self, task: Arc<Task>, flags: Option<EnqueueFlags>);
++    fn enqueue(&mut self, task: SchedEntity, flags: Option<EnqueueFlags>);
+ 
+     /// Returns the number of threads in the run queue.
+     fn len(&self) -> usize;
+@@ -128,7 +128,7 @@ trait SchedClassRq: Send + fmt::Debug {
+     }
+ 
+     /// Picks the next task for running.
+-    fn pick_next(&mut self) -> Option<Arc<Task>>;
++    fn pick_next(&mut self) -> Option<SchedEntity>;
+ 
+     /// Update the information of the current task.
+     ///
+@@ -142,7 +142,7 @@ trait SchedClassRq: Send + fmt::Debug {
+ ///
+ /// This is used to store the scheduling policy and runtime parameters for each
+ /// scheduling class.
+-#[derive(Debug)]
++
+ pub(crate) struct SchedAttr {
+     policy: SchedPolicyState,
+     last_cpu: AtomicCpuId,
+@@ -196,17 +196,16 @@ impl SchedAttr {
+     #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
+     #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
+     pub(crate) fn update_policy<T, F: FnOnce(&mut SchedPolicy) -> T>(&self, f: F) -> T {
+-        self.policy.update(|policy| {
+-            let ret = f(policy);
+-            match *policy {
+-                SchedPolicy::RealTime { rt_prio, rt_policy } => {
+-                    self.real_time.update(rt_prio.get(), rt_policy);
+-                }
+-                SchedPolicy::Fair(nice) => self.fair.update(nice),
+-                _ => {}
++        let mut policy = self.policy.lock_policy();
++        let ret = f(&mut policy);
++        match *policy {
++            SchedPolicy::RealTime { rt_prio, rt_policy } => {
++                self.real_time.update(rt_prio.get(), rt_policy)
+             }
+-            ret
+-        })
++            SchedPolicy::Fair(nice) => self.fair.update(nice),
++            _ => {}
++        }
++        ret
+     }
+ 
+     pub(crate) fn last_cpu(&self) -> Option<CpuId> {
+@@ -226,14 +225,14 @@ impl Scheduler for ClassScheduler {
+             let selected_cpu_id = self.select_cpu(&thread, flags);
+ 
+             if let Err(task_cpu_id) = task.cpu().set_if_is_none(selected_cpu_id) {
+-                debug_assert!(flags != EnqueueFlags::Spawn);
++                debug_assert!(!matches!(flags, EnqueueFlags::Spawn));
+                 (true, task_cpu_id)
+             } else {
+                 (false, selected_cpu_id)
+             }
+         };
+ 
+-        let mut rq = self.rqs[cpu.as_usize()].lock();
++        let mut rq = self.rqs[u32::from(cpu) as usize].lock();
+ 
+         // Note: call set_if_is_none again to prevent a race condition.
+         if still_in_rq && task.cpu().set_if_is_none(cpu).is_err() {
+@@ -244,8 +243,14 @@ impl Scheduler for ClassScheduler {
+         let should_preempt = rq
+             .current
+             .as_ref()
+-            .is_none_or(|((_, rq_current_thread), _)| {
+-                thread.sched_attr().policy() < rq_current_thread.sched_attr().policy()
++            .map_or(true, |((_, rq_current_thread), _)| {
++                matches!(
++                    thread
++                        .sched_attr()
++                        .policy()
++                        .cmp(&rq_current_thread.sched_attr().policy()),
++                    core::cmp::Ordering::Less
++                )
+             });
+ 
+         thread.sched_attr().set_last_cpu(cpu);
+@@ -257,20 +262,32 @@ impl Scheduler for ClassScheduler {
+     #[cfg_attr(flux, flux::trusted)]
+     #[cfg_attr(flux, flux::ignore)]
+     fn mut_local_rq_with(&self, f: &mut dyn FnMut(&mut dyn LocalRunQueue)) {
+-        let guard = disable_local();
+-        let mut lock = self.rqs[guard.current_cpu().as_usize()].lock();
+-        f(&mut *lock)
++        self.with_local_rq_mut(|rq| f(rq))
+     }
+ 
+     #[cfg_attr(flux, flux::trusted)]
+     #[cfg_attr(flux, flux::ignore)]
+     fn local_rq_with(&self, f: &mut dyn FnMut(&dyn LocalRunQueue)) {
+-        let guard = disable_local();
+-        f(&*self.rqs[guard.current_cpu().as_usize()].lock())
++        self.with_local_rq(|rq| f(rq))
+     }
+ }
+ 
+ impl ClassScheduler {
++    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
++    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
++    fn with_local_rq_mut<T, F: FnOnce(&mut PerCpuClassRqSet) -> T>(&self, f: F) -> T {
++        let _guard = disable_local();
++        let mut lock = self.rqs[u32::from(CpuId::current_racy()) as usize].lock();
++        f(&mut *lock)
++    }
++
++    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
++    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
++    fn with_local_rq<T, F: FnOnce(&PerCpuClassRqSet) -> T>(&self, f: F) -> T {
++        let _guard = disable_local();
++        f(&*self.rqs[u32::from(CpuId::current_racy()) as usize].lock())
++    }
++
+     pub(crate) fn new() -> Self {
+         let class_rq = |cpu| {
+             SpinLock::new(PerCpuClassRqSet {
+@@ -281,8 +298,15 @@ impl ClassScheduler {
+                 current: None,
+             })
+         };
++        let count = num_cpus();
++        let mut rqs = Vec::new();
++        let mut id = 0;
++        while id < count {
++            rqs.push(class_rq(CpuId::new(id as u32)));
++            id += 1;
++        }
+         ClassScheduler {
+-            rqs: all_cpus().map(class_rq).collect(),
++            rqs: rqs.into_boxed_slice(),
+             last_chosen_cpu: AtomicCpuId::default(),
+         }
+     }
+@@ -292,29 +316,34 @@ impl ClassScheduler {
+         if let Some(last_cpu) = thread.sched_attr().last_cpu() {
+             return last_cpu;
+         }
+-        debug_assert!(flags == EnqueueFlags::Spawn);
++        debug_assert!(matches!(flags, EnqueueFlags::Spawn));
+ 
+-        let guard = disable_local();
++        let _guard = disable_local();
+ 
+-        let mut selected = guard.current_cpu();
++        let mut selected = CpuId::current_racy();
+         let mut minimum_load = u32::MAX;
+ 
+         let affinity = thread.atomic_cpu_affinity().load(Ordering::Relaxed);
+-        match self.last_chosen_cpu.get() {
+-            Some(cpu) => {
+-                // Perform a round-robin selection starting after the last chosen CPU.
+-                //
+-                // It still checks every CPU in the affinity set to find the one with the
+-                // minimum load, but avoids selecting the same CPU again in case of a tie.
+-                for candidate in Self::cycle_after(cpu, &affinity) {
+-                    self.consider_cpu(candidate, &mut minimum_load, &mut selected);
+-                }
++        let count = num_cpus();
++        let start = match self.last_chosen_cpu.get() {
++            Some(cpu) => u32::from(cpu) as usize + 1,
++            None => 0,
++        };
++        let mut id = start;
++        while id < count {
++            let candidate = CpuId::new(id as u32);
++            if affinity.contains(candidate) {
++                self.consider_cpu(candidate, &mut minimum_load, &mut selected);
+             }
+-            None => {
+-                for candidate in affinity.iter() {
+-                    self.consider_cpu(candidate, &mut minimum_load, &mut selected);
+-                }
++            id += 1;
++        }
++        id = 0;
++        while id < start {
++            let candidate = CpuId::new(id as u32);
++            if affinity.contains(candidate) {
++                self.consider_cpu(candidate, &mut minimum_load, &mut selected);
+             }
++            id += 1;
+         }
+ 
+         self.last_chosen_cpu.set_anyway(selected);
+@@ -324,25 +353,12 @@ impl ClassScheduler {
+     // Evaluate a candidate independently of the iterator that visits it.
+     fn consider_cpu(&self, candidate: CpuId, minimum_load: &mut u32, selected: &mut CpuId) {
+         let PerCpuLoadStats { queue_len, .. } =
+-            self.rqs[candidate.as_usize()].lock().load_stats();
++            self.rqs[u32::from(candidate) as usize].lock().load_stats();
+         if queue_len < *minimum_load {
+             *minimum_load = queue_len;
+             *selected = candidate;
+         }
+     }
+-
+-    /// Returns a cycling iterator over the CPUs in the [`CpuSet`], starting *after*
+-    /// the given [`CpuId`].
+-    ///
+-    /// The iteration order is ascending up to the wrapping point, after which it
+-    /// continues from the first CPU in the set in ascending order again.
+-    ///
+-    /// If the given [`CpuId`] is in the set, it will be the last element yielded.
+-    fn cycle_after(cpu: CpuId, cpu_set: &CpuSet) -> impl Iterator<Item = CpuId> + '_ {
+-        cpu_set
+-            .iter_in((Bound::Excluded(cpu), Bound::Unbounded))
+-            .chain(cpu_set.iter_in(..=cpu))
+-    }
+ }
+ 
+ impl PerCpuClassRqSet {
+@@ -351,18 +367,14 @@ impl PerCpuClassRqSet {
+             .or_else(|| self.real_time.pick_next())
+             .or_else(|| self.fair.pick_next())
+             .or_else(|| self.idle.pick_next())
+-            .and_then(|task| {
+-                let thread = task.as_thread()?.clone();
+-                Some((task, thread))
+-            })
+     }
+ 
+-    fn enqueue_entity(&mut self, (task, thread): SchedEntity, flags: Option<EnqueueFlags>) {
+-        match thread.sched_attr().policy_kind() {
+-            SchedPolicyKind::Stop => self.stop.enqueue(task, flags),
+-            SchedPolicyKind::RealTime => self.real_time.enqueue(task, flags),
+-            SchedPolicyKind::Fair => self.fair.enqueue(task, flags),
+-            SchedPolicyKind::Idle => self.idle.enqueue(task, flags),
++    fn enqueue_entity(&mut self, entity: SchedEntity, flags: Option<EnqueueFlags>) {
++        match entity.1.sched_attr().policy_kind() {
++            SchedPolicyKind::Stop => self.stop.enqueue(entity, flags),
++            SchedPolicyKind::RealTime => self.real_time.enqueue(entity, flags),
++            SchedPolicyKind::Fair => self.fair.enqueue(entity, flags),
++            SchedPolicyKind::Idle => self.idle.enqueue(entity, flags),
+         }
+     }
+ 
+@@ -440,10 +452,14 @@ struct PerCpuLoadStats {
+ 
+ impl SchedulerStats for ClassScheduler {
+     fn nr_queued_and_running(&self) -> (u32, u32) {
+-        self.rqs.iter().fold((0, 0), |(queued, running), rq| {
++        let mut queued = 0;
++        let mut running = 0;
++        for rq in self.rqs.iter() {
+             let PerCpuLoadStats { queue_len, is_idle } = rq.lock().load_stats();
+-            (queued + queue_len, running + u32::from(!is_idle))
+-        })
++            queued += queue_len;
++            running += u32::from(!is_idle);
++        }
++        (queued, running)
+     }
+ }
+ 
+@@ -452,3 +468,14 @@ impl Default for ClassScheduler {
+         Self::new()
+     }
+ }
++
++impl core::fmt::Debug for SchedAttr {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_struct("SchedAttr")
++            .field("policy", &self.policy)
++            .field("last_cpu", &self.last_cpu)
++            .field("real_time", &self.real_time)
++            .field("fair", &self.fair)
++            .finish()
++    }
++}
+diff --git a/kernel/core/src/sched/sched_class/policy.rs b/kernel/core/src/sched/sched_class/policy.rs
+index 41f2ff9..6c75205 100644
+--- a/kernel/core/src/sched/sched_class/policy.rs
++++ b/kernel/core/src/sched/sched_class/policy.rs
+@@ -1,10 +1,9 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::sync::atomic::{AtomicU8, Ordering::Relaxed};
++use core::sync::atomic::AtomicU8;
+ 
+-use atomic_integer_wrapper::define_atomic_version_of_integer_like_type;
+ use int_to_c_enum::TryFromInt;
+-use ostd::sync::SpinLock;
++use ostd::sync::{LocalIrqDisabled, SpinLock, SpinLockGuard};
+ 
+ pub(crate) use super::real_time::{RealTimePolicy, RealTimePriority};
+ use crate::sched::nice::Nice;
+@@ -12,7 +11,7 @@ use crate::sched::nice::Nice;
+ /// The User-chosen scheduling policy.
+ ///
+ /// The scheduling policies are specified by the user, usually through its priority.
+-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
++#[derive(Clone, Copy, Eq, Ord, PartialOrd)]
+ pub(crate) enum SchedPolicy {
+     #[expect(dead_code)]
+     Stop,
+@@ -34,7 +33,7 @@ impl Default for SchedPolicy {
+ ///
+ /// Reference: <https://elixir.bootlin.com/linux/v6.17.7/source/include/uapi/linux/sched.h#L112>.
+ #[repr(u32)]
+-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, TryFromInt)]
++#[derive(Clone, Copy, Eq, Ord, PartialEq, PartialOrd, TryFromInt)]
+ pub(crate) enum LinuxSchedPolicy {
+     Normal = 0,
+     Fifo = 1,
+@@ -68,7 +67,7 @@ impl From<SchedPolicy> for LinuxSchedPolicy {
+ }
+ 
+ #[repr(u8)]
+-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, TryFromInt)]
++#[derive(Clone, Copy, Eq, Ord, PartialEq, PartialOrd, TryFromInt)]
+ pub(super) enum SchedPolicyKind {
+     Stop = 0,
+     RealTime = 1,
+@@ -87,10 +86,32 @@ impl SchedPolicy {
+     }
+ }
+ 
+-define_atomic_version_of_integer_like_type!(SchedPolicyKind, try_from = true, {
+-    #[derive(Debug)]
+-    pub(crate) struct AtomicSchedPolicyKind(AtomicU8);
+-});
++// Keep this internal wrapper limited to the operations used by its callers.
++
++pub(crate) struct AtomicSchedPolicyKind(
++    #[cfg_attr(flux, flux::field(AtomicU8[|v| 0 <= v && v <= 3]))] AtomicU8,
++);
++
++impl AtomicSchedPolicyKind {
++    pub(crate) fn new(value: SchedPolicyKind) -> Self {
++        Self(AtomicU8::new(value as u8))
++    }
++
++    pub(crate) fn load(&self) -> SchedPolicyKind {
++        match self.0.load(core::sync::atomic::Ordering::Relaxed) {
++            0 => SchedPolicyKind::Stop,
++            1 => SchedPolicyKind::RealTime,
++            2 => SchedPolicyKind::Fair,
++            3 => SchedPolicyKind::Idle,
++            _ => unreachable!(),
++        }
++    }
++
++    pub(crate) fn store(&self, value: SchedPolicyKind) {
++        self.0
++            .store(value as u8, core::sync::atomic::Ordering::Relaxed);
++    }
++}
+ 
+ impl From<SchedPolicyKind> for u8 {
+     fn from(value: SchedPolicyKind) -> Self {
+@@ -98,7 +119,6 @@ impl From<SchedPolicyKind> for u8 {
+     }
+ }
+ 
+-#[derive(Debug)]
+ pub(super) struct SchedPolicyState {
+     kind: AtomicSchedPolicyKind,
+     policy: SpinLock<SchedPolicy>,
+@@ -113,7 +133,7 @@ impl SchedPolicyState {
+     }
+ 
+     pub(crate) fn kind(&self) -> SchedPolicyKind {
+-        self.kind.load(Relaxed)
++        self.kind.load()
+     }
+ 
+     pub(crate) fn get(&self) -> SchedPolicy {
+@@ -149,13 +169,89 @@ impl SchedPolicyState {
+         }
+ 
+         update(policy);
+-        self.kind.store(policy.kind(), Relaxed);
++        self.kind.store(policy.kind());
+         *this = policy;
+     }
+ 
+-    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> T))]
+-    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
+-    pub(crate) fn update<T, F: FnOnce(&mut SchedPolicy) -> T>(&self, update: F) -> T {
+-        update(&mut self.policy.disable_irq().lock())
++    pub(super) fn lock_policy(&self) -> SpinLockGuard<'_, SchedPolicy, LocalIrqDisabled> {
++        self.policy.disable_irq().lock()
++    }
++}
++
++impl core::fmt::Debug for AtomicSchedPolicyKind {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_tuple("AtomicSchedPolicyKind")
++            .field(&self.0)
++            .finish()
++    }
++}
++
++impl core::fmt::Debug for SchedPolicyState {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_struct("SchedPolicyState")
++            .field("kind", &self.kind)
++            .field("policy", &self.policy)
++            .finish()
++    }
++}
++
++impl core::fmt::Debug for SchedPolicy {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        match self {
++            Self::Stop => f.write_str("Stop"),
++            Self::RealTime { rt_prio, rt_policy } => f
++                .debug_struct("RealTime")
++                .field("rt_prio", rt_prio)
++                .field("rt_policy", rt_policy)
++                .finish(),
++            Self::Fair(nice) => f.debug_tuple("Fair").field(nice).finish(),
++            Self::Idle => f.write_str("Idle"),
++        }
++    }
++}
++
++impl core::fmt::Debug for LinuxSchedPolicy {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.write_str(match self {
++            Self::Normal => "Normal",
++            Self::Fifo => "Fifo",
++            Self::RoundRobin => "RoundRobin",
++            Self::Batch => "Batch",
++            Self::Iso => "Iso",
++            Self::Idle => "Idle",
++            Self::Deadline => "Deadline",
++            Self::Ext => "Ext",
++        })
++    }
++}
++
++impl core::fmt::Debug for SchedPolicyKind {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.write_str(match self {
++            Self::Stop => "Stop",
++            Self::RealTime => "RealTime",
++            Self::Fair => "Fair",
++            Self::Idle => "Idle",
++        })
++    }
++}
++
++impl PartialEq for SchedPolicy {
++    fn eq(&self, other: &Self) -> bool {
++        match (*self, *other) {
++            (Self::Stop, Self::Stop) | (Self::Idle, Self::Idle) => true,
++            (
++                Self::RealTime {
++                    rt_prio: a,
++                    rt_policy: b,
++                },
++                Self::RealTime {
++                    rt_prio: c,
++                    rt_policy: d,
++                },
++            ) => a == c && b == d,
++            (Self::Fair(a), Self::Fair(b)) => a == b,
++            _ => false,
++        }
+     }
+ }
+diff --git a/kernel/core/src/sched/sched_class/fair.rs b/kernel/core/src/sched/sched_class/fair.rs
+index 6ed1a1f..c8799c0 100644
+--- a/kernel/core/src/sched/sched_class/fair.rs
++++ b/kernel/core/src/sched/sched_class/fair.rs
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use alloc::{collections::BinaryHeap, sync::Arc};
++use alloc::collections::BinaryHeap;
+ use core::{
+     cmp::{self, Reverse},
+     sync::atomic::{AtomicU64, Ordering},
+@@ -9,25 +9,20 @@ use core::{
+ use ostd::{
+     cpu::{CpuId, num_cpus},
+     sync::SpinLock,
+-    task::{
+-        Task,
+-        scheduler::{EnqueueFlags, UpdateFlags},
+-    },
++    task::scheduler::{EnqueueFlags, UpdateFlags},
+ };
+ 
+ use super::{
+     CurrentRuntime, SchedAttr, SchedClassRq,
+     time::{base_slice_clocks, min_period_clocks},
+ };
+-use crate::{
+-    sched::nice::{Nice, NiceValue},
+-    thread::AsThread,
+-};
++use crate::sched::nice::Nice;
+ 
+ const WEIGHT_0: u64 = 1024;
+ 
+ const HAS_PENDING: u64 = 1 << (u64::BITS - 1);
+ 
++#[cfg_attr(flux, flux::sig(fn(Nice) -> u64{w: 0 < w && w < 9223372036854775808}))]
+ pub(crate) const fn nice_to_weight(nice: Nice) -> u64 {
+     // Calculated by the formula below:
+     //
+@@ -35,37 +30,13 @@ pub(crate) const fn nice_to_weight(nice: Nice) -> u64 {
+     //
+     // We propose that every increment of the nice value results
+     // in 12.5% change of the CPU load weight.
+-    const FACTOR_NUMERATOR: u64 = 5;
+-    const FACTOR_DENOMINATOR: u64 = 4;
+-
+-    const NICE_TO_WEIGHT: [u64; 40] = const {
+-        let mut ret = [0; 40];
+-
+-        let mut index = 0;
+-        let mut nice = NiceValue::MIN.get();
+-        while nice <= NiceValue::MAX.get() {
+-            ret[index] = match nice {
+-                0 => WEIGHT_0,
+-                nice @ 1.. => {
+-                    let numerator = FACTOR_DENOMINATOR.pow(nice as u32);
+-                    let denominator = FACTOR_NUMERATOR.pow(nice as u32);
+-                    WEIGHT_0 * numerator / denominator
+-                }
+-                nice => {
+-                    let numerator = FACTOR_NUMERATOR.pow((-nice) as u32);
+-                    let denominator = FACTOR_DENOMINATOR.pow((-nice) as u32);
+-                    WEIGHT_0 * numerator / denominator
+-                }
+-            };
+-            assert!(ret[index] & HAS_PENDING == 0);
++    let nice_to_weight: [u64; 40] = [
++        88817, 71054, 56843, 45474, 36379, 29103, 23283, 18626, 14901, 11920, 9536, 7629, 6103,
++        4882, 3906, 3125, 2500, 2000, 1600, 1280, 1024, 819, 655, 524, 419, 335, 268, 214, 171,
++        137, 109, 87, 70, 56, 45, 36, 28, 23, 18, 14,
++    ];
+ 
+-            index += 1;
+-            nice += 1;
+-        }
+-        ret
+-    };
+-
+-    NICE_TO_WEIGHT[(nice.value().get() + 20) as usize]
++    nice_to_weight[(nice.value().get() + 20) as usize]
+ }
+ 
+ /// The scheduling entity for the FAIR scheduling class.
+@@ -122,11 +93,13 @@ pub(crate) const fn nice_to_weight(nice: Nice) -> u64 {
+ ///
+ /// Most of the time, this mechanism allows the access to the weight lock-free and
+ /// ensures that only one load is needed.
+-#[derive(Debug)]
++
+ pub(crate) struct FairAttr {
+     // Updates to the `weight` field must be serialized with the `pending_weight` lock.
++    #[cfg_attr(flux, flux::field(AtomicU64[|v| (0 < v && v < 9223372036854775808) || v > 9223372036854775808]))]
+     weight: AtomicU64,
+-    pending_weight: SpinLock<u64>,
++    pending_weight: SpinLock<FairWeight>,
++    #[cfg_attr(flux, flux::field(AtomicU64[|v| true]))]
+     vruntime: AtomicU64,
+ }
+ 
+@@ -134,19 +107,22 @@ impl FairAttr {
+     pub(crate) fn new(nice: Nice) -> Self {
+         let weight = nice_to_weight(nice);
+         FairAttr {
+-            weight: weight.into(),
+-            pending_weight: SpinLock::new(weight),
+-            vruntime: Default::default(),
++            weight: AtomicU64::from(weight),
++            pending_weight: SpinLock::new(FairWeight(weight)),
++            vruntime: AtomicU64::new(0),
+         }
+     }
+ 
+     pub(crate) fn update(&self, nice: Nice) {
+         let mut pending_weight = self.pending_weight.lock();
+-        *pending_weight = nice_to_weight(nice);
+-        self.weight.store(
+-            self.weight.load(Ordering::Relaxed) | HAS_PENDING,
+-            Ordering::Relaxed,
+-        );
++        *pending_weight = FairWeight(nice_to_weight(nice));
++        let weight = self.weight.load(Ordering::Relaxed);
++        let flagged = if weight < HAS_PENDING {
++            weight + HAS_PENDING
++        } else {
++            weight
++        };
++        self.weight.store(flagged, Ordering::Relaxed);
+     }
+ 
+     #[cfg_attr(flux, flux::sig(fn(&Self, u64, u64{w: w > 0}) -> u64))]
+@@ -155,21 +131,22 @@ impl FairAttr {
+         self.vruntime.fetch_add(delta, Ordering::Relaxed) + delta
+     }
+ 
++    #[cfg_attr(flux, flux::sig(fn(&Self) -> (u64{w: 0 < w && w < 9223372036854775808}, u64{w: 0 < w && w < 9223372036854775808})))]
+     fn fetch_weight(&self) -> (u64, u64) {
+         // Synchronization is done via the `pending_weight` lock. Therefore, no additional ordering
+         // is required to access the atomic variable.
+         let weight = self.weight.load(Ordering::Relaxed);
+-        if weight & HAS_PENDING == 0 {
++        if weight < HAS_PENDING {
+             return (weight, weight);
+         }
+ 
+         let new_weight = {
+             // `pending_weight` always stores the latest weight.
+             let pending_weight = self.pending_weight.lock();
+-            self.weight.store(*pending_weight, Ordering::Relaxed);
+-            *pending_weight
++            self.weight.store(pending_weight.0, Ordering::Relaxed);
++            pending_weight.0
+         };
+-        let old_weight = weight & !HAS_PENDING;
++        let old_weight = weight - HAS_PENDING;
+ 
+         // The `vruntime` field is an accumulated value, and we don't update
+         // it here.
+@@ -182,7 +159,7 @@ impl FairAttr {
+ ///
+ /// This structure is used to provide the capability for keying in the
+ /// run queue implemented by `BTreeSet` in the `FairClassRq`.
+-struct FairQueueItem(Arc<Task>, u64);
++struct FairQueueItem(super::SchedEntity, u64);
+ 
+ impl core::fmt::Debug for FairQueueItem {
+     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+@@ -222,9 +199,8 @@ impl Ord for FairQueueItem {
+ ///
+ /// The structure contains a `BTreeSet` to store the threads in the run queue to
+ /// ensure the efficiency for finding next-to-run threads.
+-#[derive(Debug)]
++
+ pub(super) struct FairClassRq {
+-    #[expect(unused)]
+     cpu: CpuId,
+     /// The ready-to-run threads.
+     entities: BinaryHeap<Reverse<FairQueueItem>>,
+@@ -273,14 +249,16 @@ impl FairClassRq {
+     }
+ 
+     /// The time slice for each thread in the run queue, measured in sched clocks.
++    #[cfg_attr(flux, flux::sig(fn(&Self, u64{w: w > 0}) -> u64))]
+     fn time_slice(&self, cur_weight: u64) -> u64 {
+-        self.period() * cur_weight / (self.total_weight + cur_weight)
++        (u128::from(self.period()) * u128::from(cur_weight)
++            / (u128::from(self.total_weight) + u128::from(cur_weight))) as u64
+     }
+ }
+ 
+ impl SchedClassRq for FairClassRq {
+-    fn enqueue(&mut self, entity: Arc<Task>, flags: Option<EnqueueFlags>) {
+-        let fair_attr = &entity.as_thread().unwrap().sched_attr().fair;
++    fn enqueue(&mut self, entity: super::SchedEntity, flags: Option<EnqueueFlags>) {
++        let fair_attr = &entity.1.sched_attr().fair;
+         let vruntime = match flags {
+             Some(EnqueueFlags::Spawn) => self.min_vruntime + self.vtime_slice(),
+             _ => self.min_vruntime,
+@@ -304,10 +282,10 @@ impl SchedClassRq for FairClassRq {
+         self.entities.is_empty()
+     }
+ 
+-    fn pick_next(&mut self) -> Option<Arc<Task>> {
++    fn pick_next(&mut self) -> Option<super::SchedEntity> {
+         let Reverse(FairQueueItem(entity, _)) = self.entities.pop()?;
+ 
+-        let sched_attr = entity.as_thread().unwrap().sched_attr();
++        let sched_attr = entity.1.sched_attr();
+         let (old_weight, _weight) = sched_attr.fair.fetch_weight();
+         // Equals to:
+         //
+@@ -345,3 +323,31 @@ impl SchedClassRq for FairClassRq {
+         }
+     }
+ }
++
++impl core::fmt::Debug for FairAttr {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_struct("FairAttr")
++            .field("weight", &self.weight)
++            .field("pending_weight", &self.pending_weight)
++            .field("vruntime", &self.vruntime)
++            .finish()
++    }
++}
++
++impl core::fmt::Debug for FairClassRq {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_struct("FairClassRq")
++            .field("cpu", &self.cpu)
++            .field("entities", &self.entities)
++            .field("min_vruntime", &self.min_vruntime)
++            .field("total_weight", &self.total_weight)
++            .finish()
++    }
++}
++
++struct FairWeight(#[cfg_attr(flux, flux::field(u64{w: 0 < w && w < 9223372036854775808}))] u64);
++impl core::fmt::Debug for FairWeight {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        write!(f, "{:?}", self.0)
++    }
++}
+diff --git a/kernel/core/src/sched/sched_class/idle.rs b/kernel/core/src/sched/sched_class/idle.rs
+index eb3b0d9..648dc9b 100644
+--- a/kernel/core/src/sched/sched_class/idle.rs
++++ b/kernel/core/src/sched/sched_class/idle.rs
+@@ -1,11 +1,6 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use alloc::sync::Arc;
+-
+-use ostd::task::{
+-    Task,
+-    scheduler::{EnqueueFlags, UpdateFlags},
+-};
++use ostd::task::scheduler::{EnqueueFlags, UpdateFlags};
+ 
+ use super::{CurrentRuntime, SchedAttr, SchedClassRq};
+ 
+@@ -13,7 +8,7 @@ use super::{CurrentRuntime, SchedAttr, SchedClassRq};
+ ///
+ /// This run queue is used for the per-cpu idle entity, if any.
+ pub(super) struct IdleClassRq {
+-    entity: Option<Arc<Task>>,
++    entity: Option<super::SchedEntity>,
+ }
+ 
+ impl IdleClassRq {
+@@ -34,7 +29,7 @@ impl core::fmt::Debug for IdleClassRq {
+ }
+ 
+ impl SchedClassRq for IdleClassRq {
+-    fn enqueue(&mut self, entity: Arc<Task>, _: Option<EnqueueFlags>) {
++    fn enqueue(&mut self, entity: super::SchedEntity, _: Option<EnqueueFlags>) {
+         let old = self.entity.replace(entity);
+         debug_assert!(
+             old.is_none(),
+@@ -50,7 +45,7 @@ impl SchedClassRq for IdleClassRq {
+         self.entity.is_none()
+     }
+ 
+-    fn pick_next(&mut self) -> Option<Arc<Task>> {
++    fn pick_next(&mut self) -> Option<super::SchedEntity> {
+         self.entity.take()
+     }
+ 
+diff --git a/kernel/core/src/sched/sched_class/real_time.rs b/kernel/core/src/sched/sched_class/real_time.rs
+index 14aba79..545ae50 100644
+--- a/kernel/core/src/sched/sched_class/real_time.rs
++++ b/kernel/core/src/sched/sched_class/real_time.rs
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use alloc::{collections::VecDeque, sync::Arc};
++use alloc::collections::VecDeque;
+ use core::{
+     array,
+     num::NonZero,
+@@ -8,21 +8,17 @@ use core::{
+ };
+ 
+ use aster_util::ranged_integer::RangedU8;
+-use bitvec::{BitArr, bitarr};
++use bitvec::{BitArr, array::BitArray};
+ use ostd::{
+     cpu::CpuId,
+-    task::{
+-        Task,
+-        scheduler::{EnqueueFlags, UpdateFlags},
+-    },
++    task::scheduler::{EnqueueFlags, UpdateFlags},
+ };
+ 
+ use super::{CurrentRuntime, SchedAttr, SchedClassRq, time::base_slice_clocks};
+-use crate::thread::AsThread;
+ 
+ pub(crate) type RealTimePriority = RangedU8<1, 99>;
+ 
+-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
++#[derive(Clone, Copy, Eq, Ord, PartialEq, PartialOrd)]
+ pub(crate) enum RealTimePolicy {
+     Fifo,
+     RoundRobin {
+@@ -64,22 +60,26 @@ impl RealTimePolicy {
+ ///   then it will be put back to the inactive array.
+ ///
+ /// [`sched_clock`]: super::sched_clock
+-#[derive(Debug)]
++
+ pub(crate) struct RealTimeAttr {
++    #[cfg_attr(flux, flux::field(AtomicU8[|v| 1 <= v && v <= 99]))]
+     prio: AtomicU8,
++    #[cfg_attr(flux, flux::field(AtomicU64[|v| true]))]
+     time_slice: AtomicU64, // 0 for SCHED_FIFO; other for SCHED_RR
+ }
+ 
+ const DEFAULT_BASE_SLICE_FACTOR: u64 = 20;
+ 
+ impl RealTimeAttr {
++    #[cfg_attr(flux, flux::sig(fn(u8{p: 1 <= p && p <= 99}, RealTimePolicy) -> Self))]
+     pub(crate) fn new(prio: u8, policy: RealTimePolicy) -> Self {
+         RealTimeAttr {
+-            prio: prio.into(),
++            prio: AtomicU8::from(prio),
+             time_slice: AtomicU64::new(policy.to_time_slice()),
+         }
+     }
+ 
++    #[cfg_attr(flux, flux::sig(fn(&Self, u8{p: 1 <= p && p <= 99}, RealTimePolicy)))]
+     pub(crate) fn update(&self, prio: u8, policy: RealTimePolicy) {
+         self.prio.store(prio, Relaxed);
+         self.time_slice.store(policy.to_time_slice(), Relaxed);
+@@ -88,30 +88,41 @@ impl RealTimeAttr {
+ 
+ struct PrioArray {
+     map: BitArr![for 100],
+-    queue: [VecDeque<Arc<Task>>; 100],
++    queue: [VecDeque<super::SchedEntity>; 100],
+ }
+ 
+ impl core::fmt::Debug for PrioArray {
+     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+         f.debug_struct("PrioArray")
+-            .field_with("map", |f| {
+-                f.debug_list().entries(self.map.iter_ones()).finish()
+-            })
+-            .field_with("queue", |f| {
+-                f.debug_list()
+-                    .entries(
+-                        (self.queue.iter().flatten())
+-                            .map(|task| task.as_thread().unwrap().sched_attr()),
+-                    )
+-                    .finish()
+-            })
++            .field("map", &PrioMapDebug(self))
++            .field("queue", &PrioQueueDebug(self))
++            .finish()
++    }
++}
++struct PrioMapDebug<'a>(&'a PrioArray);
++impl core::fmt::Debug for PrioMapDebug<'_> {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_list().entries(self.0.map.iter_ones()).finish()
++    }
++}
++struct PrioQueueDebug<'a>(&'a PrioArray);
++impl core::fmt::Debug for PrioQueueDebug<'_> {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_list()
++            .entries(
++                self.0
++                    .queue
++                    .iter()
++                    .flatten()
++                    .map(|entity| entity.1.sched_attr()),
++            )
+             .finish()
+     }
+ }
+ 
+ impl PrioArray {
+-    #[cfg_attr(flux, flux::sig(fn(&mut Self, Arc<Task>, u8{p: 1 <= p && p <= 99})))]
+-    fn enqueue(&mut self, thread: Arc<Task>, prio: u8) {
++    #[cfg_attr(flux, flux::sig(fn(&mut Self, super::SchedEntity, u8{p: 1 <= p && p <= 99})))]
++    fn enqueue(&mut self, thread: super::SchedEntity, prio: u8) {
+         let queue = &mut self.queue[usize::from(prio)];
+         let is_empty = queue.is_empty();
+         queue.push_back(thread);
+@@ -120,17 +131,23 @@ impl PrioArray {
+         }
+     }
+ 
+-    fn pop(&mut self) -> Option<Arc<Task>> {
+-        let mut iter = self.map.iter_ones();
+-        let prio = iter.next()? as u8;
+-
+-        let queue = &mut self.queue[usize::from(prio)];
+-        let thread = queue.pop_front().unwrap();
+-
+-        if queue.is_empty() {
+-            self.map.set(usize::from(prio), false);
++    fn pop(&mut self) -> Option<super::SchedEntity> {
++        loop {
++            let prio = self.map.iter_ones().next()?;
++            if prio >= self.queue.len() {
++                // Ignore a bit that does not correspond to a priority queue.
++                self.map.set(prio, false);
++                continue;
++            }
++            let queue = &mut self.queue[prio];
++            let entity = queue.pop_front();
++            if queue.is_empty() {
++                self.map.set(prio, false);
++            }
++            if entity.is_some() {
++                return entity;
++            }
+         }
+-        Some(thread)
+     }
+ 
+     fn peek_prio(&self) -> Option<u8> {
+@@ -150,9 +167,8 @@ impl PrioArray {
+ /// Threads are popped & dequeued from the active array (`array[index]`), and
+ /// are enqueued into the inactive array (`array[!index]`). When the active array
+ /// is empty, the 2 arrays are swapped by `index`.
+-#[derive(Debug)]
++
+ pub(super) struct RealTimeClassRq {
+-    #[expect(unused)]
+     cpu: CpuId,
+     index: bool,
+     array: [PrioArray; 2],
+@@ -165,7 +181,7 @@ impl RealTimeClassRq {
+             cpu,
+             index: false,
+             array: array::from_fn(|_| PrioArray {
+-                map: bitarr![0; 100],
++                map: BitArray::ZERO,
+                 queue: array::from_fn(|_| VecDeque::new()),
+             }),
+             nr_running: 0,
+@@ -186,8 +202,8 @@ impl RealTimeClassRq {
+ }
+ 
+ impl SchedClassRq for RealTimeClassRq {
+-    fn enqueue(&mut self, entity: Arc<Task>, _: Option<EnqueueFlags>) {
+-        let sched_attr = entity.as_thread().unwrap().sched_attr();
++    fn enqueue(&mut self, entity: super::SchedEntity, _: Option<EnqueueFlags>) {
++        let sched_attr = entity.1.sched_attr();
+         let prio = sched_attr.real_time.prio.load(Relaxed);
+         self.inactive_array().enqueue(entity, prio);
+         self.nr_running += 1;
+@@ -201,7 +217,7 @@ impl SchedClassRq for RealTimeClassRq {
+         self.nr_running == 0
+     }
+ 
+-    fn pick_next(&mut self) -> Option<Arc<Task>> {
++    fn pick_next(&mut self) -> Option<super::SchedEntity> {
+         if self.nr_running == 0 {
+             return None;
+         }
+@@ -229,7 +245,7 @@ impl SchedClassRq for RealTimeClassRq {
+                         || self
+                             .inactive_array()
+                             .peek_prio()
+-                            .is_some_and(|prio| prio < attr.prio.load(Relaxed))
++                            .map_or(false, |prio| prio < attr.prio.load(Relaxed))
+                 }
+                 ts => ts <= rt.period_delta && !self.is_empty(),
+             },
+@@ -237,3 +253,35 @@ impl SchedClassRq for RealTimeClassRq {
+         }
+     }
+ }
++
++impl core::fmt::Debug for RealTimeAttr {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_struct("RealTimeAttr")
++            .field("prio", &self.prio)
++            .field("time_slice", &self.time_slice)
++            .finish()
++    }
++}
++
++impl core::fmt::Debug for RealTimeClassRq {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.debug_struct("RealTimeClassRq")
++            .field("cpu", &self.cpu)
++            .field("index", &self.index)
++            .field("array", &self.array)
++            .field("nr_running", &self.nr_running)
++            .finish()
++    }
++}
++
++impl core::fmt::Debug for RealTimePolicy {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        match self {
++            Self::Fifo => f.write_str("Fifo"),
++            Self::RoundRobin { base_slice_factor } => f
++                .debug_struct("RoundRobin")
++                .field("base_slice_factor", base_slice_factor)
++                .finish(),
++        }
++    }
++}
+diff --git a/kernel/core/src/sched/sched_class/stop.rs b/kernel/core/src/sched/sched_class/stop.rs
+index 52c15bf..b68aa10 100644
+--- a/kernel/core/src/sched/sched_class/stop.rs
++++ b/kernel/core/src/sched/sched_class/stop.rs
+@@ -1,11 +1,6 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use alloc::sync::Arc;
+-
+-use ostd::task::{
+-    Task,
+-    scheduler::{EnqueueFlags, UpdateFlags},
+-};
++use ostd::task::scheduler::{EnqueueFlags, UpdateFlags};
+ 
+ use super::{CurrentRuntime, SchedAttr, SchedClassRq};
+ 
+@@ -14,7 +9,7 @@ use super::{CurrentRuntime, SchedAttr, SchedClassRq};
+ /// This is a singleton class, meaning that only one thread can be in this class at a time.
+ /// This is used for the most critical tasks, such as powering off and rebooting.
+ pub(super) struct StopClassRq {
+-    entity: Option<Arc<Task>>,
++    entity: Option<super::SchedEntity>,
+ }
+ 
+ impl StopClassRq {
+@@ -35,7 +30,7 @@ impl core::fmt::Debug for StopClassRq {
+ }
+ 
+ impl SchedClassRq for StopClassRq {
+-    fn enqueue(&mut self, entity: Arc<Task>, _: Option<EnqueueFlags>) {
++    fn enqueue(&mut self, entity: super::SchedEntity, _: Option<EnqueueFlags>) {
+         let old = self.entity.replace(entity);
+         debug_assert!(
+             old.is_none(),
+@@ -51,7 +46,7 @@ impl SchedClassRq for StopClassRq {
+         self.entity.is_none()
+     }
+ 
+-    fn pick_next(&mut self) -> Option<Arc<Task>> {
++    fn pick_next(&mut self) -> Option<super::SchedEntity> {
+         self.entity.take()
+     }
+ 
+diff --git a/kernel/core/src/sched/stats/loadavg.rs b/kernel/core/src/sched/stats/loadavg.rs
+index 6c308a8..b66b94e 100644
+--- a/kernel/core/src/sched/stats/loadavg.rs
++++ b/kernel/core/src/sched/stats/loadavg.rs
+@@ -20,11 +20,11 @@ pub(crate) type LoadAvgFixed = FixedU32<11>;
+ /// 5 sec intervals
+ const LOAD_FREQ: u64 = 5 * TIMER_FREQ + 1;
+ /// 1/exp(5sec/1min) as fixed-point
+-const EXP_1: LoadAvgFixed = LoadAvgFixed::from_raw(1884);
++const EXP_1: u32 = 1884;
+ /// 1/exp(5sec/5min)
+-const EXP_5: LoadAvgFixed = LoadAvgFixed::from_raw(2014);
++const EXP_5: u32 = 2014;
+ /// 1/exp(5sec/15min)
+-const EXP_15: LoadAvgFixed = LoadAvgFixed::from_raw(2037);
++const EXP_15: u32 = 2037;
+ 
+ /// Load average of all CPU cores.
+ ///
+@@ -33,6 +33,7 @@ const EXP_15: LoadAvgFixed = LoadAvgFixed::from_raw(2037);
+ static LOAD_AVG: RwLock<[LoadAvgFixed; 3], LocalIrqDisabled> = RwLock::new([LoadAvgFixed::ZERO; 3]);
+ 
+ /// Next time the load average will be updated (in jiffies).
++#[cfg_attr(flux, flux::spec(AtomicU64[|v| true]))]
+ static LOAD_AVG_NEXT_UPDATE: AtomicU64 = AtomicU64::new(0);
+ 
+ /// Returns the calculated load average of the system.
+@@ -72,6 +73,14 @@ where
+     load[2] = calc_loadavg(load[2], EXP_15, new_load);
+ }
+ 
+-fn calc_loadavg(old_load: LoadAvgFixed, exp: LoadAvgFixed, new_load: LoadAvgFixed) -> LoadAvgFixed {
+-    old_load * exp + new_load * (LoadAvgFixed::ONE - exp)
++#[cfg_attr(flux, flux::sig(fn(LoadAvgFixed, u32{e: e <= 2048}, LoadAvgFixed) -> LoadAvgFixed))]
++fn calc_loadavg(old_load: LoadAvgFixed, exp: u32, new_load: LoadAvgFixed) -> LoadAvgFixed {
++    LoadAvgFixed::from_raw(scale_load(old_load, exp) + scale_load(new_load, 2048 - exp))
++}
++
++#[cfg_attr(flux, flux::sig(fn(LoadAvgFixed, u32{e: e <= 2048}) -> u32))]
++fn scale_load(load: LoadAvgFixed, exp: u32) -> u32 {
++    let scaled = (u64::from(load.raw()) * u64::from(exp)) / 2048;
++    debug_assert!(scaled <= u32::MAX as u64);
++    scaled as u32
+ }

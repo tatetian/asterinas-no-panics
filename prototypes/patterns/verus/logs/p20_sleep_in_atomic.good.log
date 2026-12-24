@@ -1,0 +1,312 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:22:8
+   |
+22 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^          ---------------------------
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::Cell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:22:8
+   |
+22 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |        -------^^^^^^^^^^^^^^^^          ---------------------------
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExCell<T>(std::cell::Cell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `core::cell::impl&%10::get` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:22:8
+   |
+22 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |        ^^^^^^^^^^^^^---------^          ---------------------------
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::get] (_0: &std::cell::Cell<T>) -> T
+           where
+           T: std::marker::Copy,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:22:8
+   |
+22 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |        ^^^^^^^                          -----------
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p20_sleep_in_atomic::PREEMPT` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:22:8
+   |
+22 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |        ^^^^^^^
+
+error: cannot use function `p20_sleep_in_atomic::IRQ_ENABLED` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:22:41
+   |
+22 |     if PREEMPT.with(Cell::get) != 0 || !IRQ_ENABLED.with(Cell::get) {
+   |                                         ^^^^^^^^^^^
+
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:34:9
+   |
+34 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::Cell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:34:9
+   |
+34 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |         -------^^^^^^----------------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExCell<T>(std::cell::Cell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:34:9
+   |
+34 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |         ^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p20_sleep_in_atomic::PREEMPT` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:34:9
+   |
+34 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |         ^^^^^^^
+
+error: `core::cell::impl&%9::set` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:34:30
+   |
+34 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::set] (_0: &std::cell::Cell<T>, _1: T)
+           where
+           T: std::marker::Destruct,;
+
+error: `core::cell::impl&%10::get` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:34:40
+   |
+34 |         PREEMPT.with(|count| count.set(count.get() + 1));
+   |                                        ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::get] (_0: &std::cell::Cell<T>) -> T
+           where
+           T: std::marker::Copy,;
+
+error: a `Drop` implementation must be marked `opens_invariants none`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:41:5
+   |
+41 |     fn drop(&mut self) {
+   |     ^^^^^^^^^^^^^^^^^^
+
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:42:9
+   |
+42 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::Cell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:42:9
+   |
+42 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |         -------^^^^^^----------------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExCell<T>(std::cell::Cell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:42:9
+   |
+42 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |         ^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p20_sleep_in_atomic::PREEMPT` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:42:9
+   |
+42 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |         ^^^^^^^
+
+error: `core::cell::impl&%9::set` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:42:30
+   |
+42 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::set] (_0: &std::cell::Cell<T>, _1: T)
+           where
+           T: std::marker::Destruct,;
+
+error: `core::cell::impl&%10::get` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:42:40
+   |
+42 |         PREEMPT.with(|count| count.set(count.get() - 1));
+   |                                        ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::get] (_0: &std::cell::Cell<T>) -> T
+           where
+           T: std::marker::Copy,;
+
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:55:26
+   |
+55 |             was_enabled: IRQ_ENABLED.with(|enabled| enabled.replace(false)),
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::Cell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:55:26
+   |
+55 |             was_enabled: IRQ_ENABLED.with(|enabled| enabled.replace(false)),
+   |                          -----------^^^^^^--------------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExCell<T>(std::cell::Cell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:55:26
+   |
+55 |             was_enabled: IRQ_ENABLED.with(|enabled| enabled.replace(false)),
+   |                          ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p20_sleep_in_atomic::IRQ_ENABLED` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:55:26
+   |
+55 |             was_enabled: IRQ_ENABLED.with(|enabled| enabled.replace(false)),
+   |                          ^^^^^^^^^^^
+
+error: `core::cell::impl&%9::replace` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:55:53
+   |
+55 |             was_enabled: IRQ_ENABLED.with(|enabled| enabled.replace(false)),
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::replace] (_0: &std::cell::Cell<T>, _1: T) -> T;
+
+error: a `Drop` implementation must be marked `opens_invariants none`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:63:5
+   |
+63 |     fn drop(&mut self) {
+   |     ^^^^^^^^^^^^^^^^^^
+
+error: `std::thread::local::impl&%4::with` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:64:9
+   |
+64 |         IRQ_ENABLED.with(|enabled| enabled.set(self.was_enabled));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F, R> [std::thread::LocalKey::<T>::with] (_0: &'static std::thread::LocalKey<T>, _1: F) -> R
+           where
+           F: std::ops::FnOnce(&T,) -> R,;
+
+error: `core::cell::Cell` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:64:9
+   |
+64 |         IRQ_ENABLED.with(|enabled| enabled.set(self.was_enabled));
+   |         -----------^^^^^^---------------------------------------^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExCell<T>(std::cell::Cell<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: `std::thread::local::LocalKey` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:64:9
+   |
+64 |         IRQ_ENABLED.with(|enabled| enabled.set(self.was_enabled));
+   |         ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExLocalKey<T>(std::thread::LocalKey<T>);
+
+error: cannot use function `p20_sleep_in_atomic::IRQ_ENABLED` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:64:9
+   |
+64 |         IRQ_ENABLED.with(|enabled| enabled.set(self.was_enabled));
+   |         ^^^^^^^^^^^
+
+error: `core::cell::impl&%9::set` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:64:36
+   |
+64 |         IRQ_ENABLED.with(|enabled| enabled.set(self.was_enabled));
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::cell::Cell::<T>::set] (_0: &std::cell::Cell<T>, _1: T)
+           where
+           T: std::marker::Destruct,;
+
+error: `core::mem::drop` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p20_sleep_in_atomic.rs:93:9
+   |
+93 |         drop(outer);
+   |         ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::mem::drop] (_0: T)
+           where
+           T: std::marker::Destruct,;
+
+error: aborting due to 31 previous errors
+

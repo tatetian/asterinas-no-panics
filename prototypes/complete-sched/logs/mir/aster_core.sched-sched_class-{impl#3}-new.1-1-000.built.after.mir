@@ -1,0 +1,206 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:275:1: 275:20>::new` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(alloc::vec::Vec<^c_0>::new at <impl alloc::vec::<{impl#0}> for alloc::vec::Vec<^c_1, ^c_2>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }] }, span: kernel/core/src/sched/sched_class/mod.rs:302:23: 302:31, inferred_ty: fn() -> alloc::vec::Vec<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>> {alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::new}
+|
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:275:1: 275:20>::new() -> sched::sched_class::ClassScheduler {
+    let mut _0: sched::sched_class::ClassScheduler;
+    let _1: {closure@kernel/core/src/sched/sched_class/mod.rs:292:24: 292:29};
+    let _5: ();
+    let mut _6: ();
+    let mut _7: bool;
+    let mut _8: usize;
+    let mut _9: usize;
+    let _10: ();
+    let mut _11: &mut alloc::vec::Vec<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _12: ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let mut _13: &{closure@kernel/core/src/sched/sched_class/mod.rs:292:24: 292:29};
+    let mut _14: (ostd::cpu::CpuId,);
+    let mut _15: ostd::cpu::CpuId;
+    let mut _16: u32;
+    let mut _17: usize;
+    let mut _18: !;
+    let _19: ();
+    let mut _20: !;
+    let mut _21: alloc::boxed::Box<[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>;
+    let mut _22: alloc::vec::Vec<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+    let mut _23: ostd::task::AtomicCpuId;
+    scope 1 {
+        debug class_rq => _1;
+        let _2: usize;
+        scope 2 {
+            debug count => _2;
+            let mut _3: alloc::vec::Vec<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>;
+            scope 3 {
+                debug rqs => _3;
+                let mut _4: usize;
+                scope 4 {
+                    debug id => _4;
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = {closure@kernel/core/src/sched/sched_class/mod.rs:292:24: 292:29};
+        FakeRead(ForLet(None), _1);
+        StorageLive(_2);
+        _2 = ostd::cpu::num_cpus() -> [return: bb1, unwind: bb24];
+    }
+
+    bb1: {
+        FakeRead(ForLet(None), _2);
+        StorageLive(_3);
+        _3 = alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::new() -> [return: bb2, unwind: bb24];
+    }
+
+    bb2: {
+        FakeRead(ForLet(None), _3);
+        StorageLive(_4);
+        _4 = const 0_usize;
+        FakeRead(ForLet(None), _4);
+        StorageLive(_5);
+        goto -> bb3;
+    }
+
+    bb3: {
+        falseUnwind -> [real: bb4, unwind: bb23];
+    }
+
+    bb4: {
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _4;
+        StorageLive(_9);
+        _9 = copy _2;
+        _7 = Lt(move _8, move _9);
+        switchInt(move _7) -> [0: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &mut _3;
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &_1;
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = copy _4;
+        _16 = move _17 as u32 (IntToInt);
+        StorageDead(_17);
+        _15 = ostd::cpu::CpuId::new(move _16) -> [return: bb7, unwind: bb23];
+    }
+
+    bb6: {
+        goto -> bb10;
+    }
+
+    bb7: {
+        StorageDead(_16);
+        _14 = (move _15,);
+        _12 = <{closure@kernel/core/src/sched/sched_class/mod.rs:292:24: 292:29} as core::ops::Fn<(ostd::cpu::CpuId,)>>::call(move _13, move _14) -> [return: bb8, unwind: bb23];
+    }
+
+    bb8: {
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageDead(_13);
+        _10 = alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::push(move _11, move _12) -> [return: bb9, unwind: bb22];
+    }
+
+    bb9: {
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        _4 = Add(copy _4, const 1_usize);
+        _6 = const ();
+        goto -> bb14;
+    }
+
+    bb10: {
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageLive(_19);
+        _5 = const ();
+        goto -> bb15;
+    }
+
+    bb11: {
+        unreachable;
+    }
+
+    bb12: {
+        StorageDead(_19);
+        unreachable;
+    }
+
+    bb13: {
+        goto -> bb14;
+    }
+
+    bb14: {
+        StorageDead(_7);
+        goto -> bb3;
+    }
+
+    bb15: {
+        StorageDead(_19);
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = move _3;
+        _21 = alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::into_boxed_slice(move _22) -> [return: bb16, unwind: bb21];
+    }
+
+    bb16: {
+        StorageDead(_22);
+        StorageLive(_23);
+        _23 = <ostd::task::AtomicCpuId as core::default::Default>::default() -> [return: bb17, unwind: bb20];
+    }
+
+    bb17: {
+        _0 = sched::sched_class::ClassScheduler { rqs: move _21, last_chosen_cpu: move _23 };
+        StorageDead(_23);
+        drop(_21) -> [return: bb18, unwind: bb23];
+    }
+
+    bb18: {
+        StorageDead(_21);
+        StorageDead(_4);
+        drop(_3) -> [return: bb19, unwind: bb24];
+    }
+
+    bb19: {
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb20 (cleanup): {
+        drop(_21) -> [return: bb23, unwind terminate(cleanup)];
+    }
+
+    bb21 (cleanup): {
+        drop(_22) -> [return: bb23, unwind terminate(cleanup)];
+    }
+
+    bb22 (cleanup): {
+        drop(_12) -> [return: bb23, unwind terminate(cleanup)];
+    }
+
+    bb23 (cleanup): {
+        drop(_3) -> [return: bb24, unwind terminate(cleanup)];
+    }
+
+    bb24 (cleanup): {
+        resume;
+    }
+}

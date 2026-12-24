@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:55044 ~ core[c3cc]::sync::atomic::{impl#46}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:55044 ~ core[c3cc]::sync::atomic::{impl#46}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:78502 ~ core[c3cc]::sync::atomic::{impl#46}::load::'_)) } Atomic<u16>, {o. Ordering[o] | o != Ordering::1 {  } && o != Ordering::3 {  } }) -> u16,
+)

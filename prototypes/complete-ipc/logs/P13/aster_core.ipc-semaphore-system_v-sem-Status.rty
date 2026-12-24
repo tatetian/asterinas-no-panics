@@ -1,0 +1,11 @@
+Transparent(
+    EarlyBinder(
+        [
+            () => Status {  },
+            () => Status {  },
+            () => Status {  },
+            () => Status {  },
+            () => Status {  },
+        ],
+    ),
+)

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(7:5717 ~ ostd[379f]::sync::mutex::{impl#6}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(7:5717 ~ ostd[379f]::sync::mutex::{impl#6}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(7:19550 ~ ostd[379f]::sync::mutex::{impl#6}::deref::'_)) } MutexGuard<'_, T>) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(7:19550 ~ ostd[379f]::sync::mutex::{impl#6}::deref::'_)) } <MutexGuard<'_, T> as Deref>::Target,
+)

@@ -1,0 +1,15 @@
+error[E0999]: refinement type error
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p06_fn_pointer_refined.rs:5:61
+  |
+5 | pub fn call(i: usize) -> u8 { let f: fn(usize) -> u8 = get; f(i) }
+  |                                                             ^^^^ a precondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p06_fn_pointer_refined.rs:3:40
+  |
+3 | #[cfg_attr(flux, flux::sig(fn(i: usize{i < 4}) -> u8))]
+  |                                        ^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

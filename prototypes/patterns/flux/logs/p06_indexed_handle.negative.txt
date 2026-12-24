@@ -1,0 +1,15 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p06_indexed_handle.rs:33:5
+   |
+33 |     h.get().id
+   |     ^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p06_indexed_handle.rs:22:28
+   |
+22 |     #[flux::sig(fn(&Handle[true]) -> &ProcFs)]
+   |                            ^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

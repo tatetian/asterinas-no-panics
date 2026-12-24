@@ -1,0 +1,1258 @@
+   Compiling int-to-c-enum-derive v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum/derive)
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/id-alloc)
+warning: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS="-j --jobserver-fds=3,5 --jobserver-auth=3,5"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)
+FLUX checking: DefId(0:8 ~ id_alloc[82bd]::{impl#0}::with_capacity) ostd/libs/id-alloc/src/lib.rs:20:5: 20:50 (#0)
+FLUX checking: DefId(0:24 ~ int_to_c_enum_derive[ea7c]::derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:16:1: 16:92 (#0)
+FLUX checking: DefId(0:9 ~ id_alloc[82bd]::{impl#0}::alloc) ostd/libs/id-alloc/src/lib.rs:32:5: 32:45 (#0)
+FLUX checking: DefId(0:10 ~ id_alloc[82bd]::{impl#0}::alloc_consecutive) ostd/libs/id-alloc/src/lib.rs:50:5: 50:78 (#0)
+FLUX checking: DefId(0:11 ~ id_alloc[82bd]::{impl#0}::free_consecutive) ostd/libs/id-alloc/src/lib.rs:98:5: 98:60 (#0)
+FLUX checking: DefId(0:12 ~ id_alloc[82bd]::{impl#0}::free) ostd/libs/id-alloc/src/lib.rs:119:5: 119:38 (#0)
+FLUX checking: DefId(0:25 ~ int_to_c_enum_derive[ea7c]::expand_derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:23:1: 23:78 (#0)
+FLUX checking: DefId(0:13 ~ id_alloc[82bd]::{impl#0}::alloc_specific) ostd/libs/id-alloc/src/lib.rs:136:5: 136:65 (#0)
+FLUX checking: DefId(0:26 ~ int_to_c_enum_derive[ea7c]::impl_try_from) ostd/libs/int-to-c-enum/derive/src/lib.rs:37:1: 42:30 (#0)
+FLUX checking: DefId(0:14 ~ id_alloc[82bd]::{impl#0}::is_allocated) ostd/libs/id-alloc/src/lib.rs:152:5: 152:50 (#0)
+FLUX checking: DefId(0:15 ~ id_alloc[82bd]::{impl#0}::update_first_available_id) ostd/libs/id-alloc/src/lib.rs:157:5: 157:58 (#0)
+FLUX checking: DefId(0:18 ~ id_alloc[82bd]::{impl#1}::fmt) ostd/libs/id-alloc/src/lib.rs:171:5: 171:69 (#0)
+FLUX checking: DefId(0:23 ~ id_alloc[82bd]::{impl#2}::clone) ostd/libs/id-alloc/src/lib.rs:12:10: 12:15 (#4)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  72.43ms
+Functions checked:                                        10
+Min:                                                739.95µs
+Max:                                                 41.15ms
+Mean:                                                 7.05ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• IdAlloc::with_capacity                             41.15ms
+• IdAlloc::alloc_consecutive                         11.73ms
+• IdAlloc::update_first_available_id                  3.77ms
+• IdAlloc::free_consecutive                           3.25ms
+• IdAlloc::alloc_specific                             2.96ms
+────────────────────────────────────────────────────────────
+<crate attribute>:1:27: warning: feature `custom_inner_attributes` is declared but not used
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 120.31ms
+warning: `id-alloc` (lib) generated 2 warnings (1 duplicate)
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp/ostd/libs/linux-bzimage/boot-params)
+FLUX checking: DefId(0:27 ~ int_to_c_enum_derive[ea7c]::parse_error_config) ostd/libs/int-to-c-enum/derive/src/lib.rs:90:1: 93:46 (#0)
+FLUX checking: DefId(0:29 ~ int_to_c_enum_derive[ea7c]::fn_body_tokens) ostd/libs/int-to-c-enum/derive/src/lib.rs:144:1: 150:17 (#0)
+FLUX checking: DefId(0:30 ~ int_to_c_enum_derive[ea7c]::has_valid_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:179:1: 179:63 (#0)
+FLUX checking: DefId(0:31 ~ int_to_c_enum_derive[ea7c]::parse_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:188:1: 188:56 (#0)
+FLUX checking: DefId(0:35 ~ int_to_c_enum_derive[ea7c]::_::_DECLS) no-location (#321)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 149.17ms
+Functions checked:                                         8
+Min:                                                719.32µs
+Max:                                                 54.63ms
+Mean:                                                18.51ms
+Std. Dev.:                                           18.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• impl_try_from                                      54.63ms
+• parse_error_config                                 37.75ms
+• derive_try_from_num                                22.85ms
+• fn_body_tokens                                     20.49ms
+• parse_repr                                          7.24ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:70 ~ linux_boot_params[5bd2]::{impl#3}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:10: 21:15 (#3)
+FLUX checking: DefId(0:86 ~ linux_boot_params[5bd2]::{impl#5}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:23: 21:28 (#5)
+FLUX checking: DefId(0:129 ~ linux_boot_params[5bd2]::{impl#7}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:10: 65:15 (#6)
+FLUX checking: DefId(0:132 ~ linux_boot_params[5bd2]::{impl#9}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:23: 65:28 (#8)
+FLUX checking: DefId(0:173 ~ linux_boot_params[5bd2]::{impl#11}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:10: 109:15 (#9)
+FLUX checking: DefId(0:177 ~ linux_boot_params[5bd2]::{impl#13}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:23: 109:28 (#11)
+FLUX checking: DefId(0:190 ~ linux_boot_params[5bd2]::{impl#15}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:10: 152:15 (#12)
+FLUX checking: DefId(0:193 ~ linux_boot_params[5bd2]::{impl#17}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:23: 152:28 (#14)
+FLUX checking: DefId(0:201 ~ linux_boot_params[5bd2]::{impl#19}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:10: 166:15 (#15)
+FLUX checking: DefId(0:204 ~ linux_boot_params[5bd2]::{impl#21}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:23: 166:28 (#17)
+FLUX checking: DefId(0:211 ~ linux_boot_params[5bd2]::{impl#23}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:10: 175:15 (#18)
+FLUX checking: DefId(0:215 ~ linux_boot_params[5bd2]::{impl#25}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:23: 175:28 (#20)
+FLUX checking: DefId(0:223 ~ linux_boot_params[5bd2]::{impl#27}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:10: 182:15 (#21)
+FLUX checking: DefId(0:226 ~ linux_boot_params[5bd2]::{impl#29}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:23: 182:28 (#23)
+FLUX checking: DefId(0:232 ~ linux_boot_params[5bd2]::{impl#31}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:10: 191:15 (#24)
+FLUX checking: DefId(0:236 ~ linux_boot_params[5bd2]::{impl#33}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:23: 191:28 (#26)
+FLUX checking: DefId(0:248 ~ linux_boot_params[5bd2]::{impl#35}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:10: 197:15 (#27)
+FLUX checking: DefId(0:251 ~ linux_boot_params[5bd2]::{impl#37}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:23: 197:28 (#29)
+FLUX checking: DefId(0:257 ~ linux_boot_params[5bd2]::{impl#39}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:10: 224:15 (#30)
+FLUX checking: DefId(0:260 ~ linux_boot_params[5bd2]::{impl#41}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:23: 224:28 (#32)
+FLUX checking: DefId(0:262 ~ linux_boot_params[5bd2]::{impl#42}::assert_fields_are_eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:30: 224:32 (#33)
+FLUX checking: DefId(0:265 ~ linux_boot_params[5bd2]::{impl#44}::eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:34: 224:43 (#34)
+FLUX checking: DefId(0:272 ~ linux_boot_params[5bd2]::{impl#46}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:10: 240:15 (#35)
+FLUX checking: DefId(0:275 ~ linux_boot_params[5bd2]::{impl#48}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:23: 240:28 (#37)
+FLUX checking: DefId(0:281 ~ linux_boot_params[5bd2]::{impl#50}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:10: 250:15 (#38)
+FLUX checking: DefId(0:285 ~ linux_boot_params[5bd2]::{impl#52}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:23: 250:28 (#40)
+FLUX checking: DefId(0:296 ~ linux_boot_params[5bd2]::{impl#54}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:10: 260:15 (#41)
+FLUX checking: DefId(0:299 ~ linux_boot_params[5bd2]::{impl#56}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:23: 260:28 (#43)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  53.16ms
+Functions checked:                                        28
+Min:                                                 65.41µs
+Max:                                                 18.36ms
+Mean:                                                 1.61ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <BootParams as core::fmt::Debug>::fmt              18.36ms
+• <BootParams as core::clone::Clone>::clone           6.23ms
+• <SetupHeader as core::fmt::Debug>::fmt              5.53ms
+• <ScreenInfo as core::fmt::Debug>::fmt               4.45ms
+• <ApmBiosInfo as core::fmt::Debug>::fmt              1.74ms
+────────────────────────────────────────────────────────────
+summary. 28 functions processed: 28 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 120.10ms
+warning: `linux-boot-params` (lib) generated 2 warnings (2 duplicates)
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/align_ext)
+FLUX checking: DefId(0:8 ~ align_ext[7015]::{impl#0}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:9 ~ align_ext[7015]::{impl#0}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:11 ~ align_ext[7015]::{impl#1}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:12 ~ align_ext[7015]::{impl#1}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:14 ~ align_ext[7015]::{impl#2}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:15 ~ align_ext[7015]::{impl#2}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:17 ~ align_ext[7015]::{impl#3}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:18 ~ align_ext[7015]::{impl#3}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:20 ~ align_ext[7015]::{impl#4}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:21 ~ align_ext[7015]::{impl#4}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  17.07ms
+summary. 7 functions processed: 8 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 433.83ms
+Functions checked:                                        10
+Min:                                                452.94µs
+Max:                                                  7.27ms
+Mean:                                                 1.46ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <u8 as AlignExt>::align_up                          7.27ms
+• <u64 as AlignExt>::align_up                         1.63ms
+• <u32 as AlignExt>::align_up                         1.03ms
+• <u16 as AlignExt>::align_up                       987.98µs
+• <usize as AlignExt>::align_up                     926.05µs
+────────────────────────────────────────────────────────────
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 47.21ms
+warning: `int-to-c-enum-derive` (lib) generated 2 warnings (1 duplicate)
+    Checking int-to-c-enum v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum)
+warning: `align_ext` (lib) generated 2 warnings (2 duplicates)
+   Compiling component-macro v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component-macro)
+FLUX checking: DefId(0:8 ~ int_to_c_enum[5ec0]::{impl#1}::clone) ostd/libs/int-to-c-enum/src/lib.rs:7:10: 7:15 (#4)
+FLUX checking: DefId(0:11 ~ int_to_c_enum[5ec0]::{impl#3}::fmt) ostd/libs/int-to-c-enum/src/lib.rs:7:23: 7:28 (#6)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  10.76ms
+Functions checked:                                         2
+Min:                                                  2.72ms
+Max:                                                  6.36ms
+Mean:                                                 4.54ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <TryFromIntError as core::clone::Clone>::clone      6.36ms
+• <TryFromIntError as core::fmt::Debug>::fmt          2.72ms
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 2 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 33.20ms
+warning: `int-to-c-enum` (lib) generated 2 warnings (2 duplicates)
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp/ostd)
+FLUX checking: DefId(0:15 ~ component_macro[47f8]::init_comp::{impl#0}::parse) kernel/libs/comp-sys/component-macro/src/init_comp.rs:14:5: 14:66 (#0)
+FLUX checking: DefId(0:17 ~ component_macro[47f8]::init_comp::{impl#1}::to_tokens) kernel/libs/comp-sys/component-macro/src/init_comp.rs:30:5: 30:50 (#0)
+FLUX checking: DefId(0:36 ~ component_macro[47f8]::priority::{impl#0}::to_tokens) kernel/libs/comp-sys/component-macro/src/priority.rs:23:5: 23:50 (#0)
+FLUX checking: DefId(0:37 ~ component_macro[47f8]::priority::component_generate) kernel/libs/comp-sys/component-macro/src/priority.rs:33:1: 33:57 (#0)
+FLUX checking: DefId(0:38 ~ component_macro[47f8]::priority::get_component_toml_path) kernel/libs/comp-sys/component-macro/src/priority.rs:110:1: 110:55 (#0)
+FLUX checking: DefId(0:39 ~ component_macro[47f8]::priority::is_component) kernel/libs/comp-sys/component-macro/src/priority.rs:123:1: 123:45 (#0)
+FLUX checking: DefId(0:40 ~ component_macro[47f8]::priority::get_components_name) kernel/libs/comp-sys/component-macro/src/priority.rs:133:1: 133:82 (#0)
+FLUX checking: DefId(0:41 ~ component_macro[47f8]::priority::read_component_file) kernel/libs/comp-sys/component-macro/src/priority.rs:155:1: 155:60 (#0)
+FLUX checking: DefId(0:44 ~ component_macro[47f8]::priority::calculate_priority) kernel/libs/comp-sys/component-macro/src/priority.rs:187:1: 191:9 (#0)
+FLUX checking: DefId(0:45 ~ component_macro[47f8]::priority::metadata) kernel/libs/comp-sys/component-macro/src/priority.rs:212:1: 212:27 (#0)
+FLUX checking: DefId(0:51 ~ component_macro[47f8]::init_component) kernel/libs/comp-sys/component-macro/src/lib.rs:43:1: 43:76 (#0)
+FLUX checking: DefId(0:52 ~ component_macro[47f8]::parse_metadata) kernel/libs/comp-sys/component-macro/src/lib.rs:77:1: 77:53 (#0)
+FLUX checking: DefId(0:58 ~ component_macro[47f8]::priority::{impl#1}::fmt) kernel/libs/comp-sys/component-macro/src/priority.rs:14:10: 14:15 (#10)
+FLUX checking: DefId(0:64 ~ component_macro[47f8]::_::_DECLS) no-location (#228)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 177.66ms
+Functions checked:                                        14
+Min:                                                  1.03ms
+Max:                                                 56.32ms
+Mean:                                                12.45ms
+Std. Dev.:                                           16.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …onentInitFunction as syn::parse::Parse>::parse    56.32ms
+• priority::component_generate                       46.48ms
+• priority::get_components_name                      12.90ms
+• init_component                                     12.32ms
+• priority::read_component_file                      10.97ms
+────────────────────────────────────────────────────────────
+summary. 13 functions processed: 14 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 562.37ms
+warning: `component-macro` (lib) generated 2 warnings (2 duplicates)
+    Checking component v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component)
+   Compiling typeflags v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags)
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+FLUX checking: DefId(0:18 ~ typeflags[990b]::flag_set::{impl#0}::new) kernel/libs/typeflags/src/flag_set.rs:20:5: 20:21 (#0)
+FLUX checking: DefId(0:19 ~ typeflags[990b]::flag_set::{impl#0}::push_item) kernel/libs/typeflags/src/flag_set.rs:25:5: 25:49 (#0)
+FLUX checking: DefId(0:20 ~ typeflags[990b]::flag_set::{impl#0}::type_name_tokens) kernel/libs/typeflags/src/flag_set.rs:30:5: 30:57 (#0)
+FLUX checking: DefId(0:21 ~ typeflags[990b]::flag_set::{impl#0}::len) kernel/libs/typeflags/src/flag_set.rs:47:5: 47:38 (#0)
+FLUX checking: DefId(0:22 ~ typeflags[990b]::flag_set::{impl#0}::impl_main_trait_tokens) kernel/libs/typeflags/src/flag_set.rs:52:5: 52:93 (#0)
+FLUX checking: DefId(0:23 ~ typeflags[990b]::flag_set::{impl#0}::inner_tokens) kernel/libs/typeflags/src/flag_set.rs:63:5: 63:72 (#0)
+FLUX checking: DefId(0:25 ~ typeflags[990b]::flag_set::{impl#0}::contains_type) kernel/libs/typeflags/src/flag_set.rs:90:5: 90:67 (#0)
+FLUX checking: DefId(0:27 ~ typeflags[990b]::flag_set::{impl#0}::contains_set) kernel/libs/typeflags/src/flag_set.rs:95:5: 95:67 (#0)
+FLUX checking: DefId(0:28 ~ typeflags[990b]::flag_set::{impl#0}::macro_item_tokens) kernel/libs/typeflags/src/flag_set.rs:106:5: 106:63 (#0)
+FLUX checking: DefId(0:32 ~ typeflags[990b]::flag_set::{impl#1}::fmt) kernel/libs/typeflags/src/flag_set.rs:133:5: 133:71 (#0)
+FLUX checking: DefId(0:33 ~ typeflags[990b]::flag_set::generate_flag_sets) kernel/libs/typeflags/src/flag_set.rs:141:1: 141:78 (#0)
+FLUX checking: DefId(0:57 ~ typeflags[990b]::type_flag::{impl#0}::parse) kernel/libs/typeflags/src/type_flag.rs:30:5: 30:54 (#0)
+FLUX checking: DefId(0:59 ~ typeflags[990b]::type_flag::{impl#1}::parse) kernel/libs/typeflags/src/type_flag.rs:55:5: 55:54 (#0)
+FLUX checking: DefId(0:61 ~ typeflags[990b]::type_flag::{impl#2}::trait_def_tokens) kernel/libs/typeflags/src/type_flag.rs:74:5: 74:57 (#0)
+FLUX checking: DefId(0:62 ~ typeflags[990b]::type_flag::{impl#2}::items_def_tokens) kernel/libs/typeflags/src/type_flag.rs:91:5: 91:62 (#0)
+FLUX checking: DefId(0:64 ~ typeflags[990b]::type_flag::{impl#2}::items_iter) kernel/libs/typeflags/src/type_flag.rs:99:5: 99:79 (#0)
+FLUX checking: DefId(0:65 ~ typeflags[990b]::type_flag::{impl#2}::item_num) kernel/libs/typeflags/src/type_flag.rs:104:5: 104:43 (#0)
+FLUX checking: DefId(0:66 ~ typeflags[990b]::type_flag::{impl#2}::get_item) kernel/libs/typeflags/src/type_flag.rs:109:5: 109:72 (#0)
+FLUX checking: DefId(0:67 ~ typeflags[990b]::type_flag::{impl#2}::trait_ident) kernel/libs/typeflags/src/type_flag.rs:114:5: 114:46 (#0)
+FLUX checking: DefId(0:68 ~ typeflags[990b]::type_flag::{impl#2}::val_type) kernel/libs/typeflags/src/type_flag.rs:119:5: 119:42 (#0)
+FLUX checking: DefId(0:70 ~ typeflags[990b]::type_flag::{impl#3}::item_def_tokens) kernel/libs/typeflags/src/type_flag.rs:126:5: 126:45 (#0)
+FLUX checking: DefId(0:71 ~ typeflags[990b]::type_flag::{impl#3}::ident) kernel/libs/typeflags/src/type_flag.rs:138:5: 138:40 (#0)
+FLUX checking: DefId(0:72 ~ typeflags[990b]::type_flag::{impl#3}::val) kernel/libs/typeflags/src/type_flag.rs:143:5: 143:37 (#0)
+FLUX checking: DefId(0:85 ~ typeflags[990b]::util::expand_type_flag) kernel/libs/typeflags/src/util.rs:11:1: 11:76 (#0)
+FLUX checking: DefId(0:87 ~ typeflags[990b]::util::import_util) kernel/libs/typeflags/src/util.rs:38:1: 38:43 (#0)
+FLUX checking: DefId(0:88 ~ typeflags[990b]::util::trait_and_items_def) kernel/libs/typeflags/src/util.rs:46:1: 46:79 (#0)
+FLUX checking: DefId(0:89 ~ typeflags[990b]::util::impl_same_as) kernel/libs/typeflags/src/util.rs:56:1: 56:72 (#0)
+FLUX checking: DefId(0:90 ~ typeflags[990b]::util::impl_set_extend) kernel/libs/typeflags/src/util.rs:81:1: 81:98 (#0)
+FLUX checking: DefId(0:92 ~ typeflags[990b]::util::extent_one_type) kernel/libs/typeflags/src/util.rs:121:1: 125:25 (#0)
+FLUX checking: DefId(0:95 ~ typeflags[990b]::util::export_declarive_macro) kernel/libs/typeflags/src/util.rs:132:1: 135:17 (#0)
+FLUX checking: DefId(0:98 ~ typeflags[990b]::typeflags) kernel/libs/typeflags/src/lib.rs:62:1: 62:76 (#0)
+FLUX checking: DefId(0:102 ~ typeflags[990b]::flag_set::{impl#2}::fmt) kernel/libs/typeflags/src/flag_set.rs:13:10: 13:15 (#8)
+FLUX checking: DefId(0:113 ~ typeflags[990b]::flag_set::{impl#3}::clone) kernel/libs/typeflags/src/flag_set.rs:124:10: 124:15 (#255)
+FLUX checking: DefId(0:120 ~ typeflags[990b]::type_flag::{impl#4}::clone) kernel/libs/typeflags/src/type_flag.rs:21:10: 21:15 (#257)
+FLUX checking: DefId(0:132 ~ typeflags[990b]::_::_DECLS) no-location (#591)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 178.07ms
+Functions checked:                                        35
+Min:                                                242.95µs
+Max:                                                 33.75ms
+Mean:                                                 4.95ms
+Std. Dev.:                                            6.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• flag_set::FlagSet::new                             33.75ms
+• flag_set::FlagSet::inner_tokens                    19.93ms
+• util::impl_set_extend                              13.21ms
+• …flag::TypeFlagDef as syn::parse::Parse>::parse    12.99ms
+• type_flag::TypeFlagDef::trait_def_tokens           10.66ms
+────────────────────────────────────────────────────────────
+summary. 34 functions processed: 35 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 543.92ms
+warning: `typeflags` (lib) generated 2 warnings (2 duplicates)
+    Checking typeflags-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags-util)
+FLUX checking: DefId(0:24 ~ typeflags_util[c5fc]::bool::{impl#2}::not) kernel/libs/typeflags-util/src/bool.rs:22:5: 22:33 (#0)
+FLUX checking: DefId(0:27 ~ typeflags_util[c5fc]::bool::{impl#3}::not) kernel/libs/typeflags-util/src/bool.rs:30:5: 30:33 (#0)
+FLUX checking: DefId(0:31 ~ typeflags_util[c5fc]::bool::{impl#4}::bitand) kernel/libs/typeflags-util/src/bool.rs:38:5: 38:45 (#0)
+FLUX checking: DefId(0:35 ~ typeflags_util[c5fc]::bool::{impl#5}::bitand) kernel/libs/typeflags-util/src/bool.rs:46:5: 46:45 (#0)
+FLUX checking: DefId(0:39 ~ typeflags_util[c5fc]::bool::{impl#6}::bitor) kernel/libs/typeflags-util/src/bool.rs:54:5: 54:44 (#0)
+FLUX checking: DefId(0:43 ~ typeflags_util[c5fc]::bool::{impl#7}::bitor) kernel/libs/typeflags-util/src/bool.rs:62:5: 62:44 (#0)
+FLUX checking: DefId(0:126 ~ typeflags_util[c5fc]::set::{impl#0}::new) kernel/libs/typeflags-util/src/set.rs:21:5: 21:25 (#0)
+FLUX checking: DefId(0:202 ~ typeflags_util[c5fc]::set::{impl#9}::clone) kernel/libs/typeflags-util/src/set.rs:16:10: 16:15 (#40)
+FLUX checking: DefId(0:209 ~ typeflags_util[c5fc]::set::{impl#11}::fmt) kernel/libs/typeflags-util/src/set.rs:16:23: 16:28 (#42)
+FLUX checking: DefId(0:214 ~ typeflags_util[c5fc]::set::{impl#13}::clone) kernel/libs/typeflags-util/src/set.rs:27:10: 27:15 (#43)
+FLUX checking: DefId(0:217 ~ typeflags_util[c5fc]::set::{impl#15}::fmt) kernel/libs/typeflags-util/src/set.rs:27:23: 27:28 (#45)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  26.27ms
+Functions checked:                                        11
+Min:                                                127.53µs
+Max:                                                 14.46ms
+Mean:                                                 1.78ms
+Std. Dev.:                                            4.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <bool::True as core::ops::Not>::not                14.46ms
+• <set::Cons<T, S> as core::clone::Clone>::clone    926.34µs
+• <set::Cons<T, S> as core::fmt::Debug>::fmt        791.58µs
+• set::Cons::<T, S>::new                            737.24µs
+• <set::Nil as core::fmt::Debug>::fmt               486.25µs
+────────────────────────────────────────────────────────────
+summary. 11 functions processed: 11 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 60.63ms
+warning: `typeflags-util` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights)
+   Compiling aster-rights-proc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights-proc)
+FLUX checking: DefId(0:29 ~ aster_rights_proc[9d87]::require_attr::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_attr.rs:20:5: 20:66 (#0)
+FLUX checking: DefId(0:31 ~ aster_rights_proc[9d87]::require_attr::{impl#1}::fold_generics) kernel/libs/aster-rights-proc/src/require_attr.rs:32:5: 32:57 (#0)
+FLUX checking: DefId(0:32 ~ aster_rights_proc[9d87]::require_attr::expand_require) kernel/libs/aster-rights-proc/src/require_attr.rs:68:1: 68:94 (#0)
+FLUX checking: DefId(0:33 ~ aster_rights_proc[9d87]::require_attr::is_generic_param) kernel/libs/aster-rights-proc/src/require_attr.rs:87:1: 87:92 (#0)
+FLUX checking: DefId(0:34 ~ aster_rights_proc[9d87]::require_attr::set_contain_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:109:1: 113:17 (#0)
+FLUX checking: DefId(0:35 ~ aster_rights_proc[9d87]::require_attr::set_include_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:160:1: 164:17 (#0)
+FLUX checking: DefId(0:50 ~ aster_rights_proc[9d87]::require_item::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_item.rs:11:5: 11:66 (#0)
+FLUX checking: DefId(0:51 ~ aster_rights_proc[9d87]::require) kernel/libs/aster-rights-proc/src/lib.rs:84:1: 87:29 (#0)
+FLUX checking: DefId(0:54 ~ aster_rights_proc[9d87]::_::_DECLS) no-location (#296)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  65.97ms
+Functions checked:                                         9
+Min:                                                414.36µs
+Max:                                                 25.89ms
+Mean:                                                 7.11ms
+Std. Dev.:                                            8.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …attr::RequireAttr as syn::parse::Parse>::parse    25.89ms
+• require_attr::set_include_where_clause             14.30ms
+• require_attr::set_contain_where_clause             12.00ms
+• …RequireAttr as syn::fold::Fold>::fold_generics     3.73ms
+• require_attr::expand_require                        3.07ms
+────────────────────────────────────────────────────────────
+summary. 8 functions processed: 9 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 570.17ms
+warning: `aster-rights-proc` (lib) generated 2 warnings (2 duplicates)
+   Compiling short-vis-path v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/short-vis-path)
+FLUX checking: DefId(0:27 ~ short_vis_path[a349]::args::{impl#0}::parse) kernel/libs/short-vis-path/src/args.rs:19:5: 19:56 (#0)
+FLUX checking: DefId(0:31 ~ short_vis_path[a349]::args::{impl#1}::parse) kernel/libs/short-vis-path/src/args.rs:41:5: 41:56 (#0)
+FLUX checking: DefId(0:34 ~ short_vis_path[a349]::args::{impl#2}::visit_visibility_mut) kernel/libs/short-vis-path/src/args.rs:71:5: 71:61 (#0)
+FLUX checking: DefId(0:35 ~ short_vis_path[a349]::args::{impl#2}::visit_item_mut) kernel/libs/short-vis-path/src/args.rs:75:5: 75:50 (#0)
+FLUX checking: DefId(0:37 ~ short_vis_path[a349]::args::{impl#3}::replace_restricted_vis_path) kernel/libs/short-vis-path/src/args.rs:89:5: 89:64 (#0)
+FLUX checking: DefId(0:38 ~ short_vis_path[a349]::args::{impl#3}::replace_verbatim_vis_path) kernel/libs/short-vis-path/src/args.rs:100:5: 100:62 (#0)
+FLUX checking: DefId(0:43 ~ short_vis_path[a349]::args::{impl#4}::new) kernel/libs/short-vis-path/src/args.rs:152:5: 152:21 (#0)
+FLUX checking: DefId(0:45 ~ short_vis_path[a349]::args::{impl#4}::to_syn_path) kernel/libs/short-vis-path/src/args.rs:191:5: 191:55 (#0)
+FLUX checking: DefId(0:48 ~ short_vis_path[a349]::add) kernel/libs/short-vis-path/src/lib.rs:16:1: 16:64 (#0)
+FLUX checking: DefId(0:51 ~ short_vis_path[a349]::_::_DECLS) no-location (#31)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  75.35ms
+Functions checked:                                        10
+Min:                                                322.68µs
+Max:                                                 39.87ms
+Mean:                                                 7.33ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <args::Argument as syn::parse::Parse>::parse       39.87ms
+• args::AddArguments::replace_verbatim_vis_path       8.79ms
+• args::ExpandedPath::new                             8.75ms
+• …rgs::AddArguments as syn::parse::Parse>::parse     6.36ms
+• args::ExpandedPath::to_syn_path                     5.06ms
+────────────────────────────────────────────────────────────
+summary. 9 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 454.70ms
+warning: `short-vis-path` (lib) generated 2 warnings (2 duplicates)
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/cpio-decoder)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+   Compiling atomic-integer-wrapper v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/atomic-integer-wrapper)
+FLUX checking: DefId(0:28 ~ atomic_integer_wrapper[197d]::{impl#0}::parse) kernel/libs/atomic-integer-wrapper/src/lib.rs:67:5: 67:49 (#0)
+FLUX checking: DefId(0:29 ~ atomic_integer_wrapper[197d]::define_atomic_version_of_integer_like_type) kernel/libs/atomic-integer-wrapper/src/lib.rs:103:1: 103:85 (#0)
+FLUX checking: DefId(0:32 ~ atomic_integer_wrapper[197d]::_::_DECLS) no-location (#1184)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 683.20ms
+Functions checked:                                         3
+Min:                                                496.81µs
+Max:                                                658.03ms
+Mean:                                               227.31ms
+Std. Dev.:                                          304.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• define_atomic_version_of_integer_like_type        658.03ms
+• <Input as syn::parse::Parse>::parse                23.41ms
+• _::_DECLS                                         496.81µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 3 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 948.65ms
+warning: `atomic-integer-wrapper` (lib) generated 2 warnings (2 duplicates)
+    Checking sparse-id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc)
+FLUX checking: DefId(0:6 ~ sparse_id_alloc[50c9]::{impl#0}::new) kernel/libs/sparse-id-alloc/src/lib.rs:37:5: 37:49 (#0)
+FLUX checking: DefId(0:7 ~ sparse_id_alloc[50c9]::{impl#0}::alloc) kernel/libs/sparse-id-alloc/src/lib.rs:49:5: 49:43 (#0)
+FLUX checking: DefId(0:11 ~ sparse_id_alloc[50c9]::{impl#0}::free) kernel/libs/sparse-id-alloc/src/lib.rs:90:5: 90:36 (#0)
+FLUX checking: DefId(0:19 ~ sparse_id_alloc[50c9]::{impl#1}::clone) kernel/libs/sparse-id-alloc/src/lib.rs:21:10: 21:15 (#4)
+FLUX checking: DefId(0:21 ~ sparse_id_alloc[50c9]::{impl#2}::fmt) kernel/libs/sparse-id-alloc/src/lib.rs:21:17: 21:22 (#5)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  48.31ms
+Functions checked:                                         5
+Min:                                                821.37µs
+Max:                                                 28.33ms
+Mean:                                                 9.34ms
+Std. Dev.:                                           10.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• SparseIdAlloc::new                                 28.33ms
+• SparseIdAlloc::alloc                                9.91ms
+• SparseIdAlloc::free                                 6.70ms
+• <SparseIdAlloc as core::clone::Clone>::clone      938.02µs
+• <SparseIdAlloc as core::fmt::Debug>::fmt          821.37µs
+────────────────────────────────────────────────────────────
+summary. 5 functions processed: 5 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 85.08ms
+warning: `sparse-id-alloc` (lib) generated 2 warnings (2 duplicates)
+    Checking logo-ascii-art v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/logo-ascii-art)
+FLUX checking: DefId(0:3 ~ logo_ascii_art[aa76]::get_black_white_version) kernel/libs/logo-ascii-art/src/lib.rs:18:1: 18:49 (#0)
+FLUX checking: DefId(0:4 ~ logo_ascii_art[aa76]::get_black_white_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:21:5: 21:32 (#0)
+FLUX checking: DefId(0:5 ~ logo_ascii_art[aa76]::get_gradient_color_version) kernel/libs/logo-ascii-art/src/lib.rs:39:1: 39:52 (#0)
+FLUX checking: DefId(0:6 ~ logo_ascii_art[aa76]::get_gradient_color_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:44:5: 44:32 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   2.50ms
+Functions checked:                                         4
+Min:                                                260.83µs
+Max:                                                728.91µs
+Mean:                                               406.48µs
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• get_black_white_version                           728.91µs
+• get_black_white_version::LOGO_ASCII_ART           322.96µs
+• get_gradient_color_version                        313.23µs
+• get_gradient_color_version::LOGO_ASCII_ART        260.83µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 4 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 27.11ms
+warning: `logo-ascii-art` (lib) generated 2 warnings (2 duplicates)
+    Checking keyable-arc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc)
+warning: `ostd` (lib) generated 32 warnings
+    Checking osdk-heap-allocator v0.19.0 (/root/no-panic-tools/aster-exp/osdk/deps/heap-allocator)
+FLUX checking: DefId(0:24 ~ keyable_arc[9218]::{impl#0}::new) kernel/libs/keyable-arc/src/lib.rs:128:5: 128:32 (#0)
+FLUX checking: DefId(0:27 ~ keyable_arc[9218]::{impl#1}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:136:5: 136:43 (#0)
+FLUX checking: DefId(0:28 ~ keyable_arc[9218]::{impl#1}::downgrade) kernel/libs/keyable-arc/src/lib.rs:142:5: 142:52 (#0)
+FLUX checking: DefId(0:29 ~ keyable_arc[9218]::{impl#1}::strong_count) kernel/libs/keyable-arc/src/lib.rs:148:5: 148:46 (#0)
+FLUX checking: DefId(0:30 ~ keyable_arc[9218]::{impl#1}::weak_count) kernel/libs/keyable-arc/src/lib.rs:154:5: 154:44 (#0)
+FLUX checking: DefId(0:34 ~ keyable_arc[9218]::{impl#2}::deref) kernel/libs/keyable-arc/src/lib.rs:163:5: 163:26 (#0)
+FLUX checking: DefId(0:37 ~ keyable_arc[9218]::{impl#3}::as_ref) kernel/libs/keyable-arc/src/lib.rs:170:5: 170:27 (#0)
+FLUX checking: DefId(0:40 ~ keyable_arc[9218]::{impl#4}::borrow) kernel/libs/keyable-arc/src/lib.rs:177:5: 177:27 (#0)
+FLUX checking: DefId(0:43 ~ keyable_arc[9218]::{impl#5}::from) kernel/libs/keyable-arc/src/lib.rs:184:5: 184:33 (#0)
+FLUX checking: DefId(0:46 ~ keyable_arc[9218]::{impl#6}::from) kernel/libs/keyable-arc/src/lib.rs:191:5: 191:42 (#0)
+FLUX checking: DefId(0:49 ~ keyable_arc[9218]::{impl#7}::eq) kernel/libs/keyable-arc/src/lib.rs:197:5: 197:39 (#0)
+FLUX checking: DefId(0:54 ~ keyable_arc[9218]::{impl#9}::cmp) kernel/libs/keyable-arc/src/lib.rs:205:5: 205:44 (#0)
+FLUX checking: DefId(0:57 ~ keyable_arc[9218]::{impl#10}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:213:5: 213:69 (#0)
+FLUX checking: DefId(0:60 ~ keyable_arc[9218]::{impl#11}::hash) kernel/libs/keyable-arc/src/lib.rs:219:5: 219:41 (#0)
+FLUX checking: DefId(0:64 ~ keyable_arc[9218]::{impl#12}::clone) kernel/libs/keyable-arc/src/lib.rs:225:5: 225:28 (#0)
+FLUX checking: DefId(0:67 ~ keyable_arc[9218]::{impl#13}::fmt) kernel/libs/keyable-arc/src/lib.rs:231:5: 231:61 (#0)
+FLUX checking: DefId(0:74 ~ keyable_arc[9218]::{impl#14}::new) kernel/libs/keyable-arc/src/lib.rs:252:5: 252:25 (#0)
+FLUX checking: DefId(0:75 ~ keyable_arc[9218]::{impl#14}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:261:5: 261:37 (#0)
+FLUX checking: DefId(0:78 ~ keyable_arc[9218]::{impl#15}::upgrade) kernel/libs/keyable-arc/src/lib.rs:272:5: 272:51 (#0)
+FLUX checking: DefId(0:80 ~ keyable_arc[9218]::{impl#15}::strong_count) kernel/libs/keyable-arc/src/lib.rs:278:5: 278:40 (#0)
+FLUX checking: DefId(0:81 ~ keyable_arc[9218]::{impl#15}::weak_count) kernel/libs/keyable-arc/src/lib.rs:284:5: 284:38 (#0)
+FLUX checking: DefId(0:84 ~ keyable_arc[9218]::{impl#16}::eq) kernel/libs/keyable-arc/src/lib.rs:290:5: 290:39 (#0)
+FLUX checking: DefId(0:89 ~ keyable_arc[9218]::{impl#18}::cmp) kernel/libs/keyable-arc/src/lib.rs:298:5: 298:44 (#0)
+FLUX checking: DefId(0:92 ~ keyable_arc[9218]::{impl#19}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:307:5: 307:70 (#0)
+FLUX checking: DefId(0:95 ~ keyable_arc[9218]::{impl#20}::hash) kernel/libs/keyable-arc/src/lib.rs:313:5: 313:41 (#0)
+FLUX checking: DefId(0:99 ~ keyable_arc[9218]::{impl#21}::from) kernel/libs/keyable-arc/src/lib.rs:320:5: 320:35 (#0)
+FLUX checking: DefId(0:102 ~ keyable_arc[9218]::{impl#22}::from) kernel/libs/keyable-arc/src/lib.rs:326:5: 326:43 (#0)
+FLUX checking: DefId(0:105 ~ keyable_arc[9218]::{impl#23}::clone) kernel/libs/keyable-arc/src/lib.rs:332:5: 332:28 (#0)
+FLUX checking: DefId(0:108 ~ keyable_arc[9218]::{impl#24}::fmt) kernel/libs/keyable-arc/src/lib.rs:338:5: 338:61 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  44.68ms
+Functions checked:                                        29
+Min:                                                219.92µs
+Max:                                                 17.52ms
+Mean:                                                 1.26ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• KeyableArc::<T>::new                               17.52ms
+• <KeyableArc<T> as core::cmp::Ord>::cmp              1.69ms
+• KeyableWeak::<T>::upgrade                           1.66ms
+• <KeyableWeak<T> as core::cmp::Ord>::cmp             1.57ms
+• <KeyableArc<T> as core::cmp::PartialEq>::eq         1.11ms
+────────────────────────────────────────────────────────────
+summary. 29 functions processed: 29 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 89.36ms
+warning: `keyable-arc` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-console v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/console)
+    Checking aster-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-util)
+    Checking aster-cmdline v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/cmdline)
+kernel/core/comps/cmdline/src/lib.rs:52:12: warning: the feature `int_from_ascii` has been stable since 1.102.0-nightly and no longer requires an attribute to enable
+warning: `aster-cmdline` (lib) generated 1 warning
+    Checking aster-input v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/input)
+    Checking aster-softirq v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/softirq)
+kernel/core/comps/input/src/input_dev.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:78:5: warning: identifier contains an uncommon character: 'ẕ'
+    Checking dma-pool v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/dma-pool)
+warning: `aster-input` (lib) generated 4 warnings
+    Checking device-id v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/device-id)
+    Checking aster-systree v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/systree)
+FLUX checking: DefId(0:7 ~ device_id[abc5]::{impl#0}::new) kernel/libs/device-id/src/lib.rs:23:5: 23:61 (#0)
+FLUX checking: DefId(0:8 ~ device_id[abc5]::{impl#0}::null) kernel/libs/device-id/src/lib.rs:28:5: 28:32 (#0)
+FLUX checking: DefId(0:9 ~ device_id[abc5]::{impl#0}::to_raw) kernel/libs/device-id/src/lib.rs:33:5: 33:32 (#0)
+FLUX checking: DefId(0:10 ~ device_id[abc5]::{impl#0}::major) kernel/libs/device-id/src/lib.rs:38:5: 38:35 (#0)
+FLUX checking: DefId(0:11 ~ device_id[abc5]::{impl#0}::minor) kernel/libs/device-id/src/lib.rs:43:5: 43:35 (#0)
+FLUX checking: DefId(0:12 ~ device_id[abc5]::{impl#0}::is_null) kernel/libs/device-id/src/lib.rs:50:5: 50:33 (#0)
+FLUX checking: DefId(0:13 ~ device_id[abc5]::{impl#0}::is_anonymous) kernel/libs/device-id/src/lib.rs:57:5: 57:38 (#0)
+FLUX checking: DefId(0:15 ~ device_id[abc5]::{impl#1}::from_encoded_u64) kernel/libs/device-id/src/lib.rs:66:5: 66:54 (#0)
+FLUX checking: DefId(0:16 ~ device_id[abc5]::{impl#1}::as_encoded_u64) kernel/libs/device-id/src/lib.rs:74:5: 74:40 (#0)
+FLUX checking: DefId(0:17 ~ device_id[abc5]::decode_device_numbers) kernel/libs/device-id/src/lib.rs:82:1: 82:53 (#0)
+FLUX checking: DefId(0:18 ~ device_id[abc5]::encode_device_numbers) kernel/libs/device-id/src/lib.rs:99:1: 99:60 (#0)
+FLUX checking: DefId(0:30 ~ device_id[abc5]::{impl#3}::clone) kernel/libs/device-id/src/lib.rs:18:10: 18:15 (#11)
+FLUX checking: DefId(0:33 ~ device_id[abc5]::{impl#5}::fmt) kernel/libs/device-id/src/lib.rs:18:23: 18:28 (#13)
+FLUX checking: DefId(0:35 ~ device_id[abc5]::{impl#6}::assert_fields_are_eq) kernel/libs/device-id/src/lib.rs:18:30: 18:32 (#14)
+FLUX checking: DefId(0:38 ~ device_id[abc5]::{impl#8}::eq) kernel/libs/device-id/src/lib.rs:18:34: 18:43 (#15)
+FLUX checking: DefId(0:40 ~ device_id[abc5]::{impl#9}::hash) kernel/libs/device-id/src/lib.rs:18:45: 18:49 (#16)
+FLUX checking: DefId(0:43 ~ device_id[abc5]::{impl#10}::partial_cmp) kernel/libs/device-id/src/lib.rs:18:51: 18:61 (#17)
+FLUX checking: DefId(0:45 ~ device_id[abc5]::{impl#11}::cmp) kernel/libs/device-id/src/lib.rs:18:63: 18:66 (#18)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  33.05ms
+Functions checked:                                        18
+Min:                                                143.37µs
+Max:                                                 16.74ms
+Mean:                                                 1.65ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• DeviceId::new                                      16.74ms
+• DeviceId::from_encoded_u64                          6.88ms
+• DeviceId::as_encoded_u64                          704.81µs
+• <DeviceId as core::fmt::Debug>::fmt               654.91µs
+• DeviceId::is_anonymous                            611.68µs
+────────────────────────────────────────────────────────────
+summary. 18 functions processed: 18 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 88.69ms
+warning: `device-id` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-block v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/block)
+kernel/core/comps/block/src/partition.rs:46:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:48:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:49:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:50:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:65:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:66:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:67:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:68:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:108:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:109:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:110:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:112:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:113:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:114:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:115:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:116:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:117:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:119:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:120:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:121:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:138:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:141:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:142:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:143:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:145:5: warning: identifier contains an uncommon character: 'ẕ'
+    Checking aster-device v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/device)
+warning: `aster-block` (lib) generated 29 warnings
+    Checking aster-bigtcp v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-bigtcp)
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:68:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:164:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:165:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:166:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:167:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:168:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:169:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:170:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:259:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:260:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:261:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:262:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:258:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:259:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:260:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:261:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:262:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:264:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/utils.rs:141:5: warning: identifier contains an uncommon character: 'ẕ'
+    Checking aster-pci v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/pci)
+    Checking aster-fuse v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-fuse)
+kernel/libs/aster-fuse/src/attr.rs:10:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:12:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:32:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:34:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:124:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:126:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:128:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:130:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:132:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:134:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:136:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:13:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/forget.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:77:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:79:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:81:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:85:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:87:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/link.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/release.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/rename.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/write.rs:45:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `aster-bigtcp` (lib) generated 34 warnings
+    Checking aster-network v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/network)
+FLUX checking: DefId(0:22 ~ aster_network[bff6]::register_device) kernel/core/comps/network/src/lib.rs:22:1: 25:2 (#0)
+kernel/core/comps/network/src/lib.rs:31:56: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:23 ~ aster_network[bff6]::get_device) kernel/core/comps/network/src/lib.rs:34:1: 34:96 (#0)
+kernel/core/comps/network/src/lib.rs:135:58: error: internal compiler error: crates/flux-middle/src/fhir.rs:1254:13: unexpected resolution Def(TraitAlias, DefId(0:21 ~ aster_network[bff6]::NetDeviceCallback))
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:23 ~ aster_network[bff6]::get_device), span: kernel/core/comps/network/src/lib.rs:34:1: 34:96 (#0)]
+
+FLUX checking: DefId(0:24 ~ aster_network[bff6]::register_recv_callback) kernel/core/comps/network/src/lib.rs:44:1: 44:76 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:24 ~ aster_network[bff6]::register_recv_callback), span: kernel/core/comps/network/src/lib.rs:44:1: 44:76 (#0)]
+
+FLUX checking: DefId(0:26 ~ aster_network[bff6]::register_send_callback) kernel/core/comps/network/src/lib.rs:60:1: 60:76 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:26 ~ aster_network[bff6]::register_send_callback), span: kernel/core/comps/network/src/lib.rs:60:1: 60:76 (#0)]
+
+FLUX checking: DefId(0:28 ~ aster_network[bff6]::handle_rx_softirq) kernel/core/comps/network/src/lib.rs:68:1: 68:23 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:28 ~ aster_network[bff6]::handle_rx_softirq), span: kernel/core/comps/network/src/lib.rs:68:1: 68:23 (#0)]
+
+FLUX checking: DefId(0:29 ~ aster_network[bff6]::handle_tx_softirq) kernel/core/comps/network/src/lib.rs:81:1: 81:23 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:29 ~ aster_network[bff6]::handle_tx_softirq), span: kernel/core/comps/network/src/lib.rs:81:1: 81:23 (#0)]
+
+FLUX checking: DefId(0:30 ~ aster_network[bff6]::raise_send_softirq) kernel/core/comps/network/src/lib.rs:105:1: 105:28 (#0)
+FLUX checking: DefId(0:31 ~ aster_network[bff6]::raise_receive_softirq) kernel/core/comps/network/src/lib.rs:110:1: 110:31 (#0)
+FLUX checking: DefId(0:32 ~ aster_network[bff6]::all_devices) kernel/core/comps/network/src/lib.rs:114:1: 114:56 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:32 ~ aster_network[bff6]::all_devices), span: kernel/core/comps/network/src/lib.rs:114:1: 114:56 (#0)]
+
+FLUX checking: DefId(0:34 ~ aster_network[bff6]::COMPONENT) kernel/core/comps/network/src/lib.rs:122:1: 122:34 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:35 ~ aster_network[bff6]::NetDeviceCallbackListRef), span: kernel/core/comps/network/src/lib.rs:135:1: 135:30 (#0)]
+
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:39 ~ aster_network[bff6]::NetworkDeviceIrqCallbackSet), span: kernel/core/comps/network/src/lib.rs:145:1: 145:35 (#0)]
+
+FLUX checking: DefId(0:44 ~ aster_network[bff6]::{impl#0}::new) kernel/core/comps/network/src/lib.rs:152:5: 152:45 (#0)
+kernel/core/comps/network/src/lib.rs:154:13: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:46 ~ aster_network[bff6]::{impl#1}::init) kernel/core/comps/network/src/lib.rs:162:5: 162:50 (#0)
+FLUX checking: DefId(0:47 ~ aster_network[bff6]::init) kernel/core/comps/network/src/lib.rs:125:1: 125:44 (#0)
+FLUX checking: DefId(0:50 ~ aster_network[bff6]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#22)
+FLUX checking: DefId(0:51 ~ aster_network[bff6]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#22)
+FLUX checking: DefId(0:52 ~ aster_network[bff6]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#22)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  52.83ms
+Functions checked:                                        10
+Min:                                                 93.66µs
+Max:                                                 31.70ms
+Mean:                                                 3.85ms
+Std. Dev.:                                            9.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• register_device                                    31.70ms
+• init                                                2.88ms
+• _::__INVENTORY                                      1.23ms
+• Component::init                                   917.83µs
+• raise_send_softirq                                408.55µs
+────────────────────────────────────────────────────────────
+warning: `aster-network` (lib) generated 1 warning (1 duplicate)
+error: could not compile `aster-network` (lib) due to 2 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+    Checking aster-nvme v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/nvme)
+kernel/core/comps/nvme/src/device/block_device.rs:878:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:879:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:880:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:881:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:882:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:883:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:884:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:890:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:902:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:904:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:906:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:908:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:910:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:912:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/device/block_device.rs:919:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:19:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:29:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:31:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:33:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:35:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:58:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:61:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:67:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/nvme/src/nvme_spec.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+FLUX checking: DefId(0:93 ~ aster_nvme[cb53]::device::block_device::NR_NVME_DEVICE) kernel/core/comps/nvme/src/device/block_device.rs:72:1: 72:33 (#0)
+warning: `aster-fuse` (lib) generated 72 warnings
+    Checking aster-time v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/time)
+FLUX checking: DefId(0:95 ~ aster_nvme[cb53]::device::block_device::{impl#0}::init) kernel/core/comps/nvme/src/device/block_device.rs:75:5: 75:83 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:98:31: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:97 ~ aster_nvme[cb53]::device::block_device::{impl#0}::handle_requests) kernel/core/comps/nvme/src/device/block_device.rs:107:5: 107:34 (#0)
+FLUX checking: DefId(0:99 ~ aster_nvme[cb53]::device::block_device::{impl#1}::enqueue) kernel/core/comps/nvme/src/device/block_device.rs:119:5: 119:72 (#0)
+FLUX checking: DefId(0:100 ~ aster_nvme[cb53]::device::block_device::{impl#1}::metadata) kernel/core/comps/nvme/src/device/block_device.rs:123:5: 123:42 (#0)
+FLUX checking: DefId(0:102 ~ aster_nvme[cb53]::device::block_device::{impl#1}::name) kernel/core/comps/nvme/src/device/block_device.rs:133:5: 133:27 (#0)
+FLUX checking: DefId(0:103 ~ aster_nvme[cb53]::device::block_device::{impl#1}::id) kernel/core/comps/nvme/src/device/block_device.rs:137:5: 137:29 (#0)
+FLUX checking: DefId(0:104 ~ aster_nvme[cb53]::device::block_device::{impl#1}::partition_manager) kernel/core/comps/nvme/src/device/block_device.rs:141:5: 141:61 (#0)
+FLUX checking: DefId(0:105 ~ aster_nvme[cb53]::device::block_device::formatted_device_name) kernel/core/comps/nvme/src/device/block_device.rs:146:1: 146:58 (#0)
+FLUX checking: DefId(0:124 ~ aster_nvme[cb53]::device::block_device::{impl#2}::finish) kernel/core/comps/nvme/src/device/block_device.rs:183:5: 183:31 (#0)
+FLUX checking: DefId(0:130 ~ aster_nvme[cb53]::device::block_device::{impl#3}::fmt) kernel/core/comps/nvme/src/device/block_device.rs:211:5: 211:73 (#0)
+FLUX checking: DefId(0:134 ~ aster_nvme[cb53]::device::block_device::{impl#4}::init) kernel/core/comps/nvme/src/device/block_device.rs:224:5: 224:95 (#0)
+FLUX checking: DefId(0:137 ~ aster_nvme[cb53]::device::block_device::{impl#4}::setup_msix_handlers) kernel/core/comps/nvme/src/device/block_device.rs:292:5: 296:6 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:312:37: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:140 ~ aster_nvme[cb53]::device::block_device::{impl#4}::read) kernel/core/comps/nvme/src/device/block_device.rs:323:5: 323:40 (#0)
+FLUX checking: DefId(0:141 ~ aster_nvme[cb53]::device::block_device::{impl#4}::write) kernel/core/comps/nvme/src/device/block_device.rs:327:5: 327:41 (#0)
+FLUX checking: DefId(0:142 ~ aster_nvme[cb53]::device::block_device::{impl#4}::flush) kernel/core/comps/nvme/src/device/block_device.rs:331:5: 331:41 (#0)
+FLUX checking: DefId(0:143 ~ aster_nvme[cb53]::device::block_device::{impl#4}::submit_request) kernel/core/comps/nvme/src/device/block_device.rs:342:5: 342:67 (#0)
+FLUX checking: DefId(0:145 ~ aster_nvme[cb53]::device::block_device::{impl#4}::build_io_command) kernel/core/comps/nvme/src/device/block_device.rs:397:5: 403:69 (#0)
+FLUX checking: DefId(0:146 ~ aster_nvme[cb53]::device::block_device::{impl#4}::submit_io_commands) kernel/core/comps/nvme/src/device/block_device.rs:418:5: 422:6 (#0)
+    Checking aster-logger v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/logger)
+FLUX checking: DefId(0:149 ~ aster_nvme[cb53]::device::block_device::{impl#4}::handle_io_completions) kernel/core/comps/nvme/src/device/block_device.rs:459:5: 459:36 (#0)
+FLUX checking: DefId(0:150 ~ aster_nvme[cb53]::device::block_device::{impl#4}::lock_sq) kernel/core/comps/nvme/src/device/block_device.rs:511:5: 517:6 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:521:13: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:151 ~ aster_nvme[cb53]::device::block_device::{impl#4}::lock_cq) kernel/core/comps/nvme/src/device/block_device.rs:526:5: 529:96 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:534:13: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:182 ~ aster_nvme[cb53]::device::block_device::{impl#5}::new) kernel/core/comps/nvme/src/device/block_device.rs:584:5: 589:39 (#0)
+FLUX checking: DefId(0:17 ~ aster_logger[b609]::aster_logger::LOGGER) kernel/core/comps/logger/src/aster_logger.rs:13:1: 13:27 (#0)
+FLUX checking: DefId(0:183 ~ aster_nvme[cb53]::device::block_device::{impl#5}::reset_controller) kernel/core/comps/nvme/src/device/block_device.rs:605:5: 605:66 (#0)
+FLUX checking: DefId(0:19 ~ aster_logger[b609]::aster_logger::{impl#0}::log) kernel/core/comps/logger/src/aster_logger.rs:16:5: 16:35 (#0)
+FLUX checking: DefId(0:184 ~ aster_nvme[cb53]::device::block_device::{impl#5}::configure_admin_queue) kernel/core/comps/nvme/src/device/block_device.rs:615:5: 615:40 (#0)
+FLUX checking: DefId(0:185 ~ aster_nvme[cb53]::device::block_device::{impl#5}::set_entry_size) kernel/core/comps/nvme/src/device/block_device.rs:631:5: 631:33 (#0)
+FLUX checking: DefId(0:186 ~ aster_nvme[cb53]::device::block_device::{impl#5}::enable_controller) kernel/core/comps/nvme/src/device/block_device.rs:644:5: 644:67 (#0)
+FLUX checking: DefId(0:187 ~ aster_nvme[cb53]::device::block_device::{impl#5}::identify_controller) kernel/core/comps/nvme/src/device/block_device.rs:651:5: 651:69 (#0)
+FLUX checking: DefId(0:189 ~ aster_nvme[cb53]::device::block_device::{impl#5}::identify_ns_list) kernel/core/comps/nvme/src/device/block_device.rs:678:5: 678:72 (#0)
+FLUX checking: DefId(0:20 ~ aster_logger[b609]::aster_logger::print_logs) kernel/core/comps/logger/src/aster_logger.rs:23:1: 23:53 (#0)
+FLUX checking: DefId(0:192 ~ aster_nvme[cb53]::device::block_device::{impl#5}::identify_ns) kernel/core/comps/nvme/src/device/block_device.rs:697:5: 697:83 (#0)
+FLUX checking: DefId(0:22 ~ aster_logger[b609]::aster_logger::init) kernel/core/comps/logger/src/aster_logger.rs:64:1: 64:21 (#0)
+FLUX checking: DefId(0:34 ~ aster_logger[b609]::console::_print) kernel/core/comps/logger/src/console.rs:15:1: 15:36 (#0)
+FLUX checking: DefId(0:40 ~ aster_logger[b609]::console::_print::{impl#0}::write_str) kernel/core/comps/logger/src/console.rs:27:9: 27:56 (#0)
+FLUX checking: DefId(0:44 ~ aster_logger[b609]::init) kernel/core/comps/logger/src/lib.rs:34:1: 34:44 (#0)
+FLUX checking: DefId(0:46 ~ aster_logger[b609]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#23)
+FLUX checking: DefId(0:47 ~ aster_logger[b609]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#23)
+FLUX checking: DefId(0:48 ~ aster_logger[b609]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#23)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  39.27ms
+Functions checked:                                        10
+Min:                                                 88.66µs
+Max:                                                 19.93ms
+Mean:                                                 3.76ms
+Std. Dev.:                                            5.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …er_logger::AsterLogger as ostd::log::Log>::log    19.93ms
+• …t::Printer<'_> as core::fmt::Write>::write_str     7.40ms
+• aster_logger::print_logs                            6.40ms
+• console::_print                                     1.24ms
+• _::__INVENTORY                                      1.16ms
+────────────────────────────────────────────────────────────
+summary. 7 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 95.81ms
+warning: `aster-logger` (lib) generated 2 warnings (2 duplicates)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer)
+kernel/core/comps/nvme/src/device/block_device.rs:719:22: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:194 ~ aster_nvme[cb53]::device::block_device::{impl#5}::create_io_queues) kernel/core/comps/nvme/src/device/block_device.rs:739:5: 739:77 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:754:24: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/core/comps/nvme/src/device/block_device.rs:756:31: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/core/comps/nvme/src/device/block_device.rs:748:17: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:196 ~ aster_nvme[cb53]::device::block_device::{impl#5}::submit_and_wait_polling) kernel/core/comps/nvme/src/device/block_device.rs:780:5: 784:37 (#0)
+FLUX checking: DefId(0:44 ~ ring_buffer[8e37]::{impl#0}::new) kernel/libs/ring-buffer/src/lib.rs:91:5: 91:40 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:798:17: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:197 ~ aster_nvme[cb53]::device::block_device::{impl#5}::wait_controller_ready) kernel/core/comps/nvme/src/device/block_device.rs:826:5: 826:93 (#0)
+FLUX checking: DefId(0:198 ~ aster_nvme[cb53]::device::block_device::{impl#5}::sq_mut) kernel/core/comps/nvme/src/device/block_device.rs:856:5: 856:96 (#0)
+FLUX checking: DefId(0:45 ~ ring_buffer[8e37]::{impl#0}::split) kernel/libs/ring-buffer/src/lib.rs:119:5: 119:57 (#0)
+FLUX checking: DefId(0:46 ~ ring_buffer[8e37]::{impl#0}::capacity) kernel/libs/ring-buffer/src/lib.rs:132:5: 132:36 (#0)
+FLUX checking: DefId(0:47 ~ ring_buffer[8e37]::{impl#0}::segment) kernel/libs/ring-buffer/src/lib.rs:139:5: 139:42 (#0)
+FLUX checking: DefId(0:48 ~ ring_buffer[8e37]::{impl#0}::is_empty) kernel/libs/ring-buffer/src/lib.rs:144:5: 144:35 (#0)
+FLUX checking: DefId(0:49 ~ ring_buffer[8e37]::{impl#0}::is_full) kernel/libs/ring-buffer/src/lib.rs:149:5: 149:34 (#0)
+FLUX checking: DefId(0:50 ~ ring_buffer[8e37]::{impl#0}::len) kernel/libs/ring-buffer/src/lib.rs:154:5: 154:31 (#0)
+FLUX checking: DefId(0:51 ~ ring_buffer[8e37]::{impl#0}::free_len) kernel/libs/ring-buffer/src/lib.rs:163:5: 163:36 (#0)
+FLUX checking: DefId(0:52 ~ ring_buffer[8e37]::{impl#0}::head) kernel/libs/ring-buffer/src/lib.rs:171:5: 171:42 (#0)
+FLUX checking: DefId(0:53 ~ ring_buffer[8e37]::{impl#0}::tail) kernel/libs/ring-buffer/src/lib.rs:179:5: 179:42 (#0)
+FLUX checking: DefId(0:54 ~ ring_buffer[8e37]::{impl#0}::advance_tail) kernel/libs/ring-buffer/src/lib.rs:187:5: 187:77 (#0)
+FLUX checking: DefId(0:55 ~ ring_buffer[8e37]::{impl#0}::advance_head) kernel/libs/ring-buffer/src/lib.rs:196:5: 196:77 (#0)
+FLUX checking: DefId(0:56 ~ ring_buffer[8e37]::{impl#0}::reset_head) kernel/libs/ring-buffer/src/lib.rs:204:5: 204:36 (#0)
+FLUX checking: DefId(0:57 ~ ring_buffer[8e37]::{impl#0}::clear) kernel/libs/ring-buffer/src/lib.rs:213:5: 213:28 (#0)
+FLUX checking: DefId(0:59 ~ ring_buffer[8e37]::{impl#1}::commit_read) kernel/libs/ring-buffer/src/lib.rs:229:5: 229:46 (#0)
+FLUX checking: DefId(0:62 ~ ring_buffer[8e37]::{impl#2}::push) kernel/libs/ring-buffer/src/lib.rs:243:5: 243:50 (#0)
+FLUX checking: DefId(0:63 ~ ring_buffer[8e37]::{impl#2}::push_slice) kernel/libs/ring-buffer/src/lib.rs:256:5: 256:60 (#0)
+FLUX checking: DefId(0:64 ~ ring_buffer[8e37]::{impl#2}::pop) kernel/libs/ring-buffer/src/lib.rs:267:5: 267:39 (#0)
+FLUX checking: DefId(0:65 ~ ring_buffer[8e37]::{impl#2}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:280:5: 280:63 (#0)
+FLUX checking: DefId(0:70 ~ ring_buffer[8e37]::{impl#3}::push) kernel/libs/ring-buffer/src/lib.rs:295:5: 295:50 (#0)
+kernel/core/comps/nvme/src/device/block_device.rs:860:18: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:199 ~ aster_nvme[cb53]::device::block_device::{impl#5}::cq_mut) kernel/core/comps/nvme/src/device/block_device.rs:865:5: 865:96 (#0)
+FLUX checking: DefId(0:71 ~ ring_buffer[8e37]::{impl#3}::push_slice) kernel/libs/ring-buffer/src/lib.rs:318:5: 318:60 (#0)
+FLUX checking: DefId(0:75 ~ ring_buffer[8e37]::{impl#4}::commit_write) kernel/libs/ring-buffer/src/lib.rs:368:5: 368:43 (#0)
+FLUX checking: DefId(0:80 ~ ring_buffer[8e37]::{impl#5}::pop) kernel/libs/ring-buffer/src/lib.rs:384:5: 384:39 (#0)
+FLUX checking: DefId(0:81 ~ ring_buffer[8e37]::{impl#5}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:407:5: 407:63 (#0)
+FLUX checking: DefId(0:82 ~ ring_buffer[8e37]::{impl#5}::skip) kernel/libs/ring-buffer/src/lib.rs:439:5: 439:41 (#0)
+FLUX checking: DefId(0:83 ~ ring_buffer[8e37]::{impl#5}::clear) kernel/libs/ring-buffer/src/lib.rs:451:5: 451:28 (#0)
+FLUX checking: DefId(0:87 ~ ring_buffer[8e37]::{impl#6}::ring_buffer) kernel/libs/ring-buffer/src/lib.rs:470:5: 470:48 (#0)
+FLUX checking: DefId(0:88 ~ ring_buffer[8e37]::{impl#6}::commit_read) kernel/libs/ring-buffer/src/lib.rs:483:5: 483:46 (#0)
+FLUX checking: DefId(0:92 ~ ring_buffer[8e37]::{impl#7}::capacity) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+kernel/core/comps/nvme/src/device/block_device.rs:869:18: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:200 ~ aster_nvme[cb53]::device::block_device::bytes_to_cstr_string) kernel/core/comps/nvme/src/device/block_device.rs:922:1: 922:48 (#0)
+FLUX checking: DefId(0:93 ~ ring_buffer[8e37]::{impl#7}::is_empty) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:94 ~ ring_buffer[8e37]::{impl#7}::is_full) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:202 ~ aster_nvme[cb53]::device::block_device::max_io_bytes_from_mdts) kernel/core/comps/nvme/src/device/block_device.rs:940:1: 940:52 (#0)
+FLUX checking: DefId(0:95 ~ ring_buffer[8e37]::{impl#7}::len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:96 ~ ring_buffer[8e37]::{impl#7}::free_len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:97 ~ ring_buffer[8e37]::{impl#7}::head) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:98 ~ ring_buffer[8e37]::{impl#7}::tail) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:99 ~ ring_buffer[8e37]::{impl#7}::segment) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:103 ~ ring_buffer[8e37]::{impl#8}::capacity) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:104 ~ ring_buffer[8e37]::{impl#8}::is_empty) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:214 ~ aster_nvme[cb53]::device::stat::{impl#0}::new) kernel/core/comps/nvme/src/device/stat.rs:17:5: 17:32 (#0)
+FLUX checking: DefId(0:105 ~ ring_buffer[8e37]::{impl#8}::is_full) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:215 ~ aster_nvme[cb53]::device::stat::{impl#0}::increment_submitted) kernel/core/comps/nvme/src/device/stat.rs:34:5: 34:45 (#0)
+FLUX checking: DefId(0:106 ~ ring_buffer[8e37]::{impl#8}::len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:107 ~ ring_buffer[8e37]::{impl#8}::free_len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:108 ~ ring_buffer[8e37]::{impl#8}::head) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:109 ~ ring_buffer[8e37]::{impl#8}::tail) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:110 ~ ring_buffer[8e37]::{impl#8}::segment) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:216 ~ aster_nvme[cb53]::device::stat::{impl#0}::increment_completed) kernel/core/comps/nvme/src/device/stat.rs:48:5: 48:45 (#0)
+FLUX checking: DefId(0:218 ~ aster_nvme[cb53]::device::stat::{impl#1}::fmt) kernel/core/comps/nvme/src/device/stat.rs:60:5: 60:61 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  75.43ms
+Functions checked:                                        44
+Min:                                                158.88µs
+Max:                                                 22.36ms
+Mean:                                                 1.61ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• RingBuffer::<T>::new                               22.36ms
+• Producer::<T, R>::push_slice                        8.37ms
+• Consumer::<T, R>::pop_slice                         7.38ms
+• Producer::<T, R>::push                              4.58ms
+• Consumer::<T, R>::pop                               3.34ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:230 ~ aster_nvme[cb53]::msix::{impl#0}::new) kernel/core/comps/nvme/src/msix.rs:41:5: 41:68 (#0)
+FLUX checking: DefId(0:231 ~ aster_nvme[cb53]::msix::{impl#0}::admin_irq) kernel/core/comps/nvme/src/msix.rs:70:5: 70:62 (#0)
+FLUX checking: DefId(0:232 ~ aster_nvme[cb53]::msix::{impl#0}::alloc_io_queue_irq) kernel/core/comps/nvme/src/msix.rs:80:5: 80:79 (#0)
+summary. 44 functions processed: 44 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 147.15ms
+FLUX checking: DefId(0:233 ~ aster_nvme[cb53]::msix::{impl#0}::table_size) kernel/core/comps/nvme/src/msix.rs:87:5: 87:43 (#0)
+FLUX checking: DefId(0:234 ~ aster_nvme[cb53]::msix::{impl#0}::irq_for_vector_mut) kernel/core/comps/nvme/src/msix.rs:92:5: 92:85 (#0)
+FLUX checking: DefId(0:264 ~ aster_nvme[cb53]::nvme_cmd::create_io_completion_queue) kernel/core/comps/nvme/src/nvme_cmd.rs:53:1: 58:17 (#0)
+FLUX checking: DefId(0:265 ~ aster_nvme[cb53]::nvme_cmd::create_io_submission_queue) kernel/core/comps/nvme/src/nvme_cmd.rs:75:1: 80:17 (#0)
+FLUX checking: DefId(0:266 ~ aster_nvme[cb53]::nvme_cmd::delete_io_completion_queue) kernel/core/comps/nvme/src/nvme_cmd.rs:95:1: 95:66 (#0)
+FLUX checking: DefId(0:267 ~ aster_nvme[cb53]::nvme_cmd::delete_io_submission_queue) kernel/core/comps/nvme/src/nvme_cmd.rs:107:1: 107:66 (#0)
+FLUX checking: DefId(0:268 ~ aster_nvme[cb53]::nvme_cmd::identify_namespace) kernel/core/comps/nvme/src/nvme_cmd.rs:120:1: 120:71 (#0)
+FLUX checking: DefId(0:269 ~ aster_nvme[cb53]::nvme_cmd::identify_controller) kernel/core/comps/nvme/src/nvme_cmd.rs:131:1: 131:61 (#0)
+FLUX checking: DefId(0:270 ~ aster_nvme[cb53]::nvme_cmd::identify_namespace_list) kernel/core/comps/nvme/src/nvme_cmd.rs:142:1: 142:76 (#0)
+FLUX checking: DefId(0:271 ~ aster_nvme[cb53]::nvme_cmd::io_read) kernel/core/comps/nvme/src/nvme_cmd.rs:155:1: 155:90 (#0)
+FLUX checking: DefId(0:272 ~ aster_nvme[cb53]::nvme_cmd::io_write) kernel/core/comps/nvme/src/nvme_cmd.rs:171:1: 171:91 (#0)
+FLUX checking: DefId(0:273 ~ aster_nvme[cb53]::nvme_cmd::io_flush) kernel/core/comps/nvme/src/nvme_cmd.rs:187:1: 187:49 (#0)
+FLUX checking: DefId(0:301 ~ aster_nvme[cb53]::nvme_queue::{impl#0}::new) kernel/core/comps/nvme/src/nvme_queue.rs:49:5: 49:40 (#0)
+FLUX checking: DefId(0:302 ~ aster_nvme[cb53]::nvme_queue::{impl#0}::cq_daddr) kernel/core/comps/nvme/src/nvme_queue.rs:59:5: 59:43 (#0)
+FLUX checking: DefId(0:303 ~ aster_nvme[cb53]::nvme_queue::{impl#0}::complete) kernel/core/comps/nvme/src/nvme_queue.rs:67:5: 67:60 (#0)
+warning: `ring-buffer` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-framebuffer v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/framebuffer)
+FLUX checking: DefId(0:316 ~ aster_nvme[cb53]::nvme_queue::{impl#1}::default) kernel/core/comps/nvme/src/nvme_queue.rs:108:5: 108:25 (#0)
+FLUX checking: DefId(0:320 ~ aster_nvme[cb53]::nvme_queue::{impl#2}::fmt) kernel/core/comps/nvme/src/nvme_queue.rs:114:5: 114:73 (#0)
+FLUX checking: DefId(0:323 ~ aster_nvme[cb53]::nvme_queue::{impl#3}::new) kernel/core/comps/nvme/src/nvme_queue.rs:125:5: 125:40 (#0)
+FLUX checking: DefId(0:326 ~ aster_nvme[cb53]::nvme_queue::{impl#4}::update_sq_head) kernel/core/comps/nvme/src/nvme_queue.rs:135:5: 135:73 (#0)
+FLUX checking: DefId(0:327 ~ aster_nvme[cb53]::nvme_queue::{impl#4}::sq_daddr) kernel/core/comps/nvme/src/nvme_queue.rs:140:5: 140:43 (#0)
+FLUX checking: DefId(0:328 ~ aster_nvme[cb53]::nvme_queue::{impl#4}::free_slots) kernel/core/comps/nvme/src/nvme_queue.rs:145:5: 145:45 (#0)
+FLUX checking: DefId(0:330 ~ aster_nvme[cb53]::nvme_queue::{impl#5}::with_items) kernel/core/comps/nvme/src/nvme_queue.rs:157:5: 157:73 (#0)
+FLUX checking: DefId(0:334 ~ aster_nvme[cb53]::nvme_queue::{impl#6}::take_item) kernel/core/comps/nvme/src/nvme_queue.rs:169:5: 169:62 (#0)
+FLUX checking: DefId(0:339 ~ aster_nvme[cb53]::nvme_queue::{impl#7}::new) kernel/core/comps/nvme/src/nvme_queue.rs:190:5: 190:29 (#0)
+FLUX checking: DefId(0:340 ~ aster_nvme[cb53]::nvme_queue::{impl#7}::submit) kernel/core/comps/nvme/src/nvme_queue.rs:204:5: 204:60 (#0)
+FLUX checking: DefId(0:352 ~ aster_nvme[cb53]::nvme_queue::{impl#8}::new) kernel/core/comps/nvme/src/nvme_queue.rs:235:5: 235:87 (#0)
+FLUX checking: DefId(0:353 ~ aster_nvme[cb53]::nvme_queue::{impl#8}::complete) kernel/core/comps/nvme/src/nvme_queue.rs:247:5: 247:61 (#0)
+FLUX checking: DefId(0:354 ~ aster_nvme[cb53]::nvme_queue::{impl#8}::poll) kernel/core/comps/nvme/src/nvme_queue.rs:261:5: 261:56 (#0)
+FLUX checking: DefId(0:355 ~ aster_nvme[cb53]::nvme_queue::{impl#8}::ring_doorbell) kernel/core/comps/nvme/src/nvme_queue.rs:277:5: 277:47 (#0)
+FLUX checking: DefId(0:367 ~ aster_nvme[cb53]::nvme_queue::{impl#9}::new) kernel/core/comps/nvme/src/nvme_queue.rs:301:5: 301:87 (#0)
+FLUX checking: DefId(0:368 ~ aster_nvme[cb53]::nvme_queue::{impl#9}::free_slots) kernel/core/comps/nvme/src/nvme_queue.rs:311:5: 311:45 (#0)
+FLUX checking: DefId(0:369 ~ aster_nvme[cb53]::nvme_queue::{impl#9}::ring_doorbell) kernel/core/comps/nvme/src/nvme_queue.rs:316:5: 316:32 (#0)
+FLUX checking: DefId(0:373 ~ aster_nvme[cb53]::nvme_queue::{impl#10}::submit) kernel/core/comps/nvme/src/nvme_queue.rs:340:5: 340:75 (#0)
+FLUX checking: DefId(0:378 ~ aster_nvme[cb53]::nvme_queue::{impl#11}::submit_with_items) kernel/core/comps/nvme/src/nvme_queue.rs:354:5: 357:23 (#0)
+FLUX checking: DefId(0:380 ~ aster_nvme[cb53]::nvme_queue::{impl#11}::enqueue_one) kernel/core/comps/nvme/src/nvme_queue.rs:370:5: 370:78 (#0)
+kernel/core/comps/nvme/src/nvme_queue.rs:372:12: error[E0999]: assertion might fail: possible out-of-bounds access
+FLUX checking: DefId(0:393 ~ aster_nvme[cb53]::nvme_regs::{impl#1}::offset) kernel/core/comps/nvme/src/nvme_regs.rs:117:5: 117:63 (#0)
+FLUX checking: DefId(0:401 ~ aster_nvme[cb53]::nvme_spec::{impl#0}::from_raw_fields) kernel/core/comps/nvme/src/nvme_spec.rs:88:5: 94:14 (#0)
+FLUX checking: DefId(0:406 ~ aster_nvme[cb53]::nvme_spec::{impl#0}::set_cid) kernel/core/comps/nvme/src/nvme_spec.rs:114:5: 114:47 (#0)
+FLUX checking: DefId(0:408 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::read_phase_tag) kernel/core/comps/nvme/src/nvme_spec.rs:121:5: 121:96 (#0)
+FLUX checking: DefId(0:409 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::sq_head) kernel/core/comps/nvme/src/nvme_spec.rs:129:5: 129:40 (#0)
+FLUX checking: DefId(0:410 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::sq_id) kernel/core/comps/nvme/src/nvme_spec.rs:134:5: 134:38 (#0)
+FLUX checking: DefId(0:411 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::cid) kernel/core/comps/nvme/src/nvme_spec.rs:139:5: 139:36 (#0)
+FLUX checking: DefId(0:412 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::status) kernel/core/comps/nvme/src/nvme_spec.rs:144:5: 144:39 (#0)
+FLUX checking: DefId(0:414 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::has_error) kernel/core/comps/nvme/src/nvme_spec.rs:154:5: 154:43 (#0)
+FLUX checking: DefId(0:415 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::status_code) kernel/core/comps/nvme/src/nvme_spec.rs:161:5: 161:43 (#0)
+FLUX checking: DefId(0:432 ~ aster_nvme[cb53]::prp::{impl#0}::build_prp) kernel/core/comps/nvme/src/prp.rs:26:5: 26:98 (#0)
+FLUX checking: DefId(0:433 ~ aster_nvme[cb53]::prp::{impl#0}::prp1) kernel/core/comps/nvme/src/prp.rs:41:5: 41:37 (#0)
+FLUX checking: DefId(0:434 ~ aster_nvme[cb53]::prp::{impl#0}::prp2) kernel/core/comps/nvme/src/prp.rs:45:5: 45:37 (#0)
+FLUX checking: DefId(0:435 ~ aster_nvme[cb53]::prp::{impl#0}::without_list) kernel/core/comps/nvme/src/prp.rs:49:5: 49:50 (#0)
+FLUX checking: DefId(0:436 ~ aster_nvme[cb53]::prp::{impl#0}::with_list) kernel/core/comps/nvme/src/prp.rs:57:5: 57:96 (#0)
+error: internal compiler error: crates/flux-infer/src/infer.rs:506:36: impossible case reached
+
+thread 'rustc' (3359) panicked at crates/flux-infer/src/infer.rs:506:36:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:436 ~ aster_nvme[cb53]::prp::{impl#0}::with_list), span: kernel/core/comps/nvme/src/prp.rs:57:5: 57:96 (#0)]
+
+FLUX checking: DefId(0:439 ~ aster_nvme[cb53]::prp::remaining_bytes_after_first_page) kernel/core/comps/nvme/src/prp.rs:102:1: 102:73 (#0)
+FLUX checking: DefId(0:440 ~ aster_nvme[cb53]::prp::next_page_addr) kernel/core/comps/nvme/src/prp.rs:108:1: 108:40 (#0)
+FLUX checking: DefId(0:441 ~ aster_nvme[cb53]::prp::write_prp_entry) kernel/core/comps/nvme/src/prp.rs:119:1: 119:64 (#0)
+FLUX checking: DefId(0:459 ~ aster_nvme[cb53]::transport::pci::driver::{impl#0}::name) kernel/core/comps/nvme/src/transport/pci/driver.rs:16:5: 16:27 (#0)
+FLUX checking: DefId(0:460 ~ aster_nvme[cb53]::transport::pci::driver::{impl#0}::match_data) kernel/core/comps/nvme/src/transport/pci/driver.rs:20:5: 20:40 (#0)
+FLUX checking: DefId(0:464 ~ aster_nvme[cb53]::transport::pci::driver::{impl#0}::on_probe) kernel/core/comps/nvme/src/transport/pci/driver.rs:32:5: 32:62 (#0)
+FLUX checking: DefId(0:465 ~ aster_nvme[cb53]::transport::pci::driver::{impl#0}::on_release) kernel/core/comps/nvme/src/transport/pci/driver.rs:38:5: 38:51 (#0)
+FLUX checking: DefId(0:466 ~ aster_nvme[cb53]::transport::pci::driver::{impl#0}::dev_attrs) kernel/core/comps/nvme/src/transport/pci/driver.rs:43:5: 43:54 (#0)
+FLUX checking: DefId(0:467 ~ aster_nvme[cb53]::transport::pci::driver::{impl#0}::suppress_bind_attrs) kernel/core/comps/nvme/src/transport/pci/driver.rs:47:5: 47:42 (#0)
+FLUX checking: DefId(0:505 ~ aster_nvme[cb53]::transport::pci::transport::{impl#0}::fmt) kernel/core/comps/nvme/src/transport/pci/transport.rs:36:5: 36:73 (#0)
+FLUX checking: DefId(0:507 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::new) kernel/core/comps/nvme/src/transport/pci/transport.rs:47:5: 47:98 (#0)
+FLUX checking: DefId(0:508 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::check_and_acquire_bar0) kernel/core/comps/nvme/src/transport/pci/transport.rs:69:5: 69:77 (#0)
+FLUX checking: DefId(0:509 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::required_bar0_size_bytes) kernel/core/comps/nvme/src/transport/pci/transport.rs:92:5: 92:49 (#0)
+FLUX checking: DefId(0:510 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::init_msix) kernel/core/comps/nvme/src/transport/pci/transport.rs:99:5: 99:76 (#0)
+FLUX checking: DefId(0:511 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::msix_manager_mut) kernel/core/comps/nvme/src/transport/pci/transport.rs:108:5: 108:70 (#0)
+FLUX checking: DefId(0:512 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::regs) kernel/core/comps/nvme/src/transport/pci/transport.rs:113:5: 113:51 (#0)
+FLUX checking: DefId(0:513 ~ aster_nvme[cb53]::transport::pci::transport::{impl#1}::dbregs) kernel/core/comps/nvme/src/transport/pci/transport.rs:118:5: 118:51 (#0)
+FLUX checking: DefId(0:515 ~ aster_nvme[cb53]::transport::pci::transport::{impl#2}::msix_manager_mut) kernel/core/comps/nvme/src/transport/pci/transport.rs:125:5: 125:70 (#0)
+FLUX checking: DefId(0:524 ~ aster_nvme[cb53]::transport::pci::transport::{impl#3}::deref) kernel/core/comps/nvme/src/transport/pci/transport.rs:142:5: 142:37 (#0)
+FLUX checking: DefId(0:526 ~ aster_nvme[cb53]::transport::pci::transport::{impl#4}::deref_mut) kernel/core/comps/nvme/src/transport/pci/transport.rs:148:5: 148:49 (#0)
+FLUX checking: DefId(0:528 ~ aster_nvme[cb53]::transport::pci::transport::{impl#5}::new) kernel/core/comps/nvme/src/transport/pci/transport.rs:155:5: 155:55 (#0)
+FLUX checking: DefId(0:529 ~ aster_nvme[cb53]::transport::pci::transport::{impl#5}::lock) kernel/core/comps/nvme/src/transport/pci/transport.rs:163:5: 163:59 (#0)
+FLUX checking: DefId(0:530 ~ aster_nvme[cb53]::transport::pci::transport::{impl#5}::dbregs) kernel/core/comps/nvme/src/transport/pci/transport.rs:170:5: 170:51 (#0)
+FLUX checking: DefId(0:536 ~ aster_nvme[cb53]::transport::pci::transport::{impl#6}::read32) kernel/core/comps/nvme/src/transport/pci/transport.rs:185:5: 185:56 (#0)
+FLUX checking: DefId(0:537 ~ aster_nvme[cb53]::transport::pci::transport::{impl#6}::read64) kernel/core/comps/nvme/src/transport/pci/transport.rs:190:5: 190:56 (#0)
+FLUX checking: DefId(0:538 ~ aster_nvme[cb53]::transport::pci::transport::{impl#6}::write32) kernel/core/comps/nvme/src/transport/pci/transport.rs:198:5: 198:60 (#0)
+FLUX checking: DefId(0:539 ~ aster_nvme[cb53]::transport::pci::transport::{impl#6}::write64) kernel/core/comps/nvme/src/transport/pci/transport.rs:203:5: 203:60 (#0)
+FLUX checking: DefId(0:545 ~ aster_nvme[cb53]::transport::pci::transport::{impl#7}::write_racy) kernel/core/comps/nvme/src/transport/pci/transport.rs:231:5: 231:91 (#0)
+FLUX checking: DefId(0:554 ~ aster_nvme[cb53]::transport::pci::TRANSPORTS) kernel/core/comps/nvme/src/transport/pci/mod.rs:14:1: 14:56 (#0)
+FLUX checking: DefId(0:555 ~ aster_nvme[cb53]::transport::pci::push_device_transport) kernel/core/comps/nvme/src/transport/pci/mod.rs:16:1: 16:54 (#0)
+FLUX checking: DefId(0:556 ~ aster_nvme[cb53]::transport::pci::pop_device_transport) kernel/core/comps/nvme/src/transport/pci/mod.rs:20:1: 20:65 (#0)
+FLUX checking: DefId(0:557 ~ aster_nvme[cb53]::transport::pci::nvme_pci_init) kernel/core/comps/nvme/src/transport/pci/mod.rs:24:1: 24:30 (#0)
+kernel/core/comps/nvme/src/transport/pci/mod.rs:28:26: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:558 ~ aster_nvme[cb53]::transport::init) kernel/core/comps/nvme/src/transport/mod.rs:5:1: 5:21 (#0)
+FLUX checking: DefId(0:559 ~ aster_nvme[cb53]::NVME_BLOCK_MAJOR_ID) kernel/core/comps/nvme/src/lib.rs:38:1: 38:47 (#0)
+FLUX checking: DefId(0:568 ~ aster_nvme[cb53]::device::block_device::{impl#6}::fmt) kernel/core/comps/nvme/src/device/block_device.rs:63:10: 63:15 (#51)
+FLUX checking: DefId(0:577 ~ aster_nvme[cb53]::device::block_device::{impl#8}::clone) kernel/core/comps/nvme/src/device/block_device.rs:165:10: 165:15 (#67)
+FLUX checking: DefId(0:604 ~ aster_nvme[cb53]::device::block_device::{impl#11}::clone) kernel/core/comps/nvme/src/device/block_device.rs:876:10: 876:15 (#199)
+FLUX checking: DefId(0:621 ~ aster_nvme[cb53]::device::block_device::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:622 ~ aster_nvme[cb53]::device::block_device::_#1::_::{impl#0}::is_bit_valid) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:624 ~ aster_nvme[cb53]::device::block_device::_#1::_::{impl#0}::is_bit_valid::assert_is_from_bytes) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:636 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:643 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:646 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#1::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+kernel/core/comps/nvme/src/device/block_device.rs:876:1: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:655 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:662 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:665 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#2::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:674 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:681 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:684 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#3::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:693 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:700 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#4::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:703 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#4::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:712 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:719 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#5::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:722 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#5::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:731 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:738 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#6::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:740 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#6::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:749 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:756 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#7::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:759 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#7::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:768 ~ aster_nvme[cb53]::device::block_device::_#1::_::_::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:779 ~ aster_nvme[cb53]::device::block_device::_#1::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:788 ~ aster_nvme[cb53]::device::block_device::_#1::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#202)
+FLUX checking: DefId(0:799 ~ aster_nvme[cb53]::device::block_device::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#254)
+FLUX checking: DefId(0:815 ~ aster_nvme[cb53]::device::block_device::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#258)
+FLUX checking: DefId(0:820 ~ aster_nvme[cb53]::device::block_device::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#261)
+FLUX checking: DefId(0:831 ~ aster_nvme[cb53]::device::block_device::_#4::_::{impl#0}::raw_from_ptr_len) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#261)
+FLUX checking: DefId(0:833 ~ aster_nvme[cb53]::device::block_device::_#4::_::{impl#0}::pointer_to_metadata) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#261)
+FLUX checking: DefId(0:879 ~ aster_nvme[cb53]::device::block_device::_#4::_::{impl#8}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#261)
+FLUX checking: DefId(0:883 ~ aster_nvme[cb53]::device::block_device::_#4::_::{impl#8}::raw_from_ptr_len) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#261)
+FLUX checking: DefId(0:884 ~ aster_nvme[cb53]::device::block_device::_#4::_::{impl#8}::pointer_to_metadata) kernel/core/comps/nvme/src/device/block_device.rs:876:1: 876:28 (#261)
+FLUX checking: DefId(0:890 ~ aster_nvme[cb53]::device::block_device::{impl#14}::clone) kernel/core/comps/nvme/src/device/block_device.rs:888:10: 888:15 (#266)
+FLUX checking: DefId(0:897 ~ aster_nvme[cb53]::device::block_device::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:898 ~ aster_nvme[cb53]::device::block_device::_#5::_::{impl#0}::is_bit_valid) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:900 ~ aster_nvme[cb53]::device::block_device::_#5::_::{impl#0}::is_bit_valid::assert_is_from_bytes) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:906 ~ aster_nvme[cb53]::device::block_device::_#5::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:913 ~ aster_nvme[cb53]::device::block_device::_#5::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:916 ~ aster_nvme[cb53]::device::block_device::_#5::_::_::_#1::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+kernel/core/comps/nvme/src/device/block_device.rs:888:1: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:925 ~ aster_nvme[cb53]::device::block_device::_#5::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:931 ~ aster_nvme[cb53]::device::block_device::_#5::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:935 ~ aster_nvme[cb53]::device::block_device::_#5::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#269)
+FLUX checking: DefId(0:940 ~ aster_nvme[cb53]::device::block_device::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#279)
+FLUX checking: DefId(0:945 ~ aster_nvme[cb53]::device::block_device::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#282)
+FLUX checking: DefId(0:950 ~ aster_nvme[cb53]::device::block_device::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#285)
+FLUX checking: DefId(0:956 ~ aster_nvme[cb53]::device::block_device::_#8::_::{impl#0}::raw_from_ptr_len) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#285)
+FLUX checking: DefId(0:958 ~ aster_nvme[cb53]::device::block_device::_#8::_::{impl#0}::pointer_to_metadata) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#285)
+FLUX checking: DefId(0:969 ~ aster_nvme[cb53]::device::block_device::_#8::_::{impl#2}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#285)
+FLUX checking: DefId(0:973 ~ aster_nvme[cb53]::device::block_device::_#8::_::{impl#2}::raw_from_ptr_len) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#285)
+FLUX checking: DefId(0:974 ~ aster_nvme[cb53]::device::block_device::_#8::_::{impl#2}::pointer_to_metadata) kernel/core/comps/nvme/src/device/block_device.rs:888:1: 888:28 (#285)
+FLUX checking: DefId(0:988 ~ aster_nvme[cb53]::device::block_device::{impl#17}::clone) kernel/core/comps/nvme/src/device/block_device.rs:899:10: 899:15 (#290)
+FLUX checking: DefId(0:997 ~ aster_nvme[cb53]::device::block_device::_#9::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:998 ~ aster_nvme[cb53]::device::block_device::_#9::_::{impl#0}::is_bit_valid) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1000 ~ aster_nvme[cb53]::device::block_device::_#9::_::{impl#0}::is_bit_valid::assert_is_from_bytes) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1013 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1020 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1022 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#1::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+kernel/core/comps/nvme/src/device/block_device.rs:899:1: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:1031 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1038 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1040 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#2::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1049 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1056 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1058 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#3::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1067 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1074 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#4::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1076 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#4::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1085 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1092 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#5::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1094 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#5::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1103 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1110 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#6::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1112 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#6::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1121 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1128 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#7::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1131 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#7::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1140 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1147 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#8::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1150 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#8::{impl#0}::project) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1159 ~ aster_nvme[cb53]::device::block_device::_#9::_::_::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1166 ~ aster_nvme[cb53]::device::block_device::_#9::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1171 ~ aster_nvme[cb53]::device::block_device::_#9::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#293)
+FLUX checking: DefId(0:1178 ~ aster_nvme[cb53]::device::block_device::_#10::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#352)
+FLUX checking: DefId(0:1186 ~ aster_nvme[cb53]::device::block_device::_#11::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#356)
+FLUX checking: DefId(0:1191 ~ aster_nvme[cb53]::device::block_device::_#12::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#359)
+FLUX checking: DefId(0:1198 ~ aster_nvme[cb53]::device::block_device::_#12::_::{impl#0}::raw_from_ptr_len) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#359)
+FLUX checking: DefId(0:1200 ~ aster_nvme[cb53]::device::block_device::_#12::_::{impl#0}::pointer_to_metadata) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#359)
+FLUX checking: DefId(0:1247 ~ aster_nvme[cb53]::device::block_device::_#12::_::{impl#9}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#359)
+FLUX checking: DefId(0:1251 ~ aster_nvme[cb53]::device::block_device::_#12::_::{impl#9}::raw_from_ptr_len) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#359)
+FLUX checking: DefId(0:1252 ~ aster_nvme[cb53]::device::block_device::_#12::_::{impl#9}::pointer_to_metadata) kernel/core/comps/nvme/src/device/block_device.rs:899:1: 899:28 (#359)
+FLUX checking: DefId(0:1258 ~ aster_nvme[cb53]::device::namespace::{impl#0}::fmt) kernel/core/comps/nvme/src/device/namespace.rs:5:10: 5:15 (#372)
+FLUX checking: DefId(0:1265 ~ aster_nvme[cb53]::device::stat::{impl#2}::fmt) kernel/core/comps/nvme/src/device/stat.rs:8:10: 8:15 (#376)
+FLUX checking: DefId(0:1287 ~ aster_nvme[cb53]::device::{impl#0}::fmt) kernel/core/comps/nvme/src/device/mod.rs:9:10: 9:15 (#390)
+FLUX checking: DefId(0:1293 ~ aster_nvme[cb53]::nvme_queue::{impl#12}::fmt) kernel/core/comps/nvme/src/nvme_queue.rs:34:10: 34:15 (#394)
+FLUX checking: DefId(0:1295 ~ aster_nvme[cb53]::nvme_queue::{impl#0}::complete::new_field_ptr) kernel/libs/aster-util/src/safe_ptr.rs:446:9: 450:31 (#395)
+FLUX checking: DefId(0:1304 ~ aster_nvme[cb53]::nvme_queue::{impl#13}::default) kernel/core/comps/nvme/src/nvme_queue.rs:102:10: 102:17 (#404)
+FLUX checking: DefId(0:1310 ~ aster_nvme[cb53]::nvme_queue::{impl#14}::fmt) kernel/core/comps/nvme/src/nvme_queue.rs:175:10: 175:15 (#408)
+FLUX checking: DefId(0:1312 ~ aster_nvme[cb53]::nvme_queue::{impl#7}::submit::new_field_ptr) kernel/libs/aster-util/src/safe_ptr.rs:446:9: 450:31 (#409)
+FLUX checking: DefId(0:1377 ~ aster_nvme[cb53]::nvme_regs::{impl#3}::clone) kernel/core/comps/nvme/src/nvme_regs.rs:9:10: 9:15 (#434)
+FLUX checking: DefId(0:1380 ~ aster_nvme[cb53]::nvme_regs::{impl#5}::fmt) kernel/core/comps/nvme/src/nvme_regs.rs:9:23: 9:28 (#436)
+FLUX checking: DefId(0:1399 ~ aster_nvme[cb53]::nvme_regs::{impl#7}::clone) kernel/core/comps/nvme/src/nvme_regs.rs:52:10: 52:15 (#440)
+FLUX checking: DefId(0:1402 ~ aster_nvme[cb53]::nvme_regs::{impl#9}::fmt) kernel/core/comps/nvme/src/nvme_regs.rs:52:23: 52:28 (#442)
+FLUX checking: DefId(0:1410 ~ aster_nvme[cb53]::nvme_regs::{impl#11}::clone) kernel/core/comps/nvme/src/nvme_regs.rs:98:10: 98:15 (#446)
+FLUX checking: DefId(0:1413 ~ aster_nvme[cb53]::nvme_regs::{impl#13}::fmt) kernel/core/comps/nvme/src/nvme_regs.rs:98:23: 98:28 (#448)
+FLUX checking: DefId(0:1431 ~ aster_nvme[cb53]::nvme_spec::{impl#3}::clone) kernel/core/comps/nvme/src/nvme_spec.rs:14:10: 14:15 (#452)
+FLUX checking: DefId(0:1435 ~ aster_nvme[cb53]::nvme_spec::{impl#5}::fmt) kernel/core/comps/nvme/src/nvme_spec.rs:14:23: 14:28 (#454)
+FLUX checking: DefId(0:1440 ~ aster_nvme[cb53]::nvme_spec::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1441 ~ aster_nvme[cb53]::nvme_spec::_::_::{impl#0}::is_bit_valid) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1443 ~ aster_nvme[cb53]::nvme_spec::_::_::{impl#0}::is_bit_valid::assert_is_from_bytes) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1461 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1468 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1470 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#1::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+kernel/core/comps/nvme/src/nvme_spec.rs:14:1: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:1479 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1486 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1488 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#2::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1497 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1504 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1506 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#3::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1515 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1522 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#4::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1524 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#4::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1533 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1540 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#5::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1542 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#5::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1551 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1558 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#6::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1560 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#6::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1569 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1576 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#7::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1579 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#7::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1588 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1595 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#8::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1597 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#8::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1606 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#8::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1613 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#9::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1615 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#9::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1624 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#9::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1631 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#10::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1633 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#10::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1642 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#10::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1649 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#11::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1651 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#11::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1660 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#11::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1667 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#12::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1669 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#12::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1678 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#12::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1685 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#13::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1687 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#13::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1696 ~ aster_nvme[cb53]::nvme_spec::_::_::_::_#13::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1702 ~ aster_nvme[cb53]::nvme_spec::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1706 ~ aster_nvme[cb53]::nvme_spec::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#456)
+FLUX checking: DefId(0:1712 ~ aster_nvme[cb53]::nvme_spec::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#550)
+FLUX checking: DefId(0:1718 ~ aster_nvme[cb53]::nvme_spec::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#554)
+FLUX checking: DefId(0:1722 ~ aster_nvme[cb53]::nvme_spec::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#557)
+FLUX checking: DefId(0:1727 ~ aster_nvme[cb53]::nvme_spec::_#3::_::{impl#0}::raw_from_ptr_len) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#557)
+FLUX checking: DefId(0:1728 ~ aster_nvme[cb53]::nvme_spec::_#3::_::{impl#0}::pointer_to_metadata) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#557)
+FLUX checking: DefId(0:1798 ~ aster_nvme[cb53]::nvme_spec::_#3::_::{impl#14}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#557)
+FLUX checking: DefId(0:1802 ~ aster_nvme[cb53]::nvme_spec::_#3::_::{impl#14}::raw_from_ptr_len) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#557)
+FLUX checking: DefId(0:1803 ~ aster_nvme[cb53]::nvme_spec::_#3::_::{impl#14}::pointer_to_metadata) kernel/core/comps/nvme/src/nvme_spec.rs:14:1: 14:35 (#557)
+FLUX checking: DefId(0:1813 ~ aster_nvme[cb53]::nvme_spec::{impl#7}::clone) kernel/core/comps/nvme/src/nvme_spec.rs:55:10: 55:15 (#562)
+FLUX checking: DefId(0:1816 ~ aster_nvme[cb53]::nvme_spec::{impl#9}::fmt) kernel/core/comps/nvme/src/nvme_spec.rs:55:23: 55:28 (#564)
+FLUX checking: DefId(0:1820 ~ aster_nvme[cb53]::nvme_spec::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1821 ~ aster_nvme[cb53]::nvme_spec::_#4::_::{impl#0}::is_bit_valid) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1823 ~ aster_nvme[cb53]::nvme_spec::_#4::_::{impl#0}::is_bit_valid::assert_is_from_bytes) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1834 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1841 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1843 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#1::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+kernel/core/comps/nvme/src/nvme_spec.rs:55:1: error[E0999]: use of unsupported associated function
+FLUX checking: DefId(0:1852 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#1::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1859 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1861 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#2::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1870 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#2::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1877 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#3::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1879 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#3::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1888 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#3::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1895 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#4::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1897 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#4::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1906 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#4::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1913 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#5::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1915 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#5::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1924 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1931 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#6::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1933 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#6::{impl#0}::project) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1942 ~ aster_nvme[cb53]::nvme_spec::_#4::_::_::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1947 ~ aster_nvme[cb53]::nvme_spec::_#4::_#1::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1950 ~ aster_nvme[cb53]::nvme_spec::_#4::_#2::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#566)
+FLUX checking: DefId(0:1955 ~ aster_nvme[cb53]::nvme_spec::_#5::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#611)
+FLUX checking: DefId(0:1959 ~ aster_nvme[cb53]::nvme_spec::_#6::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#615)
+FLUX checking: DefId(0:1963 ~ aster_nvme[cb53]::nvme_spec::_#7::_::{impl#0}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#618)
+FLUX checking: DefId(0:1967 ~ aster_nvme[cb53]::nvme_spec::_#7::_::{impl#0}::raw_from_ptr_len) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#618)
+FLUX checking: DefId(0:1968 ~ aster_nvme[cb53]::nvme_spec::_#7::_::{impl#0}::pointer_to_metadata) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#618)
+FLUX checking: DefId(0:2002 ~ aster_nvme[cb53]::nvme_spec::_#7::_::{impl#7}::only_derive_is_allowed_to_implement_this_trait) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#618)
+FLUX checking: DefId(0:2006 ~ aster_nvme[cb53]::nvme_spec::_#7::_::{impl#7}::raw_from_ptr_len) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#618)
+FLUX checking: DefId(0:2007 ~ aster_nvme[cb53]::nvme_spec::_#7::_::{impl#7}::pointer_to_metadata) kernel/core/comps/nvme/src/nvme_spec.rs:55:1: 55:35 (#618)
+FLUX checking: DefId(0:2009 ~ aster_nvme[cb53]::nvme_spec::{impl#1}::read_phase_tag::new_field_ptr) kernel/libs/aster-util/src/safe_ptr.rs:446:9: 450:31 (#622)
+FLUX checking: DefId(0:2018 ~ aster_nvme[cb53]::nvme_init) kernel/core/comps/nvme/src/lib.rs:41:1: 41:49 (#0)
+FLUX checking: DefId(0:2023 ~ aster_nvme[cb53]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#675)
+FLUX checking: DefId(0:2024 ~ aster_nvme[cb53]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#675)
+FLUX checking: DefId(0:2025 ~ aster_nvme[cb53]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#675)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 984.98ms
+Functions checked:                                       330
+Min:                                                 67.25µs
+Max:                                                225.69ms
+Mean:                                                 2.81ms
+Std. Dev.:                                           14.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• device::block_device::NR_NVME_DEVICE              225.69ms
+• device::block_device::InitContext::identify_ns     52.10ms
+• …k_device::InitContext::submit_and_wait_polling    43.99ms
+• …e::block_device::InitContext::create_io_queues    43.51ms
+• …k_device::NvmeDeviceInner::setup_msix_handlers    38.54ms
+────────────────────────────────────────────────────────────
+    Checking xarray v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/xarray)
+warning: `aster-nvme` (lib) generated 34 warnings (1 duplicate)
+error: could not compile `aster-nvme` (lib) due to 48 previous errors; 34 warnings emitted
+    Checking osdk-frame-allocator v0.19.0 (/root/no-panic-tools/aster-exp/osdk/deps/frame-allocator)

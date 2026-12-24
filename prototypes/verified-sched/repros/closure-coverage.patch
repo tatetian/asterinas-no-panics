@@ -1,0 +1,10 @@
+--- a/kernel/core/src/sched/sched_class/mod.rs
++++ b/kernel/core/src/sched/sched_class/mod.rs
+@@ -301,6 +301,7 @@
+ 
+         // Set `selected` as `candidate` if the candidate's load is smaller.
+         let mut test_candidate = |candidate: CpuId| {
++            assert!(false, "P9 closure coverage probe");
+             let PerCpuLoadStats { queue_len, .. } =
+                 self.rqs[candidate.as_usize()].lock().load_stats();
+             let load = queue_len;

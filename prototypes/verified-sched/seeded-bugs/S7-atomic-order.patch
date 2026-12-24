@@ -1,0 +1,11 @@
+--- a/kernel/core/src/sched/sched_class/real_time.rs
++++ b/kernel/core/src/sched/sched_class/real_time.rs
+@@ -81,7 +81,7 @@
+     }
+ 
+     pub(crate) fn update(&self, prio: u8, policy: RealTimePolicy) {
+-        self.prio.store(prio, Relaxed);
++        self.prio.store(prio, if prio == 1 { core::sync::atomic::Ordering::Acquire } else { Relaxed });
+         self.time_slice.store(policy.to_time_slice(), Relaxed);
+     }
+ }

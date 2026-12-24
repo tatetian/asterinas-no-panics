@@ -1,0 +1,17 @@
+// MIR for `sched::sched_class::time::tsc_factors::FACTORS` before SimplifyCfg-post-analysis
+
+static sched::sched_class::time::tsc_factors::FACTORS: spin::once::Once<(u64, u64)> = {
+    let mut _0: spin::once::Once<(u64, u64)>;
+
+    bb0: {
+        _0 = spin::once::Once::<(u64, u64)>::new() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

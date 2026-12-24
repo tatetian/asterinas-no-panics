@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:14:23: 14:25>::assert_fields_are_eq` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: Ty(core::cmp::AssertParamIsEq<aster_util::ranged_integer::RangedU8<1, 99>>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/policy.rs:19:9: 19:34, inferred_ty: core::cmp::AssertParamIsEq<aster_util::ranged_integer::RangedU8<1, 99>>
+| 1: user_ty: Canonical { value: Ty(core::cmp::AssertParamIsEq<sched::sched_class::real_time::RealTimePolicy>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/policy.rs:20:9: 20:34, inferred_ty: core::cmp::AssertParamIsEq<sched::sched_class::real_time::RealTimePolicy>
+| 2: user_ty: Canonical { value: Ty(core::cmp::AssertParamIsEq<sched::nice::Nice>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/policy.rs:22:10: 22:14, inferred_ty: core::cmp::AssertParamIsEq<sched::nice::Nice>
+|
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:14:23: 14:25>::assert_fields_are_eq(_1: &sched::sched_class::policy::SchedPolicy) -> () {
+    debug self => _1;
+    let mut _0: ();
+    scope 1 {
+        scope 2 {
+            scope 3 {
+            }
+        }
+    }
+
+    bb0: {
+        _0 = const ();
+        return;
+    }
+}

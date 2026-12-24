@@ -1,0 +1,26 @@
+[
+  {
+    "uid": 0,
+    "path": "KeyableArc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 123,
+      "start_col": 1,
+      "end_line": 123,
+      "end_col": 33
+    },
+    "deps": []
+  },
+  {
+    "uid": 1,
+    "path": "KeyableWeak",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 245,
+      "start_col": 1,
+      "end_line": 245,
+      "end_col": 34
+    },
+    "deps": []
+  }
+]

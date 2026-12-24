@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:15101 ~ core[c3cc]::slice::iter::{impl#1}),
+    ),
+    parent_count: 2,
+    own_params: [],
+    has_self: false,
+}

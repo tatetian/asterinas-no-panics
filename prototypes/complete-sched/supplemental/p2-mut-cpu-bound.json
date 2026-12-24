@@ -1,0 +1,37 @@
+{
+  "label": "p2-mut-cpu-bound",
+  "file": "sched_class/mod.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::sched_class::ClassScheduler::new",
+      "primary": true,
+      "owned": true,
+      "message": "refinement type error",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+          "byte_start": 9867,
+          "byte_end": 9888,
+          "line_start": 305,
+          "line_end": 305,
+          "column_start": 31,
+          "column_end": 52,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "            rqs.push(class_rq(CpuId::new(id as u32)));",
+              "highlight_start": 31,
+              "highlight_end": 52
+            }
+          ],
+          "label": "a precondition cannot be proved",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

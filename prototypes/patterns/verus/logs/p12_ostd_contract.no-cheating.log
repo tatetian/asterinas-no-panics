@@ -1,0 +1,2 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --no-cheating /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p12_ostd_contract.rs
+verification results:: 11 verified, 0 errors

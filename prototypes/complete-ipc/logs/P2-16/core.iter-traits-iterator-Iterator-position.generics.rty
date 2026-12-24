@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(1:11076 ~ core[c3cc]::iter::traits::iterator::Iterator),
+    ),
+    parent_count: 1,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:11246 ~ core[c3cc]::iter::traits::iterator::Iterator::position::P),
+            index: 1,
+            name: "P",
+        },
+    ],
+    has_self: true,
+}

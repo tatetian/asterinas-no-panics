@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(0:12406 ~ aster_core[8694]::prelude::Result::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: true,
+            },
+            def_id: DefId(0:12407 ~ aster_core[8694]::prelude::Result::E),
+            index: 1,
+            name: "E",
+        },
+    ],
+    has_self: false,
+}

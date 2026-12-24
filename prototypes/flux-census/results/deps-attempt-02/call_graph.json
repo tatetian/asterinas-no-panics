@@ -1,0 +1,122 @@
+[
+  {
+    "uid": 0,
+    "path": "<SparseIdAlloc as core::fmt::Debug>::fmt",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 21,
+      "start_col": 17,
+      "end_line": 21,
+      "end_col": 22
+    },
+    "deps": []
+  },
+  {
+    "uid": 1,
+    "path": "<SparseIdAlloc as core::clone::Clone>::clone",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 21,
+      "start_col": 10,
+      "end_line": 21,
+      "end_col": 15
+    },
+    "deps": []
+  },
+  {
+    "uid": 2,
+    "path": "SparseIdAlloc::free::{closure#1}",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 96,
+      "start_col": 45,
+      "end_line": 96,
+      "end_col": 56
+    },
+    "deps": []
+  },
+  {
+    "uid": 3,
+    "path": "SparseIdAlloc::free::{closure#0}",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 95,
+      "start_col": 18,
+      "end_line": 95,
+      "end_col": 34
+    },
+    "deps": []
+  },
+  {
+    "uid": 4,
+    "path": "SparseIdAlloc::free",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 90,
+      "start_col": 5,
+      "end_line": 90,
+      "end_col": 36
+    },
+    "deps": []
+  },
+  {
+    "uid": 5,
+    "path": "SparseIdAlloc::alloc::{closure#2}",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 76,
+      "start_col": 31,
+      "end_line": 76,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 6,
+    "path": "SparseIdAlloc::alloc::{closure#1}",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 66,
+      "start_col": 31,
+      "end_line": 66,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 7,
+    "path": "SparseIdAlloc::alloc::{closure#0}",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 53,
+      "start_col": 18,
+      "end_line": 53,
+      "end_col": 34
+    },
+    "deps": []
+  },
+  {
+    "uid": 8,
+    "path": "SparseIdAlloc::alloc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 49,
+      "start_col": 5,
+      "end_line": 49,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 9,
+    "path": "SparseIdAlloc::new",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc/src/lib.rs",
+      "start_line": 37,
+      "start_col": 5,
+      "end_line": 37,
+      "end_col": 49
+    },
+    "deps": []
+  }
+]

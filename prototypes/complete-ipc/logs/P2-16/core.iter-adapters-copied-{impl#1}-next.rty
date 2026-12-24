@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:8255 ~ core[c3cc]::iter::adapters::copied::{impl#1}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:8255 ~ core[c3cc]::iter::adapters::copied::{impl#1}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:76784 ~ core[c3cc]::iter::adapters::copied::{impl#1}::next::'_)) } strg Copied<I>[@curr_s]) -> Option<T>[Option { !<(Copied<I>) as Iterator>::done(curr_s) }] ensures self: {next_s. Copied<I>[next_s] | <(Copied<I>) as Iterator>::step(curr_s, next_s) },
+)

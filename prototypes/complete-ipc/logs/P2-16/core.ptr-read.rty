@@ -1,0 +1,25 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:3604 ~ core[c3cc]::ptr::read::T),
+                index: 0,
+                name: "T",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*const T)[@p]) -> T requires valid(p, <(T) as Sized>::size_of()) && aligned_to(p, <(T) as Sized>::align_of()),
+)

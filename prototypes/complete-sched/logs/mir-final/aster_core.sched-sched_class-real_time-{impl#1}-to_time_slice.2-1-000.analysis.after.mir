@@ -1,0 +1,69 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:37:1: 37:20>::to_time_slice` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:37:1: 37:20>::to_time_slice(_1: sched::sched_class::real_time::RealTimePolicy) -> u64 {
+    debug self => _1;
+    let mut _0: u64;
+    let mut _2: isize;
+    let _3: core::option::Option<core::num::NonZero<u32>>;
+    let mut _4: u64;
+    let mut _5: u64;
+    let mut _6: core::option::Option<core::num::NonZero<u32>>;
+    let mut _7: {closure@kernel/core/src/sched/sched_class/real_time.rs:43:60: 43:68};
+    scope 1 {
+        debug base_slice_factor => _3;
+    }
+
+    bb0: {
+        PlaceMention(_1);
+        _2 = discriminant(_1);
+        switchInt(move _2) -> [0: bb3, 1: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb4, imaginary: bb3];
+    }
+
+    bb3: {
+        _0 = const 0_u64;
+        goto -> bb7;
+    }
+
+    bb4: {
+        StorageLive(_3);
+        _3 = copy ((_1 as RoundRobin).0: core::option::Option<core::num::NonZero<u32>>);
+        StorageLive(_4);
+        _4 = sched::sched_class::time::base_slice_clocks() -> [return: bb5, unwind: bb8];
+    }
+
+    bb5: {
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _3;
+        StorageLive(_7);
+        _7 = {closure@kernel/core/src/sched/sched_class/real_time.rs:43:60: 43:68};
+        _5 = core::option::Option::<core::num::NonZero<u32>>::map_or::<u64, {closure@kernel/core/src/sched/sched_class/real_time.rs:43:60: 43:68}>(move _6, const sched::sched_class::real_time::DEFAULT_BASE_SLICE_FACTOR, move _7) -> [return: bb6, unwind: bb8];
+    }
+
+    bb6: {
+        StorageDead(_7);
+        StorageDead(_6);
+        _0 = Mul(move _4, move _5);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb7;
+    }
+
+    bb7: {
+        return;
+    }
+
+    bb8 (cleanup): {
+        resume;
+    }
+}

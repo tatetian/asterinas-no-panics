@@ -1,0 +1,37 @@
+// MIR for `thread::work_queue::worker_pool::<impl at kernel/core/src/thread/work_queue/worker_pool.rs:131:1: 131:16>::schedule` after analysis
+
+fn thread::work_queue::worker_pool::<impl at kernel/core/src/thread/work_queue/worker_pool.rs:131:1: 131:16>::schedule(_1: &thread::work_queue::worker_pool::WorkerPool) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let _2: ();
+    let mut _3: &dyn thread::work_queue::worker_pool::WorkerScheduler;
+    let _4: &dyn thread::work_queue::worker_pool::WorkerScheduler;
+    let mut _5: &alloc::sync::Arc<dyn thread::work_queue::worker_pool::WorkerScheduler>;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &((*_1).4: alloc::sync::Arc<dyn thread::work_queue::worker_pool::WorkerScheduler>);
+        _4 = <alloc::sync::Arc<dyn thread::work_queue::worker_pool::WorkerScheduler> as core::ops::Deref>::deref(move _5) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _3 = &(*_4);
+        StorageDead(_5);
+        _2 = <dyn thread::work_queue::worker_pool::WorkerScheduler as thread::work_queue::worker_pool::WorkerScheduler>::schedule(move _3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageDead(_4);
+        StorageDead(_2);
+        _0 = const ();
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

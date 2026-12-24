@@ -1,0 +1,7 @@
+Transparent(
+    EarlyBinder(
+        [
+            for<?index> (u16[index], i16, i16) => SemBuf { index },
+        ],
+    ),
+)

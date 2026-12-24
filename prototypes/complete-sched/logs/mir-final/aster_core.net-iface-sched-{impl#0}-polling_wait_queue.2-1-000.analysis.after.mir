@@ -1,0 +1,15 @@
+// MIR for `net::iface::sched::<impl at kernel/core/src/net/iface/sched.rs:16:1: 16:19>::polling_wait_queue` after analysis
+
+fn net::iface::sched::<impl at kernel/core/src/net/iface/sched.rs:16:1: 16:19>::polling_wait_queue(_1: &net::iface::sched::PollScheduler) -> &ostd::sync::WaitQueue {
+    debug self => _1;
+    let mut _0: &ostd::sync::WaitQueue;
+    let _2: &ostd::sync::WaitQueue;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).1: ostd::sync::WaitQueue);
+        _0 = &(*_2);
+        StorageDead(_2);
+        return;
+    }
+}

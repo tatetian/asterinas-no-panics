@@ -1,0 +1,56 @@
+diff --git a/flux-vendor/zerocopy-derive/Cargo.toml b/flux-vendor/zerocopy-derive/Cargo.toml
+--- a/flux-vendor/zerocopy-derive/Cargo.toml
++++ b/flux-vendor/zerocopy-derive/Cargo.toml
+@@ -182,7 +182,7 @@
+ 
+ [dependencies.syn]
+ version = "2.0.46"
+-features = ["full"]
++features = ["full", "visit-mut"]
+ 
+ [dev-dependencies.dissimilar]
+ version = "1.0.9"
+diff --git a/flux-vendor/zerocopy-derive/src/lib.rs b/flux-vendor/zerocopy-derive/src/lib.rs
+--- a/flux-vendor/zerocopy-derive/src/lib.rs
++++ b/flux-vendor/zerocopy-derive/src/lib.rs
+@@ -88,6 +88,7 @@
+                 Err(e) => return e.into_compile_error().into(),
+             };
+             let ts = $inner(&ctx, Trait::$trait).into_ts();
++            let ts = ipc_pointer_exclusions(&ctx, stringify!($trait), ts);
+             // We wrap in `const_block` as a backstop in case any derive fails
+             // to wrap its output in `const_block` (and thus fails to annotate)
+             // with the full set of `#[allow(...)]` attributes).
+@@ -178,3 +179,32 @@
+ pub fn derive_as_bytes(ts: proc_macro::TokenStream) -> proc_macro::TokenStream {
+     derive_into_bytes(ts)
+ }
++
++// Round 3: the macro provider owns these unsafe pointer bodies. Keep this
++// exception restricted to the three IPC POD types and the pointer operations.
++fn ipc_pointer_exclusions(ctx: &Ctx, derive: &str, ts: proc_macro2::TokenStream) -> proc_macro2::TokenStream {
++    use syn::visit_mut::VisitMut;
++    use quote::ToTokens;
++    if !matches!(ctx.ast.ident.to_string().as_str(), "SemBuf" | "IpcPerm" | "SemidDs") {
++        return ts;
++    }
++    struct Exclude<'a> { root: &'a str, derive: &'a str }
++    impl VisitMut for Exclude<'_> {
++        fn visit_item_impl_mut(&mut self, item: &mut syn::ItemImpl) {
++            let ty = item.self_ty.to_token_stream().to_string();
++            let tr = item.trait_.as_ref().map(|x| x.1.to_token_stream().to_string()).unwrap_or_default();
++            for member in &mut item.items {
++                if let syn::ImplItem::Fn(f) = member {
++                    if matches!(f.sig.ident.to_string().as_str(), "project" | "raw_from_ptr_len" | "pointer_to_metadata") {
++                        eprintln!("IPC_DERIVE_EXCLUDED|{}|{}|{}|{}|{}", self.root, self.derive, ty, tr, f.sig.ident);
++                        f.attrs.push(syn::parse_quote!(#[cfg_attr(flux, flux::trusted)]));
++                    }
++                }
++            }
++            syn::visit_mut::visit_item_impl_mut(self, item);
++        }
++    }
++    let mut file: syn::File = syn::parse2(ts).expect("generated zerocopy items");
++    Exclude { root: &ctx.ast.ident.to_string(), derive }.visit_file_mut(&mut file);
++    file.into_token_stream()
++}

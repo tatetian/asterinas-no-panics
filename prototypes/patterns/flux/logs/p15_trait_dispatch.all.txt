@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:85:13
+   |
+85 |             output[0] = self.0[offset];
+   |             ^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:85:25
+   |
+85 |             output[0] = self.0[offset];
+   |                         ^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

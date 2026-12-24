@@ -1,0 +1,53 @@
+error[E0999]: call to core[223e]::array::{impl#16}::index_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:23:32
+   |
+23 |             self.0.borrow_mut()[offset..offset + buf.len()].copy_from_slice(buf);
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:23:13
+   |
+23 |             self.0.borrow_mut()[offset..offset + buf.len()].copy_from_slice(buf);
+   |             ^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::slice::{impl#0}::copy_from_slice may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:23:13
+   |
+23 |             self.0.borrow_mut()[offset..offset + buf.len()].copy_from_slice(buf);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:33:45
+   |
+33 |             self.remaining = &self.remaining[count..];
+   |                                             ^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:62:56
+
+error[E0999]: call to core[223e]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:32:13
+   |
+32 |             assert!(count <= self.remaining.len());
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:121:9
+    |
+121 | /         Segment(RefCell::new([0; 8]))
+122 | |             .write_slice(tail & 7, items)
+123 | |             .unwrap();
+    | |_____________________^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/result.rs:91:27
+
+error[E0999]: call to core[223e]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs:15:14
+   |
+15 |     #[derive(Debug)]
+   |              ^^^^^
+
+error: aborting due to 7 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

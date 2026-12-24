@@ -1,0 +1,206 @@
+// MIR for `syscall::sched_setparam::sys_sched_setparam::{closure#0}` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<u8 as core::convert::TryFrom<^c_0>>::try_from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/syscall/sched_setparam.rs:18:28: 18:40, inferred_ty: fn(i32) -> core::result::Result<u8, <u8 as core::convert::TryFrom<i32>>::Error> {<u8 as core::convert::TryFrom<i32>>::try_from}
+|
+fn syscall::sched_setparam::sys_sched_setparam::{closure#0}(_1: &{closure@kernel/core/src/syscall/sched_setparam.rs:15:18: 15:44}, _2: &mut sched::sched_class::policy::SchedPolicy) -> core::result::Result<(), error::Error> {
+    debug policy => _2;
+    debug prio => (*((*_1).0: &i32));
+    let mut _0: core::result::Result<(), error::Error>;
+    let _3: ();
+    let mut _4: &&mut sched::sched_class::policy::SchedPolicy;
+    let mut _5: &sched::sched_class::policy::SchedPolicy;
+    let mut _6: isize;
+    let _7: &mut aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _8: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _9: core::ops::ControlFlow<core::result::Result<!, error::Error>, aster_util::ranged_integer::RangedU8<1, 99>>;
+    let mut _10: core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, error::Error>;
+    let mut _11: core::option::Option<aster_util::ranged_integer::RangedU8<1, 99>>;
+    let mut _12: core::option::Option<u8>;
+    let mut _13: core::result::Result<u8, core::num::TryFromIntError>;
+    let mut _14: i32;
+    let mut _15: {closure@kernel/core/src/syscall/sched_setparam.rs:20:31: 20:34};
+    let mut _16: {closure@kernel/core/src/syscall/sched_setparam.rs:21:33: 21:35};
+    let mut _17: isize;
+    let mut _19: !;
+    let mut _20: core::result::Result<!, error::Error>;
+    let mut _22: bool;
+    let mut _23: i32;
+    let mut _24: !;
+    let mut _25: error::Error;
+    let mut _26: error::Errno;
+    let mut _27: ();
+    scope 1 {
+        debug rt_prio => _7;
+        let _18: core::result::Result<!, error::Error>;
+        let _21: aster_util::ranged_integer::RangedU8<1, 99>;
+        scope 2 {
+            debug residual => _18;
+        }
+        scope 3 {
+            debug val => _21;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        PlaceMention(_2);
+        _6 = discriminant((*_2));
+        switchInt(move _6) -> [1: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        falseEdge -> [real: bb4, imaginary: bb3];
+    }
+
+    bb2: {
+        falseEdge -> [real: bb5, imaginary: bb1];
+    }
+
+    bb3: {
+        _3 = const ();
+        goto -> bb19;
+    }
+
+    bb4: {
+        _4 = &fake shallow _2;
+        _5 = &fake shallow (*_2);
+        StorageLive(_22);
+        StorageLive(_23);
+        _23 = copy (*((*_1).0: &i32));
+        _22 = Ne(move _23, const 0_i32);
+        switchInt(move _22) -> [0: bb17, otherwise: bb16];
+    }
+
+    bb5: {
+        StorageLive(_7);
+        _7 = &mut (((*_2) as RealTime).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = copy (*((*_1).0: &i32));
+        _13 = <u8 as core::convert::TryFrom<i32>>::try_from(move _14) -> [return: bb6, unwind: bb22];
+    }
+
+    bb6: {
+        StorageDead(_14);
+        _12 = core::result::Result::<u8, core::num::TryFromIntError>::ok(move _13) -> [return: bb7, unwind: bb22];
+    }
+
+    bb7: {
+        StorageDead(_13);
+        StorageLive(_15);
+        _15 = {closure@kernel/core/src/syscall/sched_setparam.rs:20:31: 20:34};
+        _11 = core::option::Option::<u8>::and_then::<aster_util::ranged_integer::RangedU8<1, 99>, {closure@kernel/core/src/syscall/sched_setparam.rs:20:31: 20:34}>(move _12, move _15) -> [return: bb8, unwind: bb22];
+    }
+
+    bb8: {
+        StorageDead(_15);
+        StorageDead(_12);
+        StorageLive(_16);
+        _16 = {closure@kernel/core/src/syscall/sched_setparam.rs:21:33: 21:35};
+        _10 = core::option::Option::<aster_util::ranged_integer::RangedU8<1, 99>>::ok_or_else::<error::Error, {closure@kernel/core/src/syscall/sched_setparam.rs:21:33: 21:35}>(move _11, move _16) -> [return: bb9, unwind: bb22];
+    }
+
+    bb9: {
+        StorageDead(_16);
+        StorageDead(_11);
+        _9 = <core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, error::Error> as core::ops::Try>::branch(move _10) -> [return: bb10, unwind: bb22];
+    }
+
+    bb10: {
+        StorageDead(_10);
+        PlaceMention(_9);
+        _17 = discriminant(_9);
+        switchInt(move _17) -> [0: bb13, 1: bb12, otherwise: bb11];
+    }
+
+    bb11: {
+        FakeRead(ForMatchedPlace(None), _9);
+        unreachable;
+    }
+
+    bb12: {
+        falseEdge -> [real: bb14, imaginary: bb13];
+    }
+
+    bb13: {
+        StorageLive(_21);
+        _21 = copy ((_9 as Continue).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        _8 = copy _21;
+        StorageDead(_21);
+        (*_7) = move _8;
+        StorageDead(_8);
+        StorageDead(_9);
+        _3 = const ();
+        StorageDead(_7);
+        goto -> bb19;
+    }
+
+    bb14: {
+        StorageLive(_18);
+        _18 = copy ((_9 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_20);
+        _20 = copy _18;
+        _0 = <core::result::Result<(), error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _20) -> [return: bb15, unwind: bb22];
+    }
+
+    bb15: {
+        StorageDead(_20);
+        StorageDead(_18);
+        StorageDead(_8);
+        StorageDead(_9);
+        StorageDead(_7);
+        goto -> bb20;
+    }
+
+    bb16: {
+        StorageDead(_23);
+        StorageDead(_22);
+        FakeRead(ForMatchGuard, _4);
+        FakeRead(ForMatchGuard, _5);
+        StorageLive(_25);
+        StorageLive(_26);
+        _26 = error::Errno::EINVAL;
+        _25 = error::Error::new(move _26) -> [return: bb18, unwind: bb22];
+    }
+
+    bb17: {
+        StorageDead(_23);
+        StorageDead(_22);
+        goto -> bb3;
+    }
+
+    bb18: {
+        StorageDead(_26);
+        _0 = core::result::Result::<(), error::Error>::Err(move _25);
+        StorageDead(_25);
+        goto -> bb20;
+    }
+
+    bb19: {
+        StorageDead(_3);
+        StorageLive(_27);
+        _27 = ();
+        _0 = core::result::Result::<(), error::Error>::Ok(move _27);
+        StorageDead(_27);
+        goto -> bb21;
+    }
+
+    bb20: {
+        StorageDead(_3);
+        goto -> bb21;
+    }
+
+    bb21: {
+        return;
+    }
+
+    bb22 (cleanup): {
+        resume;
+    }
+}

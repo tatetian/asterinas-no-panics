@@ -1,0 +1,250 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:36:55: 36:65>::try_from` after built
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:36:55: 36:65>::try_from(_1: u32) -> core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError> {
+    debug value => _1;
+    let mut _0: core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>;
+    let _2: ();
+    let mut _3: !;
+    let mut _4: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _5: !;
+    let mut _6: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _7: !;
+    let mut _8: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _9: !;
+    let mut _10: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _11: !;
+    let mut _12: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _13: !;
+    let mut _14: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _15: !;
+    let mut _16: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _17: !;
+    let mut _18: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _19: int_to_c_enum::TryFromIntError;
+
+    bb0: {
+        StorageLive(_2);
+        PlaceMention(_1);
+        switchInt(copy _1) -> [0: bb2, 1: bb4, 2: bb6, 3: bb8, 4: bb10, 5: bb12, 6: bb14, 7: bb16, otherwise: bb1];
+    }
+
+    bb1: {
+        _2 = const ();
+        goto -> bb43;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb26, imaginary: bb4];
+    }
+
+    bb3: {
+        goto -> bb1;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb25, imaginary: bb6];
+    }
+
+    bb5: {
+        goto -> bb1;
+    }
+
+    bb6: {
+        falseEdge -> [real: bb24, imaginary: bb8];
+    }
+
+    bb7: {
+        goto -> bb1;
+    }
+
+    bb8: {
+        falseEdge -> [real: bb23, imaginary: bb10];
+    }
+
+    bb9: {
+        goto -> bb1;
+    }
+
+    bb10: {
+        falseEdge -> [real: bb22, imaginary: bb12];
+    }
+
+    bb11: {
+        goto -> bb1;
+    }
+
+    bb12: {
+        falseEdge -> [real: bb21, imaginary: bb14];
+    }
+
+    bb13: {
+        goto -> bb1;
+    }
+
+    bb14: {
+        falseEdge -> [real: bb20, imaginary: bb16];
+    }
+
+    bb15: {
+        goto -> bb1;
+    }
+
+    bb16: {
+        falseEdge -> [real: bb19, imaginary: bb1];
+    }
+
+    bb17: {
+        goto -> bb1;
+    }
+
+    bb18: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb19: {
+        StorageLive(_18);
+        _18 = sched::sched_class::policy::LinuxSchedPolicy::Ext;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _18);
+        StorageDead(_18);
+        goto -> bb44;
+    }
+
+    bb20: {
+        StorageLive(_16);
+        _16 = sched::sched_class::policy::LinuxSchedPolicy::Deadline;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _16);
+        StorageDead(_16);
+        goto -> bb44;
+    }
+
+    bb21: {
+        StorageLive(_14);
+        _14 = sched::sched_class::policy::LinuxSchedPolicy::Idle;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _14);
+        StorageDead(_14);
+        goto -> bb44;
+    }
+
+    bb22: {
+        StorageLive(_12);
+        _12 = sched::sched_class::policy::LinuxSchedPolicy::Iso;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _12);
+        StorageDead(_12);
+        goto -> bb44;
+    }
+
+    bb23: {
+        StorageLive(_10);
+        _10 = sched::sched_class::policy::LinuxSchedPolicy::Batch;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _10);
+        StorageDead(_10);
+        goto -> bb44;
+    }
+
+    bb24: {
+        StorageLive(_8);
+        _8 = sched::sched_class::policy::LinuxSchedPolicy::RoundRobin;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _8);
+        StorageDead(_8);
+        goto -> bb44;
+    }
+
+    bb25: {
+        StorageLive(_6);
+        _6 = sched::sched_class::policy::LinuxSchedPolicy::Fifo;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _6);
+        StorageDead(_6);
+        goto -> bb44;
+    }
+
+    bb26: {
+        StorageLive(_4);
+        _4 = sched::sched_class::policy::LinuxSchedPolicy::Normal;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Ok(move _4);
+        StorageDead(_4);
+        goto -> bb44;
+    }
+
+    bb27: {
+        unreachable;
+    }
+
+    bb28: {
+        goto -> bb43;
+    }
+
+    bb29: {
+        unreachable;
+    }
+
+    bb30: {
+        goto -> bb43;
+    }
+
+    bb31: {
+        unreachable;
+    }
+
+    bb32: {
+        goto -> bb43;
+    }
+
+    bb33: {
+        unreachable;
+    }
+
+    bb34: {
+        goto -> bb43;
+    }
+
+    bb35: {
+        unreachable;
+    }
+
+    bb36: {
+        goto -> bb43;
+    }
+
+    bb37: {
+        unreachable;
+    }
+
+    bb38: {
+        goto -> bb43;
+    }
+
+    bb39: {
+        unreachable;
+    }
+
+    bb40: {
+        goto -> bb43;
+    }
+
+    bb41: {
+        unreachable;
+    }
+
+    bb42: {
+        goto -> bb43;
+    }
+
+    bb43: {
+        StorageDead(_2);
+        StorageLive(_19);
+        _19 = int_to_c_enum::TryFromIntError;
+        _0 = core::result::Result::<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>::Err(move _19);
+        StorageDead(_19);
+        goto -> bb45;
+    }
+
+    bb44: {
+        StorageDead(_2);
+        goto -> bb45;
+    }
+
+    bb45: {
+        return;
+    }
+}

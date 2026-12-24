@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:50437 ~ core[c3cc]::ops::control_flow::ControlFlow),
+    ),
+    parent_count: 2,
+    own_params: [],
+    has_self: false,
+}

@@ -1,0 +1,285 @@
+COMMAND: ['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P2-03 
+CONFIG: [package.aster-core]
+fluxflags = ["-Finclude=def:ipc::", "-Finclude=def:syscall::semget::", "-Finclude=def:syscall::semop::", "-Finclude=def:syscall::semctl::"]
+
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+   |
+warning: `stoic-core-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-ostd-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ enabled = true
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ enabled = true
+15 + [lints]
+   |
+warning: `stoic-ostd-specs` (manifest) generated 1 warning
+    Checking bitflags v2.13.0 (/root/no-panic-tools/aster-exp8/flux-vendor/bitflags)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+    Checking uefi-raw v0.14.0
+    Checking uefi-raw v0.12.0
+    Checking x86_64 v0.15.5
+    Checking uart_16550 v0.10.0
+    Checking acpi v5.2.0
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp8/kernel/libs/aster-rights)
+kernel/libs/aster-rights/src/lib.rs:7:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Rights>]>::get::<usize>` in constant functions
+kernel/libs/aster-rights/src/lib.rs:7:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/ptr/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/ptr/non_null.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/allocator.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/mod.rs:4:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/layout.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+error: could not compile `aster-rights` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:197:1: error[E0658]: cannot call conditionally-const method `core::slice::<impl [Flag<SpcrFlowControl>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:197:1: error: `core::slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:169:1: error[E0658]: cannot call conditionally-const method `core::slice::<impl [Flag<SpcrInterruptType>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:169:1: error: `core::slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:186:1: error[E0658]: cannot call conditionally-const method `core::slice::<impl [Flag<SpcrTerminalType>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:186:1: error: `core::slice::<impl [T]>::get` is not yet stable as a const fn
+error: could not compile `acpi` (lib) due to 6 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:244:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<IER>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:244:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  88.95ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:283:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ISR>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:283:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:478:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FCR>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:478:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 594.72ms
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:970:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<MSR>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:970:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+warning: `flux-core` (lib) generated 27 warnings
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:616:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<LCR>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:616:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:872:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<LSR>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:872:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:824:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<MCR>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:824:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+error: could not compile `uart_16550` (lib) due to 14 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/paging/page_table.rs:136:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<page_table::PageTableFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:10:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<control::Cr0Flags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/paging/page_table.rs:136:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:10:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:64:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<control::Cr3Flags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:64:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:82:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<control::Cr4Flags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:82:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:110:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<debug::Dr6Flags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:110:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:165:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Dr7Flags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:165:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:127:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<model_specific::EferFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:127:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:151:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<model_specific::CetFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:151:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/idt.rs:1163:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PageFaultErrorCode>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/idt.rs:1163:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:176:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<model_specific::ApicBaseFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:176:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/gdt.rs:291:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<DescriptorFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/gdt.rs:291:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/mxcsr.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<mxcsr::MxCsr>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/mxcsr.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/rflags.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<rflags::RFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/rflags.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/xcontrol.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<xcontrol::XCr0Flags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/xcontrol.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+error: could not compile `x86_64` (lib) due to 28 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/capsule.rs:31:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<CapsuleFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/capsule.rs:31:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/time.rs:129:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Daylight>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/time.rs:129:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/firmware_storage.rs:40:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FirmwareVolumeAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/firmware_storage.rs:40:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/runtime.rs:123:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<VariableAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/runtime.rs:123:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/ata.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<AtaPassThruAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/ata.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console/serial.rs:6:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ControlBits>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console/serial.rs:6:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:293:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<MemoryAttribute>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:293:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:248:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<boot::EventType>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:248:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console.rs:9:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<AbsolutePointerModeAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console.rs:9:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/mod.rs:30:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<UsbTransferStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/mod.rs:30:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:80:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PortChangeStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:80:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:381:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<InfinibandResourceFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:381:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:63:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PortStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:63:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:20:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ResetAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:20:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:397:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<IscsiLoginOptions>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:397:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:113:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Tcg2HashLogExtendEventFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:113:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:46:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Tcg2HashAlgorithmBitmap>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:46:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:93:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FileAttribute>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:93:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:30:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Tcg2EventLogBitmap>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:30:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:118:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FileMode>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:118:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/shell.rs:35:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ShellDeviceNameFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/shell.rs:35:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:9:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FvAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:9:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:66:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FvFileAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:66:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/nvme.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<NvmExpressPassThruAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/nvme.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/capsule.rs:31:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<CapsuleFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/nvme.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<NvmExpressCommandCdwValidity>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/capsule.rs:31:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/time.rs:129:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Daylight>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/time.rs:129:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:104:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<InterruptStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:104:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/firmware_storage.rs:40:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FirmwareVolumeAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/firmware_storage.rs:40:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/runtime.rs:123:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<VariableAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/runtime.rs:123:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:72:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<EdkiiIommuAttribute>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:72:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:99:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<EdkiiIommuAccess>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:99:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:86:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ReceiveFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:86:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/ata.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<AtaPassThruAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/ata.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:293:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<MemoryAttribute>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:293:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:296:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PxeBaseCodeIpFilterFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:296:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:248:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<boot::EventType>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:248:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console/serial.rs:6:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ControlBits>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console/serial.rs:6:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:178:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PxeBaseCodeUdpOpFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:178:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console.rs:9:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<AbsolutePointerModeAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console.rs:9:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/mod.rs:30:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<UsbTransferStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/mod.rs:30:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:80:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PortChangeStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:80:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:381:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<InfinibandResourceFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:381:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:63:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PortStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:63:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:20:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ResetAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:20:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:397:5: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<IscsiLoginOptions>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:397:5: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:113:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Tcg2HashLogExtendEventFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:113:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+error: could not compile `uefi-raw` (lib) due to 62 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:46:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Tcg2HashAlgorithmBitmap>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:46:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:93:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FileAttribute>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:93:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:30:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<Tcg2EventLogBitmap>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:30:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:118:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FileMode>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:118:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<CapsuleSupport>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/shell.rs:35:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ShellDeviceNameFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/shell.rs:35:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:77:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ImageAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:77:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:90:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ImageCompatibilities>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:90:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:101:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ImageUpdatable>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:101:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/nvme.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<NvmExpressPassThruAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/nvme.rs:8:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:113:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PackageAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/nvme.rs:8:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<NvmExpressCommandCdwValidity>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:113:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:9:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FvAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:9:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:104:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<InterruptStatus>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:104:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:66:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FvFileAttributes>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:66:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:86:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ReceiveFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:86:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:296:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PxeBaseCodeIpFilterFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:296:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:22:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<FontInfoMask>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:22:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:40:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<HiiFontStyle>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:178:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<PxeBaseCodeUdpOpFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:178:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:40:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:78:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<HiiOutFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:78:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:10:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<HiiDrawFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:10:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:27:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<ImageInputFlags>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:27:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:72:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<EdkiiIommuAttribute>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:72:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:99:1: error[E0658]: cannot call conditionally-const method `slice::<impl [Flag<EdkiiIommuAccess>]>::get::<usize>` in constant functions
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:99:1: error: `slice::<impl [T]>::get` is not yet stable as a const fn
+error: could not compile `uefi-raw` (lib) due to 82 previous errors
+
+EXIT: 101
+ELAPSED_SECONDS: 2.495

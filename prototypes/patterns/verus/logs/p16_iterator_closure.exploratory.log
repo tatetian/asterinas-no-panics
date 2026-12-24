@@ -1,0 +1,49 @@
+verification results:: 0 verified, 4 errors
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:21:5
+   |
+21 |     fn strip_name(buf: &[u8]) -> &[u8] {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:23:16
+   |
+23 |         pos += buf[pos..].iter().position(|&b| b == 0).unwrap() + 1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  --> std_specs/option.rs:179:8
+   |
+   = note: failed precondition
+
+error: possible arithmetic underflow/overflow
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:23:16
+   |
+23 |         pos += buf[pos..].iter().position(|&b| b == 0).unwrap() + 1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:36:14
+   |
+19 |         exists|i: int| 10 <= i < buf.len() && buf[i] == 0,
+   |         ------------------------------------------------- failed precondition
+...
+36 |         Some(strip_name(&image).len())
+   |              ^^^^^^^^^^^^^^^^^^
+
+error: precondition not met: index in bounds for this access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:42:32
+   |
+42 |         indices.iter().map(|i| table[*i]).collect()
+   |                                ^^^^^^^^^
+
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:49:14
+   |
+39 |         forall|i: int| 0 <= i < indices.len() ==> indices[i] < table.len(),
+   |         ------------------------------------------------------------------ failed precondition
+...
+49 |         Some(gather(table, indices))
+   |              ^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 5 previous errors
+

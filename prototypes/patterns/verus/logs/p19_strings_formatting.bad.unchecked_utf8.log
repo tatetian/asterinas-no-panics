@@ -1,0 +1,22 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_unchecked_utf8 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs
+error: `core::str::error::Utf8Error` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:88:9
+   |
+88 |         std::str::from_utf8(bytes).unwrap()
+   |         --------------------------^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::external_type_specification]
+           pub struct ExUtf8Error(std::str::Utf8Error);
+
+error: `core::str::converts::from_utf8` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:88:9
+   |
+88 |         std::str::from_utf8(bytes).unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [std::str::from_utf8] (_0: &[u8]) -> std::result::Result<&str, std::str::Utf8Error>;
+
+error: aborting due to 2 previous errors
+

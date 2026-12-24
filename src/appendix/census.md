@@ -1,0 +1,163 @@
+# A. Census of Panic Sites
+
+Three measurements, at three levels, of overlapping populations. They count different
+things, and section A.5 says how they relate.
+
+## A.1 Source level: a syntactic scan
+
+`prototypes/taxonomy/collect_sites.py` scans the non-test code of `kernel/core/src`
+(767 files, about 141,000 lines) for expressions that *may* denote a panic site:
+
+| Syntactic kind | Candidates |
+|---|---:|
+| `.unwrap()` | 805 |
+| index expression `a[i]`, `a[i..j]` | 792 |
+| `/`, `%` with a non-literal divisor | 123 |
+| `.expect(..)` | 108 |
+| `assert!` family (excluding `debug_assert!`) | 35 |
+| `unreachable!` | 34 |
+| slice APIs with a panicking path (`split_at`, `copy_from_slice`, …) | 32 |
+| `RefCell` `borrow`/`borrow_mut` | 29 |
+| `panic!` | 19 |
+| `todo!` / `unimplemented!` | 4 |
+| **Total** | **1,981** |
+
+The scan over-approximates in some ways (array *types* and macro inputs look like index
+expressions; divisions of floating-point or by constants) and under-approximates in others
+(panics inside callees, overloaded operators, macros defined elsewhere).
+It serves as a sampling frame, not as a count.
+
+## A.2 Source level: classification of a sample
+
+A random sample of 246 candidates, stratified by syntactic kind (seed `20261223`), was
+classified by agents. For each candidate the agent read the surrounding code and its
+callers and recorded: whether it is a real panic site; the sink; the justification class
+(J1–J9) with a written explanation of *why* it cannot fire; whether it can fire after all;
+and whether it runs at boot or at run time.
+
+**81 of the 246 were not panic sites** — 68 of them "index" candidates, most of which are
+entries of the system call table (`sys_kill(args[..2])` is macro input, not a slice
+expression). The remaining **165 real sites** extrapolate to roughly **1,300 source-level
+panic sites** in the core kernel.
+
+{{#include ../../prototypes/taxonomy/results-class.md}}
+
+The sample is stratified with unequal sampling fractions: rare syntactic kinds are
+over-sampled (all four `todo!` candidates are in the sample, against one `unwrap` in
+eight). Shares *of the sample* therefore over-state classes that are common among rare
+kinds. Weighting each site by the inverse of its sampling fraction
+(`prototypes/taxonomy/weighted.py`) gives the estimate for the population of about 1,310
+sites:
+
+{{#include generated/census-weighted.md}}
+
+The two views agree on everything except J9, which drops from 4% of the sample to about
+2% of the population — three of the seven J9 sites in the sample are `todo!`s.
+Where this book quotes shares of "sites", it uses the weighted estimates.
+
+Sub-kinds of the two largest classes:
+
+{{#include ../../prototypes/taxonomy/results-subkinds.md}}
+
+By sink:
+
+{{#include ../../prototypes/taxonomy/results-sink.md}}
+
+Can the site fire?
+
+{{#include ../../prototypes/taxonomy/results-canpanic.md}}
+
+150 of the 165 sites are on run-time paths; 15 execute only during boot.
+
+### Reading the result
+
+The percentages are shares of one population: panic sites written explicitly in
+hand-written, non-test code of `kernel/core/src`, an estimated 1,310 sites (±80). Panics
+inside callees, overloaded operators, OSTD API conditions, drop glue, and generated
+code are outside it.
+
+* **Value facts (J1–J5) account for about 53%** of the sites (47–59%); these are the
+  province of refinement types.
+* **Context (J6) and structure (J7) account for about 44%** (38–51%). No amount of
+  arithmetic reasoning addresses them. This is the measurement that led to the
+  three-pillar design. The sum is more robust than its parts: whether a fact is filed
+  under J5, J6, or J7 depends in part on how one would prove it.
+* **`unwrap` on `Option` alone is 47% of the sample.** Bounds checks are 13%.
+* **About 3% of the sites were judged able to fire or possibly able to fire**
+  (weighted; 4% of the sample). Extrapolated, that is on the order of 35 sites in the core
+  kernel needing a code change. The estimate rests on six sampled sites: its sampling
+  interval is 5 to 65, and since the judgement errs toward "cannot fire" the true
+  number is more likely above 35 than below it — before counting the ones a real proof
+  would uncover that plausible reasoning does not. This is an estimate of *defects*, not of human effort:
+  a site that cannot fire may still need a refactoring or a trusted contract that a person
+  has to approve.
+
+### Quality of the classification
+
+The classification is the judgement of language models reading code, and should be read as
+such. We spot-checked a random subset of the records against the sources: the stated
+justifications were specific and accurate (naming the constructor that establishes a
+range, the function that takes an `Option`, the macro that consumes a token), and the
+class assignments were consistent with the definitions. Two systematic biases should be
+expected: agents tend to accept a plausible "cannot happen" argument (so "can fire" is a
+lower bound), and the boundary between J5, J6, and J7 is sometimes a matter of how one
+would choose to prove the fact.
+The 95% intervals in the tables reflect sampling error only, not classification error.
+For the individual classes they are Wilson intervals on an effective sample size, which
+behave sensibly for classes with one or a few sites; for the two combined rows and for
+the population size they come from the stratified estimator
+(`prototypes/taxonomy/weighted.py`).
+
+**One label per site is a simplification.** The agents assigned each site the class of
+its main fact and, where they saw one, a secondary class. 54 of the 165 sites (33%)
+have a secondary class. The most frequent pairs are structure with shared state (11
+sites: the object graph has the right shape *and* a lock protects it), callee with
+local (10), structure with caller (6), and context with shared state (6). The tables
+count each site once, under its main class. No rule was given to the agents for
+choosing the main class, and the three agents classified disjoint thirds of the sample,
+so there is no agreement figure from the original classification.
+
+## A.3 Binary level
+
+The [binary audit](binary-audit.md) counts call sites of panic entry points in the
+optimised image: 10,535 in total, 4,960 inside `aster_core` functions, 706 with innermost
+source line in `aster-core`.
+
+## A.4 Verifier level
+
+Flux's whole-crate run ([Appendix B](flux-trial.md)) reports every call whose panic freedom
+it cannot establish: 21,476 diagnostics without contracts, 14,782 with the contract
+library, which correspond to 11,416 distinct open records. Without contracts the list is
+dominated by missing library knowledge; our estimate of the part that would remain with
+a complete library is of the order of 4,500.
+
+## A.5 Reconciling the three numbers
+
+| Level | Count | What is counted |
+|---|---:|---|
+| Source, syntactic | ≈ 1,300 | panic-capable expressions written in `kernel/core/src` |
+| Verifier, with the contract library | 11,416 records (14,782 diagnostics) | calls to possibly panicking functions and unproved checks, per generic function body, including macro-generated code |
+| Verifier, estimated with a complete library | ≈ 4,500 | the same, without the calls that only lack a contract |
+| Binary | 4,960 | call instructions to panic entry points inside `aster_core` functions after inlining and monomorphisation |
+
+The source count is the smallest because one written expression can hide several checks
+(`a[i..j]` has two; `x.lock().items[k].unwrap()` has more), because macro-generated and
+derived code is not written in the source, and because panics inside *callees* —
+`Vec::remove`, `split_at`, OSTD functions — are invisible to a syntactic scan.
+The verifier's estimate and the binary agree in order of magnitude although they count
+different things (generic bodies versus monomorphic instances; before versus after
+optimisation), which is some reassurance that neither is missing a large population.
+
+The number that matters for effort is none of these: it is the number of distinct
+*facts* — invariants, contracts, context requirements — needed to discharge them, which the
+taxonomy suggests is far smaller, since one fact typically discharges many sites.
+
+## A.6 A second axis: the form of the fact
+
+The classes J1–J9 say where a justifying fact lives. Whether a quantifier-free
+refinement checker can *prove* it depends on its logical form: a predicate on one
+value; a relation within one object; a relation across objects or collections; a
+statement about all contents of a collection; a statement about order or phase.
+
+{{#include generated/census-form.md}}
+

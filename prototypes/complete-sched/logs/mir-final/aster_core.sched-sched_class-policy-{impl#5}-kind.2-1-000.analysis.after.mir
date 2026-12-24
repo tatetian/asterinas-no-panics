@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:127:1: 127:22>::kind` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:127:1: 127:22>::kind(_1: &sched::sched_class::policy::SchedPolicyState) -> sched::sched_class::policy::SchedPolicyKind {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicyKind;
+    let mut _2: &sched::sched_class::policy::AtomicSchedPolicyKind;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).0: sched::sched_class::policy::AtomicSchedPolicyKind);
+        _0 = sched::sched_class::policy::AtomicSchedPolicyKind::load(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

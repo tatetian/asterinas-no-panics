@@ -1,0 +1,15 @@
+error[E0999]: call to external[2adb]::apply may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_external.rs:10:34
+   |
+10 | pub fn bad(v: &[u8], n: usize) { external::apply(|| { let _ = v[n]; }); }
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_external.rs:10:63
+   |
+10 | pub fn bad(v: &[u8], n: usize) { external::apply(|| { let _ = v[n]; }); }
+   |                                                               ^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

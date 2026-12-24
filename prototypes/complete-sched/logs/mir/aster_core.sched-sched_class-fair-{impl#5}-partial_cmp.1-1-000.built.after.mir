@@ -1,0 +1,31 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:184:1: 184:34>::partial_cmp` after built
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:184:1: 184:34>::partial_cmp(_1: &sched::sched_class::fair::FairQueueItem, _2: &sched::sched_class::fair::FairQueueItem) -> core::option::Option<core::cmp::Ordering> {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: core::option::Option<core::cmp::Ordering>;
+    let mut _3: core::cmp::Ordering;
+    let mut _4: &sched::sched_class::fair::FairQueueItem;
+    let mut _5: &sched::sched_class::fair::FairQueueItem;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &(*_1);
+        StorageLive(_5);
+        _5 = &(*_2);
+        _3 = <sched::sched_class::fair::FairQueueItem as core::cmp::Ord>::cmp(move _4, move _5) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = core::option::Option::<core::cmp::Ordering>::Some(move _3);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

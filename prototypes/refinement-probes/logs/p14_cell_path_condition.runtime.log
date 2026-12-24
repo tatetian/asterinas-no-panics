@@ -1,0 +1,4 @@
+
+thread 'main' (1336694) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p14_cell_path_condition.rs:4:92:
+index out of bounds: the len is 3 but the index is 100
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

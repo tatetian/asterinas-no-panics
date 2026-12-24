@@ -1,0 +1,10 @@
+// MIR for `sched::sched_class::time::BASE_SLICE_NS` after built
+
+const sched::sched_class::time::BASE_SLICE_NS: u64 = {
+    let mut _0: u64;
+
+    bb0: {
+        _0 = const 750000_u64;
+        return;
+    }
+}

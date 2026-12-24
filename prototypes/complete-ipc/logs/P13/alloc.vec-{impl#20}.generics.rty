@@ -1,0 +1,29 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(2:10023 ~ alloc[95af]::vec::{impl#20}::'a),
+            index: 0,
+            name: "'a",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:10024 ~ alloc[95af]::vec::{impl#20}::T),
+            index: 1,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:10025 ~ alloc[95af]::vec::{impl#20}::A),
+            index: 2,
+            name: "A",
+        },
+    ],
+    has_self: false,
+}

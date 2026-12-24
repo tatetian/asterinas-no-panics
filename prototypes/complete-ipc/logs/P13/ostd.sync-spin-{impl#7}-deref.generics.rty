@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(7:6326 ~ ostd[379f]::sync::spin::{impl#7}),
+    ),
+    parent_count: 3,
+    own_params: [],
+    has_self: false,
+}

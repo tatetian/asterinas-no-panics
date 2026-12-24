@@ -1,0 +1,17 @@
+// MIR for `sched::stats::scheduler_stats::SCHEDULER_STATS` after SimplifyCfg-post-analysis
+
+static sched::stats::scheduler_stats::SCHEDULER_STATS: spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats> = {
+    let mut _0: spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>;
+
+    bb0: {
+        _0 = spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::new() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

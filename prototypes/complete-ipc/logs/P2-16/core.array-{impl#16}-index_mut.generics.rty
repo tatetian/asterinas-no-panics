@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:5859 ~ core[c3cc]::array::{impl#16}),
+    ),
+    parent_count: 3,
+    own_params: [],
+    has_self: false,
+}

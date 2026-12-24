@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(2:3512 ~ alloc[95af]::collections::btree::map::{impl#20}),
+    ),
+    parent_count: 3,
+    own_params: [],
+    has_self: false,
+}

@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible division by zero
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p13_mem_swap_field.rs:3:118
+  |
+3 | ...0usize; core::mem::swap(&mut cfg.block_size, &mut z); bytes / cfg.block_size }
+  |                                                          ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::mem::swap may panic: MightPanic(Transitive)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p13_mem_swap_field.rs:3:72
+  |
+3 | pub fn div(cfg: &mut Cfg, bytes: usize) -> usize { let mut z = 0usize; core::mem::swap(&mut cfg.block_size, &mut z); bytes / cfg.bloc...
+  |                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

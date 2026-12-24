@@ -1,0 +1,1 @@
+∀ . true ~ NoPanic(DefId(76:24 ~ inventory[7a0f]::{impl#2}::new), MightPanic(NotInCallGraph)) at 420:53: 420:76

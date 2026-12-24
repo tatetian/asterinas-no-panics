@@ -1,0 +1,222 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::update_current` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::update_current(_1: &mut sched::sched_class::real_time::RealTimeClassRq, _2: &sched::sched_class::CurrentRuntime, _3: &sched::sched_class::SchedAttr, _4: ostd::task::scheduler::UpdateFlags) -> bool {
+    debug self => _1;
+    debug rt => _2;
+    debug attr => _3;
+    debug flags => _4;
+    let mut _0: bool;
+    let _5: &sched::sched_class::real_time::RealTimeAttr;
+    let mut _6: isize;
+    let mut _7: u64;
+    let mut _8: &core::sync::atomic::Atomic<u64>;
+    let mut _9: core::sync::atomic::Ordering;
+    let mut _10: bool;
+    let mut _11: &core::option::Option<u8>;
+    let _12: core::option::Option<u8>;
+    let mut _13: &sched::sched_class::real_time::PrioArray;
+    let _14: &mut sched::sched_class::real_time::PrioArray;
+    let mut _15: &mut sched::sched_class::real_time::RealTimeClassRq;
+    let mut _16: core::option::Option<u8>;
+    let mut _17: &sched::sched_class::real_time::PrioArray;
+    let _18: &mut sched::sched_class::real_time::PrioArray;
+    let mut _19: &mut sched::sched_class::real_time::RealTimeClassRq;
+    let mut _20: {closure@kernel/core/src/sched/sched_class/real_time.rs:248:44: 248:50};
+    let mut _21: &sched::sched_class::real_time::RealTimeAttr;
+    let mut _23: bool;
+    let mut _24: u64;
+    let mut _25: u64;
+    let mut _26: bool;
+    let mut _27: &sched::sched_class::real_time::RealTimeClassRq;
+    let mut _28: bool;
+    let mut _29: &sched::sched_class::real_time::RealTimeClassRq;
+    scope 1 {
+        debug attr => _5;
+        let _22: u64;
+        scope 2 {
+            debug ts => _22;
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        _5 = &((*_3).2: sched::sched_class::real_time::RealTimeAttr);
+        FakeRead(ForLet(None), _5);
+        PlaceMention(_4);
+        _6 = discriminant(_4);
+        switchInt(move _6) -> [0: bb2, 1: bb3, 2: bb2, 3: bb3, otherwise: bb1];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _4);
+        unreachable;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb4, imaginary: bb3];
+    }
+
+    bb3: {
+        StorageLive(_28);
+        StorageLive(_29);
+        _29 = &(*_1);
+        _28 = <sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::is_empty(move _29) -> [return: bb23, unwind: bb25];
+    }
+
+    bb4: {
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = &((*_5).1: core::sync::atomic::Atomic<u64>);
+        StorageLive(_9);
+        _9 = core::sync::atomic::Ordering::Relaxed;
+        _7 = core::sync::atomic::Atomic::<u64>::load(move _8, move _9) -> [return: bb5, unwind: bb25];
+    }
+
+    bb5: {
+        StorageDead(_9);
+        StorageDead(_8);
+        PlaceMention(_7);
+        switchInt(copy _7) -> [0: bb7, otherwise: bb6];
+    }
+
+    bb6: {
+        StorageLive(_22);
+        _22 = copy _7;
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = copy _22;
+        StorageLive(_25);
+        _25 = copy ((*_2).2: u64);
+        _23 = Le(move _24, move _25);
+        switchInt(move _23) -> [0: bb19, otherwise: bb18];
+    }
+
+    bb7: {
+        falseEdge -> [real: bb8, imaginary: bb6];
+    }
+
+    bb8: {
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = &mut (*_1);
+        _14 = sched::sched_class::real_time::RealTimeClassRq::active_array(move _15) -> [return: bb9, unwind: bb25];
+    }
+
+    bb9: {
+        _13 = &(*_14);
+        StorageDead(_15);
+        _12 = sched::sched_class::real_time::PrioArray::peek_prio(move _13) -> [return: bb10, unwind: bb25];
+    }
+
+    bb10: {
+        _11 = &_12;
+        StorageDead(_13);
+        _10 = core::option::Option::<u8>::is_some(move _11) -> [return: bb11, unwind: bb25];
+    }
+
+    bb11: {
+        switchInt(move _10) -> [0: bb13, otherwise: bb12];
+    }
+
+    bb12: {
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_11);
+        _0 = const true;
+        goto -> bb17;
+    }
+
+    bb13: {
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = &mut (*_1);
+        _18 = sched::sched_class::real_time::RealTimeClassRq::inactive_array(move _19) -> [return: bb14, unwind: bb25];
+    }
+
+    bb14: {
+        _17 = &(*_18);
+        StorageDead(_19);
+        _16 = sched::sched_class::real_time::PrioArray::peek_prio(move _17) -> [return: bb15, unwind: bb25];
+    }
+
+    bb15: {
+        StorageDead(_17);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &(*_5);
+        _20 = {closure@kernel/core/src/sched/sched_class/real_time.rs:248:44: 248:50} { attr: move _21 };
+        StorageDead(_21);
+        _0 = core::option::Option::<u8>::map_or::<bool, {closure@kernel/core/src/sched/sched_class/real_time.rs:248:44: 248:50}>(move _16, const false, move _20) -> [return: bb16, unwind: bb25];
+    }
+
+    bb16: {
+        StorageDead(_20);
+        StorageDead(_18);
+        StorageDead(_16);
+        goto -> bb17;
+    }
+
+    bb17: {
+        StorageDead(_10);
+        goto -> bb22;
+    }
+
+    bb18: {
+        StorageDead(_25);
+        StorageDead(_24);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = &(*_1);
+        _26 = <sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::is_empty(move _27) -> [return: bb20, unwind: bb25];
+    }
+
+    bb19: {
+        StorageDead(_25);
+        StorageDead(_24);
+        _0 = const false;
+        goto -> bb21;
+    }
+
+    bb20: {
+        StorageDead(_27);
+        _0 = Not(move _26);
+        StorageDead(_26);
+        goto -> bb21;
+    }
+
+    bb21: {
+        StorageDead(_23);
+        StorageDead(_22);
+        goto -> bb22;
+    }
+
+    bb22: {
+        StorageDead(_7);
+        goto -> bb24;
+    }
+
+    bb23: {
+        StorageDead(_29);
+        _0 = Not(move _28);
+        StorageDead(_28);
+        goto -> bb24;
+    }
+
+    bb24: {
+        StorageDead(_5);
+        return;
+    }
+
+    bb25 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:5895 ~ alloc[95af]::collections::linked_list::{impl#7}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:5895 ~ alloc[95af]::collections::linked_list::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn() -> LinkedList<T>[LinkedList { 0 }],
+)

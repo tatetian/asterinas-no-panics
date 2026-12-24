@@ -1,0 +1,32 @@
+[
+  {
+    "message": "fixpoint query timed out",
+    "spans": [
+      {
+        "file_name": "kernel/core/src/fs/fs_impls/overlayfs/inode/open.rs",
+        "line_start": 91,
+        "column_start": 5
+      }
+    ]
+  },
+  {
+    "message": "fixpoint query timed out",
+    "spans": [
+      {
+        "file_name": "kernel/core/src/fs/vfs/path/resolver.rs",
+        "line_start": 725,
+        "column_start": 5
+      }
+    ]
+  },
+  {
+    "message": "fixpoint query timed out",
+    "spans": [
+      {
+        "file_name": "kernel/core/src/vm/vmar/vmar_impls/remap.rs",
+        "line_start": 84,
+        "column_start": 5
+      }
+    ]
+  }
+]

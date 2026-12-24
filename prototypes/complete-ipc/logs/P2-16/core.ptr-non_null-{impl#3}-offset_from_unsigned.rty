@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3216 ~ core[c3cc]::ptr::non_null::{impl#3}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3216 ~ core[c3cc]::ptr::non_null::{impl#3}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    for<?sbase, ?saddr, ?ssize, ?obase, ?oaddr, ?osize> fn(NonNull<T>[NonNull { sbase, saddr, ssize }], NonNull<T>[NonNull { obase, oaddr, osize }]) -> usize[(saddr - oaddr)/<(T) as Sized>::size_of()] requires sbase == obase && nn_in_bounds(sbase, saddr, ssize) && nn_in_bounds(obase, oaddr, osize) && saddr >= oaddr && (saddr - oaddr) mod <(T) as Sized>::size_of() == 0 && <(T) as Sized>::size_of() > 0,
+)

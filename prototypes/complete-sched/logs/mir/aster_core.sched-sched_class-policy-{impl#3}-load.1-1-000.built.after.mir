@@ -1,0 +1,102 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::load` after built
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::load(_1: &sched::sched_class::policy::AtomicSchedPolicyKind) -> sched::sched_class::policy::SchedPolicyKind {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicyKind;
+    let mut _2: u8;
+    let mut _3: &core::sync::atomic::Atomic<u8>;
+    let mut _4: core::sync::atomic::Ordering;
+    let mut _5: !;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &((*_1).0: core::sync::atomic::Atomic<u8>);
+        StorageLive(_4);
+        _4 = core::sync::atomic::Ordering::Relaxed;
+        _2 = core::sync::atomic::Atomic::<u8>::load(move _3, move _4) -> [return: bb1, unwind: bb18];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        PlaceMention(_2);
+        switchInt(copy _2) -> [0: bb3, 1: bb5, 2: bb7, 3: bb9, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageLive(_5);
+        _5 = core::panicking::unreachable_default_msg() -> [return: bb16, unwind: bb18];
+    }
+
+    bb3: {
+        falseEdge -> [real: bb15, imaginary: bb5];
+    }
+
+    bb4: {
+        goto -> bb2;
+    }
+
+    bb5: {
+        falseEdge -> [real: bb14, imaginary: bb7];
+    }
+
+    bb6: {
+        goto -> bb2;
+    }
+
+    bb7: {
+        falseEdge -> [real: bb13, imaginary: bb9];
+    }
+
+    bb8: {
+        goto -> bb2;
+    }
+
+    bb9: {
+        falseEdge -> [real: bb12, imaginary: bb2];
+    }
+
+    bb10: {
+        goto -> bb2;
+    }
+
+    bb11: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb12: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Idle;
+        goto -> bb17;
+    }
+
+    bb13: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Fair;
+        goto -> bb17;
+    }
+
+    bb14: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::RealTime;
+        goto -> bb17;
+    }
+
+    bb15: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Stop;
+        goto -> bb17;
+    }
+
+    bb16: {
+        StorageDead(_5);
+        goto -> bb17;
+    }
+
+    bb17: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb18 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,401 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:123:1: 123:15>::pop` after built
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:123:1: 123:15>::pop(_1: &mut sched::sched_class::real_time::PrioArray) -> core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {
+    debug self => _1;
+    let mut _0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _2: !;
+    let mut _3: ();
+    let _4: usize;
+    let mut _5: core::ops::ControlFlow<core::option::Option<!>, usize>;
+    let mut _6: core::option::Option<usize>;
+    let mut _7: &mut bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>;
+    let mut _8: bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>;
+    let mut _9: &bitvec::slice::BitSlice;
+    let _10: &bitvec::slice::BitSlice;
+    let mut _11: &bitvec::array::BitArray<[usize; 2]>;
+    let mut _12: isize;
+    let _13: core::option::Option<!>;
+    let mut _14: !;
+    let mut _15: core::option::Option<!>;
+    let _16: usize;
+    let _17: ();
+    let mut _18: bool;
+    let mut _19: usize;
+    let mut _20: usize;
+    let mut _21: &[alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>];
+    let mut _22: &[alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100];
+    let mut _23: !;
+    let _24: ();
+    let mut _25: &mut bitvec::slice::BitSlice;
+    let mut _26: &mut bitvec::slice::BitSlice;
+    let mut _27: &mut bitvec::array::BitArray<[usize; 2]>;
+    let mut _28: usize;
+    let _30: usize;
+    let mut _31: bool;
+    let mut _33: &mut alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _34: ();
+    let mut _35: bool;
+    let mut _36: &alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _37: ();
+    let mut _38: &mut bitvec::slice::BitSlice;
+    let mut _39: &mut bitvec::slice::BitSlice;
+    let mut _40: &mut bitvec::array::BitArray<[usize; 2]>;
+    let mut _41: usize;
+    let mut _42: bool;
+    let mut _43: &core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _44: !;
+    scope 1 {
+        debug prio => _4;
+        let _29: &mut alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+        scope 4 {
+            debug queue => _29;
+            let _32: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+            scope 5 {
+                debug entity => _32;
+            }
+        }
+    }
+    scope 2 {
+        debug residual => _13;
+    }
+    scope 3 {
+        debug val => _16;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        goto -> bb1;
+    }
+
+    bb1: {
+        falseUnwind -> [real: bb2, unwind: bb52];
+    }
+
+    bb2: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &((*_1).0: bitvec::array::BitArray<[usize; 2]>);
+        _10 = <bitvec::array::BitArray<[usize; 2]> as core::ops::Deref>::deref(move _11) -> [return: bb3, unwind: bb52];
+    }
+
+    bb3: {
+        _9 = &(*_10);
+        StorageDead(_11);
+        _8 = bitvec::slice::BitSlice::iter_ones(move _9) -> [return: bb4, unwind: bb52];
+    }
+
+    bb4: {
+        _7 = &mut _8;
+        StorageDead(_9);
+        _6 = <bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0> as core::iter::Iterator>::next(move _7) -> [return: bb5, unwind: bb52];
+    }
+
+    bb5: {
+        StorageDead(_7);
+        _5 = <core::option::Option<usize> as core::ops::Try>::branch(move _6) -> [return: bb6, unwind: bb52];
+    }
+
+    bb6: {
+        StorageDead(_6);
+        PlaceMention(_5);
+        _12 = discriminant(_5);
+        switchInt(move _12) -> [0: bb10, 1: bb8, otherwise: bb7];
+    }
+
+    bb7: {
+        FakeRead(ForMatchedPlace(None), _5);
+        unreachable;
+    }
+
+    bb8: {
+        falseEdge -> [real: bb12, imaginary: bb10];
+    }
+
+    bb9: {
+        goto -> bb7;
+    }
+
+    bb10: {
+        StorageLive(_16);
+        _16 = copy ((_5 as Continue).0: usize);
+        _4 = copy _16;
+        StorageDead(_16);
+        goto -> bb16;
+    }
+
+    bb11: {
+        goto -> bb7;
+    }
+
+    bb12: {
+        StorageLive(_13);
+        _13 = copy ((_5 as Break).0: core::option::Option<!>);
+        StorageLive(_15);
+        _15 = copy _13;
+        _0 = <core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> as core::ops::FromResidual<core::option::Option<!>>>::from_residual(move _15) -> [return: bb13, unwind: bb52];
+    }
+
+    bb13: {
+        StorageDead(_15);
+        goto -> bb48;
+    }
+
+    bb14: {
+        unreachable;
+    }
+
+    bb15: {
+        StorageDead(_13);
+        goto -> bb16;
+    }
+
+    bb16: {
+        FakeRead(ForLet(None), _4);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_5);
+        StorageLive(_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = copy _4;
+        StorageLive(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = &((*_1).1: [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100]);
+        _21 = move _22 as &[alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_22);
+        _20 = core::slice::<impl [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>]>::len(move _21) -> [return: bb17, unwind: bb52];
+    }
+
+    bb17: {
+        StorageDead(_21);
+        _18 = Ge(move _19, move _20);
+        switchInt(move _18) -> [0: bb19, otherwise: bb18];
+    }
+
+    bb18: {
+        StorageDead(_20);
+        StorageDead(_19);
+        StorageLive(_24);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = &mut ((*_1).0: bitvec::array::BitArray<[usize; 2]>);
+        _26 = <bitvec::array::BitArray<[usize; 2]> as core::ops::DerefMut>::deref_mut(move _27) -> [return: bb20, unwind: bb52];
+    }
+
+    bb19: {
+        goto -> bb24;
+    }
+
+    bb20: {
+        _25 = &mut (*_26);
+        StorageDead(_27);
+        StorageLive(_28);
+        _28 = copy _4;
+        _24 = bitvec::slice::BitSlice::set(move _25, move _28, const false) -> [return: bb21, unwind: bb52];
+    }
+
+    bb21: {
+        StorageDead(_28);
+        StorageDead(_25);
+        StorageDead(_26);
+        StorageDead(_24);
+        goto -> bb43;
+    }
+
+    bb22: {
+        unreachable;
+    }
+
+    bb23: {
+        goto -> bb25;
+    }
+
+    bb24: {
+        StorageDead(_20);
+        StorageDead(_19);
+        _17 = const ();
+        goto -> bb25;
+    }
+
+    bb25: {
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = copy _4;
+        FakeRead(ForIndex, ((*_1).1: [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100]));
+        _31 = Lt(copy _30, const 100_usize);
+        assert(move _31, "index out of bounds: the length is {} but the index is {}", const 100_usize, copy _30) -> [success: bb26, unwind: bb52];
+    }
+
+    bb26: {
+        _29 = &mut ((*_1).1: [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100])[_30];
+        FakeRead(ForLet(None), _29);
+        StorageDead(_30);
+        StorageLive(_32);
+        StorageLive(_33);
+        _33 = &mut (*_29);
+        _32 = alloc::collections::VecDeque::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::pop_front(move _33) -> [return: bb27, unwind: bb52];
+    }
+
+    bb27: {
+        StorageDead(_33);
+        FakeRead(ForLet(None), _32);
+        StorageLive(_34);
+        StorageLive(_35);
+        StorageLive(_36);
+        _36 = &(*_29);
+        _35 = alloc::collections::VecDeque::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::is_empty(move _36) -> [return: bb28, unwind: bb51];
+    }
+
+    bb28: {
+        switchInt(move _35) -> [0: bb30, otherwise: bb29];
+    }
+
+    bb29: {
+        StorageDead(_36);
+        StorageLive(_37);
+        StorageLive(_38);
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = &mut ((*_1).0: bitvec::array::BitArray<[usize; 2]>);
+        _39 = <bitvec::array::BitArray<[usize; 2]> as core::ops::DerefMut>::deref_mut(move _40) -> [return: bb31, unwind: bb51];
+    }
+
+    bb30: {
+        goto -> bb33;
+    }
+
+    bb31: {
+        _38 = &mut (*_39);
+        StorageDead(_40);
+        StorageLive(_41);
+        _41 = copy _4;
+        _37 = bitvec::slice::BitSlice::set(move _38, move _41, const false) -> [return: bb32, unwind: bb51];
+    }
+
+    bb32: {
+        StorageDead(_41);
+        StorageDead(_38);
+        StorageDead(_39);
+        StorageDead(_37);
+        _34 = const ();
+        goto -> bb34;
+    }
+
+    bb33: {
+        StorageDead(_36);
+        _34 = const ();
+        goto -> bb34;
+    }
+
+    bb34: {
+        StorageDead(_35);
+        StorageDead(_34);
+        StorageLive(_42);
+        StorageLive(_43);
+        _43 = &_32;
+        _42 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::is_some(move _43) -> [return: bb35, unwind: bb51];
+    }
+
+    bb35: {
+        switchInt(move _42) -> [0: bb37, otherwise: bb36];
+    }
+
+    bb36: {
+        StorageDead(_43);
+        _0 = move _32;
+        goto -> bb46;
+    }
+
+    bb37: {
+        goto -> bb40;
+    }
+
+    bb38: {
+        unreachable;
+    }
+
+    bb39: {
+        goto -> bb41;
+    }
+
+    bb40: {
+        StorageDead(_43);
+        _3 = const ();
+        goto -> bb41;
+    }
+
+    bb41: {
+        StorageDead(_42);
+        drop(_32) -> [return: bb42, unwind: bb52];
+    }
+
+    bb42: {
+        StorageDead(_32);
+        StorageDead(_29);
+        StorageDead(_4);
+        goto -> bb1;
+    }
+
+    bb43: {
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageDead(_4);
+        goto -> bb1;
+    }
+
+    bb44: {
+        unreachable;
+    }
+
+    bb45: {
+        StorageDead(_2);
+        goto -> bb50;
+    }
+
+    bb46: {
+        StorageDead(_42);
+        drop(_32) -> [return: bb47, unwind: bb52];
+    }
+
+    bb47: {
+        StorageDead(_32);
+        StorageDead(_29);
+        goto -> bb49;
+    }
+
+    bb48: {
+        StorageDead(_13);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_5);
+        goto -> bb49;
+    }
+
+    bb49: {
+        StorageDead(_4);
+        StorageDead(_2);
+        goto -> bb50;
+    }
+
+    bb50: {
+        return;
+    }
+
+    bb51 (cleanup): {
+        drop(_32) -> [return: bb52, unwind terminate(cleanup)];
+    }
+
+    bb52 (cleanup): {
+        resume;
+    }
+}

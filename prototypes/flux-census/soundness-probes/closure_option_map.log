@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_option_map.rs:10:64
+   |
+10 | pub fn bad(v: &[u8], n: usize) -> Option<u8> { Some(n).map(|i| v[i]) }
+   |                                                                ^^^^
+
+error[E0999]: call to core[223e]::option::{impl#0}::map may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_option_map.rs:10:48
+   |
+10 | pub fn bad(v: &[u8], n: usize) -> Option<u8> { Some(n).map(|i| v[i]) }
+   |                                                ^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

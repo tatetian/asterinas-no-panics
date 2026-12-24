@@ -1,0 +1,81 @@
+{
+  "label": "p2-probe-rq-read-helper",
+  "file": "sched_class/mod.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::sched_class::ClassScheduler::with_local_rq",
+      "primary": true,
+      "owned": true,
+      "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+          "byte_start": 9231,
+          "byte_end": 9245,
+          "line_start": 287,
+          "line_end": 287,
+          "column_start": 9,
+          "column_end": 23,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "        assert!(false);",
+              "highlight_start": 9,
+              "highlight_end": 23
+            }
+          ],
+          "label": null,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": {
+            "span": {
+              "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+              "byte_start": 9231,
+              "byte_end": 9245,
+              "line_start": 287,
+              "line_end": 287,
+              "column_start": 9,
+              "column_end": 23,
+              "is_primary": false,
+              "text": [
+                {
+                  "text": "        assert!(false);",
+                  "highlight_start": 9,
+                  "highlight_end": 23
+                }
+              ],
+              "label": null,
+              "suggested_replacement": null,
+              "suggestion_applicability": null,
+              "expansion": null
+            },
+            "macro_decl_name": "assert!",
+            "def_site_span": {
+              "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+              "byte_start": 64922,
+              "byte_end": 64941,
+              "line_start": 1738,
+              "line_end": 1738,
+              "column_start": 5,
+              "column_end": 24,
+              "is_primary": false,
+              "text": [
+                {
+                  "text": "    macro_rules! assert {",
+                  "highlight_start": 5,
+                  "highlight_end": 24
+                }
+              ],
+              "label": null,
+              "suggested_replacement": null,
+              "suggestion_applicability": null,
+              "expansion": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

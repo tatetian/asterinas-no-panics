@@ -1,0 +1,9 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs
+error: explicitly mark the `static` item as `exec` and use an `ensures` clause
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:24:5
+   |
+24 |     static MAJOR: OnceLock<u32> = OnceLock::new();
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

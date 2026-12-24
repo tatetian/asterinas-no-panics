@@ -1,0 +1,62 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:73:1: 73:18>::update` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:73:1: 73:18>::update(_1: &sched::sched_class::real_time::RealTimeAttr, _2: u8, _3: sched::sched_class::real_time::RealTimePolicy) -> () {
+    debug self => _1;
+    debug prio => _2;
+    debug policy => _3;
+    let mut _0: ();
+    let _4: ();
+    let mut _5: &core::sync::atomic::Atomic<u8>;
+    let mut _6: u8;
+    let mut _7: core::sync::atomic::Ordering;
+    let _8: ();
+    let mut _9: &core::sync::atomic::Atomic<u64>;
+    let mut _10: u64;
+    let mut _11: sched::sched_class::real_time::RealTimePolicy;
+    let mut _12: core::sync::atomic::Ordering;
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &((*_1).0: core::sync::atomic::Atomic<u8>);
+        StorageLive(_6);
+        _6 = copy _2;
+        StorageLive(_7);
+        _7 = core::sync::atomic::Ordering::Relaxed;
+        _4 = core::sync::atomic::Atomic::<u8>::store(move _5, move _6, move _7) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &((*_1).1: core::sync::atomic::Atomic<u64>);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = copy _3;
+        _10 = sched::sched_class::real_time::RealTimePolicy::to_time_slice(move _11) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_11);
+        StorageLive(_12);
+        _12 = core::sync::atomic::Ordering::Relaxed;
+        _8 = core::sync::atomic::Atomic::<u64>::store(move _9, move _10, move _12) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_12);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_8);
+        _0 = const ();
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

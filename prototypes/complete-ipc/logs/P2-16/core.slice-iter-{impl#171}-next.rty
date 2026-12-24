@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:56516 ~ core[c3cc]::slice::iter::{impl#171}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:56516 ~ core[c3cc]::slice::iter::{impl#171}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80222 ~ core[c3cc]::slice::iter::{impl#171}::next::'_)) } strg Iter<'a, T>[@curr_s]) -> Option<&'a T>[Option { curr_s.0 < curr_s.1 }] ensures self: {next_s. Iter<'a, T>[next_s] | curr_s.1 == next_s.1 && (curr_s.0 < curr_s.1 => next_s.0 == curr_s.0 + 1) && (curr_s.0 >= curr_s.1 => next_s.0 == curr_s.0) },
+)

@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/const_function_runtime.rs:10:39
+   |
+10 | pub const fn bad(n: usize) -> usize { [0][n] }
+   |                                       ^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

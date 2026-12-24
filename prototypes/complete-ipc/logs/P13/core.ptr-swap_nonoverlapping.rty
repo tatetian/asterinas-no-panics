@@ -1,0 +1,25 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:3585 ~ core[c3cc]::ptr::swap_nonoverlapping::T),
+                index: 0,
+                name: "T",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*mut T)[@xp], (*mut T)[@yp], usize[@count]) -> () requires valid(xp, count * <(T) as Sized>::size_of()) && aligned_to(xp, <(T) as Sized>::align_of()) && valid(yp, count * <(T) as Sized>::size_of()) && aligned_to(yp, <(T) as Sized>::align_of()) && nonoverlapping(xp, yp, count * <(T) as Sized>::size_of()),
+)

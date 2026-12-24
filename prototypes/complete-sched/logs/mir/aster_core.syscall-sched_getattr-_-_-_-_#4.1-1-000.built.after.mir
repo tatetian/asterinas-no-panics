@@ -1,0 +1,10 @@
+// MIR for `syscall::sched_getattr::_::_::_::_` after built
+
+const syscall::sched_getattr::_::_::_::_: () = {
+    let mut _0: ();
+
+    bb0: {
+        _0 = const ();
+        return;
+    }
+}

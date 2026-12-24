@@ -1,0 +1,142 @@
+[
+  {
+    "file": "p01_guarded_index.rs",
+    "spec_lines": 7,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p02_newtype_index.rs",
+    "spec_lines": 19,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p03_loop_index.rs",
+    "spec_lines": 23,
+    "rust_added": 5,
+    "rust_removed": 1,
+    "rust_changed": 6
+  },
+  {
+    "file": "p04_nonzero_divisor.rs",
+    "spec_lines": 10,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p05_lifecycle_option.rs",
+    "spec_lines": 12,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p06_dynamic_type.rs",
+    "spec_lines": 10,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p07_weak_upgrade.rs",
+    "spec_lines": 14,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p08_init_once.rs",
+    "spec_lines": 8,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p09_task_context.rs",
+    "spec_lines": 15,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p10_refcell_borrow.rs",
+    "spec_lines": 8,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p11_locked_collection.rs",
+    "spec_lines": 11,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p12_ostd_contract.rs",
+    "spec_lines": 20,
+    "rust_added": 10,
+    "rust_removed": 13,
+    "rust_changed": 23
+  },
+  {
+    "file": "p13_caller_assert.rs",
+    "spec_lines": 10,
+    "rust_added": 1,
+    "rust_removed": 1,
+    "rust_changed": 2
+  },
+  {
+    "file": "p14_range_unreachable.rs",
+    "spec_lines": 13,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p15_trait_dispatch.rs",
+    "spec_lines": 18,
+    "rust_added": 13,
+    "rust_removed": 3,
+    "rust_changed": 16
+  },
+  {
+    "file": "p16_iterator_closure.rs",
+    "spec_lines": 29,
+    "rust_added": 7,
+    "rust_removed": 5,
+    "rust_changed": 12
+  },
+  {
+    "file": "p17_conversions.rs",
+    "spec_lines": 21,
+    "rust_added": 4,
+    "rust_removed": 3,
+    "rust_changed": 7
+  },
+  {
+    "file": "p18_time_arithmetic.rs",
+    "spec_lines": 29,
+    "rust_added": 14,
+    "rust_removed": 5,
+    "rust_changed": 19
+  },
+  {
+    "file": "p19_strings_formatting.rs",
+    "spec_lines": 13,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  },
+  {
+    "file": "p20_sleep_in_atomic.rs",
+    "spec_lines": 21,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0
+  }
+]

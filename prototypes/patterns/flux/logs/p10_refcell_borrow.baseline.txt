@@ -1,0 +1,45 @@
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:22:18
+   |
+22 |         let fs = local.fs.borrow();
+   |                  ^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:23:9
+   |
+23 |         f(fs.as_str())
+   |         ^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:26:10
+   |
+26 |         *local.fs.borrow_mut() = next;
+   |          ^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:30:30
+   |
+30 |             fs: RefCell::new(Arc::new(path.to_owned())),
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::str::{impl#4}::to_owned may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:33:34
+   |
+33 |         replace(&local, Arc::new(next.to_owned()));
+   |                                  ^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::str::{impl#4}::to_owned may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:30:39
+   |
+30 |             fs: RefCell::new(Arc::new(path.to_owned())),
+   |                                       ^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs:33:25
+   |
+33 |         replace(&local, Arc::new(next.to_owned()));
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 7 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

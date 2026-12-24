@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:10884 ~ core[c3cc]::iter::traits::collect::IntoIterator),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: true,
+}

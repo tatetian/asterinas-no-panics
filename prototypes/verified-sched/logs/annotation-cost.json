@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "file": "kernel/core/src/sched/nice.rs",
+      "added": 2,
+      "removed": 2,
+      "runtime_added": 2,
+      "runtime_removed": 2
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/fair.rs",
+      "added": 1,
+      "removed": 0,
+      "runtime_added": 0,
+      "runtime_removed": 0
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/mod.rs",
+      "added": 22,
+      "removed": 15,
+      "runtime_added": 18,
+      "runtime_removed": 13
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/policy.rs",
+      "added": 14,
+      "removed": 6,
+      "runtime_added": 10,
+      "runtime_removed": 5
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/real_time.rs",
+      "added": 1,
+      "removed": 0,
+      "runtime_added": 0,
+      "runtime_removed": 0
+    },
+    {
+      "file": "kernel/core/src/sched/stats/loadavg.rs",
+      "added": 2,
+      "removed": 0,
+      "runtime_added": 0,
+      "runtime_removed": 0
+    }
+  ],
+  "attributes": {
+    "sig": 6,
+    "no_panic_if": 4
+  },
+  "runtime_added": 30,
+  "runtime_removed": 20
+}

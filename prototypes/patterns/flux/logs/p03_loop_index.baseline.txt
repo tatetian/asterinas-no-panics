@@ -1,0 +1,45 @@
+error[E0999]: call to core[223e]::num::{impl#9}::pow may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:30:32
+   |
+30 |                 let capacity = 4u64.pow((depth - 1) as u32);
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::iter::adapters::rev::{impl#1}::next may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:34:34
+   |
+34 |                     for level in (1..depth).rev() {
+   |                                  ^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:35:25
+   |
+35 |                         slots[level] = (block % 4) as usize;
+   |                         ^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:49:21
+   |
+49 |             block = indirect[path.slots[level]];
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:49:30
+   |
+49 |             block = indirect[path.slots[level]];
+   |                              ^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:47:25
+   |
+47 |         let mut block = roots[path.slots[0]];
+   |                         ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:48:22
+   |
+48 |         for level in 1..path.depth {
+   |                      ^^^^^^^^^^^^^
+
+error: aborting due to 7 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

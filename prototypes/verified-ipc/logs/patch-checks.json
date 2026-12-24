@@ -1,0 +1,32 @@
+[
+  {
+    "patch": "patches/ipc.patch",
+    "base": "/root/no-panic-tools/aster-seed",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "patch": "patches/bitflags-workaround.patch",
+    "base": "/root/no-panic-tools/aster-seed",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "patch": "patches/cargo-lock.patch",
+    "base": "/root/no-panic-tools/aster-seed",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "patch": "proposals/atomic-status-fixed-ordering.patch",
+    "base": "/root/no-panic-tools/aster-exp6",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "patch": "proposals/ipc-id-capacity-check.patch",
+    "base": "/root/no-panic-tools/aster-exp6",
+    "exit": 0,
+    "output": ""
+  }
+]

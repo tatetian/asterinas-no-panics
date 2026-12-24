@@ -1,0 +1,67 @@
+[
+  {
+    "label": "V1",
+    "function": "ipc::semaphore::system_v::sem::PendingOp::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "seed_line": 76,
+    "detected": true,
+    "diagnostics": [
+      "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "restored_sha256": "96ad84a4ae6015138de9bc83af0e49be2f9e850d780cbcd950ec08969849a6e8",
+    "prerequisite_clean_module": false,
+    "parser_note": "Accepted the actual may-panic call diagnostic at the inserted assertion; the initial parser recognized only assertion-might-fail wording."
+  },
+  {
+    "label": "V2",
+    "function": "ipc::semaphore::system_v::sem::PendingOp::blocker",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "seed_line": 119,
+    "detected": true,
+    "diagnostics": [
+      "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "restored_sha256": "96ad84a4ae6015138de9bc83af0e49be2f9e850d780cbcd950ec08969849a6e8",
+    "prerequisite_clean_module": false,
+    "parser_note": "Accepted the actual may-panic call diagnostic at the inserted assertion; the initial parser recognized only assertion-might-fail wording."
+  },
+  {
+    "label": "V3",
+    "function": "ipc::semaphore::system_v::sem::perform_atomic_semop",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "seed_line": 478,
+    "detected": true,
+    "diagnostics": [
+      "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "restored_sha256": "96ad84a4ae6015138de9bc83af0e49be2f9e850d780cbcd950ec08969849a6e8",
+    "prerequisite_clean_module": false,
+    "parser_note": "Accepted the actual may-panic call diagnostic at the inserted assertion; the initial parser recognized only assertion-might-fail wording."
+  },
+  {
+    "label": "V4",
+    "function": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "seed_line": 255,
+    "detected": true,
+    "diagnostics": [
+      "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "restored_sha256": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "prerequisite_clean_module": false,
+    "parser_note": "Accepted the actual may-panic call diagnostic at the inserted assertion; the initial parser recognized only assertion-might-fail wording."
+  },
+  {
+    "label": "V5",
+    "function": "ipc::semaphore::system_v::sem_set::SemaphoreSet::num_sems",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "seed_line": 175,
+    "detected": true,
+    "diagnostics": [
+      "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "restored_sha256": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "prerequisite_clean_module": false,
+    "parser_note": "Accepted the actual may-panic call diagnostic at the inserted assertion; the initial parser recognized only assertion-might-fail wording."
+  }
+]

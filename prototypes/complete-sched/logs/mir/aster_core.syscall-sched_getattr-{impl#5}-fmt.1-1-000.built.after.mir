@@ -1,0 +1,186 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:18:23: 18:28>::fmt` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(core::fmt::Formatter<'_>::debug_struct_fields_finish at <impl core::fmt::<{impl#13}> for core::fmt::Formatter<'_>>), max_universe: U0, var_kinds: [Region(U0), Region(U0)] }, span: kernel/core/src/syscall/sched_getattr.rs:18:23: 18:28, inferred_ty: for<'b, 'a, 'c, 'd> fn(&'b mut core::fmt::Formatter<'_>, &'a str, &'c [&'d (dyn core::fmt::Debug + 'd)]) -> core::result::Result<(), core::fmt::Error> {core::fmt::Formatter::<'_>::debug_struct_fields_finish}
+|
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:18:23: 18:28>::fmt(_1: &syscall::sched_getattr::LinuxSchedAttr, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::Formatter<'_>;
+    let mut _4: &str;
+    let _5: &str;
+    let mut _6: &[&dyn core::fmt::Debug];
+    let mut _7: &[&dyn core::fmt::Debug; 10];
+    let _8: &[&dyn core::fmt::Debug; 10];
+    let _9: [&dyn core::fmt::Debug; 10];
+    let mut _10: &dyn core::fmt::Debug;
+    let mut _11: &u32;
+    let _12: &u32;
+    let mut _13: &dyn core::fmt::Debug;
+    let mut _14: &u32;
+    let _15: &u32;
+    let mut _16: &dyn core::fmt::Debug;
+    let mut _17: &u64;
+    let _18: &u64;
+    let mut _19: &dyn core::fmt::Debug;
+    let mut _20: &i32;
+    let _21: &i32;
+    let mut _22: &dyn core::fmt::Debug;
+    let mut _23: &u32;
+    let _24: &u32;
+    let mut _25: &dyn core::fmt::Debug;
+    let mut _26: &u64;
+    let _27: &u64;
+    let mut _28: &dyn core::fmt::Debug;
+    let mut _29: &u64;
+    let _30: &u64;
+    let mut _31: &dyn core::fmt::Debug;
+    let mut _32: &u64;
+    let _33: &u64;
+    let mut _34: &dyn core::fmt::Debug;
+    let mut _35: &u32;
+    let _36: &u32;
+    let mut _37: &dyn core::fmt::Debug;
+    let mut _38: &&u32;
+    let _39: &&u32;
+    let _40: &u32;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &mut (*_2);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = const "LinuxSchedAttr size sched_policy sched_flags sched_nice sched_priority sched_runtime sched_deadline sched_period sched_util_min sched_util_max";
+        _4 = &(*_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = &((*_1).0: u32);
+        _11 = &(*_12);
+        _10 = move _11 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_11);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = &((*_1).1: u32);
+        _14 = &(*_15);
+        _13 = move _14 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_14);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &((*_1).2: u64);
+        _17 = &(*_18);
+        _16 = move _17 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_17);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &((*_1).3: i32);
+        _20 = &(*_21);
+        _19 = move _20 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_20);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = &((*_1).4: u32);
+        _23 = &(*_24);
+        _22 = move _23 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_23);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = &((*_1).5: u64);
+        _26 = &(*_27);
+        _25 = move _26 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_26);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = &((*_1).6: u64);
+        _29 = &(*_30);
+        _28 = move _29 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_29);
+        StorageLive(_31);
+        StorageLive(_32);
+        StorageLive(_33);
+        _33 = &((*_1).7: u64);
+        _32 = &(*_33);
+        _31 = move _32 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_32);
+        StorageLive(_34);
+        StorageLive(_35);
+        StorageLive(_36);
+        _36 = &((*_1).8: u32);
+        _35 = &(*_36);
+        _34 = move _35 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_35);
+        StorageLive(_37);
+        StorageLive(_38);
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = &((*_1).9: u32);
+        _39 = &_40;
+        _38 = &(*_39);
+        _37 = move _38 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_38);
+        _9 = [move _10, move _13, move _16, move _19, move _22, move _25, move _28, move _31, move _34, move _37];
+        StorageDead(_37);
+        StorageDead(_34);
+        StorageDead(_31);
+        StorageDead(_28);
+        StorageDead(_25);
+        StorageDead(_22);
+        StorageDead(_19);
+        StorageDead(_16);
+        StorageDead(_13);
+        StorageDead(_10);
+        _8 = &_9;
+        _7 = &(*_8);
+        _6 = move _7 as &[&dyn core::fmt::Debug] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_7);
+        _0 = core::fmt::Formatter::<'_>::debug_struct_fields_finish(move _3, move _4, move _6) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_40);
+        StorageDead(_39);
+        StorageDead(_36);
+        StorageDead(_33);
+        StorageDead(_30);
+        StorageDead(_27);
+        StorageDead(_24);
+        StorageDead(_21);
+        StorageDead(_18);
+        StorageDead(_15);
+        StorageDead(_12);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}
+
+alloc55920 (size: 142, align: 1) {
+    0x00 │ 4c 69 6e 75 78 53 63 68 65 64 41 74 74 72 20 73 │ LinuxSchedAttr s
+    0x10 │ 69 7a 65 20 73 63 68 65 64 5f 70 6f 6c 69 63 79 │ ize sched_policy
+    0x20 │ 20 73 63 68 65 64 5f 66 6c 61 67 73 20 73 63 68 │  sched_flags sch
+    0x30 │ 65 64 5f 6e 69 63 65 20 73 63 68 65 64 5f 70 72 │ ed_nice sched_pr
+    0x40 │ 69 6f 72 69 74 79 20 73 63 68 65 64 5f 72 75 6e │ iority sched_run
+    0x50 │ 74 69 6d 65 20 73 63 68 65 64 5f 64 65 61 64 6c │ time sched_deadl
+    0x60 │ 69 6e 65 20 73 63 68 65 64 5f 70 65 72 69 6f 64 │ ine sched_period
+    0x70 │ 20 73 63 68 65 64 5f 75 74 69 6c 5f 6d 69 6e 20 │  sched_util_min 
+    0x80 │ 73 63 68 65 64 5f 75 74 69 6c 5f 6d 61 78       │ sched_util_max
+}

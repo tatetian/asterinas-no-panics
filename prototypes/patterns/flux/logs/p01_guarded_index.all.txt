@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p01_guarded_index.rs:41:18
+   |
+41 |             Some(bytes[index])
+   |                  ^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p01_guarded_index.rs:52:18
+   |
+52 |             Some(bytes[next.wrapping_sub(1)])
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

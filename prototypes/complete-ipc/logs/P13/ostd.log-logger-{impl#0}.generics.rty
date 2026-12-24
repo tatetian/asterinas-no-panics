@@ -1,0 +1,13 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(7:3414 ~ ostd[379f]::log::logger::{impl#0}::'a),
+            index: 0,
+            name: "'a",
+        },
+    ],
+    has_self: false,
+}

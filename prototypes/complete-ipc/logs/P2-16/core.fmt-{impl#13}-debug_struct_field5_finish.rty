@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:13995 ~ core[c3cc]::fmt::{impl#13}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:13995 ~ core[c3cc]::fmt::{impl#13}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:14034 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'b)) } mut Formatter<'a>, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:79384 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_)) } str, &DebruijnIndex(0)BoundRegion { var: 2, kind: Named(DefId(1:79385 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#1)) } dyn Debug + DebruijnIndex(0)BoundRegion { var: 2, kind: Named(DefId(1:79385 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#1)) }, &DebruijnIndex(0)BoundRegion { var: 3, kind: Named(DefId(1:79386 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#2)) } dyn Debug + DebruijnIndex(0)BoundRegion { var: 3, kind: Named(DefId(1:79386 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#2)) }, &DebruijnIndex(0)BoundRegion { var: 4, kind: Named(DefId(1:79387 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#3)) } dyn Debug + DebruijnIndex(0)BoundRegion { var: 4, kind: Named(DefId(1:79387 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#3)) }, &DebruijnIndex(0)BoundRegion { var: 5, kind: Named(DefId(1:79388 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#4)) } dyn Debug + DebruijnIndex(0)BoundRegion { var: 5, kind: Named(DefId(1:79388 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#4)) }, &DebruijnIndex(0)BoundRegion { var: 6, kind: Named(DefId(1:79389 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#5)) } dyn Debug + DebruijnIndex(0)BoundRegion { var: 6, kind: Named(DefId(1:79389 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish::'_#5)) }) -> Result<(), Error>,
+)

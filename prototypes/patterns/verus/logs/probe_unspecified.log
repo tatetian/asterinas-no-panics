@@ -1,0 +1,11 @@
+error: cannot use function `semantics::external` which is ignored because it is either declared outside the verus! macro or it is marked as `external`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:42:13
+   |
+42 | fn test() { external(); }
+   |             ^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           assume_specification [crate::external] ();
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,25 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:116:1: 116:34>::from` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: Ty(^c_0), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/policy.rs:118:18: 118:19, inferred_ty: u8
+|
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:116:1: 116:34>::from(_1: sched::sched_class::policy::SchedPolicyKind) -> u8 {
+    debug value => _1;
+    let mut _0: u8;
+    let mut _2: u8;
+    let _3: sched::sched_class::policy::SchedPolicyKind;
+    let mut _4: u8;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        _4 = discriminant(_3);
+        _2 = move _4 as u8 (IntToInt);
+        AscribeUserType(_2, o, UserTypeProjection { base: UserType(0), projs: [] });
+        _0 = copy _2;
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

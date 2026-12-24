@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:408 ~ alloc[95af]::rcs::rc::{impl#35}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:408 ~ alloc[95af]::rcs::rc::{impl#35}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:11341 ~ alloc[95af]::rcs::rc::{impl#35}::clone::'_)) } Rc<T, A>[@me]) -> Rc<T, A>[Rc { me.0 }],
+)

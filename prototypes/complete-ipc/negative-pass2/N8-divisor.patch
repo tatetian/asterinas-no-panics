@@ -1,0 +1,11 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -336,7 +336,7 @@
+ 
+     let mut mask = 0;
+     for op in sops.iter() {
+-        let bit = 1u64 << (op.sem_num % 64);
++        let bit = 1u64 << (op.sem_num % op.sem_num);
+         if mask & bit != 0 {
+             return check_dup_slow(sops);
+         }

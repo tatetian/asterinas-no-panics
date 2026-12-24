@@ -1,0 +1,37 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:12967 ~ core[c3cc]::result::{impl#0}),
+        ),
+        parent_count: 2,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:12994 ~ core[c3cc]::result::{impl#0}::map_err::F),
+                index: 2,
+                name: "F",
+            },
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:12995 ~ core[c3cc]::result::{impl#0}::map_err::O),
+                index: 3,
+                name: "O",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:12967 ~ core[c3cc]::result::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Result<T, E>[@b], O) -> Result<T, F>[b],
+)

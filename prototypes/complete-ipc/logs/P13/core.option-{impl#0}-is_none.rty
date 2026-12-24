@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:77934 ~ core[c3cc]::option::{impl#0}::is_none::'_)) } Option<T>[@b]) -> bool[!b.0],
+)

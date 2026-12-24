@@ -1,0 +1,38 @@
+diff --git a/kernel/libs/cpio-decoder/Cargo.toml b/kernel/libs/cpio-decoder/Cargo.toml
+index bd98005c9..130e2d2e9 100644
+--- a/kernel/libs/cpio-decoder/Cargo.toml
++++ b/kernel/libs/cpio-decoder/Cargo.toml
+@@ -11,3 +11,11 @@ lending-iterator.workspace = true
+ 
+ [lints]
+ workspace = true
++
++[package.metadata.flux]
++enabled = true
++no-panic = true
++check-overflow = "lazy"
++
++[dependencies.stoic-core-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs"
+diff --git a/kernel/libs/cpio-decoder/src/lib.rs b/kernel/libs/cpio-decoder/src/lib.rs
+index b06a62585..803ff5e70 100644
+--- a/kernel/libs/cpio-decoder/src/lib.rs
++++ b/kernel/libs/cpio-decoder/src/lib.rs
+@@ -19,6 +19,9 @@
+ #![deny(unsafe_code)]
+ #![feature(alloc_io)]
+ 
++#[cfg(flux)]
++extern crate stoic_core_specs;
++
+ extern crate alloc;
+ 
+ #[cfg(not(test))]
+@@ -378,6 +381,7 @@ impl Header {
+     }
+ }
+ 
++#[cfg_attr(flux, flux::sig(fn(&[u8][8]) -> Result<u32>))]
+ fn read_hex_bytes_to_u32(bytes: &[u8]) -> Result<u32> {
+     debug_assert!(bytes.len() == 8);
+     let string = core::str::from_utf8(bytes).map_err(|_| Error::Utf8Error)?;

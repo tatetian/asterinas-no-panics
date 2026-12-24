@@ -1,0 +1,17 @@
+// MIR for `sched::sched_class::real_time::PrioArray::map::{constant#0}` after SimplifyCfg-post-analysis
+
+sched::sched_class::real_time::PrioArray::map::{constant#0}: usize = {
+    let mut _0: usize;
+
+    bb0: {
+        _0 = bitvec::mem::elts::<usize>(const 100_usize) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,10 @@
+// MIR for `sched::sched_class::fair::WEIGHT_0` after built
+
+const sched::sched_class::fair::WEIGHT_0: u64 = {
+    let mut _0: u64;
+
+    bb0: {
+        _0 = const 1024_u64;
+        return;
+    }
+}

@@ -1,0 +1,60 @@
+// MIR for `net::iface::sched::<impl at kernel/core/src/net/iface/sched.rs:16:1: 16:19>::next_poll_at_ms` after analysis
+
+fn net::iface::sched::<impl at kernel/core/src/net/iface/sched.rs:16:1: 16:19>::next_poll_at_ms(_1: &net::iface::sched::PollScheduler) -> core::option::Option<u64> {
+    debug self => _1;
+    let mut _0: core::option::Option<u64>;
+    let _2: u64;
+    let mut _3: &core::sync::atomic::Atomic<u64>;
+    let mut _4: core::sync::atomic::Ordering;
+    let mut _5: bool;
+    let mut _6: u64;
+    let mut _7: u64;
+    scope 1 {
+        debug millis => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &((*_1).0: core::sync::atomic::Atomic<u64>);
+        StorageLive(_4);
+        _4 = core::sync::atomic::Ordering::Relaxed;
+        _2 = core::sync::atomic::Atomic::<u64>::load(move _3, move _4) -> [return: bb1, unwind: bb5];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        _5 = Eq(move _6, const 0_u64);
+        switchInt(move _5) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        _0 = core::option::Option::<u64>::None;
+        goto -> bb4;
+    }
+
+    bb3: {
+        StorageDead(_6);
+        StorageLive(_7);
+        _7 = copy _2;
+        _0 = core::option::Option::<u64>::Some(move _7);
+        StorageDead(_7);
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageDead(_5);
+        StorageDead(_2);
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}

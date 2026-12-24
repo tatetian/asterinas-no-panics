@@ -1,0 +1,49 @@
+// MIR for `syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT` after analysis
+
+const syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT: zerocopy::DstLayout = {
+    let mut _0: zerocopy::DstLayout;
+    let mut _1: core::option::Option<core::num::NonZero<usize>>;
+    let mut _2: core::option::Option<core::num::NonZero<usize>>;
+    let mut _3: &[zerocopy::DstLayout];
+    let mut _4: &[zerocopy::DstLayout; 10];
+    let _5: &[zerocopy::DstLayout; 10];
+    let _6: [zerocopy::DstLayout; 10];
+    let mut _7: zerocopy::DstLayout;
+    let mut _8: zerocopy::DstLayout;
+    let mut _9: zerocopy::DstLayout;
+    let mut _10: zerocopy::DstLayout;
+    let mut _11: zerocopy::DstLayout;
+    let mut _12: zerocopy::DstLayout;
+    let mut _13: zerocopy::DstLayout;
+    let mut _14: zerocopy::DstLayout;
+    let mut _15: zerocopy::DstLayout;
+    let mut _16: &[zerocopy::DstLayout; 10];
+
+    bb0: {
+        StorageLive(_1);
+        _1 = core::option::Option::<core::num::NonZero<usize>>::None;
+        StorageLive(_2);
+        _2 = core::option::Option::<core::num::NonZero<usize>>::None;
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _16 = const syscall::sched_getattr::_::_::<impl ostd_pod::KnownLayout for syscall::sched_getattr::LinuxSchedAttr>::LAYOUT::promoted[0];
+        _5 = &(*_16);
+        _4 = &(*_5);
+        _3 = move _4 as &[zerocopy::DstLayout] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_4);
+        _0 = zerocopy::DstLayout::for_repr_c_struct(move _1, move _2, move _3) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

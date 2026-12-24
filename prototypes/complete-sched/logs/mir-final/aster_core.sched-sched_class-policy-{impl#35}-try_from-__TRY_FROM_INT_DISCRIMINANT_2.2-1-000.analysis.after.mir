@@ -1,0 +1,24 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:70:55: 70:65>::try_from::__TRY_FROM_INT_DISCRIMINANT_2` after analysis
+
+const sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:70:55: 70:65>::try_from::__TRY_FROM_INT_DISCRIMINANT_2: u8 = {
+    let mut _0: u8;
+    let mut _1: u8;
+    let mut _2: (u8, bool);
+
+    bb0: {
+        StorageLive(_1);
+        _2 = AddWithOverflow(const sched::sched_class::policy::SchedPolicyKind::Fair::{constant#0}, const 0_u8);
+        assert(!move (_2.1: bool), "attempt to compute `{} + {}`, which would overflow", const sched::sched_class::policy::SchedPolicyKind::Fair::{constant#0}, const 0_u8) -> [success: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _1 = move (_2.0: u8);
+        _0 = move _1 as u8 (IntToInt);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,89 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:70:55: 70:65>::try_from` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:70:55: 70:65>::try_from(_1: u8) -> core::result::Result<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError> {
+    debug value => _1;
+    let mut _0: core::result::Result<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError>;
+    let _2: ();
+    let mut _3: !;
+    let mut _4: sched::sched_class::policy::SchedPolicyKind;
+    let mut _5: !;
+    let mut _6: sched::sched_class::policy::SchedPolicyKind;
+    let mut _7: !;
+    let mut _8: sched::sched_class::policy::SchedPolicyKind;
+    let mut _9: !;
+    let mut _10: sched::sched_class::policy::SchedPolicyKind;
+    let mut _11: int_to_c_enum::TryFromIntError;
+
+    bb0: {
+        StorageLive(_2);
+        PlaceMention(_1);
+        switchInt(copy _1) -> [0: bb2, 1: bb3, 2: bb4, 3: bb5, otherwise: bb1];
+    }
+
+    bb1: {
+        _2 = const ();
+        StorageDead(_2);
+        StorageLive(_11);
+        _11 = int_to_c_enum::TryFromIntError;
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError>::Err(move _11);
+        StorageDead(_11);
+        goto -> bb11;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb9, imaginary: bb3];
+    }
+
+    bb3: {
+        falseEdge -> [real: bb8, imaginary: bb4];
+    }
+
+    bb4: {
+        falseEdge -> [real: bb7, imaginary: bb5];
+    }
+
+    bb5: {
+        falseEdge -> [real: bb6, imaginary: bb1];
+    }
+
+    bb6: {
+        StorageLive(_10);
+        _10 = sched::sched_class::policy::SchedPolicyKind::Idle;
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError>::Ok(move _10);
+        StorageDead(_10);
+        goto -> bb10;
+    }
+
+    bb7: {
+        StorageLive(_8);
+        _8 = sched::sched_class::policy::SchedPolicyKind::Fair;
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError>::Ok(move _8);
+        StorageDead(_8);
+        goto -> bb10;
+    }
+
+    bb8: {
+        StorageLive(_6);
+        _6 = sched::sched_class::policy::SchedPolicyKind::RealTime;
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError>::Ok(move _6);
+        StorageDead(_6);
+        goto -> bb10;
+    }
+
+    bb9: {
+        StorageLive(_4);
+        _4 = sched::sched_class::policy::SchedPolicyKind::Stop;
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicyKind, int_to_c_enum::TryFromIntError>::Ok(move _4);
+        StorageDead(_4);
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_2);
+        goto -> bb11;
+    }
+
+    bb11: {
+        return;
+    }
+}

@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_iterator_map.rs:10:63
+   |
+10 | pub fn bad(v: &[u8], ix: &[usize]) -> u8 { ix.iter().map(|&i| v[i]).sum() }
+   |                                                               ^^^^
+
+error[E0999]: call to core[223e]::iter::traits::iterator::Iterator::sum may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_iterator_map.rs:10:44
+   |
+10 | pub fn bad(v: &[u8], ix: &[usize]) -> u8 { ix.iter().map(|&i| v[i]).sum() }
+   |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

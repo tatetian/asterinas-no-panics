@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1341 ~ core[c3cc]::num::{impl#8}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1341 ~ core[c3cc]::num::{impl#8}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(u32[@num], u32[@rhs]) -> u32[clamp(num - rhs, 0, core::num::<impl u32>::MAX)],
+)

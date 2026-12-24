@@ -1,0 +1,611 @@
+[
+  {
+    "label": "N1-outer-bound",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 321,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 322,
+        "column": 25,
+        "message": "assertion might fail: possible out-of-bounds access",
+        "owner": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "assertion might fail: possible out-of-bounds access": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "N2-inner-bound",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 325,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 326,
+        "column": 40,
+        "message": "assertion might fail: possible out-of-bounds access",
+        "owner": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "assertion might fail: possible out-of-bounds access": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "N3-setval-unwrap",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 185,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 185,
+        "column": 19,
+        "message": "refinement type error",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::setval",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::setval'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 1
+      },
+      "by_message": {
+        "refinement type error": 1
+      }
+    },
+    "source_before": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "source_restored": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f"
+  },
+  {
+    "label": "N4-get-unwrap",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 218,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 218,
+        "column": 19,
+        "message": "refinement type error",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::get",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::get'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 1
+      },
+      "by_message": {
+        "refinement type error": 1
+      }
+    },
+    "source_before": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "source_restored": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f"
+  },
+  {
+    "label": "N5-semop-id",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "site_line": 59,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/syscall/semop.rs",
+        "line": 59,
+        "column": 17,
+        "message": "refinement type error",
+        "owner": "syscall::semop::do_sys_semtimedop",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::do_sys_semtimedop'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 2,
+      "owned": 2,
+      "extra": 0,
+      "compiler_error_records": 17,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/syscall/semop.rs": 1,
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "refinement type error": 1,
+        "fixpoint query timed out": 1
+      }
+    },
+    "source_before": "1206ad72f9491c8f866d895cf11794b93dab73961277f480a42630a5c20de7b4",
+    "source_restored": "1206ad72f9491c8f866d895cf11794b93dab73961277f480a42630a5c20de7b4"
+  },
+  {
+    "label": "N6-count-limit",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 258,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 264,
+        "column": 13,
+        "message": "refinement type error",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+        ],
+        "expansion_target": null
+      },
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 262,
+        "column": 24,
+        "message": "refinement type error",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+        ],
+        "expansion_target": null
+      },
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 270,
+        "column": 12,
+        "message": "refinement type error",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 4,
+      "owned": 4,
+      "extra": 0,
+      "compiler_error_records": 19,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 3,
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "refinement type error": 3,
+        "fixpoint query timed out": 1
+      }
+    },
+    "source_before": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "source_restored": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f"
+  },
+  {
+    "label": "N7-queue-index",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 80,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 91,
+        "column": 12,
+        "message": "refinement type error",
+        "owner": "ipc::semaphore::system_v::sem::PendingOp::new",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::PendingOp::new'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 2,
+      "owned": 2,
+      "extra": 0,
+      "compiler_error_records": 17,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 2
+      },
+      "by_message": {
+        "refinement type error": 1,
+        "fixpoint query timed out": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "N8-divisor",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 339,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 339,
+        "column": 27,
+        "message": "assertion might fail: possible remainder with a divisor of zero",
+        "owner": "ipc::semaphore::system_v::sem::check_dup_sops",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::check_dup_sops'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 2,
+      "owned": 2,
+      "extra": 0,
+      "compiler_error_records": 17,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 2
+      },
+      "by_message": {
+        "assertion might fail: possible remainder with a divisor of zero": 1,
+        "fixpoint query timed out": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "N9-allocator-capacity",
+    "kind": "seeded_defect",
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "site_line": 136,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/ipc_ids.rs",
+        "line": 142,
+        "column": 12,
+        "message": "refinement type error",
+        "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+        ],
+        "expansion_target": null
+      },
+      {
+        "file": "kernel/core/src/ipc/ipc_ids.rs",
+        "line": 154,
+        "column": 17,
+        "message": "refinement type error",
+        "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+        "notes": [
+          "this is the condition that cannot be proved",
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+        ],
+        "expansion_target": null
+      }
+    ],
+    "counts": {
+      "primary": 2,
+      "owned": 2,
+      "extra": 0,
+      "compiler_error_records": 17,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/ipc_ids.rs": 2
+      },
+      "by_message": {
+        "refinement type error": 2
+      }
+    },
+    "source_before": "272a239914a06ac5ae6d23946fef029c66a3e423f470d3c26542a7326caf22cc",
+    "source_restored": "272a239914a06ac5ae6d23946fef029c66a3e423f470d3c26542a7326caf22cc"
+  },
+  {
+    "label": "C1",
+    "kind": "assert_false",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 76,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 76,
+        "column": 9,
+        "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "owner": "ipc::semaphore::system_v::sem::PendingOp::new",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::PendingOp::new'`"
+        ],
+        "expansion_target": {
+          "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+          "line": 76
+        }
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "C2",
+    "kind": "assert_false",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 119,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 119,
+        "column": 9,
+        "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "owner": "ipc::semaphore::system_v::sem::PendingOp::blocker",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::PendingOp::blocker'`"
+        ],
+        "expansion_target": {
+          "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+          "line": 119
+        }
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "C3",
+    "kind": "assert_false",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 478,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+        "line": 478,
+        "column": 9,
+        "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "owner": "ipc::semaphore::system_v::sem::perform_atomic_semop",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::perform_atomic_semop'`"
+        ],
+        "expansion_target": {
+          "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+          "line": 478
+        }
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+      },
+      "by_message": {
+        "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)": 1
+      }
+    },
+    "source_before": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a",
+    "source_restored": "4623b20fc6f06a85b73b49b176cd1511bf174f396a06f8db6770856fe181967a"
+  },
+  {
+    "label": "C4",
+    "kind": "assert_false",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 255,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 255,
+        "column": 9,
+        "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::new",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new'`"
+        ],
+        "expansion_target": {
+          "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+          "line": 255
+        }
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 1
+      },
+      "by_message": {
+        "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)": 1
+      }
+    },
+    "source_before": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "source_restored": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f"
+  },
+  {
+    "label": "C5",
+    "kind": "assert_false",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 175,
+    "baseline": "P2-FULL2",
+    "prerequisite_clean_module": true,
+    "detected": true,
+    "diagnostics": [
+      {
+        "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+        "line": 175,
+        "column": 9,
+        "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::num_sems",
+        "notes": [
+          "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::num_sems'`"
+        ],
+        "expansion_target": {
+          "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+          "line": 175
+        }
+      }
+    ],
+    "counts": {
+      "primary": 1,
+      "owned": 1,
+      "extra": 0,
+      "compiler_error_records": 16,
+      "checked_target_bodies": 395,
+      "caught_failures": 0,
+      "caught_target_failures": [],
+      "by_primary_file": {
+        "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 1
+      },
+      "by_message": {
+        "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)": 1
+      }
+    },
+    "source_before": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f",
+    "source_restored": "55d93bc92338d2e66ac0bc0b49dbd8fca295ea3e8ff7d92de6eff55c957dbb2f"
+  }
+]

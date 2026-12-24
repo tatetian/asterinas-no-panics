@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1309 ~ core[c3cc]::num::{impl#0}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1309 ~ core[c3cc]::num::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(i8[@num], i8[@rhs]) -> i8[wrap_once(num + rhs, core::num::<impl i8>::MIN, core::num::<impl i8>::MAX)],
+)

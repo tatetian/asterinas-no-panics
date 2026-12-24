@@ -1,0 +1,12 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p06_dynamic_type.rs
+error: trait core::any::Any not declared to Verus
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p06_dynamic_type.rs:23:1
+   |
+23 | / struct ProcFile<F> {
+24 | |     inner: F,
+25 | |     fs: Arc<dyn Any + Send + Sync>,
+26 | | }
+   | |_^
+
+error: aborting due to 1 previous error
+

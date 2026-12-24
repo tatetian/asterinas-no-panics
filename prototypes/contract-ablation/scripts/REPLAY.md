@@ -1,0 +1,7 @@
+# Replay instructions
+
+The final active library is S5. Do not run tier-mutation scripts against it again. Each measured stage has its own `results/S*/specs.tar.gz`. The saved `kernel-core-Cargo.toml` and `kernel-core-lib.rs` preserve its integration shape; S1 loads only flux-core/flux-alloc, while S2 onward loads all four spec crates. These small wiring files were reconstructed from the final wiring and the recorded S1 two-crate setup; runtime source is unchanged. Cargo may update lockfile dependency membership when replaying an earlier library, but package versions are pinned by the delivered lockfile patch and offline cache.
+
+For a replay, first preserve the delivered S5 library. Restore the selected archive's `specs/` and its two kernel wiring files in the private clone. Keep the same absolute paths, or adjust local manifest paths consistently. Use a fresh output label, e.g. `python3 scripts/run.py replay-S1`; the runner refuses to overwrite completed measurements. The runner checks disk/target limits and available memory before a full run. Set no include filter for evidence. `ledger.py results/replay-S1 --out results/replay-S1-ledger` parses it using the frozen census inputs. Restore S5 before using the final delivered commands again.
+
+The exact Flux invocation, resource envelope, timing and compressed raw logs are retained in each stage directory. Stage names S1–S5 refer to library measurements; ledger sink labels S1–S6 are a separate classification vocabulary.

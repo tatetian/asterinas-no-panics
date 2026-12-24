@@ -1,0 +1,24 @@
+// MIR for `sched::sched_class::time::tsc_factors::{closure#0}` after built
+
+fn sched::sched_class::time::tsc_factors::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/time.rs:12:24: 12:26}) -> (u64, u64) {
+    let mut _0: (u64, u64);
+    let mut _2: u64;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = ostd::arch::tsc_freq() -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _0 = sched::sched_class::time::compute_tsc_factors(move _2) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

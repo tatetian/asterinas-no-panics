@@ -1,0 +1,42 @@
+{
+  "label": "p2-mut-atomic-store-range",
+  "file": "nice.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::nice::AtomicNice::store",
+      "primary": true,
+      "owned": true,
+      "message": "refinement type error",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/nice.rs",
+          "byte_start": 912,
+          "byte_end": 980,
+          "line_start": 32,
+          "line_end": 33,
+          "column_start": 9,
+          "column_end": 62,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "        self.0",
+              "highlight_start": 9,
+              "highlight_end": 15
+            },
+            {
+              "text": "            .store(20, core::sync::atomic::Ordering::Relaxed);",
+              "highlight_start": 1,
+              "highlight_end": 62
+            }
+          ],
+          "label": "a precondition cannot be proved",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

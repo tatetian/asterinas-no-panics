@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(59:1111 ~ aster_util[a943]::ranged_integer::{impl#62}),
+    ),
+    parent_count: 2,
+    own_params: [],
+    has_self: false,
+}

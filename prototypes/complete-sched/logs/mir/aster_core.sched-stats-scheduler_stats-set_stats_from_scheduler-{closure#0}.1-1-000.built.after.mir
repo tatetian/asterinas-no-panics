@@ -1,0 +1,15 @@
+// MIR for `sched::stats::scheduler_stats::set_stats_from_scheduler::{closure#0}` after built
+
+fn sched::stats::scheduler_stats::set_stats_from_scheduler::{closure#0}(_1: {closure@kernel/core/src/sched/stats/scheduler_stats.rs:17:31: 17:33}) -> &dyn sched::stats::scheduler_stats::SchedulerStats {
+    debug scheduler => (*(_1.0: &dyn sched::stats::scheduler_stats::SchedulerStats));
+    let mut _0: &dyn sched::stats::scheduler_stats::SchedulerStats;
+    let mut _2: &dyn sched::stats::scheduler_stats::SchedulerStats;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &(*(_1.0: &dyn sched::stats::scheduler_stats::SchedulerStats));
+        _0 = move _2 as &dyn sched::stats::scheduler_stats::SchedulerStats (PointerCoercion(Unsize, Implicit));
+        StorageDead(_2);
+        return;
+    }
+}

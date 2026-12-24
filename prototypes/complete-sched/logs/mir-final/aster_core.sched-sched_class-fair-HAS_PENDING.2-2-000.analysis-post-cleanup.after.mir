@@ -1,0 +1,30 @@
+// MIR for `sched::sched_class::fair::HAS_PENDING` after analysis-post-cleanup
+
+const sched::sched_class::fair::HAS_PENDING: u64 = {
+    let mut _0: u64;
+    let mut _1: u32;
+    let mut _2: (u32, bool);
+    let mut _3: bool;
+
+    bb0: {
+        StorageLive(_1);
+        _2 = SubWithOverflow(const core::num::<impl u64>::BITS, const 1_u32);
+        assert(!move (_2.1: bool), "attempt to compute `{} - {}`, which would overflow", const core::num::<impl u64>::BITS, const 1_u32) -> [success: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _1 = move (_2.0: u32);
+        _3 = Lt(copy _1, const 64_u32);
+        assert(move _3, "attempt to shift left by `{}`, which would overflow", copy _1) -> [success: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        _0 = Shl(const 1_u64, move _1);
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

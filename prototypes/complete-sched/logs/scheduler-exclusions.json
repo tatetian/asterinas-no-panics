@@ -1,0 +1,34 @@
+[
+  {
+    "id": "<sched::sched_class::ClassScheduler as ostd::task::scheduler::Scheduler>::mut_local_rq_with",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[cfg_attr(flux, flux::trusted)]\n#[cfg_attr(flux, flux::ignore)]\nfn mut_local_rq_with(&self, f: &mut dyn FnMut(&mut dyn LocalRunQueue)) {\n    self.with_local_rq_mut(|rq| f(rq))\n}",
+    "evidence": "kernel/core/src/sched/sched_class/mod.rs:264-272 \u2014 Source reviewed: each excluded method forwards once to a generic checked helper; only the dyn callback adapter remains unchecked. Crash evidence retained in logs/prior-11-unexclude.log.gz and logs/prior-12-workaround.log.gz: flux-infer/src/infer.rs:1107:17, assertion left == right failed on dyn FnMut/LocalRunQueue predicates.",
+    "condition_not_modelled": "Dynamically dispatched callback invocation must not panic. The one-line forwarding body and its closure remain excluded because Flux crashes on the dyn FnMut interface. The generic helper checks IRQ-guard creation, CPU bounds, locking and callback invocation under its explicit F::no_panic() effect. This record is an exclusion, not a proof.",
+    "used_by": 0,
+    "audit_status": "excluded_prior_reproduced_crash",
+    "spec_file": "kernel/core/src/sched/sched_class/mod.rs",
+    "spec_line": 264,
+    "kind": "fn",
+    "source_reviewed": true,
+    "review_pass": 2,
+    "unchecked_executable_lines": 1
+  },
+  {
+    "id": "<sched::sched_class::ClassScheduler as ostd::task::scheduler::Scheduler>::local_rq_with",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[cfg_attr(flux, flux::trusted)]\n#[cfg_attr(flux, flux::ignore)]\nfn local_rq_with(&self, f: &mut dyn FnMut(&dyn LocalRunQueue)) {\n    self.with_local_rq(|rq| f(rq))\n}",
+    "evidence": "kernel/core/src/sched/sched_class/mod.rs:264-272 \u2014 Source reviewed: each excluded method forwards once to a generic checked helper; only the dyn callback adapter remains unchecked. Crash evidence retained in logs/prior-11-unexclude.log.gz and logs/prior-12-workaround.log.gz: flux-infer/src/infer.rs:1107:17, assertion left == right failed on dyn FnMut/LocalRunQueue predicates.",
+    "condition_not_modelled": "Dynamically dispatched callback invocation must not panic. The one-line forwarding body and its closure remain excluded because Flux crashes on the dyn FnMut interface. The generic helper checks IRQ-guard creation, CPU bounds, locking and callback invocation under its explicit F::no_panic() effect. This record is an exclusion, not a proof.",
+    "used_by": 0,
+    "audit_status": "excluded_prior_reproduced_crash",
+    "spec_file": "kernel/core/src/sched/sched_class/mod.rs",
+    "spec_line": 270,
+    "kind": "fn",
+    "source_reviewed": true,
+    "review_pass": 2,
+    "unchecked_executable_lines": 1
+  }
+]

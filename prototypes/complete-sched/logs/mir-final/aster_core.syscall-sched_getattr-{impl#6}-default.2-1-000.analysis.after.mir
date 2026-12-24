@@ -1,0 +1,84 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:18:30: 18:37>::default` after analysis
+
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:18:30: 18:37>::default() -> syscall::sched_getattr::LinuxSchedAttr {
+    let mut _0: syscall::sched_getattr::LinuxSchedAttr;
+    let mut _1: u32;
+    let mut _2: u32;
+    let mut _3: u64;
+    let mut _4: i32;
+    let mut _5: u32;
+    let mut _6: u64;
+    let mut _7: u64;
+    let mut _8: u64;
+    let mut _9: u32;
+    let mut _10: u32;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = <u32 as core::default::Default>::default() -> [return: bb1, unwind: bb11];
+    }
+
+    bb1: {
+        StorageLive(_2);
+        _2 = <u32 as core::default::Default>::default() -> [return: bb2, unwind: bb11];
+    }
+
+    bb2: {
+        StorageLive(_3);
+        _3 = <u64 as core::default::Default>::default() -> [return: bb3, unwind: bb11];
+    }
+
+    bb3: {
+        StorageLive(_4);
+        _4 = <i32 as core::default::Default>::default() -> [return: bb4, unwind: bb11];
+    }
+
+    bb4: {
+        StorageLive(_5);
+        _5 = <u32 as core::default::Default>::default() -> [return: bb5, unwind: bb11];
+    }
+
+    bb5: {
+        StorageLive(_6);
+        _6 = <u64 as core::default::Default>::default() -> [return: bb6, unwind: bb11];
+    }
+
+    bb6: {
+        StorageLive(_7);
+        _7 = <u64 as core::default::Default>::default() -> [return: bb7, unwind: bb11];
+    }
+
+    bb7: {
+        StorageLive(_8);
+        _8 = <u64 as core::default::Default>::default() -> [return: bb8, unwind: bb11];
+    }
+
+    bb8: {
+        StorageLive(_9);
+        _9 = <u32 as core::default::Default>::default() -> [return: bb9, unwind: bb11];
+    }
+
+    bb9: {
+        StorageLive(_10);
+        _10 = <u32 as core::default::Default>::default() -> [return: bb10, unwind: bb11];
+    }
+
+    bb10: {
+        _0 = syscall::sched_getattr::LinuxSchedAttr { size: move _1, sched_policy: move _2, sched_flags: move _3, sched_nice: move _4, sched_priority: move _5, sched_runtime: move _6, sched_deadline: move _7, sched_period: move _8, sched_util_min: move _9, sched_util_max: move _10 };
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb11 (cleanup): {
+        resume;
+    }
+}

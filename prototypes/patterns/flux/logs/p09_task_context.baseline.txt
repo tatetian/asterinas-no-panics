@@ -1,0 +1,77 @@
+error[E0999]: call to core[223e]::option::{impl#6}::clone may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:18:29
+   |
+18 |         CURRENT.with(|slot| slot.borrow().clone())
+   |                             ^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:18:9
+   |
+18 |         CURRENT.with(|slot| slot.borrow().clone())
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:18:29
+   |
+18 |         CURRENT.with(|slot| slot.borrow().clone())
+   |                             ^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:27:9
+   |
+27 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:27:30
+   |
+27 |         CURRENT.with(|slot| *slot.borrow_mut() = self.0.take());
+   |                              ^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::thread::local::{impl#4}::with may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:31:20
+   |
+31 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#30}::replace may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:31:40
+   |
+31 |     let previous = CURRENT.with(|slot| slot.replace(Some(task)));
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:33:5
+   |
+33 |     f()
+   |     ^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:43:10
+   |
+43 |         *task.as_thread_local().unwrap()
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:42:20
+   |
+42 |         let task = Task::current().unwrap();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs:50:13
+   |
+50 | /             Arc::new(Task {
+51 | |                 local: Some(namespace),
+52 | |             }),
+   | |______________^
+
+error: aborting due to 11 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

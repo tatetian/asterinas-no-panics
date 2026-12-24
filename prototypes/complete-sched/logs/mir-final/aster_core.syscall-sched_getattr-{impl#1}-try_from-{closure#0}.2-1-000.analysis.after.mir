@@ -1,0 +1,29 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:95:1: 95:45>::try_from::{closure#0}` after analysis
+
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:95:1: 95:45>::try_from::{closure#0}(_1: {closure@kernel/core/src/syscall/sched_getattr.rs:120:31: 120:34}, _2: i8) -> core::option::Option<aster_util::ranged_integer::RangedI8<-20, 19>> {
+    debug n => _2;
+    let mut _0: core::option::Option<aster_util::ranged_integer::RangedI8<-20, 19>>;
+    let mut _3: core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, &str>;
+    let mut _4: i8;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _2;
+        _3 = <i8 as core::convert::TryInto<aster_util::ranged_integer::RangedI8<-20, 19>>>::try_into(move _4) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _0 = core::result::Result::<aster_util::ranged_integer::RangedI8<-20, 19>, &str>::ok(move _3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/async_local.rs:10:46
+   |
+10 | pub async fn bad(v: &[u8], n: usize) -> u8 { v[n] }
+   |                                              ^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

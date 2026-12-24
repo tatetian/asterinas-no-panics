@@ -1,0 +1,14 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_borrow /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p05_p10_permissions.rs
+error[E0502]: cannot borrow `p` as mutable because it is also borrowed as immutable
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p05_p10_permissions.rs:47:30
+   |
+46 |         let r = cell.borrow(Tracked(&p));
+   |                                     -- immutable borrow occurs here
+47 |         cell.replace(Tracked(&mut p), 2);
+   |                              ^^^^^^ mutable borrow occurs here
+48 |         let _ = *r;
+   |                 -- immutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.

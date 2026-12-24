@@ -1,0 +1,104 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::enqueue` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::enqueue(_1: &mut sched::sched_class::real_time::RealTimeClassRq, _2: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), _3: core::option::Option<ostd::task::scheduler::EnqueueFlags>) -> () {
+    debug self => _1;
+    debug entity => _2;
+    let mut _0: ();
+    let _4: &sched::sched_class::SchedAttr;
+    let mut _5: &thread::Thread;
+    let _6: &thread::Thread;
+    let mut _7: &alloc::sync::Arc<thread::Thread>;
+    let mut _9: &core::sync::atomic::Atomic<u8>;
+    let mut _10: core::sync::atomic::Ordering;
+    let _11: ();
+    let mut _12: &mut sched::sched_class::real_time::PrioArray;
+    let mut _13: &mut sched::sched_class::real_time::PrioArray;
+    let mut _14: &mut sched::sched_class::real_time::RealTimeClassRq;
+    let mut _15: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _16: u8;
+    scope 1 {
+        debug sched_attr => _4;
+        let _8: u8;
+        scope 2 {
+            debug prio => _8;
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &(_2.1: alloc::sync::Arc<thread::Thread>);
+        _6 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _7) -> [return: bb1, unwind: bb8];
+    }
+
+    bb1: {
+        _5 = &(*_6);
+        StorageDead(_7);
+        _4 = thread::Thread::sched_attr(move _5) -> [return: bb2, unwind: bb8];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        FakeRead(ForLet(None), _4);
+        StorageDead(_6);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(((*_4).2: sched::sched_class::real_time::RealTimeAttr).0: core::sync::atomic::Atomic<u8>);
+        StorageLive(_10);
+        _10 = core::sync::atomic::Ordering::Relaxed;
+        _8 = core::sync::atomic::Atomic::<u8>::load(move _9, move _10) -> [return: bb3, unwind: bb8];
+    }
+
+    bb3: {
+        StorageDead(_10);
+        StorageDead(_9);
+        FakeRead(ForLet(None), _8);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = &mut (*_1);
+        _13 = sched::sched_class::real_time::RealTimeClassRq::inactive_array(move _14) -> [return: bb4, unwind: bb8];
+    }
+
+    bb4: {
+        _12 = &mut (*_13);
+        StorageDead(_14);
+        StorageLive(_15);
+        _15 = move _2;
+        StorageLive(_16);
+        _16 = copy _8;
+        _11 = sched::sched_class::real_time::PrioArray::enqueue(move _12, move _15, move _16) -> [return: bb5, unwind: bb7];
+    }
+
+    bb5: {
+        StorageDead(_16);
+        StorageDead(_15);
+        StorageDead(_12);
+        StorageDead(_13);
+        StorageDead(_11);
+        ((*_1).3: usize) = Add(copy ((*_1).3: usize), const 1_usize);
+        _0 = const ();
+        StorageDead(_8);
+        StorageDead(_4);
+        drop(_2) -> [return: bb6, unwind: bb9];
+    }
+
+    bb6: {
+        return;
+    }
+
+    bb7 (cleanup): {
+        drop(_15) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb8 (cleanup): {
+        drop(_2) -> [return: bb9, unwind terminate(cleanup)];
+    }
+
+    bb9 (cleanup): {
+        resume;
+    }
+}

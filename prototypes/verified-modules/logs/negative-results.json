@@ -1,0 +1,258 @@
+[
+  {
+    "label": "C-negative-baseline-1",
+    "exit": 0,
+    "diagnostics": [],
+    "crash": false
+  },
+  {
+    "label": "C-negative-1",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/ring-buffer/src/lib.rs:99:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/ring-buffer/src/lib.rs:99:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)"
+    ]
+  },
+  {
+    "label": "C-negative-2",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/ring-buffer/src/lib.rs:104:21: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/ring-buffer/src/lib.rs:104:21: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  {
+    "label": "C-negative-3",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/ring-buffer/src/lib.rs:110:29: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/ring-buffer/src/lib.rs:110:29: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  {
+    "label": "D-negative-baseline-1",
+    "exit": 0,
+    "diagnostics": [],
+    "crash": false
+  },
+  {
+    "label": "D-negative-1",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/jhash/src/lib.rs:80:29: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/jhash/src/lib.rs:80:29: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "runtime_witness_exit": 0
+  },
+  {
+    "label": "D-negative-2",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/jhash/src/lib.rs:124:28: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:63:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:58:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:62:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:67:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:57:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:61:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:56:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:69:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:96:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:70:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:100:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:108:28: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:92:28: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:120:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:116:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:80:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:104:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:84:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:112:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:88:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:55:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:64:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:68:13: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/jhash/src/lib.rs:100:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:104:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:108:28: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:112:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:116:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:120:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:124:28: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:55:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:56:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:57:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:58:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:61:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:62:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:63:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:64:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:67:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:68:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:69:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:70:13: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:80:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:84:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:88:29: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:92:28: error[E0999]: assertion might fail: possible out-of-bounds access",
+      "kernel/libs/jhash/src/lib.rs:96:29: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "runtime_witness_exit": 0
+  },
+  {
+    "label": "D-negative-3",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/jhash/src/lib.rs:193:28: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/jhash/src/lib.rs:193:28: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "runtime_witness_exit": 0
+  },
+  {
+    "label": "B-negative-baseline-1",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+    ],
+    "crash": false
+  },
+  {
+    "label": "B-negative-1",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/core/src/process/signal/sig_num.rs:25:12: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+    ],
+    "crash": false,
+    "baseline_exit": 101,
+    "new_diagnostics": [
+      "kernel/core/src/process/signal/sig_num.rs:25:12: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  {
+    "label": "B-negative-baseline-2",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+    ],
+    "crash": true
+  },
+  {
+    "label": "B-negative-2",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/core/src/process/signal/sig_disposition.rs:69:9: error[E0999]: refinement type error: a postcondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)"
+    ],
+    "crash": true,
+    "baseline_exit": 101,
+    "new_diagnostics": [
+      "kernel/core/src/process/signal/sig_disposition.rs:69:9: error[E0999]: refinement type error: a postcondition cannot be proved"
+    ]
+  },
+  {
+    "label": "B-negative-baseline-3",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+    ],
+    "crash": false
+  },
+  {
+    "label": "B-negative-3",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/core/src/process/signal/sig_num.rs:129:9: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+      "kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)"
+    ],
+    "crash": false,
+    "baseline_exit": 101,
+    "new_diagnostics": [
+      "kernel/core/src/process/signal/sig_num.rs:129:9: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  {
+    "label": "A-negative-baseline-1",
+    "exit": 0,
+    "diagnostics": [],
+    "crash": false
+  },
+  {
+    "label": "A-negative-1",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/cpio-decoder/src/lib.rs:387:45: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/cpio-decoder/src/lib.rs:387:45: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  {
+    "label": "A-negative-2",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/cpio-decoder/src/lib.rs:388:15: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/cpio-decoder/src/lib.rs:388:15: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  {
+    "label": "A-negative-3",
+    "exit": 101,
+    "diagnostics": [
+      "kernel/libs/cpio-decoder/src/lib.rs:387:18: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "crash": false,
+    "baseline_exit": 0,
+    "new_diagnostics": [
+      "kernel/libs/cpio-decoder/src/lib.rs:387:18: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  }
+]

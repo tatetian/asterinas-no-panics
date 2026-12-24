@@ -1,0 +1,2052 @@
+[
+  {
+    "callee": "core::fmt::DebugStruct::<'_, '_>::field",
+    "calls": 24,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#3}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#3}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#7}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#7}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#11}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#10}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<",
+    "calls": 23,
+    "mir_files": [
+      "aster_core.sched-sched_class-stop-{impl#2}-pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#2}-is_empty.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-is_empty.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-dequeue_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-dequeue_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref",
+    "calls": 11,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "thread::Thread::sched_attr",
+    "calls": 11,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Formatter::<'_>::debug_struct",
+    "calls": 9,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#3}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#7}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#11}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#10}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::DebugStruct::<'_, '_>::finish",
+    "calls": 9,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#3}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#7}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#11}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#10}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#10}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::result::Result<",
+    "calls": 8,
+    "mir_files": [
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Arguments::<'_>::from_str",
+    "calls": 6,
+    "mir_files": [
+      "aster_core.sched-sched_class-stop-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairQueueItem::key",
+    "calls": 6,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#6}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#6}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#3}-eq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#3}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Formatter::<'_>::write_fmt",
+    "calls": 6,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#11}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-stop-{impl#1}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Formatter::<'_>::write_str",
+    "calls": 5,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#9}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#11}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#10}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::VecDeque::<",
+    "calls": 5,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#7}-new-{closure#0}-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u32 as core::convert::From<ostd::cpu::CpuId>>::from",
+    "calls": 5,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-consider_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq_mut.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>::lock",
+    "calls": 5,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-consider_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq_mut.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "aster_util::ranged_integer::RangedI8::<-20, 19>::get",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-store.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#0}-new.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#3}-from.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-nice_to_weight.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::nice::Nice::new",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#1}-MAX.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#4}-try_from.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#2}-default.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#1}-MIN.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "spin::once::Once::<",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-time-consts-CONSTS.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-time-consts.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-time-tsc_factors-FACTORS.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-time-tsc_factors.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<usize as core::convert::From<bool>>::from",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-stop-{impl#2}-len.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#7}-active_array.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#7}-inactive_array.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-len.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Formatter::<'_>::debug_tuple",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#6}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#5}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#6}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::DebugTuple::<'_, '_>::field",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#6}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#5}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#6}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::DebugTuple::<'_, '_>::finish",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#6}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#5}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#8}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#6}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-consider_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u64>::load",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-update.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-fetch_weight.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u64>::store",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-update.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#2}-update.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-fetch_weight.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::intrinsics::discriminant_value::<sched::sched_class::real_time::RealTimePolicy>",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#18}-eq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#18}-eq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#16}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#16}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<alloc::sync::Arc<ostd::task::Task> as core::ops::Deref>::deref",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-dequeue_current-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u64 as core::convert::From<u32>>::from",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-scale_load.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-scale_load.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#1}-to_time_slice-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "aster_util::ranged_integer::RangedU8::<1, 99>::get",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#1}-set_policy-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::intrinsics::discriminant_value::<sched::sched_class::policy::LinuxSchedPolicy>",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#22}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#22}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#24}-eq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#24}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<F as core::ops::FnOnce<",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq_mut.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::intrinsics::discriminant_value::<sched::sched_class::policy::SchedPolicyKind>",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#33}-eq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#33}-eq.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#31}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#31}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u128 as core::convert::From<u64>>::from",
+    "calls": 4,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#7}-time_slice.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-time_slice.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-time_slice.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-time_slice.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::nice::Nice::value",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-store.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#0}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-nice_to_weight.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairAttr::fetch_weight",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::SchedAttr::policy_kind",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<bitvec::array::BitArray<[usize; 2]> as core::ops::DerefMut>::deref_mut",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "bitvec::slice::BitSlice::set",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::len",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-len.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-vtime_slice.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u8>::load",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#3}-load.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u64>::new",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#2}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-new.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-LOAD_AVG_NEXT_UPDATE.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<bitvec::array::BitArray<[usize; 2]> as core::ops::Deref>::deref",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#4}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-peek_prio.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "bitvec::slice::BitSlice::iter_ones",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#4}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-peek_prio.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::stats::loadavg::calc_loadavg",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::RwLockWriteGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::panicking::panic",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-scale_load.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<&",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy>::disable_irq",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-lock_policy.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-get.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>::lock",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-lock_policy.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-get.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::is_empty",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::is_empty",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-len.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimeClassRq::active_array",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-get.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::irq::disable_local",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq_mut.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::cpu::num_cpus",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::cpu::CpuId::new",
+    "calls": 3,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::ClassScheduler::new",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#7}-default.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-init.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::intrinsics::discriminant_value::<sched::sched_class::policy::SchedPolicy>",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#16}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#16}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::nice::Nice as core::cmp::Ord>::cmp",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#16}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-nice-{impl#14}-partial_cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimePolicy as core::cmp::Ord>::cmp",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#16}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#19}-partial_cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<isize as core::cmp::Ord>::cmp",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#16}-cmp.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#16}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairClassRq::vtime_slice",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u64 as core::cmp::Ord>::max",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<usize as core::convert::From<u8>>::from",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<dyn for<'a> core::ops::FnMut",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-mut_local_rq_with-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-local_rq_with-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::SchedAttr::policy",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::policy::SchedPolicy as core::cmp::Ord>::cmp",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#17}-partial_cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairClassRq::period",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#7}-vtime_slice.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#7}-time_slice.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::AtomicCpuId::set_anyway",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-set_last_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::is_empty",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-stop-{impl#2}-len.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::panicking::panic_fmt",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-stop-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-idle-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimeClassRq::inactive_array",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::arch::read_tsc",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#0}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#0}-update.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::PerCpuClassRqSet::load_stats",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-consider_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimePolicy::to_time_slice",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#2}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#2}-update.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::AtomicCpuId::get",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-last_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0> as core::iter::Iterator>::next",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-peek_prio.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<usize> as core::ops::Try>::branch",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#6}-peek_prio.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::slice::<impl [alloc::collections::VecDeque<",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-pop.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::SchedPolicy::kind",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Formatter::<'_>::debug_list",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#4}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::DebugList::<'_, '_>::finish",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#4}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::task::Task as ostd::task::scheduler::info::CommonSchedInfo>::cpu",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::AtomicCpuId::set_if_is_none",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq_mut.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::PerCpuClassRqSet::enqueue_entity",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::is_empty",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::time::consts",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-time-min_period_clocks.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-time-base_slice_clocks.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::PrioArray::peek_prio",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::nice_to_weight",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-update.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::task::AtomicCpuId as core::default::Default>::default",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::nice::Nice as core::default::Default>::default",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#0}-default.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::fair::FairWeight>::lock",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-update.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-fetch_weight.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::PrioArray::pop",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairAttr::update",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-set_policy-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimeAttr::update",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-set_policy-{closure#0}.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::rt::Argument::<'_>::new_debug::<u64>",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#11}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::Arguments::<'_>::new::<2, 1>",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#1}-fmt.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#11}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::util::id_set::IdSet::<ostd::cpu::CpuId>::contains",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::ClassScheduler::consider_cpu",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u8>::store",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#2}-update.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-policy-{impl#3}-store.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::irq::DisabledLocalIrqGuard as ostd::cpu::PinCurrentCpu>::current_cpu",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq_mut.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-{impl#3}-with_local_rq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::time::base_slice_clocks",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-real_time-{impl#1}-to_time_slice.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::stats::loadavg::scale_load",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-calc_loadavg.1-1-000.built.after.mir",
+      "aster_core.sched-stats-loadavg-calc_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled> as core::ops::Deref>::deref",
+    "calls": 2,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-fetch_weight.1-1-000.built.after.mir",
+      "aster_core.sched-sched_class-fair-{impl#0}-fetch_weight.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::boxed::Box::<sched::sched_class::ClassScheduler>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-init.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::boxed::Box::<sched::sched_class::ClassScheduler>::leak::<'_>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-init.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::scheduler::inject_scheduler",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-init.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::stats::scheduler_stats::set_stats_from_scheduler",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-init.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<i8>::store",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-store.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::ClassScheduler::with_local_rq_mut::<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-mut_local_rq_with.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<aster_util::ranged_integer::RangedU8<1, 99> as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#16}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u64>::fetch_max",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::push",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-enqueue_entity.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::time::tsc_factors",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-time-consts-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<aster_util::ranged_integer::RangedI8<-20, 19> as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#11}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<i8>::load",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-load.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::nice::Nice as core::convert::TryFrom<i8>>::try_from",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-load.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::result::Result::<sched::nice::Nice, &str>::unwrap",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-load.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::call_once::<{closure@kernel/core/src/sched/stats/scheduler_stats.rs:17:31: 17:33}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-set_stats_from_scheduler.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::timer::register_callback_on_cpu::<{closure@kernel/core/src/sched/stats/scheduler_stats.rs:20:37: 20:39}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-set_stats_from_scheduler.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::pick_next",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::PrioArray::enqueue",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::stats::loadavg::update_loadavg::<{closure@kernel/core/src/sched/stats/scheduler_stats.rs:21:33: 21:35}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-set_stats_from_scheduler-{closure#1}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::sync::atomic::Atomic<u8> as core::convert::From<u8>>::from",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#2}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<aster_util::ranged_integer::RangedI8<-20, 19> as core::convert::TryFrom<i8>>::try_from",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#4}-try_from.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, &str> as core::ops::Try>::branch",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#4}-try_from.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::result::Result<sched::nice::Nice, &str> as core::ops::FromResidual<core::result::Result<!, &str>>>::from_residual",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#4}-try_from.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::AtomicSchedPolicyKind::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::timer::Jiffies::elapsed",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::timer::Jiffies::as_u64",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<F as core::ops::Fn<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "aster_util::fixed_point::FixedU32::<11>::saturating_from_num",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::write",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-update_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<&core::option::Option<core::num::NonZero<u32>> as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#18}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::fair::FairQueueItem as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#5}-partial_cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "bitvec::mem::elts::<usize>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-PrioArray-map-{constant#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::DebugList::<'_, '_>::entries::<usize, bitvec::slice::IterOnes<'_, usize, bitvec::order::Lsb0>>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#4}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::task::Task as thread::AsThread>::as_thread",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<&alloc::sync::Arc<thread::Thread>> as core::ops::Try>::branch",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<ostd::cpu::CpuId> as core::ops::FromResidual<core::option::Option<!>>>::from_residual",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<alloc::sync::Arc<thread::Thread> as core::clone::Clone>::clone",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::ClassScheduler::select_cpu",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::result::Result::<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::SchedAttr::set_last_cpu",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::bool::<impl bool>::then_some::<ostd::cpu::CpuId>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-enqueue.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u64 as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#6}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::CurrentRuntime::update",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::update_current",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::update_current",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::update_current",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::update_current",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::stats::scheduler_stats::nr_queued_and_running",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-set_stats_from_scheduler-{closure#1}-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::len",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::len",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::len",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::policy::SchedPolicyKind as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-load_stats.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<u8>::is_some",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<u8>::map_or::<bool, {closure@kernel/core/src/sched/sched_class/real_time.rs:248:44: 248:50}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::SchedPolicyState::kind",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-policy_kind.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::Task::schedule_info",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-dequeue_current-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::AtomicCpuId::set_to_none",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-dequeue_current-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "aster_util::fixed_point::FixedU32::<11>::raw",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-scale_load.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-LOAD_AVG.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-SCHEDULER_STATS.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<i8>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#0}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u64>::fetch_add",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-update_vruntime.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::SchedPolicyState::get",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-policy.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::SchedPolicyState::set::<{closure@kernel/core/src/sched/sched_class/mod.rs:187:33: 187:41}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-set_policy.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::sync::atomic::Atomic<u64> as core::convert::From<u64>>::from",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::fair::FairWeight>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<core::num::NonZero<u32>> as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#16}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::array::from_fn::<sched::sched_class::real_time::PrioArray, 2, {closure@kernel/core/src/sched/sched_class/real_time.rs:183:35: 183:38}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#7}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::SchedPolicyState::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimePolicy as core::default::Default>::default",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimeAttr::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairAttr::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u32 as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#22}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::slice::Iter<'_, alloc::collections::VecDeque<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::iter::Flatten<core::slice::Iter<'_, alloc::collections::VecDeque<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::fmt::DebugList::<'_, '_>::entries::<&sched::sched_class::SchedAttr, core::iter::Map<core::iter::Flatten<core::slice::Iter<'_, alloc::collections::VecDeque<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#5}-fmt.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::slice::<impl [ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>::iter",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>> as core::iter::IntoIterator>::into_iter",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::slice::Iter<'_, ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>> as core::iter::Iterator>::next",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u32 as core::convert::From<bool>>::from",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#6}-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::SpinLockGuard<'_, sched::sched_class::fair::FairWeight, ostd::sync::PreemptDisabled> as core::ops::DerefMut>::deref_mut",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#0}-update.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::policy::SchedPolicyKind as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#34}-partial_cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::SchedPolicyState::lock_policy",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#1}-update_policy.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairAttr::update_vruntime",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::peek",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u64 as core::cmp::Ord>::min",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<&core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::is_none",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairClassRq::time_slice",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-update_current.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::AtomicSchedPolicyKind::load",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-kind.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::SchedAttr::last_cpu",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::cpu::id::current::<impl ostd::cpu::CpuId>::current_racy",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "thread::Thread::atomic_cpu_affinity",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::util::id_set::AtomicIdSet::<ostd::cpu::CpuId>::load",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-select_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::pick_next",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity-{closure#2}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::nice::Nice as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#11}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<aster_util::ranged_integer::RangedU8<1, 99> as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#11}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::real_time::RealTimePolicy as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#11}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimeClassRq::swap_arrays",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#8}-pick_next-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "aster_util::ranged_integer::RangedI8::<-20, 19>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#2}-default.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::sync::atomic::Atomic::<u8>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::is_empty",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-is_empty.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::get",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<&&dyn sched::stats::scheduler_stats::SchedulerStats>::unwrap",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<dyn sched::stats::scheduler_stats::SchedulerStats as sched::stats::scheduler_stats::SchedulerStats>::nr_queued_and_running",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-scheduler_stats-nr_queued_and_running.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::pop",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>> as core::ops::Try>::branch",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#8}-pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::time::min_period_clocks",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::num::<impl usize>::ilog2",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#7}-period.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<Self as sched::sched_class::SchedClassRq>::len",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-SchedClassRq-is_empty.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<{closure@kernel/core/src/sched/sched_class/mod.rs:292:24: 292:29} as core::ops::Fn<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::push",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::vec::Vec::<ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>>::into_boxed_slice",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::arch::tsc_freq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-time-tsc_factors-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::time::compute_tsc_factors",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-time-tsc_factors-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::stop::StopClassRq::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::real_time::RealTimeClassRq::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::fair::FairClassRq::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::idle::IdleClassRq::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::SpinLock::<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#3}-new-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::pick_next",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::PerCpuClassRqSet::pick_next_entity",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::mem::replace::<u64>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#0}-update.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u8 as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#31}-cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::policy::LinuxSchedPolicy as core::cmp::Ord>::cmp",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#25}-partial_cmp.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<core::num::NonZero<u32>>::or",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::policy::AtomicSchedPolicyKind::store",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#5}-set.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::task::scheduler::enable_preemption_on_cpu",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-init_on_each_cpu.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::array::from_fn::<alloc::collections::VecDeque<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#7}-new-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::pick_next",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#4}-pick_next_entity-{closure#1}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::num::NonZero::<u32>::get",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#1}-to_time_slice-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "aster_util::fixed_point::FixedU32::<11>::from_raw",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-calc_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::read",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-get_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<ostd::sync::RwLockReadGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-stats-loadavg-get_loadavg.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<core::option::Option<u8> as core::ops::FromResidual<core::option::Option<!>>>::from_residual",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#6}-peek_prio.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::option::Option::<core::num::NonZero<u32>>::map_or::<u64, {closure@kernel/core/src/sched/sched_class/real_time.rs:43:60: 43:68}>",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-real_time-{impl#1}-to_time_slice.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "core::panicking::unreachable_default_msg",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-policy-{impl#3}-load.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::ClassScheduler::with_local_rq::<",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#2}-local_rq_with.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "sched::sched_class::CurrentRuntime::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-{impl#5}-try_pick_next-{closure#0}.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<aster_util::ranged_integer::RangedI8<-20, 19> as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-nice-{impl#13}-eq.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::new",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#7}-new.1-1-000.built.after.mir"
+    ]
+  },
+  {
+    "callee": "<u64 as core::cmp::PartialEq>::eq",
+    "calls": 1,
+    "mir_files": [
+      "aster_core.sched-sched_class-fair-{impl#3}-eq.1-1-000.built.after.mir"
+    ]
+  }
+]

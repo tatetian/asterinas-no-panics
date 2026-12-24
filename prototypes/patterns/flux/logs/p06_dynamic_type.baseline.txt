@@ -1,0 +1,40 @@
+error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:28:27
+   |
+28 |         ProcFile { inner, fs }
+   |                           ^^
+   |
+   = note: unsupported unsize cast from `Arc<dyn Any + Sync + Send + '?17>` to `std::sync::Arc<dyn std::any::Any, std::marker::Sync, std::marker::Send + '?6, std::alloc::Global>`
+
+error[E0999]: call to core[223e]::any::{impl#6}::downcast_ref may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:31:18
+   |
+31 |         let fs = file.fs.downcast_ref::<ProcFs>().unwrap();
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::ops::function::Fn::call may panic: MightPanic(NotInCallGraph)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:32:9
+   |
+32 |         (file.inner)(fs.id)
+   |         ^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:31:18
+   |
+31 |         let fs = file.fs.downcast_ref::<ProcFs>().unwrap();
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs:35:46
+   |
+35 |         let fs: Arc<dyn Any + Send + Sync> = Arc::new(ProcFs { id });
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: unsupported unsize cast from `Arc<{ ProcFs | * }>` to `std::sync::Arc<dyn std::any::Any, std::marker::Sync, std::marker::Send + '?2, std::alloc::Global>`
+
+error: aborting due to 5 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,6 @@
+#[extern_spec]
+impl PartialOrd for Duration {
+    #[flux::no_panic]
+    #[flux::sig(fn(&Duration[@a], &Duration[@b]) -> bool[a > b])]
+    fn gt(&self, rhs: &Duration) -> bool;
+}

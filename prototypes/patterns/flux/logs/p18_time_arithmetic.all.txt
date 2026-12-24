@@ -1,0 +1,27 @@
+error[E0999]: refinement type error
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:62:9
+    |
+ 62 |         Duration::from_secs(now) - Duration::from_secs(start)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:128:74
+    |
+128 |     #[flux::sig(fn(Duration[@a], Duration[@b]) -> Duration[a-b] requires b <= a)]
+    |                                                                          ^^^^^^
+
+error[E0999]: refinement type error
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:67:9
+    |
+ 67 |         Duration::new(u64::MAX, nanos)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:113:77
+    |
+113 |     #[flux::sig(fn(s: u64, n: u32) -> Duration[s * 1000000000 + n] requires s * 1000000000 + n <= 18446744073709551615999999999)]
+    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,11 @@
+--- a/sched_class/real_time.rs
++++ b/sched_class/real_time.rs
+@@ -123,7 +123,7 @@
+ impl PrioArray {
+     #[cfg_attr(flux, flux::sig(fn(&mut Self, super::SchedEntity, u8{p: 1 <= p && p <= 99})))]
+     fn enqueue(&mut self, thread: super::SchedEntity, prio: u8) {
+-        let queue = &mut self.queue[usize::from(prio)];
++        let queue = &mut self.queue[usize::from(prio) + 1];
+         let is_empty = queue.is_empty();
+         queue.push_back(thread);
+         if is_empty {

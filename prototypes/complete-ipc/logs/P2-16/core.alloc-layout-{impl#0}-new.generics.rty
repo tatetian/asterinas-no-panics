@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+    ),
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:17944 ~ core[c3cc]::alloc::layout::{impl#0}::new::T),
+            index: 0,
+            name: "T",
+        },
+    ],
+    has_self: false,
+}

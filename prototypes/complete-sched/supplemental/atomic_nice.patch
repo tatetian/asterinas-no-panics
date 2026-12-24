@@ -1,0 +1,10 @@
+--- a/kernel/core/src/sched/nice.rs
++++ b/kernel/core/src/sched/nice.rs
+@@ -25,6 +25,7 @@
+     }
+ 
+     pub(crate) fn load(&self) -> Nice {
++        assert!(false);
+         Nice::try_from(self.0.load(core::sync::atomic::Ordering::Relaxed)).unwrap()
+     }
+ 

@@ -1,0 +1,18 @@
+ROOT: /root/no-panic-tools/aster-exp2-negative
+COMMAND: cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none --message-format short --only-check span:kernel/core/src/process/signal/sig_disposition.rs:68:5
+FLUXFLAGS: 
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 34.62ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 55.10ms
+    Checking aster-core v0.1.0 (/root/no-panic-tools/aster-exp2-negative/kernel/core)
+kernel/core/src/process/signal/sig_disposition.rs:69:9: error[E0999]: refinement type error: a postcondition cannot be proved
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)
+error: internal compiler error: /rustc-dev/137d1d49458b73b7b85d2c1599d8730886d65e47/compiler/rustc_ast_lowering/src/lib.rs:759:13: DefId(0:110866 ~ aster_core[6fc5]::process::signal::sig_disposition::{impl#1}::iter::{opaque#0}::'_) does not appear in children of DefId(0:15655 ~ aster_core[6fc5]::process::signal::sig_disposition::{impl#1}::iter)
+thread 'rustc' (636) panicked at /rustc-dev/137d1d49458b73b7b85d2c1599d8730886d65e47/compiler/rustc_ast_lowering/src/lib.rs:759:13:
+error: could not compile `aster-core` (lib) due to 6 previous errors; 582 warnings emitted
+EXIT: 101
+ELAPSED_SECONDS: 17.895

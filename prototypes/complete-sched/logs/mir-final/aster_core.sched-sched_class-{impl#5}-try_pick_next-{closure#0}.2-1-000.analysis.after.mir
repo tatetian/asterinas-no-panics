@@ -1,0 +1,155 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::try_pick_next::{closure#0}` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::try_pick_next::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/mod.rs:397:42: 397:48}, _2: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)) -> core::option::Option<&alloc::sync::Arc<ostd::task::Task>> {
+    debug next => _2;
+    debug self => (*(_1.0: &mut sched::sched_class::PerCpuClassRqSet));
+    let mut _0: core::option::Option<&alloc::sync::Arc<ostd::task::Task>>;
+    let _3: ();
+    let mut _4: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _5: &mut core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _6: ((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime);
+    let mut _7: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _8: sched::sched_class::CurrentRuntime;
+    let mut _9: isize;
+    let _11: ();
+    let mut _12: &mut sched::sched_class::PerCpuClassRqSet;
+    let mut _13: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _14: core::option::Option<ostd::task::scheduler::EnqueueFlags>;
+    let mut _15: core::option::Option<&((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _16: &core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _17: {closure@kernel/core/src/sched/sched_class/mod.rs:403:39: 403:55};
+    scope 1 {
+        debug old => _10;
+        let _10: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &mut ((*(_1.0: &mut sched::sched_class::PerCpuClassRqSet)).4: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = move _2;
+        StorageLive(_8);
+        _8 = sched::sched_class::CurrentRuntime::new() -> [return: bb1, unwind: bb19];
+    }
+
+    bb1: {
+        _6 = (move _7, move _8);
+        StorageDead(_8);
+        drop(_7) -> [return: bb2, unwind: bb18];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        _4 = core::option::Option::<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::replace(move _5, move _6) -> [return: bb3, unwind: bb18];
+    }
+
+    bb3: {
+        StorageDead(_6);
+        StorageDead(_5);
+        PlaceMention(_4);
+        _9 = discriminant(_4);
+        switchInt(move _9) -> [1: bb4, otherwise: bb7];
+    }
+
+    bb4: {
+        falseEdge -> [real: bb5, imaginary: bb7];
+    }
+
+    bb5: {
+        StorageLive(_10);
+        _10 = move (((_4 as Some).0: ((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)).0: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>));
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = &mut (*(_1.0: &mut sched::sched_class::PerCpuClassRqSet));
+        StorageLive(_13);
+        _13 = move _10;
+        StorageLive(_14);
+        _14 = core::option::Option::<ostd::task::scheduler::EnqueueFlags>::None;
+        _11 = sched::sched_class::PerCpuClassRqSet::enqueue_entity(move _12, move _13, move _14) -> [return: bb6, unwind: bb15];
+    }
+
+    bb6: {
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_11);
+        _3 = const ();
+        drop(_10) -> [return: bb9, unwind: bb17];
+    }
+
+    bb7: {
+        drop(_4) -> [return: bb8, unwind: bb20];
+    }
+
+    bb8: {
+        StorageDead(_4);
+        _3 = const ();
+        goto -> bb11;
+    }
+
+    bb9: {
+        StorageDead(_10);
+        drop(_4) -> [return: bb10, unwind: bb20];
+    }
+
+    bb10: {
+        StorageDead(_4);
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_3);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = &((*(_1.0: &mut sched::sched_class::PerCpuClassRqSet)).4: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>);
+        _15 = core::option::Option::<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::as_ref(move _16) -> [return: bb12, unwind: bb20];
+    }
+
+    bb12: {
+        StorageDead(_16);
+        StorageLive(_17);
+        _17 = {closure@kernel/core/src/sched/sched_class/mod.rs:403:39: 403:55};
+        _0 = core::option::Option::<&((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::map::<&alloc::sync::Arc<ostd::task::Task>, {closure@kernel/core/src/sched/sched_class/mod.rs:403:39: 403:55}>(move _15, move _17) -> [return: bb13, unwind: bb20];
+    }
+
+    bb13: {
+        StorageDead(_17);
+        StorageDead(_15);
+        drop(_2) -> [return: bb14, unwind: bb21];
+    }
+
+    bb14: {
+        return;
+    }
+
+    bb15 (cleanup): {
+        drop(_13) -> [return: bb16, unwind terminate(cleanup)];
+    }
+
+    bb16 (cleanup): {
+        drop(_10) -> [return: bb17, unwind terminate(cleanup)];
+    }
+
+    bb17 (cleanup): {
+        drop(_4) -> [return: bb20, unwind terminate(cleanup)];
+    }
+
+    bb18 (cleanup): {
+        drop(_6) -> [return: bb20, unwind terminate(cleanup)];
+    }
+
+    bb19 (cleanup): {
+        drop(_7) -> [return: bb20, unwind terminate(cleanup)];
+    }
+
+    bb20 (cleanup): {
+        drop(_2) -> [return: bb21, unwind terminate(cleanup)];
+    }
+
+    bb21 (cleanup): {
+        resume;
+    }
+}

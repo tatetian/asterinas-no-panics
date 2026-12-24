@@ -1,0 +1,28 @@
+error: `core::num::impl&%11::from_ne_bytes` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p17_conversions.rs:22:9
+   |
+22 | /         usize::from_ne_bytes(
+23 | |             bytes[offset..offset + size_of::<usize>()]
+24 | |                 .try_into()
+25 | |                 .unwrap(),
+26 | |         )
+   | |_________^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [core::num::<impl usize>::from_ne_bytes] (_0: [u8; core::::num::{impl#11}::from_ne_bytes::{constant#0}]) -> usize;
+
+error: `core::array::TryFromSliceError` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p17_conversions.rs:23:13
+   |
+23 | / /             bytes[offset..offset + size_of::<usize>()]
+24 | | |                 .try_into()
+   | | |___________________________-
+25 | |                   .unwrap(),
+   | |___________________________^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::external_type_specification]
+           pub struct ExTryFromSliceError(std::array::TryFromSliceError);
+
+error: aborting due to 2 previous errors
+

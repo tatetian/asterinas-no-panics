@@ -1,0 +1,357 @@
+// MIR for `thread::post_schedule_handler` after built
+
+fn thread::post_schedule_handler(_1: &ostd::irq::DisabledLocalIrqGuard) -> () {
+    debug irq_guard => _1;
+    let mut _0: ();
+    let _2: ();
+    let mut _3: &aster_util::per_cpu_counter::PerCpuCounter;
+    let _4: &aster_util::per_cpu_counter::PerCpuCounter;
+    let mut _5: core::option::Option<&aster_util::per_cpu_counter::PerCpuCounter>;
+    let mut _6: &spin::once::Once<aster_util::per_cpu_counter::PerCpuCounter>;
+    let _7: &spin::once::Once<aster_util::per_cpu_counter::PerCpuCounter>;
+    let mut _8: ostd::cpu::CpuId;
+    let _9: ostd::task::CurrentTask;
+    let mut _10: core::option::Option<ostd::task::CurrentTask>;
+    let mut _11: core::option::Option<&process::posix_thread::thread_local::ThreadLocal>;
+    let mut _12: &ostd::task::CurrentTask;
+    let mut _13: isize;
+    let mut _16: &core::cell::RefCell<core::option::Option<vm::vmar::handle::VmarHandle>>;
+    let _17: &core::cell::RefCell<core::option::Option<vm::vmar::handle::VmarHandle>>;
+    let mut _18: &process::posix_thread::thread_local::ThreadLocal;
+    let mut _19: core::option::Option<&vm::vmar::handle::VmarHandle>;
+    let mut _20: &core::option::Option<vm::vmar::handle::VmarHandle>;
+    let _21: &core::option::Option<vm::vmar::handle::VmarHandle>;
+    let mut _22: &core::cell::Ref<'_, core::option::Option<vm::vmar::handle::VmarHandle>>;
+    let mut _23: isize;
+    let mut _25: &alloc::sync::Arc<ostd::mm::VmSpace>;
+    let _26: &alloc::sync::Arc<ostd::mm::VmSpace>;
+    let mut _27: &vm::vmar::vmar_impls::Vmar;
+    let _28: &vm::vmar::vmar_impls::Vmar;
+    let mut _29: &vm::vmar::handle::VmarHandle;
+    let mut _30: &ostd::irq::DisabledLocalIrqGuard;
+    let mut _31: core::option::Option<&alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>>;
+    let mut _32: core::option::Option<&thread::kernel_thread::KernelThread>;
+    let mut _33: &ostd::task::Task;
+    let _34: &ostd::task::Task;
+    let mut _35: &ostd::task::CurrentTask;
+    let mut _36: {closure@kernel/core/src/thread/mod.rs:58:19: 58:34};
+    let mut _37: isize;
+    let _39: ();
+    let mut _40: &alloc::sync::Arc<ostd::mm::VmSpace>;
+    let _41: &alloc::sync::Arc<ostd::mm::VmSpace>;
+    let mut _42: &vm::vmar::vmar_impls::Vmar;
+    let _43: &vm::vmar::vmar_impls::Vmar;
+    let mut _44: &alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>;
+    let mut _45: &ostd::irq::DisabledLocalIrqGuard;
+    scope 1 {
+        debug task => _9;
+        scope 2 {
+            debug thread_local => _14;
+            let _14: &process::posix_thread::thread_local::ThreadLocal;
+            let _15: core::cell::Ref<'_, core::option::Option<vm::vmar::handle::VmarHandle>>;
+            scope 3 {
+                debug vmar => _15;
+                scope 4 {
+                    debug vmar => _24;
+                    let _24: &vm::vmar::handle::VmarHandle;
+                }
+            }
+        }
+        scope 5 {
+            debug vmar => _38;
+            let _38: &alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = const {alloc32983: &spin::once::Once<aster_util::per_cpu_counter::PerCpuCounter>};
+        _6 = &(*_7);
+        _5 = spin::once::Once::<aster_util::per_cpu_counter::PerCpuCounter>::get(move _6) -> [return: bb1, unwind: bb41];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        _4 = core::option::Option::<&aster_util::per_cpu_counter::PerCpuCounter>::unwrap(move _5) -> [return: bb2, unwind: bb41];
+    }
+
+    bb2: {
+        _3 = &(*_4);
+        StorageDead(_5);
+        StorageLive(_8);
+        _8 = ostd::cpu::id::current::<impl ostd::cpu::CpuId>::current_racy() -> [return: bb3, unwind: bb41];
+    }
+
+    bb3: {
+        _2 = aster_util::per_cpu_counter::PerCpuCounter::add_on_cpu(move _3, move _8, const 1_isize) -> [return: bb4, unwind: bb41];
+    }
+
+    bb4: {
+        StorageDead(_8);
+        StorageDead(_3);
+        StorageDead(_7);
+        StorageDead(_4);
+        StorageDead(_2);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = ostd::task::Task::current() -> [return: bb5, unwind: bb41];
+    }
+
+    bb5: {
+        _9 = core::option::Option::<ostd::task::CurrentTask>::unwrap(move _10) -> [return: bb6, unwind: bb41];
+    }
+
+    bb6: {
+        StorageDead(_10);
+        FakeRead(ForLet(None), _9);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = &_9;
+        _11 = <ostd::task::CurrentTask as process::posix_thread::thread_local::AsThreadLocal>::as_thread_local(move _12) -> [return: bb7, unwind: bb41];
+    }
+
+    bb7: {
+        StorageDead(_12);
+        PlaceMention(_11);
+        _13 = discriminant(_11);
+        switchInt(move _13) -> [1: bb9, otherwise: bb8];
+    }
+
+    bb8: {
+        goto -> bb26;
+    }
+
+    bb9: {
+        falseEdge -> [real: bb11, imaginary: bb8];
+    }
+
+    bb10: {
+        goto -> bb8;
+    }
+
+    bb11: {
+        StorageLive(_14);
+        _14 = copy ((_11 as Some).0: &process::posix_thread::thread_local::ThreadLocal);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &(*_14);
+        _17 = process::posix_thread::thread_local::ThreadLocal::vmar(move _18) -> [return: bb12, unwind: bb41];
+    }
+
+    bb12: {
+        _16 = &(*_17);
+        StorageDead(_18);
+        _15 = core::cell::RefCell::<core::option::Option<vm::vmar::handle::VmarHandle>>::borrow(move _16) -> [return: bb13, unwind: bb41];
+    }
+
+    bb13: {
+        StorageDead(_16);
+        FakeRead(ForLet(None), _15);
+        StorageDead(_17);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = &_15;
+        _21 = <core::cell::Ref<'_, core::option::Option<vm::vmar::handle::VmarHandle>> as core::ops::Deref>::deref(move _22) -> [return: bb14, unwind: bb40];
+    }
+
+    bb14: {
+        _20 = &(*_21);
+        StorageDead(_22);
+        _19 = core::option::Option::<vm::vmar::handle::VmarHandle>::as_ref(move _20) -> [return: bb15, unwind: bb40];
+    }
+
+    bb15: {
+        StorageDead(_20);
+        PlaceMention(_19);
+        _23 = discriminant(_19);
+        switchInt(move _23) -> [1: bb17, otherwise: bb16];
+    }
+
+    bb16: {
+        goto -> bb23;
+    }
+
+    bb17: {
+        falseEdge -> [real: bb19, imaginary: bb16];
+    }
+
+    bb18: {
+        goto -> bb16;
+    }
+
+    bb19: {
+        StorageLive(_24);
+        _24 = copy ((_19 as Some).0: &vm::vmar::handle::VmarHandle);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        _29 = &(*_24);
+        _28 = <vm::vmar::handle::VmarHandle as core::ops::Deref>::deref(move _29) -> [return: bb20, unwind: bb40];
+    }
+
+    bb20: {
+        _27 = &(*_28);
+        StorageDead(_29);
+        _26 = vm::vmar::vmar_impls::Vmar::vm_space(move _27) -> [return: bb21, unwind: bb40];
+    }
+
+    bb21: {
+        _25 = &(*_26);
+        StorageDead(_27);
+        StorageLive(_30);
+        _30 = &(*_1);
+        _0 = ostd::mm::VmSpace::activate(move _25, move _30) -> [return: bb22, unwind: bb40];
+    }
+
+    bb22: {
+        StorageDead(_30);
+        StorageDead(_28);
+        StorageDead(_26);
+        StorageDead(_25);
+        StorageDead(_24);
+        StorageDead(_21);
+        StorageDead(_19);
+        goto -> bb24;
+    }
+
+    bb23: {
+        StorageDead(_21);
+        StorageDead(_19);
+        _0 = const ();
+        goto -> bb24;
+    }
+
+    bb24: {
+        drop(_15) -> [return: bb25, unwind: bb41];
+    }
+
+    bb25: {
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageDead(_11);
+        goto -> bb39;
+    }
+
+    bb26: {
+        StorageDead(_11);
+        StorageLive(_31);
+        StorageLive(_32);
+        StorageLive(_33);
+        StorageLive(_34);
+        StorageLive(_35);
+        _35 = &_9;
+        _34 = <ostd::task::CurrentTask as core::ops::Deref>::deref(move _35) -> [return: bb27, unwind: bb41];
+    }
+
+    bb27: {
+        _33 = &(*_34);
+        StorageDead(_35);
+        _32 = <ostd::task::Task as thread::kernel_thread::AsKernelThread>::as_kernel_thread(move _33) -> [return: bb28, unwind: bb41];
+    }
+
+    bb28: {
+        StorageDead(_33);
+        StorageLive(_36);
+        _36 = {closure@kernel/core/src/thread/mod.rs:58:19: 58:34};
+        _31 = core::option::Option::<&thread::kernel_thread::KernelThread>::and_then::<&alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>, {closure@kernel/core/src/thread/mod.rs:58:19: 58:34}>(move _32, move _36) -> [return: bb29, unwind: bb41];
+    }
+
+    bb29: {
+        StorageDead(_36);
+        StorageDead(_32);
+        PlaceMention(_31);
+        _37 = discriminant(_31);
+        switchInt(move _37) -> [1: bb31, otherwise: bb30];
+    }
+
+    bb30: {
+        goto -> bb37;
+    }
+
+    bb31: {
+        falseEdge -> [real: bb33, imaginary: bb30];
+    }
+
+    bb32: {
+        goto -> bb30;
+    }
+
+    bb33: {
+        StorageLive(_38);
+        _38 = copy ((_31 as Some).0: &alloc::sync::Arc<vm::vmar::vmar_impls::Vmar>);
+        StorageLive(_39);
+        StorageLive(_40);
+        StorageLive(_41);
+        StorageLive(_42);
+        StorageLive(_43);
+        StorageLive(_44);
+        _44 = &(*_38);
+        _43 = <alloc::sync::Arc<vm::vmar::vmar_impls::Vmar> as core::ops::Deref>::deref(move _44) -> [return: bb34, unwind: bb41];
+    }
+
+    bb34: {
+        _42 = &(*_43);
+        StorageDead(_44);
+        _41 = vm::vmar::vmar_impls::Vmar::vm_space(move _42) -> [return: bb35, unwind: bb41];
+    }
+
+    bb35: {
+        _40 = &(*_41);
+        StorageDead(_42);
+        StorageLive(_45);
+        _45 = &(*_1);
+        _39 = ostd::mm::VmSpace::activate(move _40, move _45) -> [return: bb36, unwind: bb41];
+    }
+
+    bb36: {
+        StorageDead(_45);
+        StorageDead(_40);
+        StorageDead(_43);
+        StorageDead(_41);
+        StorageDead(_39);
+        _0 = const ();
+        StorageDead(_38);
+        StorageDead(_34);
+        StorageDead(_31);
+        goto -> bb38;
+    }
+
+    bb37: {
+        StorageDead(_34);
+        StorageDead(_31);
+        _0 = const ();
+        goto -> bb38;
+    }
+
+    bb38: {
+        goto -> bb39;
+    }
+
+    bb39: {
+        StorageDead(_9);
+        return;
+    }
+
+    bb40 (cleanup): {
+        drop(_15) -> [return: bb41, unwind terminate(cleanup)];
+    }
+
+    bb41 (cleanup): {
+        resume;
+    }
+}
+
+alloc32983 (static: thread::stats::CONTEXT_SWITCH_COUNTER, size: 16, align: 8) {
+    __ __ __ __ __ __ __ __ 00 __ __ __ __ __ __ __ │ ░░░░░░░░.░░░░░░░
+}

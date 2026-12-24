@@ -1,0 +1,20 @@
+// MIR for `sched::stats::scheduler_stats::SCHEDULER_STATS` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(spin::once::Once<^c_0, ^c_1>::new at <impl spin::once::<{impl#5}> for spin::once::Once<^c_2>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }] }, span: kernel/core/src/sched/stats/scheduler_stats.rs:9:61: 9:70, inferred_ty: fn() -> spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats> {spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::new}
+|
+static sched::stats::scheduler_stats::SCHEDULER_STATS: spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats> = {
+    let mut _0: spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>;
+
+    bb0: {
+        _0 = spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::new() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

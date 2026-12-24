@@ -1,0 +1,4 @@
+
+thread 'main' (1336026) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p06_fn_pointer_refined.rs:4:26:
+index out of bounds: the len is 4 but the index is 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

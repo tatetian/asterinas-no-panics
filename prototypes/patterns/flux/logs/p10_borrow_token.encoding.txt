@@ -1,0 +1,15 @@
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p10_borrow_token.rs:23:9
+   |
+23 |         self.cell.borrow()
+   |         ^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p10_borrow_token.rs:26:9
+   |
+26 |         self.cell.borrow_mut()
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

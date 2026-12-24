@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:5899 ~ alloc[95af]::collections::linked_list::{impl#8}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:5899 ~ alloc[95af]::collections::linked_list::{impl#8}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:12831 ~ alloc[95af]::collections::linked_list::{impl#8}::is_empty::'_)) } LinkedList<T, A>[@n]) -> bool[n == LinkedList { 0 }],
+)

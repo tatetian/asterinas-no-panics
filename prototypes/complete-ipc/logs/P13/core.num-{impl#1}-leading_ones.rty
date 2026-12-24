@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1310 ~ core[c3cc]::num::{impl#1}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1310 ~ core[c3cc]::num::{impl#1}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(i16) -> {v. u32[v] | v <= core::num::<impl i16>::BITS },
+)

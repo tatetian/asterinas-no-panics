@@ -1,0 +1,13 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_unvalidated_size /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p04_nonzero_divisor.rs
+verification results:: 0 verified, 1 errors
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p04_nonzero_divisor.rs:72:9
+   |
+16 | verus! { pub assume_specification [u32::ilog2](x: u32) -> u32 requires x > 0; }
+   |                                                                        ----- failed precondition
+...
+72 |         block_size.ilog2()
+   |         ^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

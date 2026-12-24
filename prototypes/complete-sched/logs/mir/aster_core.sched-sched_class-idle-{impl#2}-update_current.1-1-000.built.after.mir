@@ -1,0 +1,37 @@
+// MIR for `sched::sched_class::idle::<impl at kernel/core/src/sched/sched_class/idle.rs:31:1: 31:34>::update_current` after built
+
+fn sched::sched_class::idle::<impl at kernel/core/src/sched/sched_class/idle.rs:31:1: 31:34>::update_current(_1: &mut sched::sched_class::idle::IdleClassRq, _2: &sched::sched_class::CurrentRuntime, _3: &sched::sched_class::SchedAttr, _4: ostd::task::scheduler::UpdateFlags) -> bool {
+    debug self => _1;
+    debug _flags => _4;
+    let mut _0: bool;
+    let mut _5: bool;
+    let mut _6: &sched::sched_class::idle::IdleClassRq;
+
+    bb0: {
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &(*_1);
+        _5 = <sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::is_empty(move _6) -> [return: bb3, unwind: bb4];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb2: {
+        FakeRead(ForMatchedPlace(None), _3);
+        unreachable;
+    }
+
+    bb3: {
+        StorageDead(_6);
+        _0 = Not(move _5);
+        StorageDead(_5);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

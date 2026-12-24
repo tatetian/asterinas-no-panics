@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:11076 ~ core[c3cc]::iter::traits::iterator::Iterator),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:11076 ~ core[c3cc]::iter::traits::iterator::Iterator),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:77561 ~ core[c3cc]::iter::traits::iterator::Iterator::next::'_)) } strg Self[@curr_s]) -> Option<<Self as Iterator>::Item>[Option { !<(Self) as Iterator>::done(curr_s) }] ensures self: Self[#next_s] && <(Self) as Iterator>::step(curr_s, next_s) && if <(Self) as Iterator>::done(curr_s) { <(Self) as Iterator>::size(curr_s) == 0 } else { <(Self) as Iterator>::size(curr_s) > 0 && <(Self) as Iterator>::size(next_s) == <(Self) as Iterator>::size(curr_s) - 1 },
+)

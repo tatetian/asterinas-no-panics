@@ -1,0 +1,11 @@
+error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/unsize_arc_slice.rs:2:47
+  |
+2 | pub fn coerce(x: Arc<[u8; 4]>) -> Arc<[u8]> { x }
+  |                                               ^
+  |
+  = note: unsupported unsize cast from `Arc<[u8; Leaf(4)]>` to `std::sync::Arc<[u8], std::alloc::Global>`
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,140 @@
+// MIR for `syscall::sched_get_priority_max::static_to_rt` after built
+
+fn syscall::sched_get_priority_max::static_to_rt(_1: u32) -> core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, error::Error> {
+    debug prio => _1;
+    let mut _0: core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, error::Error>;
+    let mut _2: bool;
+    let mut _3: u32;
+    let mut _4: &u32;
+    let mut _5: &core::ops::RangeInclusive<u32>;
+    let _6: core::ops::RangeInclusive<u32>;
+    let mut _7: u32;
+    let mut _8: bool;
+    let mut _9: u32;
+    let mut _10: u32;
+    let mut _11: &u32;
+    let mut _12: &core::ops::RangeInclusive<u32>;
+    let _13: core::ops::RangeInclusive<u32>;
+    let mut _14: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _15: u8;
+    let mut _16: u32;
+    let mut _17: u32;
+    let mut _18: error::Error;
+    let mut _19: error::Errno;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = const syscall::sched_get_priority_max::RT_PRIORITY_RANGE;
+        _5 = &_6;
+        _4 = core::ops::RangeInclusive::<u32>::start(move _5) -> [return: bb1, unwind: bb13];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        _3 = copy (*_4);
+        StorageLive(_7);
+        _7 = copy _1;
+        _2 = Le(move _3, move _7);
+        switchInt(move _2) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy _1;
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = const syscall::sched_get_priority_max::RT_PRIORITY_RANGE;
+        _12 = &_13;
+        _11 = core::ops::RangeInclusive::<u32>::end(move _12) -> [return: bb4, unwind: bb13];
+    }
+
+    bb3: {
+        goto -> bb9;
+    }
+
+    bb4: {
+        StorageDead(_12);
+        _10 = copy (*_11);
+        _8 = Le(move _9, move _10);
+        switchInt(move _8) -> [0: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = copy _1;
+        _16 = Sub(const 100_u32, move _17);
+        StorageDead(_17);
+        _15 = move _16 as u8 (IntToInt);
+        StorageDead(_16);
+        _14 = aster_util::ranged_integer::RangedU8::<1, 99>::new(move _15) -> [return: bb7, unwind: bb13];
+    }
+
+    bb6: {
+        goto -> bb8;
+    }
+
+    bb7: {
+        StorageDead(_15);
+        _0 = core::result::Result::<aster_util::ranged_integer::RangedU8<1, 99>, error::Error>::Ok(move _14);
+        StorageDead(_14);
+        goto -> bb12;
+    }
+
+    bb8: {
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        goto -> bb10;
+    }
+
+    bb9: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = error::Errno::EINVAL;
+        _18 = error::Error::new(move _19) -> [return: bb11, unwind: bb13];
+    }
+
+    bb11: {
+        StorageDead(_19);
+        _0 = core::result::Result::<aster_util::ranged_integer::RangedU8<1, 99>, error::Error>::Err(move _18);
+        StorageDead(_18);
+        goto -> bb12;
+    }
+
+    bb12: {
+        StorageDead(_8);
+        StorageDead(_2);
+        return;
+    }
+
+    bb13 (cleanup): {
+        resume;
+    }
+}

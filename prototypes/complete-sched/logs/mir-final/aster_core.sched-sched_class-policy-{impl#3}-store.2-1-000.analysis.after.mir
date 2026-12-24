@@ -1,0 +1,41 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::store` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::store(_1: &sched::sched_class::policy::AtomicSchedPolicyKind, _2: sched::sched_class::policy::SchedPolicyKind) -> () {
+    debug self => _1;
+    debug value => _2;
+    let mut _0: ();
+    let _3: ();
+    let mut _4: &core::sync::atomic::Atomic<u8>;
+    let mut _5: u8;
+    let _6: sched::sched_class::policy::SchedPolicyKind;
+    let mut _7: u8;
+    let mut _8: core::sync::atomic::Ordering;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: core::sync::atomic::Atomic<u8>);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        _7 = discriminant(_6);
+        _5 = move _7 as u8 (IntToInt);
+        StorageDead(_6);
+        StorageLive(_8);
+        _8 = core::sync::atomic::Ordering::Relaxed;
+        _3 = core::sync::atomic::Atomic::<u8>::store(move _4, move _5, move _8) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_8);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        _0 = const ();
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

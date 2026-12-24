@@ -1,0 +1,422 @@
+[
+  {
+    "log": "01-atomic.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.917
+  },
+  {
+    "log": "02-atomic.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.445
+  },
+  {
+    "log": "03-contracts.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.467
+  },
+  {
+    "log": "04-contracts.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.466
+  },
+  {
+    "log": "05-contracts.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.437
+  },
+  {
+    "log": "06-contracts.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 24.361
+  },
+  {
+    "log": "07-atomic-domains.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.454
+  },
+  {
+    "log": "08-atomic-domains.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 22.559
+  },
+  {
+    "log": "09-conversions.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 22.802
+  },
+  {
+    "log": "10-library.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 9.514
+  },
+  {
+    "log": "11-library.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 1.07
+  },
+  {
+    "log": "12-library.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.565
+  },
+  {
+    "log": "13-library.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 1.673
+  },
+  {
+    "log": "14-projection.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.451
+  },
+  {
+    "log": "15-projection.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.723
+  },
+  {
+    "log": "16-scalars.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.446
+  },
+  {
+    "log": "17-scalars.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.903
+  },
+  {
+    "log": "18-fair-entities.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.683
+  },
+  {
+    "log": "19-fair-entities.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 18.323
+  },
+  {
+    "log": "20-fair-entities.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.841
+  },
+  {
+    "log": "21-local.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.473
+  },
+  {
+    "log": "22-local.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.49
+  },
+  {
+    "log": "23-local.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 0.469
+  },
+  {
+    "log": "24-local.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 21.182
+  },
+  {
+    "log": "25-cpu-bounds.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 21.243
+  },
+  {
+    "log": "26-capacity.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 21.571
+  },
+  {
+    "log": "27-normal.log",
+    "mode": "normal",
+    "command": "['cargo', '+nightly-2026-11-16', 'check', '-Zbuild-std=core,alloc,compiler_builtins', '-Zbuild-std-features=compiler-builtins-mem', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 0,
+    "seconds": 16.032
+  },
+  {
+    "log": "28-singleton-precondition.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.158
+  },
+  {
+    "log": "final-full.log.gz",
+    "mode": "full",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 419.513
+  },
+  {
+    "log": "final-normal-kernel.log",
+    "mode": "normal",
+    "command": "['cargo', '+nightly-2026-11-16', 'check', '-Zbuild-std=core,alloc,compiler_builtins', '-Zbuild-std-features=compiler-builtins-mem', '-p', 'asterinas', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 0,
+    "seconds": 11.916
+  },
+  {
+    "log": "p2-01-assumptions.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 53.103
+  },
+  {
+    "log": "p2-02-helpers.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 22.16
+  },
+  {
+    "log": "p2-03-helpers.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 22.967
+  },
+  {
+    "log": "p2-cfg-assert.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.765
+  },
+  {
+    "log": "p2-cfg-debug_assert.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 21.454
+  },
+  {
+    "log": "p2-final-full.log.gz",
+    "mode": "full",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 426.783
+  },
+  {
+    "log": "p2-full-clean.log.gz",
+    "mode": "full",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 427.486
+  },
+  {
+    "log": "p2-mut-atomic-store-range.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.84
+  },
+  {
+    "log": "p2-mut-checked-to-unwrap.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.937
+  },
+  {
+    "log": "p2-mut-cpu-bound.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.856
+  },
+  {
+    "log": "p2-mut-cpu-index.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.803
+  },
+  {
+    "log": "p2-mut-priority-off-by-one.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.841
+  },
+  {
+    "log": "p2-mut-removed-validation.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.646
+  },
+  {
+    "log": "p2-mut-weakened-field.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.817
+  },
+  {
+    "log": "p2-mut-weight-index.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.729
+  },
+  {
+    "log": "p2-mut-zero-divisor.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.783
+  },
+  {
+    "log": "p2-normal-kernel.log",
+    "mode": "normal",
+    "command": "['cargo', '+nightly-2026-11-16', 'check', '-Zbuild-std=core,alloc,compiler_builtins', '-Zbuild-std-features=compiler-builtins-mem', '-p', 'asterinas', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 0,
+    "seconds": 37.154
+  },
+  {
+    "log": "p2-probe-clock.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.528
+  },
+  {
+    "log": "p2-probe-nice.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.943
+  },
+  {
+    "log": "p2-probe-rq-helper.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.473
+  },
+  {
+    "log": "p2-probe-rq-read-helper.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 22.848
+  },
+  {
+    "log": "p2-probe-rt.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.729
+  },
+  {
+    "log": "p2-probe-weight.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.772
+  },
+  {
+    "log": "p2-restored-clean.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.396
+  },
+  {
+    "log": "probe-atomic_nice.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 20.709
+  },
+  {
+    "log": "probe-cpu.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.79
+  },
+  {
+    "log": "probe-fmt-closure.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.721
+  },
+  {
+    "log": "probe-rt_update.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.685
+  },
+  {
+    "log": "probe-tsc.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.749
+  },
+  {
+    "log": "probe-vruntime.log",
+    "mode": "sched",
+    "command": "['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']",
+    "exit": 101,
+    "seconds": 19.67
+  }
+]

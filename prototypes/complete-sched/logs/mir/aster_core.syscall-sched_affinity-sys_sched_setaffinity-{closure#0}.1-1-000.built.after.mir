@@ -1,0 +1,21 @@
+// MIR for `syscall::sched_affinity::sys_sched_setaffinity::{closure#0}` after built
+
+fn syscall::sched_affinity::sys_sched_setaffinity::{closure#0}(_1: {closure@kernel/core/src/syscall/sched_affinity.rs:58:29: 58:31}) -> error::Error {
+    let mut _0: error::Error;
+    let mut _2: error::Errno;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = error::Errno::ESRCH;
+        _0 = error::Error::new(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

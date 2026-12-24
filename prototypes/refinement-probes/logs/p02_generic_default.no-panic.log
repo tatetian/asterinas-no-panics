@@ -1,0 +1,15 @@
+error[E0999]: call to core[223e]::default::Default::default may panic: MightPanic(NotInCallGraph)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p02_generic_default.rs:4:46
+  |
+4 | fn reset<T: Default>(dest: &mut T) { *dest = T::default(); }
+  |                                              ^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible division by zero
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p02_generic_default.rs:5:80
+  |
+5 | pub fn div(cfg: &mut Cfg, bytes: usize) -> usize { reset(&mut cfg.block_size); bytes / cfg.block_size }
+  |                                                                                ^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

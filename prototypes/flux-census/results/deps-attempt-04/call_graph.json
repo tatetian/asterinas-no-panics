@@ -1,0 +1,372 @@
+[
+  {
+    "uid": 0,
+    "path": "<KeyableWeak<T> as core::fmt::Debug>::fmt",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 338,
+      "start_col": 5,
+      "end_line": 338,
+      "end_col": 61
+    },
+    "deps": []
+  },
+  {
+    "uid": 1,
+    "path": "<KeyableWeak<T> as core::clone::Clone>::clone",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 332,
+      "start_col": 5,
+      "end_line": 332,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 2,
+    "path": "<impl core::convert::From<KeyableWeak<T>> for alloc::sync::Weak<T>>::from",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 326,
+      "start_col": 5,
+      "end_line": 326,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 3,
+    "path": "<KeyableWeak<T> as core::convert::From<alloc::sync::Weak<T>>>::from",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 320,
+      "start_col": 5,
+      "end_line": 320,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 4,
+    "path": "<KeyableWeak<T> as core::hash::Hash>::hash",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 313,
+      "start_col": 5,
+      "end_line": 313,
+      "end_col": 41
+    },
+    "deps": []
+  },
+  {
+    "uid": 5,
+    "path": "<KeyableWeak<T> as core::cmp::Ord>::cmp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 298,
+      "start_col": 5,
+      "end_line": 298,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 6,
+    "path": "<KeyableWeak<T> as core::cmp::PartialEq>::eq",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 290,
+      "start_col": 5,
+      "end_line": 290,
+      "end_col": 39
+    },
+    "deps": []
+  },
+  {
+    "uid": 7,
+    "path": "KeyableWeak::<T>::weak_count",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 284,
+      "start_col": 5,
+      "end_line": 284,
+      "end_col": 38
+    },
+    "deps": []
+  },
+  {
+    "uid": 8,
+    "path": "KeyableWeak::<T>::strong_count",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 278,
+      "start_col": 5,
+      "end_line": 278,
+      "end_col": 40
+    },
+    "deps": []
+  },
+  {
+    "uid": 9,
+    "path": "KeyableWeak::<T>::upgrade::{closure#0}",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 273,
+      "start_col": 30,
+      "end_line": 273,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 10,
+    "path": "KeyableWeak::<T>::upgrade",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 272,
+      "start_col": 5,
+      "end_line": 272,
+      "end_col": 51
+    },
+    "deps": []
+  },
+  {
+    "uid": 11,
+    "path": "KeyableWeak::<T>::as_ptr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 261,
+      "start_col": 5,
+      "end_line": 261,
+      "end_col": 37
+    },
+    "deps": []
+  },
+  {
+    "uid": 12,
+    "path": "KeyableWeak::<T>::new",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 252,
+      "start_col": 5,
+      "end_line": 252,
+      "end_col": 25
+    },
+    "deps": []
+  },
+  {
+    "uid": 13,
+    "path": "<KeyableArc<T> as core::ops::Deref>::deref",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 163,
+      "start_col": 5,
+      "end_line": 163,
+      "end_col": 26
+    },
+    "deps": []
+  },
+  {
+    "uid": 14,
+    "path": "<KeyableArc<T> as core::clone::Clone>::clone",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 225,
+      "start_col": 5,
+      "end_line": 225,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 15,
+    "path": "<KeyableArc<T> as core::hash::Hash>::hash",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 219,
+      "start_col": 5,
+      "end_line": 219,
+      "end_col": 41
+    },
+    "deps": []
+  },
+  {
+    "uid": 16,
+    "path": "<KeyableArc<T> as core::cmp::Ord>::cmp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 205,
+      "start_col": 5,
+      "end_line": 205,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 17,
+    "path": "<KeyableArc<T> as core::cmp::PartialEq>::eq",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 197,
+      "start_col": 5,
+      "end_line": 197,
+      "end_col": 39
+    },
+    "deps": []
+  },
+  {
+    "uid": 18,
+    "path": "<impl core::convert::From<KeyableArc<T>> for alloc::sync::Arc<T>>::from",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 191,
+      "start_col": 5,
+      "end_line": 191,
+      "end_col": 42
+    },
+    "deps": []
+  },
+  {
+    "uid": 19,
+    "path": "<KeyableArc<T> as core::convert::From<alloc::sync::Arc<T>>>::from",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 184,
+      "start_col": 5,
+      "end_line": 184,
+      "end_col": 33
+    },
+    "deps": []
+  },
+  {
+    "uid": 20,
+    "path": "KeyableArc::<T>::weak_count",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 154,
+      "start_col": 5,
+      "end_line": 154,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 21,
+    "path": "KeyableArc::<T>::strong_count",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 148,
+      "start_col": 5,
+      "end_line": 148,
+      "end_col": 46
+    },
+    "deps": []
+  },
+  {
+    "uid": 22,
+    "path": "KeyableArc::<T>::downgrade",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 142,
+      "start_col": 5,
+      "end_line": 142,
+      "end_col": 52
+    },
+    "deps": []
+  },
+  {
+    "uid": 23,
+    "path": "KeyableArc::<T>::as_ptr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 136,
+      "start_col": 5,
+      "end_line": 136,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 24,
+    "path": "KeyableArc::<T>::new",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 128,
+      "start_col": 5,
+      "end_line": 128,
+      "end_col": 32
+    },
+    "deps": []
+  },
+  {
+    "uid": 25,
+    "path": "<KeyableWeak<T> as core::cmp::PartialOrd>::partial_cmp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 307,
+      "start_col": 5,
+      "end_line": 307,
+      "end_col": 70
+    },
+    "deps": [
+      5
+    ]
+  },
+  {
+    "uid": 26,
+    "path": "<KeyableArc<T> as core::fmt::Debug>::fmt",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 231,
+      "start_col": 5,
+      "end_line": 231,
+      "end_col": 61
+    },
+    "deps": [
+      13
+    ]
+  },
+  {
+    "uid": 27,
+    "path": "<KeyableArc<T> as core::borrow::Borrow<T>>::borrow",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 177,
+      "start_col": 5,
+      "end_line": 177,
+      "end_col": 27
+    },
+    "deps": [
+      13
+    ]
+  },
+  {
+    "uid": 28,
+    "path": "<KeyableArc<T> as core::convert::AsRef<T>>::as_ref",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 170,
+      "start_col": 5,
+      "end_line": 170,
+      "end_col": 27
+    },
+    "deps": [
+      13
+    ]
+  },
+  {
+    "uid": 29,
+    "path": "<KeyableArc<T> as core::cmp::PartialOrd>::partial_cmp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc/src/lib.rs",
+      "start_line": 213,
+      "start_col": 5,
+      "end_line": 213,
+      "end_col": 69
+    },
+    "deps": [
+      16
+    ]
+  }
+]

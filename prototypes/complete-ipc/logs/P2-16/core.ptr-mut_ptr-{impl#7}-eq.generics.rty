@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:40275 ~ core[c3cc]::ptr::mut_ptr::{impl#7}),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

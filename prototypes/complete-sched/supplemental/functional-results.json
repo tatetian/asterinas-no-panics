@@ -1,0 +1,7 @@
+{
+  "clock_host_exit": 0,
+  "clock_cases": 10002,
+  "nice_cases": 40,
+  "cpu_order_cases": 4096,
+  "note": "Clock harness uses extracted old and new function bodies; nice check reads the new literals. CPU traversal check is a finite mathematical model, not an OS execution test. No A7 claim."
+}

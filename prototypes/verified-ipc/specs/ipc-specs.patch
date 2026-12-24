@@ -1,0 +1,299 @@
+--- a/specs/README.md
++++ b/specs/README.md
+@@ -1,3 +1,7 @@
++# Provenance note for P10
++
++This file below is the copied prior-experiment README. Its counts and active contracts describe that seed, not the final P10 specs. See [IPC-CONTRACTS.md](IPC-CONTRACTS.md) for P10 changes, active assumptions and counts.
++
+ # Target-compatible contract seed
+ 
+ `flux-core` and `flux-alloc` are copied from Flux commit
+--- a/specs/flux-alloc/src/ipc.rs
++++ b/specs/flux-alloc/src/ipc.rs
+@@ -0,0 +1,16 @@
++use core::ops::Deref;
++use alloc::{alloc::Allocator, sync::Arc};
++use flux_attrs::*;
++
++#[extern_spec]
++impl<T> Arc<T> {
++    // Rust library/alloc/src/rcs/arc.rs:438: allocates fixed-sized ArcInner<T>; assumes abundant memory.
++    #[no_panic]
++    fn new(value: T) -> Arc<T>;
++}
++#[extern_spec]
++impl<T: ?Sized, A: Allocator> Deref for Arc<T, A> {
++    // Rust library/alloc/src/rcs/arc.rs:2563: dereferences owned data, no callbacks.
++    #[no_panic]
++    fn deref(&self) -> &T;
++}
+--- a/specs/flux-alloc/src/lib.rs
++++ b/specs/flux-alloc/src/lib.rs
+@@ -26,3 +26,6 @@
+ extern crate flux_core;
+ 
+ extern crate alloc;
++
++#[cfg(flux)]
++pub mod ipc;
+--- a/specs/stoic-core-specs/src/lib.rs
++++ b/specs/stoic-core-specs/src/lib.rs
+@@ -65,7 +65,7 @@
+ 
+ #[cfg(flux)]
+ mod atomics {
+-    use core::sync::atomic::{AtomicU8, AtomicU64, AtomicUsize, Ordering};
++    use core::sync::atomic::{AtomicU8, AtomicU16, AtomicU64, AtomicUsize, Ordering};
+     use flux_attrs::*;
+ 
+     // Rust library/core/src/sync/atomic.rs: Ordering variants are reflected without strengthening them.
+@@ -73,30 +73,6 @@
+     #[reflect]
+     enum Ordering { Relaxed, Release, Acquire, AcqRel, SeqCst }
+ 
+-    // Source: Rust library/core/src/sync/atomic.rs:384, Atomic<T> stores a primitive in UnsafeCell.
+-    // Stable bounds, not the current value: all modeled shared stores preserve this interval.
+-    // This model requires other mutating AtomicU8 APIs to be excluded or specified before use.
+-    #[extern_spec(core::sync::atomic)]
+-    #[refined_by(lo: int, hi: int)]
+-    #[invariant(0 <= lo && lo <= hi && hi <= 255)]
+-    struct Atomic<T: core::sync::atomic::AtomicPrimitive>;
+-
+-    #[extern_spec]
+-    impl AtomicU8 {
+-        // Rust library/core/src/sync/atomic.rs: atomic_int! new initializes exactly its argument.
+-        // Sufficient contract specialized to the signal-number domain, not all valid u8 values.
+-        #[no_panic]
+-        #[sig(fn(u8{v: v <= 64}) -> AtomicU8[0, 64])]
+-        fn new(v: u8) -> AtomicU8;
+-        // Rust library/core/src/sync/atomic.rs: atomic_load rejects Release and AcqRel.
+-        #[no_panic]
+-        #[sig(fn(&AtomicU8[@lo, @hi], Ordering{o: o != Ordering::Release && o != Ordering::AcqRel}) -> u8{v: lo <= v && v <= hi})]
+-        fn load(&self, order: Ordering) -> u8;
+-        // Rust library/core/src/sync/atomic.rs: atomic_store rejects Acquire and AcqRel.
+-        #[no_panic]
+-        #[sig(fn(&AtomicU8[@lo, @hi], u8{v: lo <= v && v <= hi}, Ordering{o: o != Ordering::Acquire && o != Ordering::AcqRel}))]
+-        fn store(&self, val: u8, order: Ordering);
+-    }
+     macro_rules! atomic_specs {
+         ($atom:ident, $int:ident) => {
+             #[extern_spec]
+@@ -116,6 +92,33 @@
+             }
+         };
+     }
++    atomic_specs!(AtomicU8, u8);
++    atomic_specs!(AtomicU16, u16);
+     atomic_specs!(AtomicU64, u64);
+     atomic_specs!(AtomicUsize, usize);
+ }
++
++#[cfg(flux)]
++mod ipc_integer {
++    use flux_attrs::*;
++    #[extern_spec(core::convert)]
++    impl From<i16> for i32 {
++        // Rust library/core/src/convert/num.rs: widening i16 to i32 is lossless, no callbacks.
++        #[no_panic]
++        #[sig(fn(i16[@v]) -> i32[v])]
++        fn from(value: i16) -> i32;
++    }
++}
++
++#[cfg(flux)]
++mod ipc_replacement {
++    use flux_attrs::*;
++    #[extern_spec(core::mem)]
++    // Rust library/core/src/mem/mod.rs: replace moves the old value out and writes the new one, no drop/callback.
++    #[no_panic]
++    fn replace<T>(dest: &mut T, src: T) -> T;
++    #[extern_spec(core::mem)]
++    // Rust library/core/src/mem/mod.rs: forget wraps its value in ManuallyDrop and never invokes Drop.
++    #[no_panic]
++    fn forget<T>(value: T);
++}
+--- a/specs/stoic-ostd-specs/Cargo.toml
++++ b/specs/stoic-ostd-specs/Cargo.toml
+@@ -7,6 +7,7 @@
+ flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+ flux-core = { path = "../flux-core" }
+ flux-alloc = { path = "../flux-alloc" }
+-ostd = { path = "/root/no-panic-tools/aster-exp2/ostd" }
++ostd = { path = "/root/no-panic-tools/aster-exp6/ostd" }
++aster-util = { path = "/root/no-panic-tools/aster-exp6/kernel/libs/aster-util" }
+ [package.metadata.flux]
+ enabled = true
+--- a/specs/stoic-ostd-specs/src/lib.rs
++++ b/specs/stoic-ostd-specs/src/lib.rs
+@@ -6,60 +6,128 @@
+ extern crate flux_alloc;
+ 
+ #[cfg(flux)]
+-mod specs {
++mod ipc_guards {
+     use flux_attrs::*;
+-    use ostd::mm::{FrameAllocOptions, Segment, VmReader, VmWriter};
+-    use ostd::mm::io::Fallible;
+-
+-    // Trusted representation: ostd/src/mm/io/mod.rs:309-313, cursor/end and backing-range invariant.
+-    #[extern_spec(ostd::mm)]
+-    #[refined_by(remaining: int)]
+-    #[invariant(0 <= remaining)]
+-    struct VmReader<'a, Fallibility = Fallible>;
+-
+-    // Trusted representation: ostd/src/mm/io/mod.rs:649-653, cursor/end and backing-range invariant.
+-    #[extern_spec(ostd::mm)]
+-    #[refined_by(available: int)]
+-    #[invariant(0 <= available)]
+-    struct VmWriter<'a, Fallibility = Fallible>;
++    use core::ops::{Deref, DerefMut};
++    use ostd::sync::{Mutex, MutexGuard, RwMutex, RwMutexReadGuard, RwMutexWriteGuard};
+ 
+     #[extern_spec]
+-    impl<'a, Fallibility> VmReader<'a, Fallibility> {
+-        // Trusted: ostd/src/mm/io/mod.rs:582-588, cursor/end difference; constructor invariant.
++    impl<T> Mutex<T> {
++        // ostd/src/sync/mutex.rs:22: initializes AtomicBool, empty WaitQueue, UnsafeCell.
+         #[no_panic]
+-        #[sig(fn(&VmReader<Fallibility>[@n]) -> usize[n])]
+-        fn remain(&self) -> usize;
+-        // Trusted: ostd/src/mm/io/mod.rs:608-618, documented assertion nbytes <= remain().
+-        #[no_panic]
+-        #[sig(fn(this: &mut VmReader<Fallibility>[@n], k: usize{k <= n}) -> &mut VmReader<Fallibility>[n-k] ensures this: VmReader<Fallibility>[n-k])]
+-        fn skip<'b>(&'b mut self, nbytes: usize) -> &'b mut VmReader<'a, Fallibility>;
++        fn new(val: T) -> Mutex<T>;
+     }
+     #[extern_spec]
+-    impl<'a, Fallibility> VmWriter<'a, Fallibility> {
+-        // Trusted: ostd/src/mm/io/mod.rs:899-905, cursor/end difference; constructor invariant.
++    impl<T: ?Sized> Mutex<T> {
++        // ostd/src/sync/mutex.rs:62: UnsafeCell::get_mut, exclusive access.
+         #[no_panic]
+-        #[sig(fn(&VmWriter<Fallibility>[@n]) -> usize[n])]
+-        fn avail(&self) -> usize;
+-        // Trusted: ostd/src/mm/io/mod.rs:925-935, documented assertion nbytes <= avail().
+-        #[no_panic]
+-        #[sig(fn(this: &mut VmWriter<Fallibility>[@n], k: usize{k <= n}) -> &mut VmWriter<Fallibility>[n-k] ensures this: VmWriter<Fallibility>[n-k])]
+-        fn skip<'b>(&'b mut self, nbytes: usize) -> &'b mut VmWriter<'a, Fallibility>;
++        fn get_mut(&mut self) -> &mut T;
+     }
+     #[extern_spec]
+-    impl FrameAllocOptions {
+-        // Trusted: ostd/src/mm/frame/allocator.rs:71-104; bounded Layout, initialized global allocator.
+-        // Undocumented preconditions: allocator initialized, metadata consistent, bounded nframes.
++    impl<T> RwMutex<T> {
++        // ostd/src/sync/rwmutex.rs:112: constructs the unlocked lock and empty wait queues.
+         #[no_panic]
+-        #[sig(fn(&FrameAllocOptions, usize{n: 0 < n && n <= 2251799813685247}) -> Result<Segment<()>, ostd::Error>)]
+-        fn alloc_segment(&self, nframes: usize) -> Result<Segment<()>, ostd::Error>;
+-
+-        // Trusted: ostd/src/mm/frame/allocator.rs:31-34, constructs one bool field.
++        fn new(val: T) -> RwMutex<T>;
++    }
++    #[extern_spec]
++    impl<'a, T: ?Sized> Deref for MutexGuard<'a, T> {
++        // ostd/src/sync/mutex.rs:127: guard owns access; dereferences UnsafeCell, no callback.
+         #[no_panic]
+-        #[sig(fn() -> FrameAllocOptions)]
+-        fn new() -> FrameAllocOptions;
+-        // Trusted: ostd/src/mm/frame/allocator.rs:43-46, assigns one bool field.
++        fn deref<'b>(&'b self) -> &'b <MutexGuard<'a, T> as Deref>::Target;
++    }
++    #[extern_spec]
++    impl<'a, T: ?Sized> DerefMut for MutexGuard<'a, T> {
++        // ostd/src/sync/mutex.rs:134: exclusive guard dereference, no callback.
+         #[no_panic]
+-        #[sig(fn(&mut FrameAllocOptions, bool) -> &mut FrameAllocOptions)]
+-        fn zeroed(&mut self, zeroed: bool) -> &mut FrameAllocOptions;
++        fn deref_mut<'b>(&'b mut self) -> &'b mut <MutexGuard<'a, T> as Deref>::Target;
++    }
++    #[extern_spec]
++    impl<'a, T: ?Sized> Deref for RwMutexReadGuard<'a, T> {
++        // ostd/src/sync/rwmutex.rs:251: guard owns access; dereferences UnsafeCell, no callback.
++        #[no_panic]
++        fn deref<'b>(&'b self) -> &'b T;
++    }
++    #[extern_spec]
++    impl<'a, T: ?Sized> Deref for RwMutexWriteGuard<'a, T> {
++        // ostd/src/sync/rwmutex.rs:312: guard owns access; dereferences UnsafeCell, no callback.
++        #[no_panic]
++        fn deref<'b>(&'b self) -> &'b T;
++    }
++    #[extern_spec]
++    impl<'a, T: ?Sized> DerefMut for RwMutexWriteGuard<'a, T> {
++        // ostd/src/sync/rwmutex.rs:319: exclusive guard dereference, no callback.
++        #[no_panic]
++        fn deref_mut<'b>(&'b mut self) -> &'b mut <RwMutexWriteGuard<'a, T> as Deref>::Target;
+     }
+ }
++
++#[cfg(flux)]
++mod ipc_spin {
++    use flux_attrs::*;
++    use core::ops::{Deref, DerefMut};
++    use ostd::sync::{SpinLockGuard, SpinGuardian};
++    #[extern_spec]
++    impl<'a, T: ?Sized, G: SpinGuardian> Deref for SpinLockGuard<'a, T, G> {
++        // ostd/src/sync/spin.rs:151: dereferences locked UnsafeCell, no guardian callback.
++        #[no_panic]
++        fn deref<'b>(&'b self) -> &'b T;
++    }
++    #[extern_spec]
++    impl<'a, T: ?Sized, G: SpinGuardian> DerefMut for SpinLockGuard<'a, T, G> {
++        // ostd/src/sync/spin.rs:158: dereferences locked UnsafeCell, no guardian callback.
++        #[no_panic]
++        fn deref_mut<'b>(&'b mut self) -> &'b mut <SpinLockGuard<'a, T, G> as Deref>::Target;
++    }
++}
++
++#[cfg(flux)]
++mod ipc_logging {
++    use flux_attrs::*;
++    use core::fmt::Arguments;
++    use ostd::log::{Level, LevelFilter, Record};
++    #[extern_spec(ostd::log)]
++    // ostd/src/log/logger.rs:191: Relaxed atomic load followed by clamping LevelFilter::from_u8.
++    #[no_panic]
++    fn max_level() -> LevelFilter;
++    #[extern_spec]
++    impl LevelFilter {
++        // ostd/src/log/level.rs:136: compares primitive level discriminants.
++        #[no_panic]
++        fn is_enabled(self, level: Level) -> bool;
++    }
++    #[extern_spec]
++    impl<'a> Record<'a> {
++        // ostd/src/log/logger.rs:100: copies metadata; does not invoke formatting or the logger.
++        #[no_panic]
++        fn new(level: Level, prefix: &'static str, args: Arguments<'a>, module_path: &'static str, file: &'static str, line: u32) -> Record<'a>;
++    }
++}
++
++#[cfg(flux)]
++mod ipc_ids {
++    use flux_attrs::*;
++    use aster_util::ranged_integer::RangedU32;
++    // kernel/libs/aster-util/src/ranged_integer.rs:11,17-28,38-47: all constructors/mutators enforce MIN..=MAX.
++    #[extern_spec(aster_util::ranged_integer)]
++    #[refined_by(value: int)]
++    #[invariant(MIN <= value && value <= MAX)]
++    struct RangedU32<const MIN: u32, const MAX: u32>;
++    #[extern_spec]
++    impl<const MIN: u32, const MAX: u32> RangedU32<MIN, MAX> {
++        // kernel/libs/aster-util/src/ranged_integer.rs:17: asserts precisely MIN <= value <= MAX.
++        #[no_panic]
++        #[sig(fn(u32[@v]) -> RangedU32<MIN, MAX>[v] requires MIN <= v && v <= MAX)]
++        fn new(value: u32) -> RangedU32<MIN, MAX>;
++        // kernel/libs/aster-util/src/ranged_integer.rs:27: returns the stored primitive.
++        #[no_panic]
++        #[sig(fn(RangedU32<MIN, MAX>[@v]) -> u32[v])]
++        fn get(self) -> u32;
++    }
++    #[extern_spec]
++    impl<const MIN: u32, const MAX: u32> TryFrom<u32> for RangedU32<MIN, MAX> {
++        // kernel/libs/aster-util/src/ranged_integer.rs:41: invalid values return Err, never panic.
++        #[no_panic]
++        #[sig(fn(u32[@v]) -> Result<RangedU32<MIN, MAX>[v], _>[MIN <= v && v <= MAX])]
++        fn try_from(value: u32) -> Result<RangedU32<MIN, MAX>, <RangedU32<MIN, MAX> as TryFrom<u32>>::Error>;
++    }
++}

@@ -1,0 +1,10 @@
+// MIR for `syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT` after analysis-post-cleanup
+
+const syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT: zerocopy::DstLayout = {
+    let mut _0: zerocopy::DstLayout;
+
+    bb0: {
+        _0 = const <syscall::sched_getattr::LinuxSchedAttr as ostd_pod::KnownLayout>::LAYOUT;
+        return;
+    }
+}

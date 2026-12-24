@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::idle::<impl at kernel/core/src/sched/sched_class/idle.rs:31:1: 31:34>::is_empty` after analysis
+
+fn sched::sched_class::idle::<impl at kernel/core/src/sched/sched_class/idle.rs:31:1: 31:34>::is_empty(_1: &sched::sched_class::idle::IdleClassRq) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let mut _2: &core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>);
+        _0 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::is_none(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

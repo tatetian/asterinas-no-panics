@@ -1,0 +1,13 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 326,
+    "column": 40,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "owner": "ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::check_dup_sops::check_dup_slow'`"
+    ],
+    "expansion_target": null
+  }
+]

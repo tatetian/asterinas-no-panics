@@ -1,0 +1,6 @@
+ROOT: /root/no-panic-tools/aster-exp2-negative
+COMMAND: cargo +nightly-2026-11-23 flux check -p cpio-decoder --target x86_64-unknown-none --message-format short --only-check def:read_hex_bytes_to_u32
+FLUXFLAGS: 
+Failed to run `cargo-flux`, error=`cargo metadata` exited with an error: error: multiple workspace roots found in the same workspace:
+EXIT: 255
+ELAPSED_SECONDS: 0.048

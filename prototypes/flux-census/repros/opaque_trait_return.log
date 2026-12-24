@@ -1,0 +1,25 @@
+error: internal flux error: crates/flux-desugar/src/lib.rs:107:24
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/opaque_trait_return.rs:2:27
+  |
+2 |     fn callback(&self) -> impl FnMut(&[u8]) + '_;
+  |                           ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: unexpected opaque type found in desugaring
+
+error[E0999]: internal flux error: crates/flux-desugar/src/lib.rs:107:24
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/opaque_trait_return.rs:6:5
+  |
+6 |     fn callback(&self) -> impl FnMut(&[u8]) + '_ { |_| {} }
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: unexpected opaque type found in desugaring
+
+error[E0999]: call to core[223e]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/opaque_trait_return.rs:8:24
+  |
+8 | pub fn invoke(t: &T) { t.callback()(&[]); }
+  |                        ^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

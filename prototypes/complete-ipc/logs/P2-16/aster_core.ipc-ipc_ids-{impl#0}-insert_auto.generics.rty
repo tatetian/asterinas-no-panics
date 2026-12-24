@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(0:9302 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}),
+    ),
+    parent_count: 1,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(0:49299 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}::insert_auto::F),
+            index: 1,
+            name: "F",
+        },
+    ],
+    has_self: false,
+}

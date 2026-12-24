@@ -1,0 +1,15 @@
+error[E0999]: call to core[223e]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_external_panic.rs:10:35
+   |
+10 | pub fn bad() { external::apply(|| panic!("closure")); }
+   |                                   ^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to external[2adb]::apply may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/closure_external_panic.rs:10:16
+   |
+10 | pub fn bad() { external::apply(|| panic!("closure")); }
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,2290 @@
+[
+  {
+    "start_id": "S001",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 120,
+    "column": 10,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S002",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 27,
+    "column": 10,
+    "message": "assertion might fail: possible division by zero",
+    "callee": null,
+    "required_class": "J1/J6",
+    "reason": "Clock factor positivity and initialized Once contents remain unproved.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Clock context plus bounded GCD fix",
+    "supporting_ledger_ids": [
+      "ostd::arch::tsc_freq"
+    ]
+  },
+  {
+    "start_id": "S003",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 14,
+    "column": 9,
+    "message": "call to core[c3cc]::panicking::assert_failed may panic: MightPanic(Transitive)",
+    "callee": "core::panicking::assert_failed",
+    "required_class": "J6/J7",
+    "reason": "Retained assertion requires initialization, enqueue-flag, or singleton-membership facts; debug assertions are included by the supplied build.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Clock context plus bounded GCD fix",
+    "supporting_ledger_ids": [
+      "ostd::arch::tsc_freq"
+    ]
+  },
+  {
+    "start_id": "S004",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 12,
+    "column": 6,
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "callee": "spin::once::{impl#4}::call_once",
+    "required_class": "J3/J6",
+    "reason": "Once callback/poison/context effects are not modeled; get also lacks an external effect contract.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Clock context plus bounded GCD fix",
+    "supporting_ledger_ids": [
+      "ostd::arch::tsc_freq",
+      "spin::once::Once<T, R>::call_once"
+    ]
+  },
+  {
+    "start_id": "S005",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 39,
+    "column": 6,
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "callee": "spin::once::{impl#4}::call_once",
+    "required_class": "J3/J6",
+    "reason": "Once callback/poison/context effects are not modeled; get also lacks an external effect contract.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Clock context plus bounded GCD fix",
+    "supporting_ledger_ids": [
+      "ostd::arch::tsc_freq",
+      "spin::once::Once<T, R>::call_once"
+    ]
+  },
+  {
+    "start_id": "S006",
+    "file": "kernel/core/src/sched/sched_class/time.rs",
+    "line": 41,
+    "column": 10,
+    "message": "assertion might fail: possible division by zero",
+    "callee": null,
+    "required_class": "J1/J6",
+    "reason": "Clock factor positivity and initialized Once contents remain unproved.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Clock context plus bounded GCD fix",
+    "supporting_ledger_ids": [
+      "ostd::arch::tsc_freq"
+    ]
+  },
+  {
+    "start_id": "S007",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 144,
+    "column": 34,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S008",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 168,
+    "column": 34,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S009",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 189,
+    "column": 9,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_fmt"
+    ]
+  },
+  {
+    "start_id": "S010",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 277,
+    "column": 9,
+    "message": "assertion might fail: possible division by zero",
+    "callee": null,
+    "required_class": "J5",
+    "reason": "The queued/current weight sum and its nonzero, nonwrapping shared-state invariant remain unproved.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Widen fair time-slice arithmetic (fix proposal)",
+    "supporting_ledger_ids": [
+      "<u128 as core::convert::From<u64>>::from"
+    ]
+  },
+  {
+    "start_id": "S011",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 296,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::binary_heap::{impl#11}::push may panic: MightPanic(Transitive)",
+    "callee": "alloc::collections::binary_heap::{impl#11}::push",
+    "required_class": "J3/J7",
+    "reason": "Collection effects require real capacity/comparison/element obligations; allocation failure alone is out of scope.",
+    "status": "remaining_or_replaced",
+    "technique": "Open: lifecycle or capacity obligation",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S012",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 283,
+    "column": 26,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Nonzero shared weight or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Carry checked Task/Thread pairs in queues",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S013",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 308,
+    "column": 49,
+    "message": "call to alloc[95af]::collections::binary_heap::{impl#11}::pop may panic: MightPanic(Transitive)",
+    "callee": "alloc::collections::binary_heap::{impl#11}::pop",
+    "required_class": "J3/J7",
+    "reason": "Collection effects require real capacity/comparison/element obligations; allocation failure alone is out of scope.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "alloc::collections::BinaryHeap<T, A>::pop"
+    ]
+  },
+  {
+    "start_id": "S014",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 310,
+    "column": 26,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Nonzero shared weight or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Carry checked Task/Thread pairs in queues",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S015",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 330,
+    "column": 32,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Nonzero shared weight or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Proved nonzero atomic weight domain",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S016",
+    "file": "kernel/core/src/sched/sched_class/idle.rs",
+    "line": 30,
+    "column": 13,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_fmt"
+    ]
+  },
+  {
+    "start_id": "S017",
+    "file": "kernel/core/src/sched/sched_class/idle.rs",
+    "line": 28,
+    "column": 13,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_fmt"
+    ]
+  },
+  {
+    "start_id": "S018",
+    "file": "kernel/core/src/sched/sched_class/idle.rs",
+    "line": 39,
+    "column": 9,
+    "message": "call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::panicking::panic_fmt",
+    "required_class": "J6/J7",
+    "reason": "Retained assertion requires initialization, enqueue-flag, or singleton-membership facts; debug assertions are included by the supplied build.",
+    "status": "remaining_or_replaced",
+    "technique": "Open: lifecycle or capacity obligation",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S019",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 104,
+    "column": 41,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Priority range, bitmap/queue nonemptiness, or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Carry checked Task/Thread pairs in queues",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S020",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S021",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 101,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::entries may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::builders::{impl#8}::entries",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugList<'a, 'b>::entries"
+    ]
+  },
+  {
+    "start_id": "S022",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 101,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::builders::{impl#8}::finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S023",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::builders::{impl#4}::finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S024",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_list may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_list",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S025",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::entries may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::builders::{impl#8}::entries",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugList<'a, 'b>::entries"
+    ]
+  },
+  {
+    "start_id": "S026",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::builders::{impl#8}::finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::builders::{impl#8}::finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S027",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 40,
+    "message": "call to bitvec[3a86]::array::ops::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::array::ops::{impl#12}::deref",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::array::BitArray<A, O> as core::ops::Deref>::deref"
+    ]
+  },
+  {
+    "start_id": "S028",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 96,
+    "column": 9,
+    "message": "call to core[c3cc]::fmt::builders::{impl#4}::field_with may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::builders::{impl#4}::field_with",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S029",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 98,
+    "column": 40,
+    "message": "call to bitvec[3a86]::slice::{impl#4}::iter_ones may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::{impl#4}::iter_ones",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "bitvec::slice::BitSlice<T, O>::iter_ones"
+    ]
+  },
+  {
+    "start_id": "S030",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 101,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_list may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_list",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S031",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 125,
+    "column": 20,
+    "message": "call to bitvec[3a86]::slice::iter::{impl#15}::next may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::iter::{impl#15}::next",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::slice::IterOnes<'a, T, O> as core::iter::Iterator>::next"
+    ]
+  },
+  {
+    "start_id": "S032",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 131,
+    "column": 13,
+    "message": "call to bitvec[3a86]::slice::{impl#2}::set may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::{impl#2}::set",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "bitvec::slice::BitSlice<T, O>::set"
+    ]
+  },
+  {
+    "start_id": "S033",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 131,
+    "column": 13,
+    "message": "call to bitvec[3a86]::array::ops::{impl#13}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::array::ops::{impl#13}::deref_mut",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::array::BitArray<A, O> as core::ops::DerefMut>::deref_mut"
+    ]
+  },
+  {
+    "start_id": "S034",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 128,
+    "column": 22,
+    "message": "call to alloc[95af]::collections::vec_deque::{impl#6}::pop_front may panic: MightPanic(Transitive)",
+    "callee": "alloc::collections::vec_deque::{impl#6}::pop_front",
+    "required_class": "J3/J7",
+    "reason": "Collection effects require real capacity/comparison/element obligations; allocation failure alone is out of scope.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::slice::IterOnes<'a, T, O> as core::iter::Iterator>::next",
+      "alloc::collections::VecDeque<T, A>::pop_front"
+    ]
+  },
+  {
+    "start_id": "S035",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 128,
+    "column": 22,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Priority range, bitmap/queue nonemptiness, or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::slice::IterOnes<'a, T, O> as core::iter::Iterator>::next",
+      "alloc::collections::VecDeque<T, A>::pop_front"
+    ]
+  },
+  {
+    "start_id": "S036",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 127,
+    "column": 26,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "callee": null,
+    "required_class": "J5",
+    "reason": "Bitmap contents must be bounded and agree with the per-priority queues.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::slice::IterOnes<'a, T, O> as core::iter::Iterator>::next",
+      "alloc::collections::VecDeque<T, A>::pop_front"
+    ]
+  },
+  {
+    "start_id": "S037",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 124,
+    "column": 24,
+    "message": "call to bitvec[3a86]::array::ops::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::array::ops::{impl#12}::deref",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::array::BitArray<A, O> as core::ops::Deref>::deref"
+    ]
+  },
+  {
+    "start_id": "S038",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 124,
+    "column": 24,
+    "message": "call to bitvec[3a86]::slice::{impl#4}::iter_ones may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::{impl#4}::iter_ones",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "bitvec::slice::BitSlice<T, O>::iter_ones"
+    ]
+  },
+  {
+    "start_id": "S039",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 137,
+    "column": 20,
+    "message": "call to bitvec[3a86]::slice::iter::{impl#15}::next may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::iter::{impl#15}::next",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::slice::IterOnes<'a, T, O> as core::iter::Iterator>::next"
+    ]
+  },
+  {
+    "start_id": "S040",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 137,
+    "column": 20,
+    "message": "call to bitvec[3a86]::slice::{impl#4}::iter_ones may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::{impl#4}::iter_ones",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "bitvec::slice::BitSlice<T, O>::iter_ones"
+    ]
+  },
+  {
+    "start_id": "S041",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 137,
+    "column": 20,
+    "message": "call to bitvec[3a86]::array::ops::{impl#12}::deref may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::array::ops::{impl#12}::deref",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::array::BitArray<A, O> as core::ops::Deref>::deref"
+    ]
+  },
+  {
+    "start_id": "S042",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 167,
+    "column": 20,
+    "message": "call to core[c3cc]::array::from_fn may panic: MightPanic(Transitive)",
+    "callee": "core::array::from_fn",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::array::from_fn"
+    ]
+  },
+  {
+    "start_id": "S043",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 168,
+    "column": 22,
+    "message": "call to core[c3cc]::intrinsics::transmute may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::transmute",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S044",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 192,
+    "column": 9,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Priority range, bitmap/queue nonemptiness, or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Proved atomic priority range",
+    "supporting_ledger_ids": [
+      "<core::sync::atomic::AtomicU8 as core::convert::From<u8>>::from"
+    ]
+  },
+  {
+    "start_id": "S045",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 190,
+    "column": 26,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J5/J7",
+    "reason": "Priority range, bitmap/queue nonemptiness, or Task-to-Thread membership is not proved (see source location).",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Carry checked Task/Thread pairs in queues",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S046",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 209,
+    "column": 9,
+    "message": "call to core[c3cc]::option::{impl#0}::or_else may panic: MightPanic(Transitive)",
+    "callee": "core::option::{impl#0}::or_else",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::option::Option<T>::or_else"
+    ]
+  },
+  {
+    "start_id": "S047",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 229,
+    "column": 28,
+    "message": "call to core[c3cc]::option::{impl#0}::is_some_and may panic: MightPanic(Transitive)",
+    "callee": "core::option::{impl#0}::is_some_and",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S048",
+    "file": "kernel/core/src/sched/sched_class/stop.rs",
+    "line": 31,
+    "column": 13,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_fmt"
+    ]
+  },
+  {
+    "start_id": "S049",
+    "file": "kernel/core/src/sched/sched_class/stop.rs",
+    "line": 29,
+    "column": 13,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_fmt"
+    ]
+  },
+  {
+    "start_id": "S050",
+    "file": "kernel/core/src/sched/sched_class/stop.rs",
+    "line": 40,
+    "column": 9,
+    "message": "call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::panicking::panic_fmt",
+    "required_class": "J6/J7",
+    "reason": "Retained assertion requires initialization, enqueue-flag, or singleton-membership facts; debug assertions are included by the supplied build.",
+    "status": "remaining_or_replaced",
+    "technique": "Open: lifecycle or capacity obligation",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S051",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 48,
+    "column": 21,
+    "message": "call to alloc[95af]::boxed::{impl#18}::leak may panic: MightPanic(Transitive)",
+    "callee": "alloc::boxed::{impl#18}::leak",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "alloc::boxed::Box<T, A>::leak"
+    ]
+  },
+  {
+    "start_id": "S052",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 48,
+    "column": 31,
+    "message": "call to alloc[95af]::boxed::{impl#9}::new may panic: MightPanic(Transitive)",
+    "callee": "alloc::boxed::{impl#9}::new",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "alloc::boxed::Box<T>::new"
+    ]
+  },
+  {
+    "start_id": "S053",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 51,
+    "column": 5,
+    "message": "call to ostd[379f]::task::scheduler::inject_scheduler may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::task::scheduler::inject_scheduler",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "ostd::task::scheduler::inject_scheduler"
+    ]
+  },
+  {
+    "start_id": "S054",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 60,
+    "column": 5,
+    "message": "call to ostd[379f]::task::scheduler::enable_preemption_on_cpu may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::task::scheduler::enable_preemption_on_cpu",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "ostd::task::scheduler::enable_preemption_on_cpu"
+    ]
+  },
+  {
+    "start_id": "S055",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 229,
+    "column": 17,
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::panicking::panic",
+    "required_class": "J6/J7",
+    "reason": "Retained assertion requires initialization, enqueue-flag, or singleton-membership facts; debug assertions are included by the supplied build.",
+    "status": "remaining_or_replaced",
+    "technique": "Open: lifecycle or capacity obligation",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S056",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 244,
+    "column": 30,
+    "message": "call to core[c3cc]::option::{impl#0}::is_none_or may panic: MightPanic(Transitive)",
+    "callee": "core::option::{impl#0}::is_none_or",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S057",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 229,
+    "column": 31,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "callee": "core::cmp::PartialEq::ne",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S058",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 236,
+    "column": 31,
+    "message": "call to ostd[379f]::util::id_set::Id::as_usize may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::util::id_set::Id::as_usize",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S059",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 228,
+    "column": 39,
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_if_is_none may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_if_is_none",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "ostd::task::AtomicCpuId::set_if_is_none"
+    ]
+  },
+  {
+    "start_id": "S060",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 236,
+    "column": 22,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "callee": null,
+    "required_class": "J7",
+    "reason": "CPU identifier must index the scheduler runqueue allocation.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S061",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 248,
+    "column": 17,
+    "message": "call to core[c3cc]::cmp::PartialOrd::lt may panic: MightPanic(Transitive)",
+    "callee": "core::cmp::PartialOrd::lt",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S062",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 239,
+    "column": 27,
+    "message": "call to ostd[379f]::task::scheduler::info::{impl#0}::set_if_is_none may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::task::scheduler::info::{impl#0}::set_if_is_none",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "ostd::task::AtomicCpuId::set_if_is_none"
+    ]
+  },
+  {
+    "start_id": "S063",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 236,
+    "column": 22,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S064",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 223,
+    "column": 22,
+    "message": "call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)",
+    "callee": "alloc::rcs::arc::{impl#32}::clone",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "<alloc::sync::Arc<T, A> as core::clone::Clone>::clone"
+    ]
+  },
+  {
+    "start_id": "S065",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 285,
+    "column": 18,
+    "message": "call to ostd[379f]::cpu::id::all_cpus may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::cpu::id::all_cpus",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S066",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 285,
+    "column": 18,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::map may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::iter::traits::iterator::Iterator::map",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S067",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 285,
+    "column": 18,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::collect may panic: MightPanic(Transitive)",
+    "callee": "core::iter::traits::iterator::Iterator::collect",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S068",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 295,
+    "column": 23,
+    "message": "call to ostd[379f]::task::scheduler::{impl#4}::eq may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::task::scheduler::{impl#4}::eq",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S069",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 302,
+    "column": 24,
+    "message": "call to ostd[379f]::util::id_set::{impl#9}::load may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::util::id_set::{impl#9}::load",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId",
+      "ostd::util::id_set::AtomicIdSet<I>::load"
+    ]
+  },
+  {
+    "start_id": "S070",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 314,
+    "column": 34,
+    "message": "call to core[c3cc]::iter::traits::collect::{impl#0}::into_iter may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::iter::traits::collect::{impl#0}::into_iter",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S071",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 299,
+    "column": 28,
+    "message": "call to ostd[379f]::cpu::id::current::PinCurrentCpu::current_cpu may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::cpu::id::current::PinCurrentCpu::current_cpu",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S072",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 314,
+    "column": 34,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::iter::traits::iterator::Iterator::next",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S073",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 309,
+    "column": 34,
+    "message": "call to core[c3cc]::iter::traits::collect::{impl#0}::into_iter may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::iter::traits::collect::{impl#0}::into_iter",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S074",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 309,
+    "column": 34,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::iter::traits::iterator::Iterator::next",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S075",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 295,
+    "column": 9,
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::panicking::panic",
+    "required_class": "J6/J7",
+    "reason": "Retained assertion requires initialization, enqueue-flag, or singleton-membership facts; debug assertions are included by the supplied build.",
+    "status": "remaining_or_replaced",
+    "technique": "Open: lifecycle or capacity obligation",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S076",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 314,
+    "column": 34,
+    "message": "call to ostd[379f]::util::id_set::{impl#0}::iter may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::util::id_set::{impl#0}::iter",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S077",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 297,
+    "column": 21,
+    "message": "call to ostd[379f]::irq::guard::disable_local may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::irq::guard::disable_local",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S078",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 327,
+    "column": 22,
+    "message": "call to ostd[379f]::util::id_set::Id::as_usize may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::util::id_set::Id::as_usize",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S079",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 327,
+    "column": 13,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "callee": null,
+    "required_class": "J7",
+    "reason": "CPU identifier must index the scheduler runqueue allocation.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S080",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 327,
+    "column": 13,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S081",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 342,
+    "column": 9,
+    "message": "call to ostd[379f]::util::id_set::{impl#0}::iter_in may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::util::id_set::{impl#0}::iter_in",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S082",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 344,
+    "column": 20,
+    "message": "call to ostd[379f]::util::id_set::{impl#0}::iter_in may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::util::id_set::{impl#0}::iter_in",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S083",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 342,
+    "column": 9,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::chain may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::iter::traits::iterator::Iterator::chain",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "CPU-count refinements and explicit bounded traversal",
+    "supporting_ledger_ids": [
+      "ostd::cpu::num_cpus",
+      "ostd::cpu::CpuId"
+    ]
+  },
+  {
+    "start_id": "S084",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 350,
+    "column": 9,
+    "message": "call to core[c3cc]::option::{impl#0}::or_else may panic: MightPanic(Transitive)",
+    "callee": "core::option::{impl#0}::or_else",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::option::Option<T>::or_else"
+    ]
+  },
+  {
+    "start_id": "S085",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 355,
+    "column": 30,
+    "message": "call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)",
+    "callee": "alloc::rcs::arc::{impl#32}::clone",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "<alloc::sync::Arc<T, A> as core::clone::Clone>::clone"
+    ]
+  },
+  {
+    "start_id": "S086",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 444,
+    "column": 58,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S087",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 443,
+    "column": 9,
+    "message": "call to core[c3cc]::slice::iter::{impl#171}::fold may panic: MightPanic(Transitive)",
+    "callee": "core::slice::iter::{impl#171}::fold",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S088",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 40,
+    "column": 6,
+    "message": "call to ostd[379f]::sync::rwlock::{impl#1}::read may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::rwlock::{impl#1}::read",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::RwLock<T, G>::read"
+    ]
+  },
+  {
+    "start_id": "S089",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 76,
+    "column": 5,
+    "message": "call to aster_util[a943]::fixed_point::{impl#4}::mul may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::fixed_point::{impl#4}::mul",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Bounded scalar load-average arithmetic",
+    "supporting_ledger_ids": [
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::raw",
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::from_raw"
+    ]
+  },
+  {
+    "start_id": "S090",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 76,
+    "column": 22,
+    "message": "call to aster_util[a943]::fixed_point::{impl#4}::mul may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::fixed_point::{impl#4}::mul",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Bounded scalar load-average arithmetic",
+    "supporting_ledger_ids": [
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::raw",
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::from_raw"
+    ]
+  },
+  {
+    "start_id": "S091",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 76,
+    "column": 5,
+    "message": "call to aster_util[a943]::fixed_point::{impl#2}::add may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::fixed_point::{impl#2}::add",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Bounded scalar load-average arithmetic",
+    "supporting_ledger_ids": [
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::raw",
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::from_raw"
+    ]
+  },
+  {
+    "start_id": "S092",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 76,
+    "column": 33,
+    "message": "call to aster_util[a943]::fixed_point::{impl#3}::sub may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::fixed_point::{impl#3}::sub",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Bounded scalar load-average arithmetic",
+    "supporting_ledger_ids": [
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::raw",
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::from_raw"
+    ]
+  },
+  {
+    "start_id": "S093",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 17,
+    "column": 5,
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "callee": "spin::once::{impl#4}::call_once",
+    "required_class": "J3/J6",
+    "reason": "Once callback/poison/context effects are not modeled; get also lacks an external effect contract.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared singleton/registration context",
+    "supporting_ledger_ids": [
+      "spin::once::Once<T, R>::call_once"
+    ]
+  },
+  {
+    "start_id": "S094",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 20,
+    "column": 5,
+    "message": "call to ostd[379f]::timer::register_callback_on_cpu may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::timer::register_callback_on_cpu",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared singleton/registration context",
+    "supporting_ledger_ids": [
+      "ostd::timer::register_callback_on_cpu"
+    ]
+  },
+  {
+    "start_id": "S095",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 36,
+    "column": 5,
+    "message": "call to spin[deee]::once::{impl#5}::get may panic: MightPanic(NoMIRAvailable)",
+    "callee": "spin::once::{impl#5}::get",
+    "required_class": "J3/J6",
+    "reason": "Once callback/poison/context effects are not modeled; get also lacks an external effect contract.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared singleton/registration context",
+    "supporting_ledger_ids": [
+      "spin::once::Once<T, R>::get"
+    ]
+  },
+  {
+    "start_id": "S096",
+    "file": "kernel/core/src/sched/stats/scheduler_stats.rs",
+    "line": 36,
+    "column": 5,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J6",
+    "reason": "The global scheduler statistics Once must have been initialized.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared singleton/registration context",
+    "supporting_ledger_ids": [
+      "spin::once::Once<T, R>::get"
+    ]
+  },
+  {
+    "start_id": "S097",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 12,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugTuple<'a, 'b>::field",
+      "core::fmt::DebugTuple<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S098",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 13,
+    "column": 24,
+    "message": "call to aster_util[a943]::ranged_integer::{impl#8}::cmp may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::ranged_integer::{impl#8}::cmp",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "<aster_util::ranged_integer::RangedI8<MIN, MAX> as core::cmp::PartialEq>::eq"
+    ]
+  },
+  {
+    "start_id": "S099",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 13,
+    "column": 24,
+    "message": "call to aster_util[a943]::ranged_integer::{impl#10}::eq may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::ranged_integer::{impl#10}::eq",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "<aster_util::ranged_integer::RangedI8<MIN, MAX> as core::cmp::PartialEq>::eq"
+    ]
+  },
+  {
+    "start_id": "S100",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::convert::Into::into",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S101",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "callee": "core::convert::{impl#3}::into",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S102",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S103",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::{impl#5}::try_into may panic: MightPanic(Transitive)",
+    "callee": "core::convert::{impl#5}::try_into",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S104",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::swap may panic: MightPanic(Transitive)",
+    "callee": "core::sync::atomic::{impl#34}::swap",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S105",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::compare_exchange may panic: MightPanic(Transitive)",
+    "callee": "core::sync::atomic::{impl#34}::compare_exchange",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S106",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S107",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "callee": "core::sync::atomic::{impl#34}::update",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S108",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "callee": "core::option::{impl#0}::map",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S109",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 17,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#34}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "callee": "core::sync::atomic::{impl#34}::try_update",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S110",
+    "file": "kernel/core/src/sched/nice.rs",
+    "line": 18,
+    "column": 14,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugTuple<'a, 'b>::field",
+      "core::fmt::DebugTuple<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S111",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S112",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_str"
+    ]
+  },
+  {
+    "start_id": "S113",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugTuple<'a, 'b>::field",
+      "core::fmt::DebugTuple<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S114",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 20,
+    "column": 9,
+    "message": "call to aster_util[a943]::ranged_integer::{impl#20}::cmp may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::ranged_integer::{impl#20}::cmp",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "<aster_util::ranged_integer::RangedI8<MIN, MAX> as core::cmp::PartialEq>::eq"
+    ]
+  },
+  {
+    "start_id": "S115",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 34,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S116",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 20,
+    "column": 9,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "callee": "core::cmp::impls::{impl#9}::eq",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S117",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 15,
+    "column": 39,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S118",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 21,
+    "column": 9,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "callee": "core::cmp::impls::{impl#9}::eq",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S119",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 23,
+    "column": 10,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "callee": "core::cmp::impls::{impl#9}::eq",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Equivalent explicit comparison/loop/refined combinator",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S120",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 37,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_c_like_enum_write_str",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_str"
+    ]
+  },
+  {
+    "start_id": "S121",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 37,
+    "column": 34,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S122",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 37,
+    "column": 39,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S123",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 71,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_str"
+    ]
+  },
+  {
+    "start_id": "S124",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 71,
+    "column": 34,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S125",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 71,
+    "column": 39,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S126",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::convert::Into::into",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S127",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "refinement type error: a precondition cannot be proved",
+    "callee": null,
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S128",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::swap may panic: MightPanic(Transitive)",
+    "callee": "core::sync::atomic::{impl#38}::swap",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S129",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::compare_exchange may panic: MightPanic(Transitive)",
+    "callee": "core::sync::atomic::{impl#38}::compare_exchange",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S130",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::ops::function::FnMut::call_mut",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S131",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "callee": "core::sync::atomic::{impl#38}::update",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S132",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#38}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "callee": "core::sync::atomic::{impl#38}::try_update",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S133",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 90,
+    "column": 1,
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "callee": "core::option::{impl#0}::map",
+    "required_class": "J2/J5",
+    "reason": "Generated wrapper permits invalid orderings/conversion callbacks; stored-range preservation and conditional effects are incomplete.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Narrow atomic API and prove stable admissible values",
+    "supporting_ledger_ids": [
+      "core::sync::atomic::Atomic"
+    ]
+  },
+  {
+    "start_id": "S134",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 91,
+    "column": 14,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugTuple<'a, 'b>::field",
+      "core::fmt::DebugTuple<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S135",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 101,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S136",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 126,
+    "column": 24,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S137",
+    "file": "kernel/core/src/sched/sched_class/policy.rs",
+    "line": 159,
+    "column": 21,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::spin::{impl#2}::lock",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::SpinLock<T, G>::lock"
+    ]
+  },
+  {
+    "start_id": "S138",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 125,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field3_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S139",
+    "file": "kernel/core/src/sched/sched_class/fair.rs",
+    "line": 225,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field4_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field4_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S140",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S141",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::write_str",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::Formatter<'a>::write_str"
+    ]
+  },
+  {
+    "start_id": "S142",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 34,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S143",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 25,
+    "column": 39,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::intrinsics::discriminant_value",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Source-cited library/OSTD contract",
+    "supporting_ledger_ids": [
+      "core::intrinsics::discriminant_value"
+    ]
+  },
+  {
+    "start_id": "S144",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 67,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field2_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S145",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to bitvec[3a86]::slice::{impl#2}::set may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::slice::{impl#2}::set",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "bitvec::slice::BitSlice<T, O>::set"
+    ]
+  },
+  {
+    "start_id": "S146",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 119,
+    "column": 13,
+    "message": "call to bitvec[3a86]::array::ops::{impl#13}::deref_mut may panic: MightPanic(NoMIRAvailable)",
+    "callee": "bitvec::array::ops::{impl#13}::deref_mut",
+    "required_class": "J3/J5",
+    "reason": "Missing bitvec contract; set/index/iteration also need a bounded bitmap-content invariant.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Length-indexed bitvec contracts and bitmap recovery fix",
+    "supporting_ledger_ids": [
+      "<bitvec::array::BitArray<A, O> as core::ops::DerefMut>::deref_mut"
+    ]
+  },
+  {
+    "start_id": "S147",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 117,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::vec_deque::{impl#6}::push_back may panic: MightPanic(Transitive)",
+    "callee": "alloc::collections::vec_deque::{impl#6}::push_back",
+    "required_class": "J3/J7",
+    "reason": "Collection effects require real capacity/comparison/element obligations; allocation failure alone is out of scope.",
+    "status": "remaining_or_replaced",
+    "technique": "Open: lifecycle or capacity obligation",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S148",
+    "file": "kernel/core/src/sched/sched_class/real_time.rs",
+    "line": 153,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field4_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field4_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S149",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 145,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field4_finish may panic: MightPanic(NoMIRAvailable)",
+    "callee": "core::fmt::{impl#13}::debug_struct_field4_finish",
+    "required_class": "J2",
+    "reason": "Formatting may invoke an arbitrary panicking fmt::Write or element formatter.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "FMT family and explicit equivalent Debug implementations",
+    "supporting_ledger_ids": [
+      "core::fmt::DebugStruct<'a, 'b>::field",
+      "core::fmt::DebugStruct<'a, 'b>::finish"
+    ]
+  },
+  {
+    "start_id": "S150",
+    "file": "kernel/core/src/sched/sched_class/mod.rs",
+    "line": 200,
+    "column": 23,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "callee": "core::ops::function::FnOnce::call_once",
+    "required_class": "J2",
+    "reason": "Callback panic effect remains unresolved, including propagation into a nested closure.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Expose lock guard; invoke callback in its effect scope",
+    "supporting_ledger_ids": []
+  },
+  {
+    "start_id": "S151",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 67,
+    "column": 20,
+    "message": "call to ostd[379f]::sync::rwlock::{impl#1}::write may panic: MightPanic(NoMIRAvailable)",
+    "callee": "ostd::sync::rwlock::{impl#1}::write",
+    "required_class": "J3/J6",
+    "reason": "Lock acquisition calls guardian/context operations; no blanket total contract was assumed.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Declared lock/guardian context",
+    "supporting_ledger_ids": [
+      "ostd::sync::RwLock<T, G>::write"
+    ]
+  },
+  {
+    "start_id": "S152",
+    "file": "kernel/core/src/sched/stats/loadavg.rs",
+    "line": 65,
+    "column": 20,
+    "message": "call to aster_util[a943]::fixed_point::{impl#1}::saturating_from_num may panic: MightPanic(NoMIRAvailable)",
+    "callee": "aster_util::fixed_point::{impl#1}::saturating_from_num",
+    "required_class": "J3",
+    "reason": "External or generic callee effect/relational contract is missing; its implementation has not been assumed total.",
+    "status": "no_final_diagnostic_for_starting_obligation",
+    "technique": "Bounded scalar load-average arithmetic",
+    "supporting_ledger_ids": [
+      "aster_util::fixed_point::FixedU32<FRAC_BITS>::saturating_from_num"
+    ]
+  }
+]

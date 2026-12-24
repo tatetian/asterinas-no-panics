@@ -1,0 +1,21 @@
+error[E0999]: call to core[223e]::cmp::impls::{impl#59}::min may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:88:26
+   |
+88 |         for level in 0..=depth.min(4) {
+   |                          ^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:89:20
+   |
+89 |             sum += slots[level];
+   |                    ^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs:98:9
+   |
+98 |         [0; 4][slot]
+   |         ^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

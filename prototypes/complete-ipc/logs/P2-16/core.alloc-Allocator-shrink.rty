@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:17978 ~ core[c3cc]::alloc::Allocator),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:17978 ~ core[c3cc]::alloc::Allocator),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:81767 ~ core[c3cc]::alloc::Allocator::shrink::'_)) } Self, NonNull<u8>[@p], Layout[@old], Layout[@new]) -> Result<{q. NonNull<[u8]>[q] | layout_fits(q, new) }, AllocError> requires layout_fits(p, old) && new.0 <= old.0,
+)

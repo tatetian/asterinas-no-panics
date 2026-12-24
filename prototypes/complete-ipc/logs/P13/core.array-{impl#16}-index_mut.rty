@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:5859 ~ core[c3cc]::array::{impl#16}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:5859 ~ core[c3cc]::array::{impl#16}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:75640 ~ core[c3cc]::array::{impl#16}::index_mut::'_)) } mut [T; N], { I[@idx] | <([T]) as Index<I>>::in_bounds(N, idx) }) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(1:75640 ~ core[c3cc]::array::{impl#16}::index_mut::'_)) } mut {out. <[T; N] as Index<I>>::Output[out] | <([T]) as Index<I>>::output_pred(N, idx, out) },
+)

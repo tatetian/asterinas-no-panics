@@ -1,0 +1,33 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:127:1: 127:22>::lock_policy` after built
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:127:1: 127:22>::lock_policy(_1: &sched::sched_class::policy::SchedPolicyState) -> ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled> {
+    debug self => _1;
+    let mut _0: ostd::sync::SpinLockGuard<'_, sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let mut _2: &ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let _3: &ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>;
+    let mut _4: &ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy>;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).1: ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy>);
+        _3 = ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy>::disable_irq(move _4) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _2 = &(*_3);
+        StorageDead(_4);
+        _0 = ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy, ostd::sync::LocalIrqDisabled>::lock(move _2) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

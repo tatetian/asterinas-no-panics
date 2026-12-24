@@ -1,0 +1,615 @@
+[
+  {
+    "uid": 0,
+    "path": "RingBuffer::<T>::segment",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 139,
+      "start_col": 5,
+      "end_line": 139,
+      "end_col": 42
+    },
+    "deps": []
+  },
+  {
+    "uid": 1,
+    "path": "RingBuffer::<T>::tail",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 179,
+      "start_col": 5,
+      "end_line": 179,
+      "end_col": 42
+    },
+    "deps": []
+  },
+  {
+    "uid": 2,
+    "path": "RingBuffer::<T>::head",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 171,
+      "start_col": 5,
+      "end_line": 171,
+      "end_col": 42
+    },
+    "deps": []
+  },
+  {
+    "uid": 3,
+    "path": "RingBuffer::<T>::capacity",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 132,
+      "start_col": 5,
+      "end_line": 132,
+      "end_col": 36
+    },
+    "deps": []
+  },
+  {
+    "uid": 4,
+    "path": "RingBuffer::<T>::advance_head",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 196,
+      "start_col": 5,
+      "end_line": 196,
+      "end_col": 77
+    },
+    "deps": []
+  },
+  {
+    "uid": 5,
+    "path": "Consumer::<T, R>::ring_buffer",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 470,
+      "start_col": 5,
+      "end_line": 470,
+      "end_col": 48
+    },
+    "deps": []
+  },
+  {
+    "uid": 6,
+    "path": "RingBuffer::<T>::advance_tail",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 187,
+      "start_col": 5,
+      "end_line": 187,
+      "end_col": 77
+    },
+    "deps": []
+  },
+  {
+    "uid": 7,
+    "path": "RingBuffer::<T>::clear",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 213,
+      "start_col": 5,
+      "end_line": 213,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 8,
+    "path": "RingBuffer::<T>::split",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 119,
+      "start_col": 5,
+      "end_line": 119,
+      "end_col": 57
+    },
+    "deps": []
+  },
+  {
+    "uid": 9,
+    "path": "RingBuffer::<T>::new",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 91,
+      "start_col": 5,
+      "end_line": 91,
+      "end_col": 40
+    },
+    "deps": []
+  },
+  {
+    "uid": 10,
+    "path": "Consumer::<T, R>::segment",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      0
+    ]
+  },
+  {
+    "uid": 11,
+    "path": "Producer::<T, R>::segment",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      0
+    ]
+  },
+  {
+    "uid": 12,
+    "path": "Consumer::<T, R>::tail",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      1
+    ]
+  },
+  {
+    "uid": 13,
+    "path": "Producer::<T, R>::tail",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      1
+    ]
+  },
+  {
+    "uid": 14,
+    "path": "RingBuffer::<T>::reset_head",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 204,
+      "start_col": 5,
+      "end_line": 204,
+      "end_col": 36
+    },
+    "deps": [
+      1
+    ]
+  },
+  {
+    "uid": 15,
+    "path": "Consumer::<T, R>::head",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      2
+    ]
+  },
+  {
+    "uid": 16,
+    "path": "RingBuffer::<T>::len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 154,
+      "start_col": 5,
+      "end_line": 154,
+      "end_col": 31
+    },
+    "deps": [
+      1,
+      2
+    ]
+  },
+  {
+    "uid": 17,
+    "path": "Producer::<T, R>::head",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      2
+    ]
+  },
+  {
+    "uid": 18,
+    "path": "Consumer::<T, R>::capacity",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      3
+    ]
+  },
+  {
+    "uid": 19,
+    "path": "Producer::<T, R>::capacity",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      3
+    ]
+  },
+  {
+    "uid": 20,
+    "path": "Consumer::<T, R>::clear",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 451,
+      "start_col": 5,
+      "end_line": 451,
+      "end_col": 28
+    },
+    "deps": [
+      14
+    ]
+  },
+  {
+    "uid": 21,
+    "path": "RingBuffer::<T>::free_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 163,
+      "start_col": 5,
+      "end_line": 163,
+      "end_col": 36
+    },
+    "deps": [
+      16
+    ]
+  },
+  {
+    "uid": 22,
+    "path": "Consumer::<T, R>::len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      16
+    ]
+  },
+  {
+    "uid": 23,
+    "path": "RingBuffer::<T>::is_empty",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 144,
+      "start_col": 5,
+      "end_line": 144,
+      "end_col": 35
+    },
+    "deps": [
+      16
+    ]
+  },
+  {
+    "uid": 24,
+    "path": "Producer::<T, R>::len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      16
+    ]
+  },
+  {
+    "uid": 25,
+    "path": "Consumer::<T, R>::skip",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 439,
+      "start_col": 5,
+      "end_line": 439,
+      "end_col": 41
+    },
+    "deps": [
+      2,
+      16,
+      4
+    ]
+  },
+  {
+    "uid": 26,
+    "path": "Consumer::<T, R>::pop_slice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 407,
+      "start_col": 5,
+      "end_line": 407,
+      "end_col": 63
+    },
+    "deps": [
+      2,
+      16,
+      4
+    ]
+  },
+  {
+    "uid": 27,
+    "path": "RingBuffer::<u8>::commit_read",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 229,
+      "start_col": 5,
+      "end_line": 229,
+      "end_col": 46
+    },
+    "deps": [
+      2,
+      16,
+      4
+    ]
+  },
+  {
+    "uid": 28,
+    "path": "Consumer::<T, R>::free_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      21
+    ]
+  },
+  {
+    "uid": 29,
+    "path": "RingBuffer::<T>::is_full",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 149,
+      "start_col": 5,
+      "end_line": 149,
+      "end_col": 34
+    },
+    "deps": [
+      21
+    ]
+  },
+  {
+    "uid": 30,
+    "path": "Producer::<T, R>::free_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      21
+    ]
+  },
+  {
+    "uid": 31,
+    "path": "Producer::<T, R>::push_slice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 318,
+      "start_col": 5,
+      "end_line": 318,
+      "end_col": 60
+    },
+    "deps": [
+      1,
+      21,
+      6
+    ]
+  },
+  {
+    "uid": 32,
+    "path": "Consumer::<T, R>::commit_read",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 483,
+      "start_col": 5,
+      "end_line": 483,
+      "end_col": 46
+    },
+    "deps": [
+      15,
+      22,
+      4
+    ]
+  },
+  {
+    "uid": 33,
+    "path": "Consumer::<T, R>::is_empty",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      23
+    ]
+  },
+  {
+    "uid": 34,
+    "path": "Producer::<T, R>::is_empty",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      23
+    ]
+  },
+  {
+    "uid": 35,
+    "path": "Consumer::<T, R>::pop",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 384,
+      "start_col": 5,
+      "end_line": 384,
+      "end_col": 39
+    },
+    "deps": [
+      2,
+      23,
+      4
+    ]
+  },
+  {
+    "uid": 36,
+    "path": "RingBuffer::<T>::pop_slice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 280,
+      "start_col": 5,
+      "end_line": 280,
+      "end_col": 63
+    },
+    "deps": [
+      26
+    ]
+  },
+  {
+    "uid": 37,
+    "path": "Consumer::<T, R>::is_full",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 456,
+      "start_col": 1,
+      "end_line": 456,
+      "end_col": 37
+    },
+    "deps": [
+      29
+    ]
+  },
+  {
+    "uid": 38,
+    "path": "Producer::<T, R>::is_full",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 346,
+      "start_col": 1,
+      "end_line": 346,
+      "end_col": 37
+    },
+    "deps": [
+      29
+    ]
+  },
+  {
+    "uid": 39,
+    "path": "Producer::<T, R>::push",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 295,
+      "start_col": 5,
+      "end_line": 295,
+      "end_col": 50
+    },
+    "deps": [
+      1,
+      29,
+      6
+    ]
+  },
+  {
+    "uid": 40,
+    "path": "Producer::<T, R>::commit_write",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 368,
+      "start_col": 5,
+      "end_line": 368,
+      "end_col": 43
+    },
+    "deps": [
+      13,
+      30,
+      6
+    ]
+  },
+  {
+    "uid": 41,
+    "path": "RingBuffer::<T>::push_slice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 256,
+      "start_col": 5,
+      "end_line": 256,
+      "end_col": 60
+    },
+    "deps": [
+      31
+    ]
+  },
+  {
+    "uid": 42,
+    "path": "RingBuffer::<T>::pop",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 267,
+      "start_col": 5,
+      "end_line": 267,
+      "end_col": 39
+    },
+    "deps": [
+      35
+    ]
+  },
+  {
+    "uid": 43,
+    "path": "RingBuffer::<T>::push",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer/src/lib.rs",
+      "start_line": 243,
+      "start_col": 5,
+      "end_line": 243,
+      "end_col": 50
+    },
+    "deps": [
+      39
+    ]
+  }
+]

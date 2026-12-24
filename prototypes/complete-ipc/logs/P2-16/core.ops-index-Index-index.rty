@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:50505 ~ core[c3cc]::ops::index::Index),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:50505 ~ core[c3cc]::ops::index::Index),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:75327 ~ core[c3cc]::ops::index::Index::index::'_)) } Self[@v], { Idx[@index] | <(Self) as Index<Idx>>::in_bounds(v, index) }) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(1:75327 ~ core[c3cc]::ops::index::Index::index::'_)) } {out. <Self as Index<Idx>>::Output[out] | <(Self) as Index<Idx>>::output_pred(v, index, out) },
+)

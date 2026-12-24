@@ -1,0 +1,19 @@
+warning: function `main` is never used
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/drop_glue.rs:15:4
+   |
+15 | fn main() {
+   |    ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+error[E0999]: call to core[223e]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/drop_glue.rs:6:9
+  |
+6 |         panic!("drop bomb");
+  |         ^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+warning: 1 warning emitted
+
+Error: process exited unsuccessfully: exit status: 1

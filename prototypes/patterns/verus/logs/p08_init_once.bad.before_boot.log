@@ -1,0 +1,34 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_before_boot /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs
+error: `std::sync::once_lock::OnceLock` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:59:13
+   |
+59 |         let clock: OnceLock<u64> = OnceLock::new();
+   |             ^^^^^                  ---------------
+60 |         *clock.get().unwrap()
+   |          -----
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExOnceLock<T>(std::sync::OnceLock<T>);
+
+error: `std::sync::once_lock::impl&%0::new` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:59:36
+   |
+59 |         let clock: OnceLock<u64> = OnceLock::new();
+   |                                    ^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::sync::OnceLock::<T>::new] () -> std::sync::OnceLock<T>;
+
+error: `std::sync::once_lock::impl&%0::get` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p08_init_once.rs:60:10
+   |
+60 |         *clock.get().unwrap()
+   |          ^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::sync::OnceLock::<T>::get] (_0: &std::sync::OnceLock<T>) -> std::option::Option<&T>;
+
+error: aborting due to 3 previous errors
+

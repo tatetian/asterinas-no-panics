@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(41:7 ~ id_alloc[8257]::{impl#0}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(41:7 ~ id_alloc[8257]::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn({ usize[@n] | n <= 2147483648 }) -> IdAlloc[IdAlloc { n, 0, true }],
+)

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1343 ~ core[c3cc]::num::{impl#10}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1343 ~ core[c3cc]::num::{impl#10}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(u128[@num], u128[@rhs]) -> Option<{b0. u128[b0] | b0 == num/rhs }>[Option { rhs > 0 }],
+)

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:9813 ~ alloc[95af]::vec::{impl#1}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:9813 ~ alloc[95af]::vec::{impl#1}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:14710 ~ alloc[95af]::vec::{impl#1}::len::'_)) } Vec<T, A>[@n]) -> usize[n.0],
+)

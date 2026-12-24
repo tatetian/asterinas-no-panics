@@ -1,0 +1,11 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -306,7 +306,7 @@
+             let op_i = &sops[i];
+             if op_i.sem_op != 0 {
+                 let mut j = i + 1;
+-                while j < sops.len() {
++                while j <= sops.len() {
+                     if op_i.sem_num == sops[j].sem_num {
+                         return true;
+                     }

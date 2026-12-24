@@ -1,0 +1,17 @@
+// MIR for `syscall::sched_affinity::SIZE_OF_PART` after SimplifyCfg-post-analysis
+
+const syscall::sched_affinity::SIZE_OF_PART: usize = {
+    let mut _0: usize;
+
+    bb0: {
+        _0 = core::mem::size_of::<u64>() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

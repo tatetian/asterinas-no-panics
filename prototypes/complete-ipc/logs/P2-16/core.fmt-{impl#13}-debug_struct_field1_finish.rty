@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:13995 ~ core[c3cc]::fmt::{impl#13}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:13995 ~ core[c3cc]::fmt::{impl#13}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:14026 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish::'b)) } mut Formatter<'a>, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:79370 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish::'_)) } str, &DebruijnIndex(0)BoundRegion { var: 2, kind: Named(DefId(1:79371 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish::'_#1)) } dyn Debug + DebruijnIndex(0)BoundRegion { var: 2, kind: Named(DefId(1:79371 ~ core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish::'_#1)) }) -> Result<(), Error>,
+)

@@ -1,0 +1,51 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:213:1: 213:17>::vtime_slice` after analysis
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:213:1: 213:17>::vtime_slice(_1: &sched::sched_class::fair::FairClassRq) -> u64 {
+    debug self => _1;
+    let mut _0: u64;
+    let mut _2: u64;
+    let mut _3: &sched::sched_class::fair::FairClassRq;
+    let mut _4: u64;
+    let mut _5: usize;
+    let mut _6: usize;
+    let mut _7: &alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+    let mut _8: bool;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &(*_1);
+        _2 = sched::sched_class::fair::FairClassRq::period(move _3) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &((*_1).1: alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>);
+        _6 = alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::len(move _7) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        _5 = Add(move _6, const 1_usize);
+        StorageDead(_6);
+        _4 = move _5 as u64 (IntToInt);
+        StorageDead(_5);
+        _8 = Eq(copy _4, const 0_u64);
+        assert(!move _8, "attempt to divide `{}` by zero", copy _2) -> [success: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        _0 = Div(move _2, move _4);
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

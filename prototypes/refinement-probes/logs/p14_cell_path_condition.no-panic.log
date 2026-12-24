@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p14_cell_path_condition.rs:4:92
+  |
+4 | pub fn pick(v: &[u8]) -> u8 { let i = Cell::new(0usize); if i.get() < v.len() { let f = || v[i.get()]; i.set(100); f() } else { 0 } }
+  |                                                                                            ^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

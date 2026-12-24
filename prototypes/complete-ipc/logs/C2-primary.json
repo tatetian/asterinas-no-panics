@@ -1,0 +1,16 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 119,
+    "column": 9,
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::PendingOp::blocker",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::PendingOp::blocker'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 119
+    }
+  }
+]

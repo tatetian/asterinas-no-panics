@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible division by zero
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p13_mem_swap_field.rs:3:118
+  |
+3 | ...0usize; core::mem::swap(&mut cfg.block_size, &mut z); bytes / cfg.block_size }
+  |                                                          ^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

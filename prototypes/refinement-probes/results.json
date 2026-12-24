@@ -1,0 +1,302 @@
+{
+ "p01_cfg_shadow": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 64 but the index is 94"
+  }
+ },
+ "p02_generic_default": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 2,
+   "first": "call to core[223e]::default::Default::default may panic: MightPanic(NotInCallGraph)",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p03_mem_take": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p04_take_assume_parametric": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p05_drop_unfolded": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "type invariant may not hold (when place is folded)",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "type invariant may not hold (when place is folded)",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p06_fn_pointer_refined": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 4 but the index is 10"
+  }
+ },
+ "p07_dyn_stricter_impl": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 4 but the index is 10"
+  }
+ },
+ "p08_boxed_closure_refined": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "internal flux error: crates/flux-refineck/src/checker.rs:1739:17",
+   "crash": true
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "internal flux error: crates/flux-refineck/src/checker.rs:1739:17",
+   "crash": true
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 4 but the index is 10"
+  }
+ },
+ "p09_static_initialiser": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p10_derive_default": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "refinement type error",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p11_signed_div_min": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division with overflow",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division with overflow",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide with overflow"
+  }
+ },
+ "p12_signed_rem_min": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible remainder with overflow",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible remainder with overflow",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to calculate the remainder with overflow"
+  }
+ },
+ "p13_mem_swap_field": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 2,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p14_cell_path_condition": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible out-of-bounds access",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible out-of-bounds access",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 3 but the index is 100"
+  }
+ },
+ "p15_generic_clone_index": {
+  "refine": {
+   "exit": 1,
+   "errors": 2,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 3,
+   "first": "call to core[223e]::clone::Clone::clone may panic: MightPanic(NotInCallGraph)",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ }
+}

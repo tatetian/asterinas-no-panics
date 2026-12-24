@@ -1,0 +1,21 @@
+[book]
+authors = ["The Asterinas authors"]
+language = "en"
+src = "src"
+title = "Stoic: Proving Panic Freedom for the Asterinas Kernel"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
+
+[output.html.playground]
+editable = false
+copyable = true
+runnable = false
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"

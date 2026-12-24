@@ -1,0 +1,10 @@
+// MIR for `sched::sched_class::real_time::DEFAULT_BASE_SLICE_FACTOR` after built
+
+const sched::sched_class::real_time::DEFAULT_BASE_SLICE_FACTOR: u64 = {
+    let mut _0: u64;
+
+    bb0: {
+        _0 = const 20_u64;
+        return;
+    }
+}

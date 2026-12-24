@@ -1,0 +1,29 @@
+// MIR for `syscall::sched_setparam::sys_sched_setparam::{closure#0}::{closure#0}` after analysis
+
+fn syscall::sched_setparam::sys_sched_setparam::{closure#0}::{closure#0}(_1: {closure@kernel/core/src/syscall/sched_setparam.rs:20:31: 20:34}, _2: u8) -> core::option::Option<aster_util::ranged_integer::RangedU8<1, 99>> {
+    debug p => _2;
+    let mut _0: core::option::Option<aster_util::ranged_integer::RangedU8<1, 99>>;
+    let mut _3: core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, &str>;
+    let mut _4: u8;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _2;
+        _3 = <u8 as core::convert::TryInto<aster_util::ranged_integer::RangedU8<1, 99>>>::try_into(move _4) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _0 = core::result::Result::<aster_util::ranged_integer::RangedU8<1, 99>, &str>::ok(move _3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

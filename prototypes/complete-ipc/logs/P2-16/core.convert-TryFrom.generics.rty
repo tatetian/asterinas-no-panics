@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:4090 ~ core[c3cc]::convert::TryFrom),
+            index: 0,
+            name: "Self",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:4091 ~ core[c3cc]::convert::TryFrom::T),
+            index: 1,
+            name: "T",
+        },
+    ],
+    has_self: true,
+}

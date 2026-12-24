@@ -1,0 +1,7 @@
+{
+  "label": "p2-cfg-debug_assert",
+  "file": "nice.rs",
+  "expected_rejection": false,
+  "rejected": false,
+  "diagnostics": []
+}

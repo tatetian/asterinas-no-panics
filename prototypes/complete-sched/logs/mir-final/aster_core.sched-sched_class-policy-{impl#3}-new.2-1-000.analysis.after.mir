@@ -1,0 +1,32 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::new` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:95:1: 95:27>::new(_1: sched::sched_class::policy::SchedPolicyKind) -> sched::sched_class::policy::AtomicSchedPolicyKind {
+    debug value => _1;
+    let mut _0: sched::sched_class::policy::AtomicSchedPolicyKind;
+    let mut _2: core::sync::atomic::Atomic<u8>;
+    let mut _3: u8;
+    let _4: sched::sched_class::policy::SchedPolicyKind;
+    let mut _5: u8;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        _5 = discriminant(_4);
+        _3 = move _5 as u8 (IntToInt);
+        StorageDead(_4);
+        _2 = core::sync::atomic::Atomic::<u8>::new(move _3) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        _0 = sched::sched_class::policy::AtomicSchedPolicyKind(move _2);
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

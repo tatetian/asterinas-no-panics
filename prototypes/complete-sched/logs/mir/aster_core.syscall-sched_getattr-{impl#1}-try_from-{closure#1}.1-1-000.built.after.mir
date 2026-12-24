@@ -1,0 +1,21 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:95:1: 95:45>::try_from::{closure#1}` after built
+
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:95:1: 95:45>::try_from::{closure#1}(_1: {closure@kernel/core/src/syscall/sched_getattr.rs:121:33: 121:35}) -> error::Error {
+    let mut _0: error::Error;
+    let mut _2: error::Errno;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = error::Errno::EINVAL;
+        _0 = error::Error::new(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

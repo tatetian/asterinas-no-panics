@@ -1,0 +1,29 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(1:75630 ~ core[c3cc]::array::{impl#7}::'_),
+            index: 0,
+            name: "'_",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:5796 ~ core[c3cc]::array::{impl#7}::T),
+            index: 1,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Const {
+                has_default: false,
+            },
+            def_id: DefId(1:5797 ~ core[c3cc]::array::{impl#7}::N),
+            index: 2,
+            name: "N",
+        },
+    ],
+    has_self: false,
+}

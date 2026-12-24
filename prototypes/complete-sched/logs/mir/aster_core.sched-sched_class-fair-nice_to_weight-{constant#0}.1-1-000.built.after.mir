@@ -1,0 +1,10 @@
+// MIR for `sched::sched_class::fair::nice_to_weight::{constant#0}` after built
+
+sched::sched_class::fair::nice_to_weight::{constant#0}: usize = {
+    let mut _0: usize;
+
+    bb0: {
+        _0 = const 40_usize;
+        return;
+    }
+}

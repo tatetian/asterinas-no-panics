@@ -1,0 +1,37 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::dequeue_current` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::dequeue_current(_1: &mut sched::sched_class::PerCpuClassRqSet) -> core::option::Option<alloc::sync::Arc<ostd::task::Task>> {
+    debug self => _1;
+    let mut _0: core::option::Option<alloc::sync::Arc<ostd::task::Task>>;
+    let mut _2: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _3: &mut core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _4: {closure@kernel/core/src/sched/sched_class/mod.rs:434:33: 434:53};
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &mut ((*_1).4: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>);
+        _2 = core::option::Option::<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::take(move _3) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageLive(_4);
+        _4 = {closure@kernel/core/src/sched/sched_class/mod.rs:434:33: 434:53};
+        _0 = core::option::Option::<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::map::<alloc::sync::Arc<ostd::task::Task>, {closure@kernel/core/src/sched/sched_class/mod.rs:434:33: 434:53}>(move _2, move _4) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        drop(_2) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

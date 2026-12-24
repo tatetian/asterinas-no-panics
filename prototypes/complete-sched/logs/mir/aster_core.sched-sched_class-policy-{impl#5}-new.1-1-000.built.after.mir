@@ -1,0 +1,47 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:127:1: 127:22>::new` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(ostd::sync::SpinLock<^c_0, ^c_1>::new at <impl ostd::sync::spin::<{impl#0}> for ostd::sync::SpinLock<^c_2, ^c_3>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }, Ty { ui: U0, sub_root: 3 }] }, span: kernel/core/src/sched/sched_class/policy.rs:131:21: 131:34, inferred_ty: fn(sched::sched_class::policy::SchedPolicy) -> ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy> {ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy>::new}
+|
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:127:1: 127:22>::new(_1: sched::sched_class::policy::SchedPolicy) -> sched::sched_class::policy::SchedPolicyState {
+    debug policy => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicyState;
+    let mut _2: sched::sched_class::policy::AtomicSchedPolicyKind;
+    let mut _3: sched::sched_class::policy::SchedPolicyKind;
+    let mut _4: &sched::sched_class::policy::SchedPolicy;
+    let mut _5: ostd::sync::SpinLock<sched::sched_class::policy::SchedPolicy>;
+    let mut _6: sched::sched_class::policy::SchedPolicy;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &_1;
+        _3 = sched::sched_class::policy::SchedPolicy::kind(move _4) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _2 = sched::sched_class::policy::AtomicSchedPolicyKind::new(move _3) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _1;
+        _5 = ostd::sync::SpinLock::<sched::sched_class::policy::SchedPolicy>::new(move _6) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_6);
+        _0 = sched::sched_class::policy::SchedPolicyState { kind: move _2, policy: move _5 };
+        StorageDead(_5);
+        StorageDead(_2);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

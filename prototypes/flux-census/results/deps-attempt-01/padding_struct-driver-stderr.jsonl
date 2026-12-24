@@ -1,0 +1,29 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/flux/build/padding-struct/7a36735bd7d0baab/out/padding_struct-7a36735bd7d0baab.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["proc_macro2"]}
+FLUX checking: DefId(0:16 ~ padding_struct[9db9]::has_repr_c) ostd/libs/padding-struct/src/lib.rs:13:1: 13:43 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-infer/src/projections.rs:402:13: impossible case reached","code":null,"level":"error: internal compiler error","spans":[{"file_name":"ostd/libs/padding-struct/src/lib.rs","byte_start":562,"byte_end":636,"line_start":17,"line_end":17,"column_start":26,"column_end":100,"is_primary":true,"text":[{"text":"            let result = attr.parse_args_with(Punctuated::<syn::Meta, Token![,]>::parse_terminated);","highlight_start":26,"highlight_end":100}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"ostd/libs/padding-struct/src/lib.rs:17:26: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-infer/src/projections.rs:402:13: impossible case reached\n"}
+
+thread 'rustc' (78) panicked at crates/flux-infer/src/projections.rs:402:13:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:16 ~ padding_struct[9db9]::has_repr_c), span: ostd/libs/padding-struct/src/lib.rs:13:1: 13:43 (#0)]
+
+FLUX checking: DefId(0:19 ~ padding_struct[9db9]::extract_repr_attrs) ostd/libs/padding-struct/src/lib.rs:33:1: 33:62 (#0)
+FLUX checking: DefId(0:21 ~ padding_struct[9db9]::padding_struct) ostd/libs/padding-struct/src/lib.rs:91:1: 91:76 (#0)
+FLUX checking: DefId(0:40 ~ padding_struct[9db9]::_::_DECLS) no-location (#623)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 228.16ms
+Functions checked:                                         3
+Min:                                                909.26µs
+Max:                                                209.49ms
+Mean:                                                70.64ms
+Std. Dev.:                                           98.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• padding_struct                                    209.49ms
+• extract_repr_attrs                                  1.51ms
+• _::_DECLS                                         909.26µs
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 1 previous error","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 1 previous error\n"}

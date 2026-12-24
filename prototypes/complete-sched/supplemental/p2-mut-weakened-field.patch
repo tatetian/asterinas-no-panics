@@ -1,0 +1,11 @@
+--- a/nice.rs
++++ b/nice.rs
+@@ -16,7 +16,7 @@
+ // Keep this internal wrapper limited to the operations used by its callers.
+ 
+ pub(crate) struct AtomicNice(
+-    #[cfg_attr(flux, flux::field(AtomicI8[|v| -20 <= v && v <= 19]))] AtomicI8,
++    #[cfg_attr(flux, flux::field(AtomicI8[|v| -20 <= v && v <= 20]))] AtomicI8,
+ );
+ 
+ impl AtomicNice {

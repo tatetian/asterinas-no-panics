@@ -1,0 +1,207 @@
+;; Tag 0: NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 64:12: 64:20
+;; Tag 1: NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 64:23: 64:40
+;; Tag 2: NoPanic(DefId(9:6193 ~ ostd[0e74]::sync::rwmutex::{impl#1}::write), MightPanic(NoMIRAvailable)) at 67:27: 67:47
+;; Tag 3: NoPanic(DefId(9:6245 ~ ostd[0e74]::sync::rwmutex::{impl#16}::deref_mut), MightPanic(NoMIRAvailable)) at 69:38: 69:55
+;; Tag 4: NoPanic(DefId(3:3552 ~ alloc[95af]::collections::btree::map::{impl#20}::entry), MightPanic(UnresolvedCall(DefId(1:3733 ~ core[c3cc]::clone::Clone::clone)))) at 69:38: 69:55
+;; Tag 5: NoPanic(DefId(3:3328 ~ alloc[95af]::collections::btree::map::entry::{impl#7}::get), MightPanic(Transitive)) at 73:20: 73:31
+;; Tag 6: NoPanic(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once), MightPanic(NotInCallGraph)) at 73:9: 73:32
+;; Tag 7: NoPanic(DefId(1:13139 ~ core[c3cc]::result::{impl#27}::branch), WillNotPanic) at 73:9: 73:33
+;; Tag 8: NoPanic(DefId(3:3332 ~ alloc[95af]::collections::btree::map::entry::{impl#7}::remove), MightPanic(Transitive)) at 74:9: 74:23
+;; Tag 9: NoPanic(DefId(9:6306 ~ ostd[0e74]::sync::spin::{impl#2}::lock), MightPanic(NoMIRAvailable)) at 76:9: 76:33
+;; Tag 10: Call at 76:9: 76:33
+;; Tag 11: NoPanic(DefId(9:6334 ~ ostd[0e74]::sync::spin::{impl#8}::deref_mut), MightPanic(NoMIRAvailable)) at 76:9: 76:57
+;; Tag 12: NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 76:39: 76:47
+;; Tag 13: NoPanic(DefId(43:12 ~ id_alloc[8257]::{impl#0}::free), MightPanic(NoMIRAvailable)) at 76:9: 76:57
+;; Tag 14: Call at 76:9: 76:57 (ESpan { span: /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-ostd-specs/src/lib.rs:223:81: 223:89 (#0), base: None })
+;; Tag 15: Call at 76:9: 76:57 (ESpan { span: /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-ostd-specs/src/lib.rs:223:39: 223:51 (#0), base: None })
+;; Tag 16: Call at 76:9: 76:57 (ESpan { span: /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-ostd-specs/src/lib.rs:223:55: 223:69 (#0), base: None })
+;; Tag 17: NoPanic(DefId(1:13144 ~ core[c3cc]::result::{impl#28}::from_residual), WillNotPanic) at 73:9: 73:33
+;; Tag 18: NoPanic(DefId(0:1974 ~ aster_core[9fb1]::error::{impl#0}::new), MightPanic(Transitive)) at 203:9: 203:64
+;; Tag 19: NoPanic(DefId(0:1974 ~ aster_core[9fb1]::error::{impl#0}::new), MightPanic(Transitive)) at 203:9: 203:64
+
+(datatype (Adt0 0) ((mkadt0$0 ((fld0$0 int)))))
+(datatype (Adt1 0) ((mkadt1$0 ((fld1$0 int)))))
+(datatype (Adt2 0) ((mkadt2$0 ((fld2$0 bool)))))
+(datatype (Adt3 0) ((mkadt3$0 ((fld3$0 bool)))))
+(datatype (Adt4 0) ((mkadt4$0 ((fld4$0 int) (fld4$1 int) (fld4$2 bool)))))
+(qualif EqTrue ((a0 bool)) (a0))
+(qualif EqFalse ((a0 bool)) ((not a0)))
+(qualif EqZero ((a0 int)) ((= a0 0)))
+(qualif GtZero ((a0 int)) ((> a0 0)))
+(qualif GeZero ((a0 int)) ((>= a0 0)))
+(qualif LtZero ((a0 int)) ((< a0 0)))
+(qualif LeZero ((a0 int)) ((<= a0 0)))
+(qualif Eq ((a0 int) (a1 int)) ((= a0 a1)))
+(qualif Gt ((a0 int) (a1 int)) ((> a0 a1)))
+(qualif Ge ((a0 int) (a1 int)) ((>= a0 a1)))
+(qualif Lt ((a0 int) (a1 int)) ((< a0 a1)))
+(qualif Le ((a0 int) (a1 int)) ((<= a0 a1)))
+(qualif Le1 ((a0 int) (a1 int)) ((<= a0 (- a1 1))))
+(constant c0 bool)  ;; alias reft: <(F) as FnOnce<(&'_ T,)>>::no_panic
+(constant gt (func 1 (@(0) @(0) ) bool))
+(constant ge (func 1 (@(0) @(0) ) bool))
+(constant lt (func 1 (@(0) @(0) ) bool))
+(constant le (func 1 (@(0) @(0) ) bool))
+(var $k17 (int int int) :self 0)
+(var $k15 (int int int int) :self 1)
+(var $k21 (int int int) :self 0)
+(var $k19 (int int int int) :self 1)
+(var $k23 (int int int int) :self 1)
+(var $k25 (int int int int) :self 1)
+(var $k30 (int int int int int bool) :self 1)
+(var $k31 (int int bool int int int int bool int) :self 3)
+(var $k32 (int int bool int int int int bool int) :self 3)
+(var $k7 (bool int int int) :self 0)
+(var $k5 (int bool int int int) :self 1)
+(var $k8 (bool int int int) :self 0)
+(var $k10 (int bool int int int) :self 1)
+(var $k42 (int int int int) :self 1)
+
+(constraint
+ (forall ((a0 (Adt1)) ((true)))
+  (forall ((a1 (Adt0)) ((true)))
+   (forall ((_$ int) (and((<= 1 (fld0$0 a1))) ((<= (fld0$0 a1) 2147483647))))
+    (forall ((a2 int) ((true)))
+     (and
+      (tag ((=> (c0 ) true)) "0")
+      (forall ((_$ int) ((>= (fld0$0 a1) 0)))
+       (forall ((_$ int) ((<= (fld0$0 a1) 4294967295)))
+        (forall ((_$ int) (and((<= 1 (fld1$0 a0))) ((<= (fld1$0 a0) 2147483647))))
+         (and
+          (tag ((=> (c0 ) true)) "1")
+          (forall ((_$ int) ((>= (fld1$0 a0) 0)))
+           (forall ((_$ int) ((<= (fld1$0 a0) 4294967295)))
+            (and
+             (forall ((_$ int) ((not (> (fld0$0 a1) (fld1$0 a0)))))
+              (and
+               (tag ((=> (c0 ) true)) "2")
+               ($k17 (fld1$0 a0) (fld0$0 a1) a2)
+               (forall ((a3 int) ((true)))
+                ($k15 a3 (fld1$0 a0) (fld0$0 a1) a2))
+               (tag ((=> (c0 ) true)) "3")
+               (forall ((_$ int) ($k17 (fld1$0 a0) (fld0$0 a1) a2))
+                (and
+                 ($k21 (fld1$0 a0) (fld0$0 a1) a2)
+                 (forall ((a4 int) ((true)))
+                  (forall ((_$ int) ($k15 a4 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k19 a4 (fld1$0 a0) (fld0$0 a1) a2)))))
+               (forall ((_$ int) ($k21 (fld1$0 a0) (fld0$0 a1) a2))
+                (and
+                 ($k17 (fld1$0 a0) (fld0$0 a1) a2)
+                 (forall ((a5 int) ((true)))
+                  (forall ((_$ int) ($k19 a5 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k15 a5 (fld1$0 a0) (fld0$0 a1) a2)))))
+               (forall ((_$ int) ($k21 (fld1$0 a0) (fld0$0 a1) a2))
+                (and
+                 (tag ((=> (c0 ) true)) "4")
+                 (forall ((a6 int) ((true)))
+                  (forall ((_$ int) ($k19 a6 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k23 a6 (fld1$0 a0) (fld0$0 a1) a2)))
+                 (forall ((a7 int) ((true)))
+                  (forall ((_$ int) ($k23 a7 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k19 a7 (fld1$0 a0) (fld0$0 a1) a2)))
+                 (tag ((=> (c0 ) true)) "5")
+                 (forall ((a8 int) ((true)))
+                  (forall ((_$ int) ($k23 a8 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k25 a8 (fld1$0 a0) (fld0$0 a1) a2)))
+                 (forall ((a9 int) ((true)))
+                  (forall ((_$ int) ($k25 a9 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k23 a9 (fld1$0 a0) (fld0$0 a1) a2)))
+                 (forall ((a10 int) ((true)))
+                  (forall ((_$ int) ($k25 a10 (fld1$0 a0) (fld0$0 a1) a2))
+                   (and
+                    (tag ((=> (c0 ) (or (c0 ) false))) "6")
+                    (forall ((a11 (Adt3)) ((true)))
+                     (and
+                      (tag ((=> (c0 ) true)) "7")
+                      (forall ((_$ int) ((= (mkadt2$0 (fld3$0 a11)) (mkadt2$0 true))))
+                       (and
+                        (tag ((=> (c0 ) true)) "8")
+                        (forall ((a12 int) ((true)))
+                         (forall ((_$ int) ($k23 a12 (fld1$0 a0) (fld0$0 a1) a2))
+                          ($k30 a12 (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11))))
+                        (forall ((a13 int) ((true)))
+                         (forall ((_$ int) ($k30 a13 (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11)))
+                          ($k23 a13 (fld1$0 a0) (fld0$0 a1) a2)))
+                        (forall ((a14 int) ((true)))
+                         (forall ((_$ int) ($k30 a14 (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11)))
+                          (and
+                           (tag ((=> (c0 ) true)) "9")
+                           (forall ((a15 (Adt4)) ((true)))
+                            (forall ((_$ int) ((= a15 (mkadt4$0 (+ (fld1$0 a0) 1) 1 false))))
+                             ($k31 (fld4$0 a15) (fld4$1 a15) (fld4$2 a15) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14)))
+                           (forall ((a16 (Adt4)) ((true)))
+                            (forall ((_$ int) ($k31 (fld4$0 a16) (fld4$1 a16) (fld4$2 a16) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14))
+                             (tag ((= a16 (mkadt4$0 (+ (fld1$0 a0) 1) 1 false))) "10")))
+                           (tag ((=> (c0 ) true)) "11")
+                           (forall ((a17 (Adt4)) ((true)))
+                            (forall ((_$ int) ($k31 (fld4$0 a17) (fld4$1 a17) (fld4$2 a17) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14))
+                             ($k32 (fld4$0 a17) (fld4$1 a17) (fld4$2 a17) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14)))
+                           (forall ((a18 (Adt4)) ((true)))
+                            (forall ((_$ int) ($k32 (fld4$0 a18) (fld4$1 a18) (fld4$2 a18) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14))
+                             ($k31 (fld4$0 a18) (fld4$1 a18) (fld4$2 a18) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14)))
+                           (tag ((=> (c0 ) true)) "12")
+                           (forall ((_$ int) (true))
+                            (forall ((_$ int) (true))
+                             (forall ((a19 (Adt4)) ((true)))
+                              (forall ((_$ int) ($k32 (fld4$0 a19) (fld4$1 a19) (fld4$2 a19) (fld1$0 a0) (fld0$0 a1) a2 a10 (fld3$0 a11) a14))
+                               (and
+                                (tag ((=> (c0 ) true)) "13")
+                                (tag ((not (fld4$2 a19))) "14")
+                                (and
+                                 (tag ((<= (fld4$1 a19) (fld0$0 a1))) "15")
+                                 (tag ((< (fld0$0 a1) (fld4$0 a19))) "16"))))))))))))
+                      (forall ((_$ int) ((= (mkadt2$0 (fld3$0 a11)) (mkadt2$0 false))))
+                       (forall ((a20 (Adt3)) ((true)))
+                        (and
+                         (tag ((=> (c0 ) true)) "17")
+                         (forall ((_$ int) (true))
+                          (and
+                           ($k7 false (fld1$0 a0) (fld0$0 a1) a2)
+                           (forall ((a21 int) ((true)))
+                            (forall ((_$ int) ($k19 a21 (fld1$0 a0) (fld0$0 a1) a2))
+                             ($k5 a21 false (fld1$0 a0) (fld0$0 a1) a2)))))
+                         (forall ((_$ int) ($k7 false (fld1$0 a0) (fld0$0 a1) a2))
+                          (forall ((a22 int) ((true)))
+                           (forall ((_$ int) ($k5 a22 false (fld1$0 a0) (fld0$0 a1) a2))
+                            ($k19 a22 (fld1$0 a0) (fld0$0 a1) a2))))
+                         (forall ((_$ int) (true))
+                          (and
+                           ($k8 false (fld1$0 a0) (fld0$0 a1) a2)
+                           (forall ((a23 int) ((true)))
+                            (forall ((_$ int) ($k19 a23 (fld1$0 a0) (fld0$0 a1) a2))
+                             ($k10 a23 false (fld1$0 a0) (fld0$0 a1) a2)))))
+                         (forall ((_$ int) ($k8 false (fld1$0 a0) (fld0$0 a1) a2))
+                          (forall ((a24 int) ((true)))
+                           (forall ((_$ int) ($k10 a24 false (fld1$0 a0) (fld0$0 a1) a2))
+                            ($k19 a24 (fld1$0 a0) (fld0$0 a1) a2))))))))))))
+                 (tag ((=> (c0 ) true)) "18")
+                 (forall ((a25 int) ((true)))
+                  (forall ((_$ int) ($k23 a25 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k42 a25 (fld1$0 a0) (fld0$0 a1) a2)))
+                 (forall ((a26 int) ((true)))
+                  (forall ((_$ int) ($k42 a26 (fld1$0 a0) (fld0$0 a1) a2))
+                   ($k23 a26 (fld1$0 a0) (fld0$0 a1) a2)))
+                 (forall ((_$ int) (true))
+                  (and
+                   ($k7 false (fld1$0 a0) (fld0$0 a1) a2)
+                   (forall ((a27 int) ((true)))
+                    (forall ((_$ int) ($k19 a27 (fld1$0 a0) (fld0$0 a1) a2))
+                     ($k5 a27 false (fld1$0 a0) (fld0$0 a1) a2)))))
+                 (forall ((_$ int) ($k7 false (fld1$0 a0) (fld0$0 a1) a2))
+                  (forall ((a28 int) ((true)))
+                   (forall ((_$ int) ($k5 a28 false (fld1$0 a0) (fld0$0 a1) a2))
+                    ($k19 a28 (fld1$0 a0) (fld0$0 a1) a2))))
+                 (forall ((_$ int) (true))
+                  (and
+                   ($k8 false (fld1$0 a0) (fld0$0 a1) a2)
+                   (forall ((a29 int) ((true)))
+                    (forall ((_$ int) ($k19 a29 (fld1$0 a0) (fld0$0 a1) a2))
+                     ($k10 a29 false (fld1$0 a0) (fld0$0 a1) a2)))))
+                 (forall ((_$ int) ($k8 false (fld1$0 a0) (fld0$0 a1) a2))
+                  (forall ((a30 int) ((true)))
+                   (forall ((_$ int) ($k10 a30 false (fld1$0 a0) (fld0$0 a1) a2))
+                    ($k19 a30 (fld1$0 a0) (fld0$0 a1) a2))))))))
+             (forall ((_$ int) ((> (fld0$0 a1) (fld1$0 a0))))
+              (tag ((=> (c0 ) true)) "19")))))))))))))))
+

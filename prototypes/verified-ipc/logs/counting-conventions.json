@@ -1,0 +1,8 @@
+{
+  "baseline_raw_primary_spans": 204,
+  "final_raw_primary_spans": 142,
+  "final_target_owned_records": 227,
+  "final_unique_rendered_locations_and_messages": 163,
+  "final_unique_rendered_ipc": 148,
+  "final_unique_rendered_syscalls": 15
+}

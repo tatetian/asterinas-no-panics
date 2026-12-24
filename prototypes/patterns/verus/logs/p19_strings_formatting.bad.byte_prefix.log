@@ -1,0 +1,12 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_byte_prefix /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs
+verification results:: 0 verified, 1 errors
+[rust_verify/src/verifier.rs:129:17] &note = "failed precondition"
+[rust_verify/src/verifier.rs:129:17] &sp.as_string = "std_specs/core.rs:58:13: 58:35 (#0)"
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:82:15
+   |
+82 |         Some(&text[..end])
+   |               ^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,68 @@
+∀ .  
+  ∀ a0: IpcIds, a1: F::sort.  
+    (1 <= a0.0 && a0.0 <= 2147483647) =>  
+      (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(9:6193 ~ ostd[0e74]::sync::rwmutex::{impl#1}::write), MightPanic(NoMIRAvailable)) at 88:27: 88:47
+      $k12() ~ Call at 88:27: 88:47
+      (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(9:6306 ~ ostd[0e74]::sync::spin::{impl#2}::lock), MightPanic(NoMIRAvailable)) at 90:28: 90:52
+      ∀ a2: IdAlloc.  
+        (a2 == IdAlloc { a0.0 + 1, 1, false }) => $k13(a2.0, a2.1, a2.2) ~ Call at 90:28: 90:52
+      ∀ a2: IdAlloc.  
+        $k13(a2.0, a2.1, a2.2) => (a2 == IdAlloc { a0.0 + 1, 1, false }) ~ Call at 90:28: 90:52
+      (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(9:6334 ~ ostd[0e74]::sync::spin::{impl#8}::deref_mut), MightPanic(NoMIRAvailable)) at 90:28: 90:60
+      ∀ a2: IdAlloc.  
+        $k13(a2.0, a2.1, a2.2) => $k14(a2.0, a2.1, a2.2) ~ Call at 90:28: 90:60
+      ∀ a2: IdAlloc.  
+        $k14(a2.0, a2.1, a2.2) => $k13(a2.0, a2.1, a2.2) ~ Call at 90:28: 90:60
+      ∀ a2: IdAlloc.  
+        $k14(a2.0, a2.1, a2.2) =>  
+          (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(43:9 ~ id_alloc[8257]::{impl#0}::alloc), MightPanic(NoMIRAvailable)) at 90:28: 90:60
+          !a2.2 ~ Call at 90:28: 90:60
+          ∀ a3: Option.  
+            (a3 == Option { true }) =>  
+              ∀ a4: int.  
+                (a2.1 <= a4 && a4 < a2.0 && a4 >= 0 && a4 <= 18446744073709551615) =>  
+                  ∀ a5: int.  
+                    (a5 >= 0 && a5 <= 4294967295 && (a4 <= 4294967295 => a5 == a4)) =>  
+                      (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(61:1104 ~ aster_util[41d3]::ranged_integer::{impl#60}::new), MightPanic(NoMIRAvailable)) at 94:18: 94:43
+                      (1 <= a5 && a5 <= 2147483647) ~ Call at 94:18: 94:43
+                      (1 <= a5 && a5 <= 2147483647) =>  
+                        (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => <({b12. F[b12] | $k15(b12) }) as FnOnce<({b13. RangedU32<Leaf(1), Leaf(2147483647)>[b13] | $k16(b13.0) },)>>::no_panic() || false) ~ NoPanic(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once), MightPanic(NotInCallGraph)) at 96:28: 96:45
+                        ∀ a6: Result.  
+                          (a6 == Result { true }) =>  
+                            ∀ a7: T::sort.  
+                              (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(9:6245 ~ ostd[0e74]::sync::rwmutex::{impl#16}::deref_mut), MightPanic(NoMIRAvailable)) at 103:9: 103:35
+                              $k12() => $k20() ~ Call at 103:9: 103:35
+                              $k20() => $k12() ~ Call at 103:9: 103:35
+                              $k20() => (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(3:3532 ~ alloc[95af]::collections::btree::map::{impl#20}::insert), MightPanic(Transitive)) at 103:9: 103:35
+                          (a6 == Result { false }) =>  
+                            (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(9:6306 ~ ostd[0e74]::sync::spin::{impl#2}::lock), MightPanic(NoMIRAvailable)) at 99:17: 99:41
+                            ∀ a7: IdAlloc.  
+                              (a7 == IdAlloc { a0.0 + 1, 1, false }) => $k26(a7.0, a7.1, a7.2) ~ Call at 99:17: 99:41
+                            ∀ a7: IdAlloc.  
+                              $k26(a7.0, a7.1, a7.2) => (a7 == IdAlloc { a0.0 + 1, 1, false }) ~ Call at 99:17: 99:41
+                            (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(9:6334 ~ ostd[0e74]::sync::spin::{impl#8}::deref_mut), MightPanic(NoMIRAvailable)) at 99:17: 99:65
+                            ∀ a7: IdAlloc.  
+                              $k26(a7.0, a7.1, a7.2) => $k27(a7.0, a7.1, a7.2) ~ Call at 99:17: 99:65
+                            ∀ a7: IdAlloc.  
+                              $k27(a7.0, a7.1, a7.2) => $k26(a7.0, a7.1, a7.2) ~ Call at 99:17: 99:65
+                            (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 99:47: 99:55
+                            true =>  
+                              ∀ a7: IdAlloc.  
+                                $k27(a7.0, a7.1, a7.2) =>  
+                                  (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(43:12 ~ id_alloc[8257]::{impl#0}::free), MightPanic(NoMIRAvailable)) at 99:17: 99:65
+                                  !a7.2 ~ Call at 99:17: 99:65
+                                  (a7.1 <= a5 && a5 < a7.0) ~ Call at 99:17: 99:65
+                                  $k12() => $k4() ~ Goto(bb30) at 1:1: 1:1
+                                  $k4() => $k12() ~ Goto(bb30) at 1:1: 1:1
+                                  ∀ a8: IdAlloc.  
+                                    $k14(a8.0, a8.1, a8.2) => $k6(a8.0, a8.1, a8.2) ~ Goto(bb30) at 1:1: 1:1
+                                  ∀ a8: IdAlloc.  
+                                    $k6(a8.0, a8.1, a8.2) => $k14(a8.0, a8.1, a8.2) ~ Goto(bb30) at 1:1: 1:1
+            (a3 == Option { false }) =>  
+              (<(F) as FnOnce<(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>,)>>::no_panic() => true) ~ NoPanic(DefId(0:1974 ~ aster_core[9fb1]::error::{impl#0}::new), MightPanic(Transitive)) at 203:9: 203:64
+              $k12() => $k4() ~ Goto(bb30) at 91:20: 91:64
+              $k4() => $k12() ~ Goto(bb30) at 91:20: 91:64
+              ∀ a4: IdAlloc.  
+                $k14(a4.0, a4.1, a4.2) => $k6(a4.0, a4.1, a4.2) ~ Goto(bb30) at 91:20: 91:64
+              ∀ a4: IdAlloc.  
+                $k6(a4.0, a4.1, a4.2) => $k14(a4.0, a4.1, a4.2) ~ Goto(bb30) at 91:20: 91:64

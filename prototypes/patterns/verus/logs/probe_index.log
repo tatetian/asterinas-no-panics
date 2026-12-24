@@ -1,0 +1,9 @@
+verification results:: 0 verified, 1 errors
+error: precondition not met: index in bounds for this access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:19:37
+   |
+19 | fn test(x: &[u8], i: usize) -> u8 { x[i] }
+   |                                     ^^^^
+
+error: aborting due to 1 previous error
+

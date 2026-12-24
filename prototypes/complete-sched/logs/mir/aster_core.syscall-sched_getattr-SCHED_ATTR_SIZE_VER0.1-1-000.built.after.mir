@@ -1,0 +1,10 @@
+// MIR for `syscall::sched_getattr::SCHED_ATTR_SIZE_VER0` after built
+
+const syscall::sched_getattr::SCHED_ATTR_SIZE_VER0: u32 = {
+    let mut _0: u32;
+
+    bb0: {
+        _0 = const 48_u32;
+        return;
+    }
+}

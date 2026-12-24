@@ -1,0 +1,7 @@
+Transparent(
+    EarlyBinder(
+        [
+            () => IdNotExistError {  },
+        ],
+    ),
+)

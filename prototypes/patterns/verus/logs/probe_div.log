@@ -1,0 +1,9 @@
+verification results:: 0 verified, 1 errors
+error: possible division by zero
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:22:34
+   |
+22 | fn test(x: u64, y: u64) -> u64 { x / y }
+   |                                  ^^^^^
+
+error: aborting due to 1 previous error
+

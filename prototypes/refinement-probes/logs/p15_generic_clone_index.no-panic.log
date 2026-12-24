@@ -1,0 +1,27 @@
+error[E0999]: call to core[223e]::clone::Clone::clone may panic: MightPanic(NotInCallGraph)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p15_generic_clone_index.rs:6:32
+  |
+6 | fn dup<T: Clone>(x: &T) -> T { x.clone() }
+  |                                ^^^^^^^^^
+
+error[E0999]: assertion might fail: possible division by zero
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p15_generic_clone_index.rs:9:59
+  |
+9 | pub fn div(bytes: usize) -> usize { let r = dup(&Raw(1)); bytes / r.0 }   // not provable, and must not be
+  |                                                           ^^^^^^^^^^^
+
+error[E0999]: refinement type error
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p15_generic_clone_index.rs:8:38
+  |
+8 | fn dup_pos(x: &usize) -> usize { dup(x) }   // fine: usize::clone preserves the value
+  |                                      ^ a postcondition cannot be proved
+  |
+note: this is the condition that cannot be proved
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p15_generic_clone_index.rs:7:61
+  |
+7 | #[cfg_attr(flux, flux::sig(fn(&usize{v: v > 0}) -> usize{v: v > 0}))]
+  |                                                             ^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

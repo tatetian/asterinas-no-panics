@@ -1,0 +1,49 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/component/a97c17324c21cf9b/out/component-a97c17324c21cf9b.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:23 ~ component[d727]::{impl#0}::new) kernel/libs/comp-sys/component/src/lib.rs:59:5: 63:14 (#0)
+FLUX checking: DefId(0:25 ~ component[d727]::{impl#1}::fmt) kernel/libs/comp-sys/component/src/lib.rs:75:5: 75:73 (#0)
+FLUX checking: DefId(0:32 ~ component[d727]::{impl#2}::new) kernel/libs/comp-sys/component/src/lib.rs:91:5: 91:62 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed\n  left: [Fn<{ () | * }>, (Output<{ () | * }> = for<?b0> { Result<{ () | * }, { ComponentInitError | * }>[b0] | * }), Sync]\n right: [Fn<()>, (Output<()> = for<?b0> Result<(), ComponentInitError>[b0]), Sync]","code":null,"level":"error: internal compiler error","spans":[{"file_name":"kernel/libs/comp-sys/component/src/lib.rs","byte_start":2593,"byte_end":2731,"line_start":92,"line_end":97,"column_start":9,"column_end":10,"is_primary":true,"text":[{"text":"        Self {","highlight_start":9,"highlight_end":15},{"text":"            name: name.to_string(),","highlight_start":1,"highlight_end":36},{"text":"            path: path.to_string(),","highlight_start":1,"highlight_end":36},{"text":"            priority,","highlight_start":1,"highlight_end":22},{"text":"            function: None,","highlight_start":1,"highlight_end":28},{"text":"        }","highlight_start":1,"highlight_end":10}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"kernel/libs/comp-sys/component/src/lib.rs:92:9: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed\n                                  left: [Fn<{ () | * }>, (Output<{ () | * }> = for<?b0> { Result<{ () | * }, { ComponentInitError | * }>[b0] | * }), Sync]\n                                 right: [Fn<()>, (Output<()> = for<?b0> Result<(), ComponentInitError>[b0]), Sync]\n"}
+
+thread 'rustc' (172) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:32 ~ component[d727]::{impl#2}::new), span: kernel/libs/comp-sys/component/src/lib.rs:91:5: 91:62 (#0)]
+
+FLUX checking: DefId(0:34 ~ component[d727]::{impl#3}::eq) kernel/libs/comp-sys/component/src/lib.rs:102:5: 102:39 (#0)
+FLUX checking: DefId(0:37 ~ component[d727]::{impl#5}::cmp) kernel/libs/comp-sys/component/src/lib.rs:110:5: 110:55 (#0)
+FLUX checking: DefId(0:39 ~ component[d727]::{impl#6}::partial_cmp) kernel/libs/comp-sys/component/src/lib.rs:116:5: 116:80 (#0)
+FLUX checking: DefId(0:41 ~ component[d727]::{impl#7}::fmt) kernel/libs/comp-sys/component/src/lib.rs:122:5: 122:73 (#0)
+FLUX checking: DefId(0:42 ~ component[d727]::init_all) kernel/libs/comp-sys/component/src/lib.rs:149:1: 152:42 (#0)
+FLUX checking: DefId(0:43 ~ component[d727]::parse_input) kernel/libs/comp-sys/component/src/lib.rs:158:1: 158:82 (#0)
+FLUX checking: DefId(0:44 ~ component[d727]::match_and_call) kernel/libs/comp-sys/component/src/lib.rs:168:1: 171:42 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed\n  left: [Fn<()>, (Output<()> = for<?b0> Result<(), ComponentInitError>[b0]), Sync]\n right: [Fn<()>, (Output<()> = for<?b0> { Result<(), { ComponentInitError | * }>[b0] | * }), Sync]","code":null,"level":"error: internal compiler error","spans":[{"file_name":"kernel/libs/comp-sys/component/src/lib.rs","byte_start":6118,"byte_end":6158,"line_start":201,"line_end":201,"column_start":9,"column_end":49,"is_primary":true,"text":[{"text":"        info.function.replace(registry.function);","highlight_start":9,"highlight_end":49}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"kernel/libs/comp-sys/component/src/lib.rs:201:9: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed\n                                  left: [Fn<()>, (Output<()> = for<?b0> Result<(), ComponentInitError>[b0]), Sync]\n                                 right: [Fn<()>, (Output<()> = for<?b0> { Result<(), { ComponentInitError | * }>[b0] | * }), Sync]\n"}
+
+thread 'rustc' (172) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:44 ~ component[d727]::match_and_call), span: kernel/libs/comp-sys/component/src/lib.rs:168:1: 171:42 (#0)]
+
+FLUX checking: DefId(0:53 ~ component[d727]::{impl#8}::fmt) kernel/libs/comp-sys/component/src/lib.rs:39:10: 39:15 (#6)
+FLUX checking: DefId(0:57 ~ component[d727]::{impl#11}::eq) kernel/libs/comp-sys/component/src/lib.rs:39:21: 39:30 (#8)
+FLUX checking: DefId(0:65 ~ component[d727]::{impl#12}::fmt) kernel/libs/comp-sys/component/src/lib.rs:46:10: 46:15 (#9)
+FLUX checking: DefId(0:67 ~ component[d727]::{impl#13}::registry) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:419:13: 419:55 (#10)
+FLUX checking: DefId(0:68 ~ component[d727]::{impl#13}::registry::REGISTRY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:420:17: 420:50 (#10)
+FLUX checking: DefId(0:76 ~ component[d727]::{impl#14}::fmt) kernel/libs/comp-sys/component/src/lib.rs:131:10: 131:15 (#11)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  56.03ms
+Functions checked:                                        14
+Min:                                                103.43µs
+Max:                                                 29.70ms
+Mean:                                                 2.88ms
+Std. Dev.:                                            7.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <ComponentRegistry as core::fmt::Debug>::fmt       29.70ms
+• parse_input                                         3.92ms
+• init_all                                            1.52ms
+• <ComponentInfo as core::fmt::Debug>::fmt            1.10ms
+• <ComponentInitError as core::fmt::Debug>::fmt     718.33µs
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 2 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 2 previous errors\n"}

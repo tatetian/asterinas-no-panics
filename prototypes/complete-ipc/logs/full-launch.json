@@ -1,0 +1,7 @@
+{
+  "launch_free_g_available_gib": 28,
+  "minimum_gib": 9,
+  "other_flux_driver_processes_seen": 0,
+  "target_bytes_at_launch": 1624490160,
+  "basis": "free -g, process listing and du -sb issued immediately before FINAL; runner independently checked MemAvailable."
+}

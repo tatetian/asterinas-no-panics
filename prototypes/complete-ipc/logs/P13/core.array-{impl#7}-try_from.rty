@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:5795 ~ core[c3cc]::array::{impl#7}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:5795 ~ core[c3cc]::array::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:75631 ~ core[c3cc]::array::{impl#7}::try_from::'_)) } [T][@n]) -> Result<[T; N], TryFromSliceError>[Result { n == N }],
+)

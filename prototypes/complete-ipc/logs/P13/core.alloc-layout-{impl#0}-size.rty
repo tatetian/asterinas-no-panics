@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    for<?a> fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:81730 ~ core[c3cc]::alloc::layout::{impl#0}::size::'_)) } Layout[Layout { s, a }]) -> usize[@s],
+)

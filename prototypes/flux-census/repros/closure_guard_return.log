@@ -1,0 +1,15 @@
+error[E0999]: call to std[2523]::sync::poison::mutex::{impl#7}::lock may panic: MightPanic(Transitive)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/closure_guard_return.rs:3:21
+  |
+3 |     let mut guard = m.lock().unwrap();
+  |                     ^^^^^^^^
+
+error[E0999]: call to core[223e]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/closure_guard_return.rs:3:21
+  |
+3 |     let mut guard = m.lock().unwrap();
+  |                     ^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

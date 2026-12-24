@@ -1,0 +1,12 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_extra_bit /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p14_range_unreachable.rs
+verification results:: 2 verified, 1 errors
+[rust_verify/src/verifier.rs:129:17] &note = "failed precondition"
+[rust_verify/src/verifier.rs:129:17] &sp.as_string = "std_specs/core.rs:261:9: 261:14 (#0)"
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p14_range_unreachable.rs:90:18
+   |
+90 |             _ => unreachable!("incorrectly assumed two-bit direction"),
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

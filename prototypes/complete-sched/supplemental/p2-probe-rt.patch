@@ -1,0 +1,10 @@
+--- a/sched_class/real_time.rs
++++ b/sched_class/real_time.rs
+@@ -73,6 +73,7 @@
+ impl RealTimeAttr {
+     #[cfg_attr(flux, flux::sig(fn(u8{p: 1 <= p && p <= 99}, RealTimePolicy) -> Self))]
+     pub(crate) fn new(prio: u8, policy: RealTimePolicy) -> Self {
++        assert!(false);
+         RealTimeAttr {
+             prio: AtomicU8::from(prio),
+             time_slice: AtomicU64::new(policy.to_time_slice()),

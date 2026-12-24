@@ -1,0 +1,22 @@
+{
+  "new_kernel_attribute_lines": {
+    "sig": 7,
+    "no_panic_if": 6,
+    "refined_by": 1,
+    "invariant": 1,
+    "field": 1
+  },
+  "nonblank_refactored_Rust_lines": {
+    "kernel_removed": 9,
+    "kernel_added": 18,
+    "vendor_removed": 7,
+    "vendor_added": 17
+  },
+  "new_extern_functions_by_callee_crate": {
+    "ostd": 13,
+    "aster-util": 3,
+    "core": 6,
+    "alloc": 2
+  },
+  "new_context_assumptions": 0
+}

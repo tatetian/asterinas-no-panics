@@ -1,0 +1,238 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:51:1: 51:45>::try_from` after analysis
+
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:51:1: 51:45>::try_from(_1: sched::sched_class::policy::SchedPolicy) -> core::result::Result<syscall::sched_getattr::LinuxSchedAttr, error::Error> {
+    debug value => _1;
+    let mut _0: core::result::Result<syscall::sched_getattr::LinuxSchedAttr, error::Error>;
+    let mut _2: syscall::sched_getattr::LinuxSchedAttr;
+    let mut _3: isize;
+    let mut _4: u32;
+    let mut _5: u32;
+    let mut _6: syscall::sched_getattr::LinuxSchedAttr;
+    let _7: aster_util::ranged_integer::RangedU8<1, 99>;
+    let _8: sched::sched_class::real_time::RealTimePolicy;
+    let mut _9: u32;
+    let _10: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _11: isize;
+    let mut _12: u32;
+    let mut _13: u32;
+    let mut _14: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _15: syscall::sched_getattr::LinuxSchedAttr;
+    let mut _16: u32;
+    let mut _17: u32;
+    let mut _18: syscall::sched_getattr::LinuxSchedAttr;
+    let _19: sched::nice::Nice;
+    let mut _20: u32;
+    let mut _21: u32;
+    let mut _22: i32;
+    let mut _23: i8;
+    let mut _24: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _25: &aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _26: &sched::nice::Nice;
+    let mut _27: syscall::sched_getattr::LinuxSchedAttr;
+    let mut _28: !;
+    let mut _29: error::Error;
+    let mut _30: error::Errno;
+    scope 1 {
+        debug rt_prio => _7;
+        debug rt_policy => _8;
+    }
+    scope 2 {
+        debug nice => _19;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        PlaceMention(_1);
+        _3 = discriminant(_1);
+        switchInt(move _3) -> [0: bb2, 1: bb3, 2: bb4, 3: bb7, otherwise: bb1];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb11, imaginary: bb3];
+    }
+
+    bb3: {
+        falseEdge -> [real: bb10, imaginary: bb4];
+    }
+
+    bb4: {
+        switchInt(copy ((((_1 as Fair).0: sched::nice::Nice).0: aster_util::ranged_integer::RangedI8<-20, 19>).0: i8)) -> [19: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        falseEdge -> [real: bb8, imaginary: bb7];
+    }
+
+    bb6: {
+        falseEdge -> [real: bb9, imaginary: bb5];
+    }
+
+    bb7: {
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = error::Errno::EACCES;
+        _29 = error::Error::new(move _30) -> [return: bb25, unwind: bb28];
+    }
+
+    bb8: {
+        StorageLive(_19);
+        _19 = copy ((_1 as Fair).0: sched::nice::Nice);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = Add(const sched::sched_class::policy::LinuxSchedPolicy::Normal::{constant#0}, const 0_u32);
+        _20 = move _21 as u32 (IntToInt);
+        StorageDead(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        StorageLive(_26);
+        _26 = &_19;
+        _25 = sched::nice::Nice::value(move _26) -> [return: bb21, unwind: bb28];
+    }
+
+    bb9: {
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = Add(const sched::sched_class::policy::LinuxSchedPolicy::Idle::{constant#0}, const 0_u32);
+        _16 = move _17 as u32 (IntToInt);
+        StorageDead(_17);
+        StorageLive(_18);
+        _18 = <syscall::sched_getattr::LinuxSchedAttr as core::default::Default>::default() -> [return: bb20, unwind: bb28];
+    }
+
+    bb10: {
+        StorageLive(_7);
+        _7 = copy ((_1 as RealTime).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        StorageLive(_8);
+        _8 = copy ((_1 as RealTime).1: sched::sched_class::real_time::RealTimePolicy);
+        StorageLive(_9);
+        StorageLive(_10);
+        PlaceMention(_8);
+        _11 = discriminant(_8);
+        switchInt(move _11) -> [0: bb14, 1: bb15, otherwise: bb13];
+    }
+
+    bb11: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = Add(const sched::sched_class::policy::LinuxSchedPolicy::Fifo::{constant#0}, const 0_u32);
+        _4 = move _5 as u32 (IntToInt);
+        StorageDead(_5);
+        StorageLive(_6);
+        _6 = <syscall::sched_getattr::LinuxSchedAttr as core::default::Default>::default() -> [return: bb12, unwind: bb28];
+    }
+
+    bb12: {
+        _2 = syscall::sched_getattr::LinuxSchedAttr { size: copy (_6.0: u32), sched_policy: move _4, sched_flags: copy (_6.2: u64), sched_nice: copy (_6.3: i32), sched_priority: const 99_u32, sched_runtime: copy (_6.5: u64), sched_deadline: copy (_6.6: u64), sched_period: copy (_6.7: u64), sched_util_min: copy (_6.8: u32), sched_util_max: copy (_6.9: u32) };
+        StorageDead(_4);
+        StorageDead(_6);
+        goto -> bb26;
+    }
+
+    bb13: {
+        FakeRead(ForMatchedPlace(None), _8);
+        unreachable;
+    }
+
+    bb14: {
+        falseEdge -> [real: bb16, imaginary: bb15];
+    }
+
+    bb15: {
+        _10 = sched::sched_class::policy::LinuxSchedPolicy::RoundRobin;
+        goto -> bb17;
+    }
+
+    bb16: {
+        _10 = sched::sched_class::policy::LinuxSchedPolicy::Fifo;
+        goto -> bb17;
+    }
+
+    bb17: {
+        _12 = discriminant(_10);
+        _9 = move _12 as u32 (IntToInt);
+        StorageDead(_10);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = copy _7;
+        _13 = syscall::sched_get_priority_max::rt_to_static(move _14) -> [return: bb18, unwind: bb28];
+    }
+
+    bb18: {
+        StorageDead(_14);
+        StorageLive(_15);
+        _15 = <syscall::sched_getattr::LinuxSchedAttr as core::default::Default>::default() -> [return: bb19, unwind: bb28];
+    }
+
+    bb19: {
+        _2 = syscall::sched_getattr::LinuxSchedAttr { size: copy (_15.0: u32), sched_policy: move _9, sched_flags: copy (_15.2: u64), sched_nice: copy (_15.3: i32), sched_priority: move _13, sched_runtime: copy (_15.5: u64), sched_deadline: copy (_15.6: u64), sched_period: copy (_15.7: u64), sched_util_min: copy (_15.8: u32), sched_util_max: copy (_15.9: u32) };
+        StorageDead(_13);
+        StorageDead(_9);
+        StorageDead(_15);
+        StorageDead(_8);
+        StorageDead(_7);
+        goto -> bb26;
+    }
+
+    bb20: {
+        _2 = syscall::sched_getattr::LinuxSchedAttr { size: copy (_18.0: u32), sched_policy: move _16, sched_flags: copy (_18.2: u64), sched_nice: copy (_18.3: i32), sched_priority: copy (_18.4: u32), sched_runtime: copy (_18.5: u64), sched_deadline: copy (_18.6: u64), sched_period: copy (_18.7: u64), sched_util_min: copy (_18.8: u32), sched_util_max: copy (_18.9: u32) };
+        StorageDead(_16);
+        StorageDead(_18);
+        goto -> bb26;
+    }
+
+    bb21: {
+        _24 = copy (*_25);
+        StorageDead(_26);
+        _23 = aster_util::ranged_integer::RangedI8::<-20, 19>::get(move _24) -> [return: bb22, unwind: bb28];
+    }
+
+    bb22: {
+        StorageDead(_24);
+        _22 = <i8 as core::convert::Into<i32>>::into(move _23) -> [return: bb23, unwind: bb28];
+    }
+
+    bb23: {
+        StorageDead(_23);
+        StorageLive(_27);
+        _27 = <syscall::sched_getattr::LinuxSchedAttr as core::default::Default>::default() -> [return: bb24, unwind: bb28];
+    }
+
+    bb24: {
+        _2 = syscall::sched_getattr::LinuxSchedAttr { size: copy (_27.0: u32), sched_policy: move _20, sched_flags: copy (_27.2: u64), sched_nice: move _22, sched_priority: copy (_27.4: u32), sched_runtime: copy (_27.5: u64), sched_deadline: copy (_27.6: u64), sched_period: copy (_27.7: u64), sched_util_min: copy (_27.8: u32), sched_util_max: copy (_27.9: u32) };
+        StorageDead(_22);
+        StorageDead(_20);
+        StorageDead(_27);
+        StorageDead(_25);
+        StorageDead(_19);
+        goto -> bb26;
+    }
+
+    bb25: {
+        StorageDead(_30);
+        _0 = core::result::Result::<syscall::sched_getattr::LinuxSchedAttr, error::Error>::Err(move _29);
+        StorageDead(_29);
+        StorageDead(_2);
+        goto -> bb27;
+    }
+
+    bb26: {
+        _0 = core::result::Result::<syscall::sched_getattr::LinuxSchedAttr, error::Error>::Ok(move _2);
+        StorageDead(_2);
+        goto -> bb27;
+    }
+
+    bb27: {
+        return;
+    }
+
+    bb28 (cleanup): {
+        resume;
+    }
+}

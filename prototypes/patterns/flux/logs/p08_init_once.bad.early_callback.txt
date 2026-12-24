@@ -1,0 +1,24 @@
+error[E0999]: call to std[2523]::sync::once_lock::{impl#0}::get_or_init may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:63:9
+   |
+63 |         clock.get_or_init(|| seed);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::sync::once_lock::{impl#0}::get may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:61:28
+   |
+61 |         let callback = || *clock.get().unwrap();
+   |                            ^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:61:28
+   |
+61 |         let callback = || *clock.get().unwrap();
+   |                            ^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

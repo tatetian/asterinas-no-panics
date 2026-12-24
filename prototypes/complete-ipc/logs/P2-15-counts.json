@@ -1,0 +1,22 @@
+{
+  "primary": 15,
+  "owned": 17,
+  "extra": 2,
+  "compiler_error_records": 34,
+  "checked_target_bodies": 394,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {
+    "kernel/core/src/syscall/semctl.rs": 2,
+    "kernel/core/src/ipc/ipc_ids.rs": 10,
+    "kernel/core/src/ipc/ipc_ns.rs": 1,
+    "kernel/core/src/ipc/semaphore/system_v/sem.rs": 2
+  },
+  "by_message": {
+    "call to aster_core[272c]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)": 2,
+    "refinement type error": 8,
+    "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)": 3,
+    "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)": 2,
+    "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)": 2
+  }
+}

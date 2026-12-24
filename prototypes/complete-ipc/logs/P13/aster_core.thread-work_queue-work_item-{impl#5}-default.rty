@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(0:81810 ~ aster_core[8694]::thread::work_queue::work_item::{impl#5}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(0:81810 ~ aster_core[8694]::thread::work_queue::work_item::{impl#5}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn() -> WorkItemAdapter,
+)

@@ -1,0 +1,94 @@
+diff --git a/kernel/core/Cargo.toml b/kernel/core/Cargo.toml
+index ccda2552a..9e7e22378 100644
+--- a/kernel/core/Cargo.toml
++++ b/kernel/core/Cargo.toml
+@@ -85,3 +85,12 @@ riscv_sv39_mode = ["ostd/riscv_sv39_mode"]
+ 
+ [lints]
+ workspace = true
++
++[package.metadata.flux]
++enabled = true
++no-panic = true
++check-overflow = "lazy"
++include = ["def:process::signal::sig_num::", "def:process::signal::sig_mask::", "def:process::signal::sig_disposition::"]
++
++[dependencies.stoic-core-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs"
+diff --git a/kernel/core/src/lib.rs b/kernel/core/src/lib.rs
+index 9c997105b..2bad6da1d 100644
+--- a/kernel/core/src/lib.rs
++++ b/kernel/core/src/lib.rs
+@@ -18,7 +18,10 @@
+ #![feature(min_specialization)]
+ #![feature(thin_box)]
+ #![feature(unique_rc_arc)]
+-#![feature(custom_inner_attributes)]
++#![cfg_attr(not(flux), feature(custom_inner_attributes))]
++
++#[cfg(flux)]
++extern crate stoic_core_specs;
+ 
+ extern crate alloc;
+ extern crate lru;
+diff --git a/kernel/core/src/process/signal/sig_disposition.rs b/kernel/core/src/process/signal/sig_disposition.rs
+index 8b6aed277..5224cfd4c 100644
+--- a/kernel/core/src/process/signal/sig_disposition.rs
++++ b/kernel/core/src/process/signal/sig_disposition.rs
+@@ -64,6 +64,7 @@ impl SigDispositions {
+         }
+     }
+ 
++    #[cfg_attr(flux, flux::sig(fn(SigNum[@n]) -> usize[n - 1]))]
+     fn num_to_idx(num: SigNum) -> usize {
+         (num.as_u8() - MIN_STD_SIG_NUM) as usize
+     }
+diff --git a/kernel/core/src/process/signal/sig_num.rs b/kernel/core/src/process/signal/sig_num.rs
+index 073f1761e..63feaf264 100644
+--- a/kernel/core/src/process/signal/sig_num.rs
++++ b/kernel/core/src/process/signal/sig_num.rs
+@@ -8,7 +8,10 @@ use super::constants::*;
+ use crate::prelude::*;
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[cfg_attr(flux, flux::refined_by(n: int))]
++#[cfg_attr(flux, flux::invariant(1 <= n && n <= 64))]
+ pub(crate) struct SigNum {
++    #[cfg_attr(flux, flux::field(u8[n]))]
+     sig_num: u8,
+ }
+ 
+@@ -16,7 +19,7 @@ impl TryFrom<u8> for SigNum {
+     type Error = Error;
+ 
+     fn try_from(sig_num: u8) -> Result<Self> {
+-        if !(MIN_STD_SIG_NUM..=MAX_RT_SIG_NUM).contains(&sig_num) {
++        if sig_num < MIN_STD_SIG_NUM || sig_num > MAX_RT_SIG_NUM {
+             return Err(errno!(EINVAL, "invalid signal number"));
+         }
+         Ok(SigNum { sig_num })
+@@ -25,6 +28,7 @@ impl TryFrom<u8> for SigNum {
+ 
+ impl SigNum {
+     /// Caller must ensure the sig_num is valid. Otherwise, use try_from will check sig_num and does not panic.
++    #[cfg_attr(flux, flux::sig(fn(n: u8{1 <= n && n <= 64}) -> SigNum[n]))]
+     pub(crate) const fn from_u8(sig_num: u8) -> Self {
+         if sig_num > MAX_RT_SIG_NUM || sig_num < MIN_STD_SIG_NUM {
+             panic!("invalid signal number")
+@@ -32,6 +36,7 @@ impl SigNum {
+         SigNum { sig_num }
+     }
+ 
++    #[cfg_attr(flux, flux::sig(fn(&SigNum[@n]) -> u8[n]))]
+     pub(crate) const fn as_u8(&self) -> u8 {
+         self.sig_num
+     }
+@@ -86,7 +91,7 @@ impl SigNum {
+ ///
+ /// This struct represents a signal number and is different from [SigNum]
+ /// in that it allows for an empty signal number.
+-pub(crate) struct AtomicSigNum(AtomicU8);
++pub(crate) struct AtomicSigNum(#[cfg_attr(flux, flux::field(AtomicU8[0, 64]))] AtomicU8);
+ 
+ impl AtomicSigNum {
+     /// Creates a new empty atomic signal number

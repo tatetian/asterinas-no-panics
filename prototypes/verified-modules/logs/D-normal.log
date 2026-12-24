@@ -1,0 +1,15 @@
+ROOT: /root/no-panic-tools/aster-exp2
+COMMAND: cargo +nightly-2026-11-16 check -Zbuild-std=core,alloc,compiler_builtins -p jhash --target x86_64-unknown-none --message-format short
+FLUXFLAGS: 
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling syn v3.0.10
+   Compiling flux-attrs-impl v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs-impl)
+   Compiling flux-attrs v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/flux-core)
+    Checking flux-alloc v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/flux-alloc)
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+    Checking jhash v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/jhash)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.40s
+EXIT: 0
+ELAPSED_SECONDS: 3.433

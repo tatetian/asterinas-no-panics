@@ -1,0 +1,230 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none --message-format short
+   Compiling syn v1.0.109
+   Compiling zerocopy v0.8.54
+   Compiling autocfg v1.5.1
+   Compiling libc v0.2.186
+   Compiling getrandom v0.3.4
+    Checking bitflags v2.13.0
+   Compiling zerocopy-derive v0.8.54
+    Checking log v0.4.33
+    Checking scopeguard v1.2.0
+   Compiling cfg-if v1.0.4
+    Checking lock_api v0.4.14
+    Checking uguid v2.2.1
+    Checking bitflags v1.3.2
+    Checking bit_field v0.10.4
+   Compiling strsim v0.10.0
+   Compiling radium v0.7.0
+   Compiling const_fn v0.4.12
+   Compiling rustversion v1.0.23
+   Compiling fnv v1.0.7
+   Compiling ident_case v1.0.1
+   Compiling thiserror v2.0.18
+    Checking spin v0.9.9
+   Compiling num-traits v0.2.19
+   Compiling thiserror-impl v2.0.18
+   Compiling ptr_meta_derive v0.3.1
+    Checking tap v1.0.1
+    Checking wyz v0.5.1
+    Checking ptr_meta v0.3.1
+    Checking lazy_static v1.5.0
+   Compiling rand_core v0.9.5
+    Checking raw-cpuid v10.7.0
+    Checking funty v2.0.0
+    Checking volatile v0.4.6
+   Compiling x86 v0.52.0
+    Checking x86_64 v0.15.5
+    Checking iced-x86 v1.21.0
+    Checking bitvec v1.1.1
+    Checking multiboot2-common v0.3.0
+    Checking uefi-raw v0.14.0
+    Checking uefi-raw v0.12.0
+   Compiling ostd-pod-macros v0.4.0 (/root/no-panic-tools/aster-exp2/ostd/libs/ostd-pod/macros)
+   Compiling darling_core v0.13.4
+   Compiling padding-struct v0.2.0 (/root/no-panic-tools/aster-exp2/ostd/libs/padding-struct)
+    Checking smallvec v1.15.2
+   Compiling ppv-lite86 v0.2.21
+    Checking gimli v0.34.0
+   Compiling rand_chacha v0.9.0
+   Compiling serde_core v1.0.228
+    Checking multiboot2 v0.24.1
+   Compiling rand v0.9.5
+    Checking tdx-guest v0.5.0
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp2/ostd/libs/id-alloc)
+    Checking ostd-pod v0.4.0 (/root/no-panic-tools/aster-exp2/ostd/libs/ostd-pod)
+    Checking acpi v5.2.0
+    Checking uart_16550 v0.10.0
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp2/ostd/libs/align_ext)
+    Checking unwinding v0.2.11
+    Checking ostd-test v0.19.0 (/root/no-panic-tools/aster-exp2/ostd/libs/ostd-test)
+    Checking volatile v0.6.1
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp2/ostd/libs/linux-bzimage/boot-params)
+    Checking gimli v0.28.1
+   Compiling ostd-macros v0.19.0 (/root/no-panic-tools/aster-exp2/ostd/libs/ostd-macros)
+   Compiling serde v1.0.228
+   Compiling either v1.16.0
+   Compiling darling_macro v0.13.4
+   Compiling itertools v0.10.5
+   Compiling equivalent v1.0.2
+   Compiling darling v0.13.4
+   Compiling hashbrown v0.17.1
+   Compiling winnow v0.5.40
+   Compiling inherit-methods-macro v0.1.0 (https://github.com/asterinas/inherit-methods-macro?rev=98f7e3e#98f7e3eb)
+   Compiling json v0.12.4
+    Checking inventory v0.3.24
+    Checking typeflags-util v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/typeflags-util)
+   Compiling aster-rights-proc v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/aster-rights-proc)
+   Compiling memoffset v0.9.1
+   Compiling indexmap v2.14.0
+    Checking byteorder v1.5.0
+    Checking intrusive-collections v0.9.7
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp2/ostd)
+   Compiling heapless v0.8.0
+    Checking hash32 v0.3.1
+    Checking stable_deref_trait v1.2.1
+   Compiling smoltcp v0.11.0 (https://github.com/asterinas/smoltcp?tag=r_2026-08-11_1b7629c#56ab8379)
+   Compiling ext-trait-proc_macros v1.0.1
+    Checking managed v0.8.0
+   Compiling typeflags v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/typeflags)
+   Compiling version_check v0.9.5
+    Checking ext-trait v1.0.1
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+   Compiling nougat-proc_macros v0.2.4
+   Compiling ahash v0.8.12
+    Checking io-util v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/io-util)
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/aster-rights)
+    Checking takeable v0.2.2
+    Checking allocator-api2 v0.2.21
+    Checking jhash v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/jhash)
+   Compiling owo-colors v4.3.0
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+    Checking extension-traits v1.0.1
+   Compiling lending-iterator-proc_macros v0.1.7
+    Checking once_cell v1.21.4
+    Checking foldhash v0.2.0
+    Checking konst_macro_rules v0.2.19
+   Compiling unicode-xid v0.2.6
+    Checking nougat v0.2.4
+   Compiling const_format_proc_macros v0.2.34
+    Checking konst v0.2.20
+    Checking hashbrown v0.16.1
+    Checking lending-iterator v0.1.7
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling toml_edit v0.19.15
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 64.08ms
+    Checking chrono v0.4.45
+   Compiling short-vis-path v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/short-vis-path)
+    Checking font8x8 v0.2.7
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.8
+    Checking powerfmt v0.2.0
+    Checking adler2 v2.0.1
+    Checking zero v0.1.3
+    Checking time-core v0.1.9
+    Checking xmas-elf v0.10.0
+    Checking miniz_oxide v0.8.9
+    Checking const_format v0.2.36
+    Checking lru v0.16.4
+    Checking hashbrown v0.14.5
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/cpio-decoder)
+   Compiling atomic-integer-wrapper v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/atomic-integer-wrapper)
+   Compiling getset v0.1.7
+kernel/libs/cpio-decoder/src/error.rs:21:15: error[E0999]: call to core[c3cc]::io::error::{impl#3}::kind may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:128:31: error[E0999]: call to alloc[95af]::string::{impl#104}::eq may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:119:26: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:126:17: error[E0999]: call to alloc[95af]::string::{impl#43}::to_string may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:122:38: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:126:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:138:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:123:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:131:17: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:137:35: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:123:17: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:138:17: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:124:28: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+kernel/libs/cpio-decoder/src/lib.rs:121:33: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))
+    Checking logo-ascii-art v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/logo-ascii-art)
+    Checking osdk-heap-allocator v0.19.0 (/root/no-panic-tools/aster-exp2/osdk/deps/heap-allocator)
+    Checking aster-fuse v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/aster-fuse)
+kernel/libs/cpio-decoder/src/lib.rs:180:47: error[E0999]: call to alloc[95af]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:171:26: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:180:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:174:47: error[E0999]: call to alloc[95af]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:174:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:176:37: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:180:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:174:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:180:13: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:174:13: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:176:37: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:176:13: error[E0999]: call to core[c3cc]::io::write::Write::write_all may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:176:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:173:23: error[E0999]: call to core[c3cc]::cmp::min may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:187:9: error[E0999]: call to alloc[95af]::string::{impl#104}::eq may panic: MightPanic(Transitive)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/ring-buffer)
+kernel/libs/cpio-decoder/src/lib.rs:198:16: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:198:50: error[E0999]: call to core[c3cc]::array::{impl#16}::index_mut may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:198:50: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:197:25: error[E0999]: call to core[c3cc]::cmp::min may panic: MightPanic(Transitive)
+    Checking time v0.3.53
+    Checking osdk-frame-allocator v0.19.0 (/root/no-panic-tools/aster-exp2/osdk/deps/frame-allocator)
+    Checking aster-util v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/aster-util)
+    Checking xarray v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/xarray)
+    Checking keyable-arc v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/keyable-arc)
+kernel/libs/cpio-decoder/src/lib.rs:359:18: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:369:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:355:9: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:362:42: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:369:23: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:363:44: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:364:44: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:370:48: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:367:46: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:359:42: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:367:22: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:370:24: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:362:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:362:18: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:366:46: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:373:12: error[E0999]: call to core[c3cc]::array::equality::{impl#3}::ne may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:361:42: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:363:44: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:361:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:363:20: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:366:46: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:354:23: error[E0999]: call to alloc[95af]::vec::from_elem_global may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:366:22: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:361:18: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:371:46: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:368:47: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:371:22: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:367:46: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:368:23: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:370:48: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:358:44: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:364:44: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:358:20: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:355:9: error[E0999]: call to alloc[95af]::io::read::Read::read_exact may panic: MightPanic(NotInCallGraph)
+kernel/libs/cpio-decoder/src/lib.rs:368:47: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:360:43: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:371:46: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:360:43: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:360:19: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:364:20: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:369:47: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:365:48: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:365:48: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:365:24: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/libs/cpio-decoder/src/lib.rs:358:44: error[E0999]: call to alloc[95af]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+kernel/libs/cpio-decoder/src/lib.rs:359:42: error[E0999]: refinement type error: a precondition cannot be proved
+    Checking sparse-id-alloc v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/sparse-id-alloc)
+kernel/libs/cpio-decoder/src/lib.rs:397:5: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/error.rs:6:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)
+kernel/libs/cpio-decoder/src/error.rs:6:34: error[E0999]: call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)
+error: internal compiler error: crates/flux-infer/src/projections.rs:402:13: impossible case reached
+thread 'rustc' (1800) panicked at crates/flux-infer/src/projections.rs:402:13:
+error: could not compile `cpio-decoder` (lib) due to 82 previous errors; 1 warning emitted
+EXIT: 101
+ELAPSED_SECONDS: 17.325

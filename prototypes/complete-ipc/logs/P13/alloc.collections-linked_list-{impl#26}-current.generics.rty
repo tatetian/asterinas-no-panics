@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(2:6033 ~ alloc[95af]::collections::linked_list::{impl#26}),
+    ),
+    parent_count: 3,
+    own_params: [],
+    has_self: false,
+}

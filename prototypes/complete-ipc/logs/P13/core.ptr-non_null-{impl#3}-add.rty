@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3216 ~ core[c3cc]::ptr::non_null::{impl#3}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3216 ~ core[c3cc]::ptr::non_null::{impl#3}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    for<?base, ?addr, ?size> fn(NonNull<T>[NonNull { base, addr, size }], usize[@count]) -> NonNull<T>[NonNull { base, addr + count * <(T) as Sized>::size_of(), size - count * <(T) as Sized>::size_of() }] requires count * <(T) as Sized>::size_of() == 0 || nn_in_bounds(base, addr, size) && count * <(T) as Sized>::size_of() <= size,
+)

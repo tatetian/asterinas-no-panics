@@ -1,0 +1,25 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:2982 ~ core[c3cc]::mem::replace::T),
+                index: 0,
+                name: "T",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:70201 ~ core[c3cc]::mem::replace::'_)) } mut T, T) -> T,
+)

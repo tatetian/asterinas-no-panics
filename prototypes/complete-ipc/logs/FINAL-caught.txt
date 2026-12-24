@@ -1,0 +1,5 @@
+note: bug caught [def_id: DefId(0:751 ~ aster_core[be3b]::device::misc::hwrng::{impl#3}::read_at), span: kernel/core/src/device/misc/hwrng.rs:82:5: 87:23 (#0)]
+note: bug caught [def_id: DefId(0:2569 ~ aster_core[be3b]::fs::file::file_table::{impl#7}::fds_and_files), span: kernel/core/src/fs/file/file_table.rs:277:5: 277:98 (#0)]
+note: bug caught [def_id: DefId(0:4308 ~ aster_core[be3b]::fs::fs_impls::exfat::inode::{impl#3}::copy_dentry_position_from), span: kernel/core/src/fs/fs_impls/exfat/inode.rs:1271:5: 1271:64 (#0)]
+note: bug caught [def_id: DefId(0:8749 ~ aster_core[be3b]::fs::vfs::path::mount::{impl#0}::clone_mount_tree_deferred), span: kernel/core/src/fs/vfs/path/mount.rs:326:5: 334:27 (#0)]
+note: bug caught [def_id: DefId(0:15796 ~ aster_core[be3b]::sched::sched_class::{impl#3}::select_cpu), span: kernel/core/src/sched/sched_class/mod.rs:289:5: 289:72 (#0)]

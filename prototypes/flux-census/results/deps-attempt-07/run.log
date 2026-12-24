@@ -1,0 +1,1361 @@
+   Compiling int-to-c-enum-derive v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum/derive)
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/id-alloc)
+warning: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS="-j --jobserver-fds=3,5 --jobserver-auth=3,5"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)
+FLUX checking: DefId(0:8 ~ id_alloc[4790]::{impl#0}::with_capacity) ostd/libs/id-alloc/src/lib.rs:20:5: 20:50 (#0)
+FLUX checking: DefId(0:24 ~ int_to_c_enum_derive[7d61]::derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:16:1: 16:92 (#0)
+FLUX checking: DefId(0:9 ~ id_alloc[4790]::{impl#0}::alloc) ostd/libs/id-alloc/src/lib.rs:32:5: 32:45 (#0)
+FLUX checking: DefId(0:10 ~ id_alloc[4790]::{impl#0}::alloc_consecutive) ostd/libs/id-alloc/src/lib.rs:50:5: 50:78 (#0)
+FLUX checking: DefId(0:11 ~ id_alloc[4790]::{impl#0}::free_consecutive) ostd/libs/id-alloc/src/lib.rs:98:5: 98:60 (#0)
+FLUX checking: DefId(0:12 ~ id_alloc[4790]::{impl#0}::free) ostd/libs/id-alloc/src/lib.rs:119:5: 119:38 (#0)
+FLUX checking: DefId(0:13 ~ id_alloc[4790]::{impl#0}::alloc_specific) ostd/libs/id-alloc/src/lib.rs:136:5: 136:65 (#0)
+FLUX checking: DefId(0:14 ~ id_alloc[4790]::{impl#0}::is_allocated) ostd/libs/id-alloc/src/lib.rs:152:5: 152:50 (#0)
+FLUX checking: DefId(0:25 ~ int_to_c_enum_derive[7d61]::expand_derive_try_from_num) ostd/libs/int-to-c-enum/derive/src/lib.rs:23:1: 23:78 (#0)
+FLUX checking: DefId(0:26 ~ int_to_c_enum_derive[7d61]::impl_try_from) ostd/libs/int-to-c-enum/derive/src/lib.rs:37:1: 42:30 (#0)
+FLUX checking: DefId(0:15 ~ id_alloc[4790]::{impl#0}::update_first_available_id) ostd/libs/id-alloc/src/lib.rs:157:5: 157:58 (#0)
+FLUX checking: DefId(0:18 ~ id_alloc[4790]::{impl#1}::fmt) ostd/libs/id-alloc/src/lib.rs:171:5: 171:69 (#0)
+FLUX checking: DefId(0:23 ~ id_alloc[4790]::{impl#2}::clone) ostd/libs/id-alloc/src/lib.rs:12:10: 12:15 (#4)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  69.07ms
+Functions checked:                                        10
+Min:                                                542.99µs
+Max:                                                 39.02ms
+Mean:                                                 6.71ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• IdAlloc::with_capacity                             39.02ms
+• IdAlloc::alloc_consecutive                         11.92ms
+• IdAlloc::alloc_specific                             3.40ms
+• IdAlloc::free_consecutive                           3.27ms
+• IdAlloc::update_first_available_id                  2.49ms
+────────────────────────────────────────────────────────────
+<crate attribute>:1:27: warning: feature `custom_inner_attributes` is declared but not used
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 103.22ms
+warning: `id-alloc` (lib) generated 2 warnings (1 duplicate)
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp/ostd/libs/linux-bzimage/boot-params)
+FLUX checking: DefId(0:27 ~ int_to_c_enum_derive[7d61]::parse_error_config) ostd/libs/int-to-c-enum/derive/src/lib.rs:90:1: 93:46 (#0)
+FLUX checking: DefId(0:29 ~ int_to_c_enum_derive[7d61]::fn_body_tokens) ostd/libs/int-to-c-enum/derive/src/lib.rs:144:1: 150:17 (#0)
+FLUX checking: DefId(0:30 ~ int_to_c_enum_derive[7d61]::has_valid_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:179:1: 179:63 (#0)
+FLUX checking: DefId(0:31 ~ int_to_c_enum_derive[7d61]::parse_repr) ostd/libs/int-to-c-enum/derive/src/lib.rs:188:1: 188:56 (#0)
+FLUX checking: DefId(0:35 ~ int_to_c_enum_derive[7d61]::_::_DECLS) no-location (#321)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 143.49ms
+Functions checked:                                         8
+Min:                                                802.54µs
+Max:                                                 52.30ms
+Mean:                                                17.82ms
+Std. Dev.:                                           17.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• impl_try_from                                      52.30ms
+• parse_error_config                                 36.13ms
+• derive_try_from_num                                21.55ms
+• fn_body_tokens                                     20.64ms
+• parse_repr                                          7.27ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:70 ~ linux_boot_params[e1aa]::{impl#3}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:10: 21:15 (#3)
+FLUX checking: DefId(0:86 ~ linux_boot_params[e1aa]::{impl#5}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:21:23: 21:28 (#5)
+FLUX checking: DefId(0:129 ~ linux_boot_params[e1aa]::{impl#7}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:10: 65:15 (#6)
+FLUX checking: DefId(0:132 ~ linux_boot_params[e1aa]::{impl#9}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:65:23: 65:28 (#8)
+FLUX checking: DefId(0:173 ~ linux_boot_params[e1aa]::{impl#11}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:10: 109:15 (#9)
+FLUX checking: DefId(0:177 ~ linux_boot_params[e1aa]::{impl#13}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:109:23: 109:28 (#11)
+FLUX checking: DefId(0:190 ~ linux_boot_params[e1aa]::{impl#15}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:10: 152:15 (#12)
+FLUX checking: DefId(0:193 ~ linux_boot_params[e1aa]::{impl#17}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:152:23: 152:28 (#14)
+FLUX checking: DefId(0:201 ~ linux_boot_params[e1aa]::{impl#19}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:10: 166:15 (#15)
+FLUX checking: DefId(0:204 ~ linux_boot_params[e1aa]::{impl#21}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:166:23: 166:28 (#17)
+FLUX checking: DefId(0:211 ~ linux_boot_params[e1aa]::{impl#23}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:10: 175:15 (#18)
+FLUX checking: DefId(0:215 ~ linux_boot_params[e1aa]::{impl#25}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:175:23: 175:28 (#20)
+FLUX checking: DefId(0:223 ~ linux_boot_params[e1aa]::{impl#27}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:10: 182:15 (#21)
+FLUX checking: DefId(0:226 ~ linux_boot_params[e1aa]::{impl#29}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:182:23: 182:28 (#23)
+FLUX checking: DefId(0:232 ~ linux_boot_params[e1aa]::{impl#31}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:10: 191:15 (#24)
+FLUX checking: DefId(0:236 ~ linux_boot_params[e1aa]::{impl#33}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:191:23: 191:28 (#26)
+FLUX checking: DefId(0:248 ~ linux_boot_params[e1aa]::{impl#35}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:10: 197:15 (#27)
+FLUX checking: DefId(0:251 ~ linux_boot_params[e1aa]::{impl#37}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:197:23: 197:28 (#29)
+FLUX checking: DefId(0:257 ~ linux_boot_params[e1aa]::{impl#39}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:10: 224:15 (#30)
+FLUX checking: DefId(0:260 ~ linux_boot_params[e1aa]::{impl#41}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:23: 224:28 (#32)
+FLUX checking: DefId(0:262 ~ linux_boot_params[e1aa]::{impl#42}::assert_fields_are_eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:30: 224:32 (#33)
+FLUX checking: DefId(0:265 ~ linux_boot_params[e1aa]::{impl#44}::eq) ostd/libs/linux-bzimage/boot-params/src/lib.rs:224:34: 224:43 (#34)
+FLUX checking: DefId(0:272 ~ linux_boot_params[e1aa]::{impl#46}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:10: 240:15 (#35)
+FLUX checking: DefId(0:275 ~ linux_boot_params[e1aa]::{impl#48}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:240:23: 240:28 (#37)
+FLUX checking: DefId(0:281 ~ linux_boot_params[e1aa]::{impl#50}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:10: 250:15 (#38)
+FLUX checking: DefId(0:285 ~ linux_boot_params[e1aa]::{impl#52}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:250:23: 250:28 (#40)
+FLUX checking: DefId(0:296 ~ linux_boot_params[e1aa]::{impl#54}::clone) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:10: 260:15 (#41)
+FLUX checking: DefId(0:299 ~ linux_boot_params[e1aa]::{impl#56}::fmt) ostd/libs/linux-bzimage/boot-params/src/lib.rs:260:23: 260:28 (#43)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  55.16ms
+Functions checked:                                        28
+Min:                                                114.45µs
+Max:                                                 16.63ms
+Mean:                                                 1.62ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <BootParams as core::fmt::Debug>::fmt              16.63ms
+• <BootParams as core::clone::Clone>::clone           6.22ms
+• <SetupHeader as core::fmt::Debug>::fmt              4.30ms
+• <ScreenInfo as core::fmt::Debug>::fmt               4.02ms
+• <EfiInfo as core::fmt::Debug>::fmt                  1.69ms
+────────────────────────────────────────────────────────────
+summary. 28 functions processed: 28 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 122.16ms
+warning: `linux-boot-params` (lib) generated 2 warnings (2 duplicates)
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp/ostd/libs/align_ext)
+FLUX checking: DefId(0:8 ~ align_ext[6f44]::{impl#0}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:9 ~ align_ext[6f44]::{impl#0}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:11 ~ align_ext[6f44]::{impl#1}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:12 ~ align_ext[6f44]::{impl#1}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:14 ~ align_ext[6f44]::{impl#2}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:15 ~ align_ext[6f44]::{impl#2}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:17 ~ align_ext[6f44]::{impl#3}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:18 ~ align_ext[6f44]::{impl#3}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+FLUX checking: DefId(0:20 ~ align_ext[6f44]::{impl#4}::align_up) ostd/libs/align_ext/src/lib.rs:51:17: 51:55 (#3)
+FLUX checking: DefId(0:21 ~ align_ext[6f44]::{impl#4}::align_down) ostd/libs/align_ext/src/lib.rs:57:17: 57:57 (#3)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  19.35ms
+Functions checked:                                        10
+Min:                                                604.48µs
+Max:                                                  9.49ms
+Mean:                                                 1.70ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <u8 as AlignExt>::align_up                          9.49ms
+• <u64 as AlignExt>::align_up                         1.19ms
+• <usize as AlignExt>::align_up                       1.06ms
+• <u16 as AlignExt>::align_up                         1.01ms
+• <u32 as AlignExt>::align_up                         1.01ms
+────────────────────────────────────────────────────────────
+summary. 10 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 50.22ms
+warning: `align_ext` (lib) generated 2 warnings (2 duplicates)
+   Compiling component-macro v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component-macro)
+summary. 7 functions processed: 8 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 428.88ms
+warning: `int-to-c-enum-derive` (lib) generated 2 warnings (1 duplicate)
+    Checking int-to-c-enum v0.2.0 (/root/no-panic-tools/aster-exp/ostd/libs/int-to-c-enum)
+FLUX checking: DefId(0:8 ~ int_to_c_enum[1ede]::{impl#1}::clone) ostd/libs/int-to-c-enum/src/lib.rs:7:10: 7:15 (#4)
+FLUX checking: DefId(0:11 ~ int_to_c_enum[1ede]::{impl#3}::fmt) ostd/libs/int-to-c-enum/src/lib.rs:7:23: 7:28 (#6)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   7.73ms
+Functions checked:                                         2
+Min:                                                  1.22ms
+Max:                                                  5.32ms
+Mean:                                                 3.27ms
+Std. Dev.:                                            2.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <TryFromIntError as core::clone::Clone>::clone      5.32ms
+• <TryFromIntError as core::fmt::Debug>::fmt          1.22ms
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 2 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 22.67ms
+warning: `int-to-c-enum` (lib) generated 2 warnings (2 duplicates)
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp/ostd)
+FLUX checking: DefId(0:15 ~ component_macro[1c5b]::init_comp::{impl#0}::parse) kernel/libs/comp-sys/component-macro/src/init_comp.rs:14:5: 14:66 (#0)
+FLUX checking: DefId(0:17 ~ component_macro[1c5b]::init_comp::{impl#1}::to_tokens) kernel/libs/comp-sys/component-macro/src/init_comp.rs:30:5: 30:50 (#0)
+FLUX checking: DefId(0:36 ~ component_macro[1c5b]::priority::{impl#0}::to_tokens) kernel/libs/comp-sys/component-macro/src/priority.rs:23:5: 23:50 (#0)
+FLUX checking: DefId(0:37 ~ component_macro[1c5b]::priority::component_generate) kernel/libs/comp-sys/component-macro/src/priority.rs:33:1: 33:57 (#0)
+FLUX checking: DefId(0:38 ~ component_macro[1c5b]::priority::get_component_toml_path) kernel/libs/comp-sys/component-macro/src/priority.rs:110:1: 110:55 (#0)
+FLUX checking: DefId(0:39 ~ component_macro[1c5b]::priority::is_component) kernel/libs/comp-sys/component-macro/src/priority.rs:123:1: 123:45 (#0)
+FLUX checking: DefId(0:40 ~ component_macro[1c5b]::priority::get_components_name) kernel/libs/comp-sys/component-macro/src/priority.rs:133:1: 133:82 (#0)
+FLUX checking: DefId(0:41 ~ component_macro[1c5b]::priority::read_component_file) kernel/libs/comp-sys/component-macro/src/priority.rs:155:1: 155:60 (#0)
+FLUX checking: DefId(0:44 ~ component_macro[1c5b]::priority::calculate_priority) kernel/libs/comp-sys/component-macro/src/priority.rs:187:1: 191:9 (#0)
+FLUX checking: DefId(0:45 ~ component_macro[1c5b]::priority::metadata) kernel/libs/comp-sys/component-macro/src/priority.rs:212:1: 212:27 (#0)
+FLUX checking: DefId(0:51 ~ component_macro[1c5b]::init_component) kernel/libs/comp-sys/component-macro/src/lib.rs:43:1: 43:76 (#0)
+FLUX checking: DefId(0:52 ~ component_macro[1c5b]::parse_metadata) kernel/libs/comp-sys/component-macro/src/lib.rs:77:1: 77:53 (#0)
+FLUX checking: DefId(0:58 ~ component_macro[1c5b]::priority::{impl#1}::fmt) kernel/libs/comp-sys/component-macro/src/priority.rs:14:10: 14:15 (#10)
+FLUX checking: DefId(0:64 ~ component_macro[1c5b]::_::_DECLS) no-location (#228)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 156.47ms
+Functions checked:                                        14
+Min:                                                857.10µs
+Max:                                                 49.53ms
+Mean:                                                10.95ms
+Std. Dev.:                                           14.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …onentInitFunction as syn::parse::Parse>::parse    49.53ms
+• priority::component_generate                       42.09ms
+• parse_metadata                                     10.53ms
+• priority::get_components_name                      10.33ms
+• init_component                                     10.10ms
+────────────────────────────────────────────────────────────
+summary. 13 functions processed: 14 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 527.27ms
+warning: `component-macro` (lib) generated 2 warnings (2 duplicates)
+    Checking component v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/comp-sys/component)
+   Compiling typeflags v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags)
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+FLUX checking: DefId(0:18 ~ typeflags[00e8]::flag_set::{impl#0}::new) kernel/libs/typeflags/src/flag_set.rs:20:5: 20:21 (#0)
+FLUX checking: DefId(0:19 ~ typeflags[00e8]::flag_set::{impl#0}::push_item) kernel/libs/typeflags/src/flag_set.rs:25:5: 25:49 (#0)
+FLUX checking: DefId(0:20 ~ typeflags[00e8]::flag_set::{impl#0}::type_name_tokens) kernel/libs/typeflags/src/flag_set.rs:30:5: 30:57 (#0)
+FLUX checking: DefId(0:21 ~ typeflags[00e8]::flag_set::{impl#0}::len) kernel/libs/typeflags/src/flag_set.rs:47:5: 47:38 (#0)
+FLUX checking: DefId(0:22 ~ typeflags[00e8]::flag_set::{impl#0}::impl_main_trait_tokens) kernel/libs/typeflags/src/flag_set.rs:52:5: 52:93 (#0)
+FLUX checking: DefId(0:23 ~ typeflags[00e8]::flag_set::{impl#0}::inner_tokens) kernel/libs/typeflags/src/flag_set.rs:63:5: 63:72 (#0)
+FLUX checking: DefId(0:25 ~ typeflags[00e8]::flag_set::{impl#0}::contains_type) kernel/libs/typeflags/src/flag_set.rs:90:5: 90:67 (#0)
+FLUX checking: DefId(0:27 ~ typeflags[00e8]::flag_set::{impl#0}::contains_set) kernel/libs/typeflags/src/flag_set.rs:95:5: 95:67 (#0)
+FLUX checking: DefId(0:28 ~ typeflags[00e8]::flag_set::{impl#0}::macro_item_tokens) kernel/libs/typeflags/src/flag_set.rs:106:5: 106:63 (#0)
+FLUX checking: DefId(0:32 ~ typeflags[00e8]::flag_set::{impl#1}::fmt) kernel/libs/typeflags/src/flag_set.rs:133:5: 133:71 (#0)
+FLUX checking: DefId(0:33 ~ typeflags[00e8]::flag_set::generate_flag_sets) kernel/libs/typeflags/src/flag_set.rs:141:1: 141:78 (#0)
+FLUX checking: DefId(0:57 ~ typeflags[00e8]::type_flag::{impl#0}::parse) kernel/libs/typeflags/src/type_flag.rs:30:5: 30:54 (#0)
+FLUX checking: DefId(0:59 ~ typeflags[00e8]::type_flag::{impl#1}::parse) kernel/libs/typeflags/src/type_flag.rs:55:5: 55:54 (#0)
+FLUX checking: DefId(0:61 ~ typeflags[00e8]::type_flag::{impl#2}::trait_def_tokens) kernel/libs/typeflags/src/type_flag.rs:74:5: 74:57 (#0)
+FLUX checking: DefId(0:62 ~ typeflags[00e8]::type_flag::{impl#2}::items_def_tokens) kernel/libs/typeflags/src/type_flag.rs:91:5: 91:62 (#0)
+FLUX checking: DefId(0:64 ~ typeflags[00e8]::type_flag::{impl#2}::items_iter) kernel/libs/typeflags/src/type_flag.rs:99:5: 99:79 (#0)
+FLUX checking: DefId(0:65 ~ typeflags[00e8]::type_flag::{impl#2}::item_num) kernel/libs/typeflags/src/type_flag.rs:104:5: 104:43 (#0)
+FLUX checking: DefId(0:66 ~ typeflags[00e8]::type_flag::{impl#2}::get_item) kernel/libs/typeflags/src/type_flag.rs:109:5: 109:72 (#0)
+FLUX checking: DefId(0:67 ~ typeflags[00e8]::type_flag::{impl#2}::trait_ident) kernel/libs/typeflags/src/type_flag.rs:114:5: 114:46 (#0)
+FLUX checking: DefId(0:68 ~ typeflags[00e8]::type_flag::{impl#2}::val_type) kernel/libs/typeflags/src/type_flag.rs:119:5: 119:42 (#0)
+FLUX checking: DefId(0:70 ~ typeflags[00e8]::type_flag::{impl#3}::item_def_tokens) kernel/libs/typeflags/src/type_flag.rs:126:5: 126:45 (#0)
+FLUX checking: DefId(0:71 ~ typeflags[00e8]::type_flag::{impl#3}::ident) kernel/libs/typeflags/src/type_flag.rs:138:5: 138:40 (#0)
+FLUX checking: DefId(0:72 ~ typeflags[00e8]::type_flag::{impl#3}::val) kernel/libs/typeflags/src/type_flag.rs:143:5: 143:37 (#0)
+FLUX checking: DefId(0:85 ~ typeflags[00e8]::util::expand_type_flag) kernel/libs/typeflags/src/util.rs:11:1: 11:76 (#0)
+FLUX checking: DefId(0:87 ~ typeflags[00e8]::util::import_util) kernel/libs/typeflags/src/util.rs:38:1: 38:43 (#0)
+FLUX checking: DefId(0:88 ~ typeflags[00e8]::util::trait_and_items_def) kernel/libs/typeflags/src/util.rs:46:1: 46:79 (#0)
+FLUX checking: DefId(0:89 ~ typeflags[00e8]::util::impl_same_as) kernel/libs/typeflags/src/util.rs:56:1: 56:72 (#0)
+FLUX checking: DefId(0:90 ~ typeflags[00e8]::util::impl_set_extend) kernel/libs/typeflags/src/util.rs:81:1: 81:98 (#0)
+FLUX checking: DefId(0:92 ~ typeflags[00e8]::util::extent_one_type) kernel/libs/typeflags/src/util.rs:121:1: 125:25 (#0)
+FLUX checking: DefId(0:95 ~ typeflags[00e8]::util::export_declarive_macro) kernel/libs/typeflags/src/util.rs:132:1: 135:17 (#0)
+FLUX checking: DefId(0:98 ~ typeflags[00e8]::typeflags) kernel/libs/typeflags/src/lib.rs:62:1: 62:76 (#0)
+FLUX checking: DefId(0:102 ~ typeflags[00e8]::flag_set::{impl#2}::fmt) kernel/libs/typeflags/src/flag_set.rs:13:10: 13:15 (#8)
+FLUX checking: DefId(0:113 ~ typeflags[00e8]::flag_set::{impl#3}::clone) kernel/libs/typeflags/src/flag_set.rs:124:10: 124:15 (#255)
+FLUX checking: DefId(0:120 ~ typeflags[00e8]::type_flag::{impl#4}::clone) kernel/libs/typeflags/src/type_flag.rs:21:10: 21:15 (#257)
+FLUX checking: DefId(0:132 ~ typeflags[00e8]::_::_DECLS) no-location (#591)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 192.14ms
+Functions checked:                                        35
+Min:                                                254.93µs
+Max:                                                 35.75ms
+Mean:                                                 5.32ms
+Std. Dev.:                                            7.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• flag_set::FlagSet::new                             35.75ms
+• flag_set::FlagSet::inner_tokens                    20.65ms
+• util::impl_set_extend                              16.32ms
+• …flag::TypeFlagDef as syn::parse::Parse>::parse    13.74ms
+• flag_set::FlagSet::macro_item_tokens               11.22ms
+────────────────────────────────────────────────────────────
+summary. 34 functions processed: 35 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 555.55ms
+warning: `typeflags` (lib) generated 2 warnings (2 duplicates)
+    Checking typeflags-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/typeflags-util)
+FLUX checking: DefId(0:24 ~ typeflags_util[139a]::bool::{impl#2}::not) kernel/libs/typeflags-util/src/bool.rs:22:5: 22:33 (#0)
+FLUX checking: DefId(0:27 ~ typeflags_util[139a]::bool::{impl#3}::not) kernel/libs/typeflags-util/src/bool.rs:30:5: 30:33 (#0)
+FLUX checking: DefId(0:31 ~ typeflags_util[139a]::bool::{impl#4}::bitand) kernel/libs/typeflags-util/src/bool.rs:38:5: 38:45 (#0)
+FLUX checking: DefId(0:35 ~ typeflags_util[139a]::bool::{impl#5}::bitand) kernel/libs/typeflags-util/src/bool.rs:46:5: 46:45 (#0)
+FLUX checking: DefId(0:39 ~ typeflags_util[139a]::bool::{impl#6}::bitor) kernel/libs/typeflags-util/src/bool.rs:54:5: 54:44 (#0)
+FLUX checking: DefId(0:43 ~ typeflags_util[139a]::bool::{impl#7}::bitor) kernel/libs/typeflags-util/src/bool.rs:62:5: 62:44 (#0)
+FLUX checking: DefId(0:126 ~ typeflags_util[139a]::set::{impl#0}::new) kernel/libs/typeflags-util/src/set.rs:21:5: 21:25 (#0)
+FLUX checking: DefId(0:202 ~ typeflags_util[139a]::set::{impl#9}::clone) kernel/libs/typeflags-util/src/set.rs:16:10: 16:15 (#40)
+FLUX checking: DefId(0:209 ~ typeflags_util[139a]::set::{impl#11}::fmt) kernel/libs/typeflags-util/src/set.rs:16:23: 16:28 (#42)
+FLUX checking: DefId(0:214 ~ typeflags_util[139a]::set::{impl#13}::clone) kernel/libs/typeflags-util/src/set.rs:27:10: 27:15 (#43)
+FLUX checking: DefId(0:217 ~ typeflags_util[139a]::set::{impl#15}::fmt) kernel/libs/typeflags-util/src/set.rs:27:23: 27:28 (#45)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  26.99ms
+Functions checked:                                        11
+Min:                                                122.95µs
+Max:                                                 14.65ms
+Mean:                                                 1.82ms
+Std. Dev.:                                            4.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <bool::True as core::ops::Not>::not                14.65ms
+• <set::Cons<T, S> as core::clone::Clone>::clone    935.28µs
+• <set::Cons<T, S> as core::fmt::Debug>::fmt        824.12µs
+• set::Cons::<T, S>::new                            713.85µs
+• <set::Nil as core::fmt::Debug>::fmt               494.88µs
+────────────────────────────────────────────────────────────
+summary. 11 functions processed: 11 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 61.34ms
+warning: `typeflags-util` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights)
+   Compiling aster-rights-proc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-rights-proc)
+FLUX checking: DefId(0:29 ~ aster_rights_proc[a52b]::require_attr::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_attr.rs:20:5: 20:66 (#0)
+FLUX checking: DefId(0:31 ~ aster_rights_proc[a52b]::require_attr::{impl#1}::fold_generics) kernel/libs/aster-rights-proc/src/require_attr.rs:32:5: 32:57 (#0)
+FLUX checking: DefId(0:32 ~ aster_rights_proc[a52b]::require_attr::expand_require) kernel/libs/aster-rights-proc/src/require_attr.rs:68:1: 68:94 (#0)
+FLUX checking: DefId(0:33 ~ aster_rights_proc[a52b]::require_attr::is_generic_param) kernel/libs/aster-rights-proc/src/require_attr.rs:87:1: 87:92 (#0)
+FLUX checking: DefId(0:34 ~ aster_rights_proc[a52b]::require_attr::set_contain_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:109:1: 113:17 (#0)
+FLUX checking: DefId(0:35 ~ aster_rights_proc[a52b]::require_attr::set_include_where_clause) kernel/libs/aster-rights-proc/src/require_attr.rs:160:1: 164:17 (#0)
+FLUX checking: DefId(0:50 ~ aster_rights_proc[a52b]::require_item::{impl#0}::parse) kernel/libs/aster-rights-proc/src/require_item.rs:11:5: 11:66 (#0)
+FLUX checking: DefId(0:51 ~ aster_rights_proc[a52b]::require) kernel/libs/aster-rights-proc/src/lib.rs:84:1: 87:29 (#0)
+FLUX checking: DefId(0:54 ~ aster_rights_proc[a52b]::_::_DECLS) no-location (#296)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 101.80ms
+Functions checked:                                         9
+Min:                                                690.50µs
+Max:                                                 37.55ms
+Mean:                                                11.03ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …attr::RequireAttr as syn::parse::Parse>::parse    37.55ms
+• require_attr::set_include_where_clause             22.69ms
+• require_attr::set_contain_where_clause             19.03ms
+• …RequireAttr as syn::fold::Fold>::fold_generics     6.28ms
+• require_attr::expand_require                        5.09ms
+────────────────────────────────────────────────────────────
+summary. 8 functions processed: 9 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 783.04ms
+warning: `aster-rights-proc` (lib) generated 2 warnings (2 duplicates)
+   Compiling short-vis-path v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/short-vis-path)
+FLUX checking: DefId(0:27 ~ short_vis_path[aec7]::args::{impl#0}::parse) kernel/libs/short-vis-path/src/args.rs:19:5: 19:56 (#0)
+FLUX checking: DefId(0:31 ~ short_vis_path[aec7]::args::{impl#1}::parse) kernel/libs/short-vis-path/src/args.rs:41:5: 41:56 (#0)
+FLUX checking: DefId(0:34 ~ short_vis_path[aec7]::args::{impl#2}::visit_visibility_mut) kernel/libs/short-vis-path/src/args.rs:71:5: 71:61 (#0)
+FLUX checking: DefId(0:35 ~ short_vis_path[aec7]::args::{impl#2}::visit_item_mut) kernel/libs/short-vis-path/src/args.rs:75:5: 75:50 (#0)
+FLUX checking: DefId(0:37 ~ short_vis_path[aec7]::args::{impl#3}::replace_restricted_vis_path) kernel/libs/short-vis-path/src/args.rs:89:5: 89:64 (#0)
+FLUX checking: DefId(0:38 ~ short_vis_path[aec7]::args::{impl#3}::replace_verbatim_vis_path) kernel/libs/short-vis-path/src/args.rs:100:5: 100:62 (#0)
+FLUX checking: DefId(0:43 ~ short_vis_path[aec7]::args::{impl#4}::new) kernel/libs/short-vis-path/src/args.rs:152:5: 152:21 (#0)
+FLUX checking: DefId(0:45 ~ short_vis_path[aec7]::args::{impl#4}::to_syn_path) kernel/libs/short-vis-path/src/args.rs:191:5: 191:55 (#0)
+FLUX checking: DefId(0:48 ~ short_vis_path[aec7]::add) kernel/libs/short-vis-path/src/lib.rs:16:1: 16:64 (#0)
+FLUX checking: DefId(0:51 ~ short_vis_path[aec7]::_::_DECLS) no-location (#31)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  87.65ms
+Functions checked:                                        10
+Min:                                                385.26µs
+Max:                                                 51.18ms
+Mean:                                                 8.51ms
+Std. Dev.:                                           14.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <args::Argument as syn::parse::Parse>::parse       51.18ms
+• args::ExpandedPath::new                             9.25ms
+• args::AddArguments::replace_verbatim_vis_path       9.14ms
+• args::ExpandedPath::to_syn_path                     5.41ms
+• …rgs::AddArguments as syn::parse::Parse>::parse     5.40ms
+────────────────────────────────────────────────────────────
+summary. 9 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 467.52ms
+warning: `short-vis-path` (lib) generated 2 warnings (2 duplicates)
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/cpio-decoder)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+   Compiling atomic-integer-wrapper v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/atomic-integer-wrapper)
+FLUX checking: DefId(0:28 ~ atomic_integer_wrapper[796e]::{impl#0}::parse) kernel/libs/atomic-integer-wrapper/src/lib.rs:67:5: 67:49 (#0)
+FLUX checking: DefId(0:29 ~ atomic_integer_wrapper[796e]::define_atomic_version_of_integer_like_type) kernel/libs/atomic-integer-wrapper/src/lib.rs:103:1: 103:85 (#0)
+FLUX checking: DefId(0:32 ~ atomic_integer_wrapper[796e]::_::_DECLS) no-location (#1184)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 874.55ms
+Functions checked:                                         3
+Min:                                                653.36µs
+Max:                                                838.74ms
+Mean:                                               290.95ms
+Std. Dev.:                                          387.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• define_atomic_version_of_integer_like_type        838.74ms
+• <Input as syn::parse::Parse>::parse                33.44ms
+• _::_DECLS                                         653.36µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 3 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 1.19s
+warning: `atomic-integer-wrapper` (lib) generated 2 warnings (2 duplicates)
+    Checking logo-ascii-art v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/logo-ascii-art)
+FLUX checking: DefId(0:3 ~ logo_ascii_art[7c5a]::get_black_white_version) kernel/libs/logo-ascii-art/src/lib.rs:18:1: 18:49 (#0)
+FLUX checking: DefId(0:4 ~ logo_ascii_art[7c5a]::get_black_white_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:21:5: 21:32 (#0)
+FLUX checking: DefId(0:5 ~ logo_ascii_art[7c5a]::get_gradient_color_version) kernel/libs/logo-ascii-art/src/lib.rs:39:1: 39:52 (#0)
+FLUX checking: DefId(0:6 ~ logo_ascii_art[7c5a]::get_gradient_color_version::LOGO_ASCII_ART) kernel/libs/logo-ascii-art/src/lib.rs:44:5: 44:32 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   2.08ms
+Functions checked:                                         4
+Min:                                                211.01µs
+Max:                                                578.47µs
+Mean:                                               310.59µs
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• get_black_white_version                           578.47µs
+• get_gradient_color_version                        231.91µs
+• get_black_white_version::LOGO_ASCII_ART           220.97µs
+• get_gradient_color_version::LOGO_ASCII_ART        211.01µs
+────────────────────────────────────────────────────────────
+summary. 2 functions processed: 4 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 18.49ms
+warning: `logo-ascii-art` (lib) generated 2 warnings (2 duplicates)
+    Checking keyable-arc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/keyable-arc)
+FLUX checking: DefId(0:24 ~ keyable_arc[3240]::{impl#0}::new) kernel/libs/keyable-arc/src/lib.rs:128:5: 128:32 (#0)
+FLUX checking: DefId(0:27 ~ keyable_arc[3240]::{impl#1}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:136:5: 136:43 (#0)
+FLUX checking: DefId(0:28 ~ keyable_arc[3240]::{impl#1}::downgrade) kernel/libs/keyable-arc/src/lib.rs:142:5: 142:52 (#0)
+FLUX checking: DefId(0:29 ~ keyable_arc[3240]::{impl#1}::strong_count) kernel/libs/keyable-arc/src/lib.rs:148:5: 148:46 (#0)
+FLUX checking: DefId(0:30 ~ keyable_arc[3240]::{impl#1}::weak_count) kernel/libs/keyable-arc/src/lib.rs:154:5: 154:44 (#0)
+FLUX checking: DefId(0:34 ~ keyable_arc[3240]::{impl#2}::deref) kernel/libs/keyable-arc/src/lib.rs:163:5: 163:26 (#0)
+FLUX checking: DefId(0:37 ~ keyable_arc[3240]::{impl#3}::as_ref) kernel/libs/keyable-arc/src/lib.rs:170:5: 170:27 (#0)
+FLUX checking: DefId(0:40 ~ keyable_arc[3240]::{impl#4}::borrow) kernel/libs/keyable-arc/src/lib.rs:177:5: 177:27 (#0)
+FLUX checking: DefId(0:43 ~ keyable_arc[3240]::{impl#5}::from) kernel/libs/keyable-arc/src/lib.rs:184:5: 184:33 (#0)
+FLUX checking: DefId(0:46 ~ keyable_arc[3240]::{impl#6}::from) kernel/libs/keyable-arc/src/lib.rs:191:5: 191:42 (#0)
+FLUX checking: DefId(0:49 ~ keyable_arc[3240]::{impl#7}::eq) kernel/libs/keyable-arc/src/lib.rs:197:5: 197:39 (#0)
+FLUX checking: DefId(0:54 ~ keyable_arc[3240]::{impl#9}::cmp) kernel/libs/keyable-arc/src/lib.rs:205:5: 205:44 (#0)
+FLUX checking: DefId(0:57 ~ keyable_arc[3240]::{impl#10}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:213:5: 213:69 (#0)
+FLUX checking: DefId(0:60 ~ keyable_arc[3240]::{impl#11}::hash) kernel/libs/keyable-arc/src/lib.rs:219:5: 219:41 (#0)
+FLUX checking: DefId(0:64 ~ keyable_arc[3240]::{impl#12}::clone) kernel/libs/keyable-arc/src/lib.rs:225:5: 225:28 (#0)
+FLUX checking: DefId(0:67 ~ keyable_arc[3240]::{impl#13}::fmt) kernel/libs/keyable-arc/src/lib.rs:231:5: 231:61 (#0)
+FLUX checking: DefId(0:74 ~ keyable_arc[3240]::{impl#14}::new) kernel/libs/keyable-arc/src/lib.rs:252:5: 252:25 (#0)
+FLUX checking: DefId(0:75 ~ keyable_arc[3240]::{impl#14}::as_ptr) kernel/libs/keyable-arc/src/lib.rs:261:5: 261:37 (#0)
+FLUX checking: DefId(0:78 ~ keyable_arc[3240]::{impl#15}::upgrade) kernel/libs/keyable-arc/src/lib.rs:272:5: 272:51 (#0)
+FLUX checking: DefId(0:80 ~ keyable_arc[3240]::{impl#15}::strong_count) kernel/libs/keyable-arc/src/lib.rs:278:5: 278:40 (#0)
+FLUX checking: DefId(0:81 ~ keyable_arc[3240]::{impl#15}::weak_count) kernel/libs/keyable-arc/src/lib.rs:284:5: 284:38 (#0)
+FLUX checking: DefId(0:84 ~ keyable_arc[3240]::{impl#16}::eq) kernel/libs/keyable-arc/src/lib.rs:290:5: 290:39 (#0)
+FLUX checking: DefId(0:89 ~ keyable_arc[3240]::{impl#18}::cmp) kernel/libs/keyable-arc/src/lib.rs:298:5: 298:44 (#0)
+FLUX checking: DefId(0:92 ~ keyable_arc[3240]::{impl#19}::partial_cmp) kernel/libs/keyable-arc/src/lib.rs:307:5: 307:70 (#0)
+FLUX checking: DefId(0:95 ~ keyable_arc[3240]::{impl#20}::hash) kernel/libs/keyable-arc/src/lib.rs:313:5: 313:41 (#0)
+FLUX checking: DefId(0:99 ~ keyable_arc[3240]::{impl#21}::from) kernel/libs/keyable-arc/src/lib.rs:320:5: 320:35 (#0)
+FLUX checking: DefId(0:102 ~ keyable_arc[3240]::{impl#22}::from) kernel/libs/keyable-arc/src/lib.rs:326:5: 326:43 (#0)
+FLUX checking: DefId(0:105 ~ keyable_arc[3240]::{impl#23}::clone) kernel/libs/keyable-arc/src/lib.rs:332:5: 332:28 (#0)
+FLUX checking: DefId(0:108 ~ keyable_arc[3240]::{impl#24}::fmt) kernel/libs/keyable-arc/src/lib.rs:338:5: 338:61 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  50.26ms
+Functions checked:                                        29
+Min:                                                253.20µs
+Max:                                                 18.36ms
+Mean:                                                 1.43ms
+Std. Dev.:                                            3.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• KeyableArc::<T>::new                               18.36ms
+• <KeyableArc<T> as core::cmp::Ord>::cmp              1.83ms
+• <KeyableWeak<T> as core::cmp::Ord>::cmp             1.73ms
+• KeyableWeak::<T>::upgrade                           1.67ms
+• <KeyableWeak<T> as core::cmp::PartialEq>::eq        1.18ms
+────────────────────────────────────────────────────────────
+summary. 29 functions processed: 29 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 94.63ms
+warning: `keyable-arc` (lib) generated 2 warnings (2 duplicates)
+    Checking sparse-id-alloc v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/sparse-id-alloc)
+warning: `ostd` (lib) generated 32 warnings
+    Checking osdk-heap-allocator v0.19.0 (/root/no-panic-tools/aster-exp/osdk/deps/heap-allocator)
+FLUX checking: DefId(0:6 ~ sparse_id_alloc[1fb2]::{impl#0}::new) kernel/libs/sparse-id-alloc/src/lib.rs:37:5: 37:49 (#0)
+FLUX checking: DefId(0:7 ~ sparse_id_alloc[1fb2]::{impl#0}::alloc) kernel/libs/sparse-id-alloc/src/lib.rs:49:5: 49:43 (#0)
+FLUX checking: DefId(0:11 ~ sparse_id_alloc[1fb2]::{impl#0}::free) kernel/libs/sparse-id-alloc/src/lib.rs:90:5: 90:36 (#0)
+FLUX checking: DefId(0:19 ~ sparse_id_alloc[1fb2]::{impl#1}::clone) kernel/libs/sparse-id-alloc/src/lib.rs:21:10: 21:15 (#4)
+FLUX checking: DefId(0:21 ~ sparse_id_alloc[1fb2]::{impl#2}::fmt) kernel/libs/sparse-id-alloc/src/lib.rs:21:17: 21:22 (#5)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  53.37ms
+Functions checked:                                         5
+Min:                                                  1.17ms
+Max:                                                 29.64ms
+Mean:                                                10.30ms
+Std. Dev.:                                           10.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• SparseIdAlloc::new                                 29.64ms
+• SparseIdAlloc::alloc                               11.52ms
+• SparseIdAlloc::free                                 7.68ms
+• <SparseIdAlloc as core::clone::Clone>::clone        1.50ms
+• <SparseIdAlloc as core::fmt::Debug>::fmt            1.17ms
+────────────────────────────────────────────────────────────
+summary. 5 functions processed: 5 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 108.34ms
+warning: `sparse-id-alloc` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-console v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/console)
+    Checking aster-util v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-util)
+    Checking aster-input v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/input)
+kernel/core/comps/input/src/input_dev.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:78:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `aster-input` (lib) generated 4 warnings
+    Checking aster-fuse v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/aster-fuse)
+    Checking aster-softirq v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/softirq)
+    Checking dma-pool v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/dma-pool)
+FLUX checking: DefId(0:52 ~ dma_pool[fcdf]::arena::{impl#0}::new) kernel/libs/dma-pool/src/arena.rs:39:5: 39:59 (#0)
+FLUX checking: DefId(0:53 ~ dma_pool[fcdf]::arena::{impl#0}::alloc) kernel/libs/dma-pool/src/arena.rs:54:5: 54:77 (#0)
+FLUX checking: DefId(0:56 ~ dma_pool[fcdf]::arena::{impl#0}::free) kernel/libs/dma-pool/src/arena.rs:97:5: 97:45 (#0)
+FLUX checking: DefId(0:59 ~ dma_pool[fcdf]::arena::{impl#1}::byte_range) kernel/libs/dma-pool/src/arena.rs:117:5: 117:41 (#0)
+FLUX checking: DefId(0:60 ~ dma_pool[fcdf]::arena::{impl#1}::absolute_byte_range) kernel/libs/dma-pool/src/arena.rs:121:5: 121:84 (#0)
+FLUX checking: DefId(0:61 ~ dma_pool[fcdf]::arena::{impl#1}::sync_from_device) kernel/libs/dma-pool/src/arena.rs:131:5: 131:75 (#0)
+FLUX checking: DefId(0:62 ~ dma_pool[fcdf]::arena::{impl#1}::sync_to_device) kernel/libs/dma-pool/src/arena.rs:138:5: 138:73 (#0)
+FLUX checking: DefId(0:65 ~ dma_pool[fcdf]::arena::{impl#2}::drop) kernel/libs/dma-pool/src/arena.rs:146:5: 146:23 (#0)
+FLUX checking: DefId(0:68 ~ dma_pool[fcdf]::arena::{impl#3}::size) kernel/libs/dma-pool/src/arena.rs:152:5: 152:28 (#0)
+FLUX checking: DefId(0:71 ~ dma_pool[fcdf]::arena::{impl#4}::daddr) kernel/libs/dma-pool/src/arena.rs:158:5: 158:39 (#0)
+FLUX checking: DefId(0:75 ~ dma_pool[fcdf]::arena::{impl#5}::reader) kernel/libs/dma-pool/src/arena.rs:166:5: 166:57 (#0)
+FLUX checking: DefId(0:76 ~ dma_pool[fcdf]::arena::{impl#5}::writer) kernel/libs/dma-pool/src/arena.rs:173:5: 173:57 (#0)
+FLUX checking: DefId(0:99 ~ dma_pool[fcdf]::buffer::{impl#0}::sync_from_device) kernel/libs/dma-pool/src/buffer.rs:29:5: 29:75 (#0)
+FLUX checking: DefId(0:100 ~ dma_pool[fcdf]::buffer::{impl#0}::sync_to_device) kernel/libs/dma-pool/src/buffer.rs:38:5: 38:73 (#0)
+FLUX checking: DefId(0:103 ~ dma_pool[fcdf]::buffer::{impl#1}::daddr) kernel/libs/dma-pool/src/buffer.rs:48:5: 48:29 (#0)
+FLUX checking: DefId(0:106 ~ dma_pool[fcdf]::buffer::{impl#2}::size) kernel/libs/dma-pool/src/buffer.rs:58:5: 58:28 (#0)
+FLUX checking: DefId(0:110 ~ dma_pool[fcdf]::buffer::{impl#3}::reader) kernel/libs/dma-pool/src/buffer.rs:70:5: 70:57 (#0)
+FLUX checking: DefId(0:111 ~ dma_pool[fcdf]::buffer::{impl#3}::writer) kernel/libs/dma-pool/src/buffer.rs:78:5: 78:57 (#0)
+FLUX checking: DefId(0:119 ~ dma_pool[fcdf]::{impl#0}::new) kernel/libs/dma-pool/src/lib.rs:71:5: 76:19 (#0)
+FLUX checking: DefId(0:121 ~ dma_pool[fcdf]::{impl#0}::alloc_segment) kernel/libs/dma-pool/src/lib.rs:105:5: 105:81 (#0)
+FLUX checking: DefId(0:122 ~ dma_pool[fcdf]::{impl#0}::segment_size) kernel/libs/dma-pool/src/lib.rs:139:5: 139:40 (#0)
+FLUX checking: DefId(0:125 ~ dma_pool[fcdf]::{impl#1}::new) kernel/libs/dma-pool/src/lib.rs:158:5: 162:35 (#0)
+FLUX checking: DefId(0:126 ~ dma_pool[fcdf]::{impl#1}::alloc_segment) kernel/libs/dma-pool/src/lib.rs:175:5: 175:64 (#0)
+FLUX checking: DefId(0:127 ~ dma_pool[fcdf]::{impl#1}::nr_blocks_per_page) kernel/libs/dma-pool/src/lib.rs:187:5: 187:48 (#0)
+kernel/libs/dma-pool/src/lib.rs:188:9: error[E0999]: assertion might fail: possible division by zero
+FLUX checking: DefId(0:128 ~ dma_pool[fcdf]::{impl#1}::is_full) kernel/libs/dma-pool/src/lib.rs:191:5: 191:30 (#0)
+FLUX checking: DefId(0:129 ~ dma_pool[fcdf]::get_next_free_index) kernel/libs/dma-pool/src/lib.rs:197:1: 197:88 (#0)
+FLUX checking: DefId(0:132 ~ dma_pool[fcdf]::{impl#2}::daddr) kernel/libs/dma-pool/src/lib.rs:219:5: 219:29 (#0)
+FLUX checking: DefId(0:135 ~ dma_pool[fcdf]::{impl#3}::size) kernel/libs/dma-pool/src/lib.rs:225:5: 225:32 (#0)
+FLUX checking: DefId(0:136 ~ dma_pool[fcdf]::{impl#3}::storage) kernel/libs/dma-pool/src/lib.rs:229:5: 229:45 (#0)
+FLUX checking: DefId(0:137 ~ dma_pool[fcdf]::{impl#3}::reader) kernel/libs/dma-pool/src/lib.rs:236:5: 236:74 (#0)
+FLUX checking: DefId(0:138 ~ dma_pool[fcdf]::{impl#3}::writer) kernel/libs/dma-pool/src/lib.rs:245:5: 245:74 (#0)
+FLUX checking: DefId(0:139 ~ dma_pool[fcdf]::{impl#3}::sync_from_device) kernel/libs/dma-pool/src/lib.rs:254:5: 254:88 (#0)
+FLUX checking: DefId(0:140 ~ dma_pool[fcdf]::{impl#3}::sync_to_device) kernel/libs/dma-pool/src/lib.rs:265:5: 265:86 (#0)
+FLUX checking: DefId(0:143 ~ dma_pool[fcdf]::{impl#4}::drop) kernel/libs/dma-pool/src/lib.rs:278:5: 278:23 (#0)
+kernel/libs/aster-fuse/src/attr.rs:10:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:12:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:32:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:34:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:124:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:126:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:128:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:130:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:132:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:134:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:136:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:13:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/forget.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:77:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:79:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:81:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:85:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:87:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/link.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/release.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/rename.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/write.rs:45:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/dma-pool/src/lib.rs:296:31: error[E0999]: assertion might fail: possible division by zero
+kernel/libs/dma-pool/src/lib.rs:290:38: error[E0999]: assertion might fail: possible division by zero
+FLUX checking: DefId(0:152 ~ dma_pool[fcdf]::arena::{impl#6}::fmt) kernel/libs/dma-pool/src/arena.rs:23:10: 23:15 (#14)
+FLUX checking: DefId(0:157 ~ dma_pool[fcdf]::arena::{impl#7}::fmt) kernel/libs/dma-pool/src/arena.rs:29:10: 29:15 (#15)
+FLUX checking: DefId(0:165 ~ dma_pool[fcdf]::arena::{impl#8}::fmt) kernel/libs/dma-pool/src/arena.rs:110:10: 110:15 (#20)
+FLUX checking: DefId(0:179 ~ dma_pool[fcdf]::buffer::{impl#4}::fmt) kernel/libs/dma-pool/src/buffer.rs:17:10: 17:15 (#21)
+FLUX checking: DefId(0:189 ~ dma_pool[fcdf]::{impl#5}::fmt) kernel/libs/dma-pool/src/lib.rs:46:10: 46:15 (#22)
+FLUX checking: DefId(0:199 ~ dma_pool[fcdf]::{impl#6}::fmt) kernel/libs/dma-pool/src/lib.rs:144:10: 144:15 (#31)
+FLUX checking: DefId(0:206 ~ dma_pool[fcdf]::{impl#7}::fmt) kernel/libs/dma-pool/src/lib.rs:212:10: 212:15 (#32)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 646.14ms
+Functions checked:                                        41
+Min:                                                412.49µs
+Max:                                                311.52ms
+Mean:                                                15.47ms
+Std. Dev.:                                           50.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <DmaSegment<D> as core::ops::Drop>::drop          311.52ms
+• arena::DmaArenaPool::<D>::new                     122.16ms
+• DmaPool::<D>::alloc_segment                        29.56ms
+• arena::DmaArenaPool::<D>::alloc                    28.28ms
+• DmaPage::<D>::nr_blocks_per_page                   27.12ms
+────────────────────────────────────────────────────────────
+warning: `dma-pool` (lib) generated 1 warning (1 duplicate)
+error: could not compile `dma-pool` (lib) due to 3 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+    Checking device-id v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/device-id)
+FLUX checking: DefId(0:7 ~ device_id[a61f]::{impl#0}::new) kernel/libs/device-id/src/lib.rs:23:5: 23:61 (#0)
+FLUX checking: DefId(0:8 ~ device_id[a61f]::{impl#0}::null) kernel/libs/device-id/src/lib.rs:28:5: 28:32 (#0)
+FLUX checking: DefId(0:9 ~ device_id[a61f]::{impl#0}::to_raw) kernel/libs/device-id/src/lib.rs:33:5: 33:32 (#0)
+FLUX checking: DefId(0:10 ~ device_id[a61f]::{impl#0}::major) kernel/libs/device-id/src/lib.rs:38:5: 38:35 (#0)
+FLUX checking: DefId(0:11 ~ device_id[a61f]::{impl#0}::minor) kernel/libs/device-id/src/lib.rs:43:5: 43:35 (#0)
+FLUX checking: DefId(0:12 ~ device_id[a61f]::{impl#0}::is_null) kernel/libs/device-id/src/lib.rs:50:5: 50:33 (#0)
+FLUX checking: DefId(0:13 ~ device_id[a61f]::{impl#0}::is_anonymous) kernel/libs/device-id/src/lib.rs:57:5: 57:38 (#0)
+FLUX checking: DefId(0:15 ~ device_id[a61f]::{impl#1}::from_encoded_u64) kernel/libs/device-id/src/lib.rs:66:5: 66:54 (#0)
+FLUX checking: DefId(0:16 ~ device_id[a61f]::{impl#1}::as_encoded_u64) kernel/libs/device-id/src/lib.rs:74:5: 74:40 (#0)
+FLUX checking: DefId(0:17 ~ device_id[a61f]::decode_device_numbers) kernel/libs/device-id/src/lib.rs:82:1: 82:53 (#0)
+FLUX checking: DefId(0:18 ~ device_id[a61f]::encode_device_numbers) kernel/libs/device-id/src/lib.rs:99:1: 99:60 (#0)
+FLUX checking: DefId(0:30 ~ device_id[a61f]::{impl#3}::clone) kernel/libs/device-id/src/lib.rs:18:10: 18:15 (#11)
+FLUX checking: DefId(0:33 ~ device_id[a61f]::{impl#5}::fmt) kernel/libs/device-id/src/lib.rs:18:23: 18:28 (#13)
+FLUX checking: DefId(0:35 ~ device_id[a61f]::{impl#6}::assert_fields_are_eq) kernel/libs/device-id/src/lib.rs:18:30: 18:32 (#14)
+FLUX checking: DefId(0:38 ~ device_id[a61f]::{impl#8}::eq) kernel/libs/device-id/src/lib.rs:18:34: 18:43 (#15)
+FLUX checking: DefId(0:40 ~ device_id[a61f]::{impl#9}::hash) kernel/libs/device-id/src/lib.rs:18:45: 18:49 (#16)
+FLUX checking: DefId(0:43 ~ device_id[a61f]::{impl#10}::partial_cmp) kernel/libs/device-id/src/lib.rs:18:51: 18:61 (#17)
+FLUX checking: DefId(0:45 ~ device_id[a61f]::{impl#11}::cmp) kernel/libs/device-id/src/lib.rs:18:63: 18:66 (#18)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  41.73ms
+Functions checked:                                        18
+Min:                                                144.27µs
+Max:                                                 23.77ms
+Mean:                                                 2.12ms
+Std. Dev.:                                            5.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• DeviceId::new                                      23.77ms
+• DeviceId::from_encoded_u64                          7.15ms
+• DeviceId::as_encoded_u64                          839.72µs
+• <DeviceId as core::fmt::Debug>::fmt               813.89µs
+• …eviceId as core::cmp::PartialOrd>::partial_cmp   725.87µs
+────────────────────────────────────────────────────────────
+summary. 18 functions processed: 18 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 95.63ms
+warning: `device-id` (lib) generated 2 warnings (2 duplicates)
+    Checking aster-systree v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/systree)
+    Checking aster-device v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/device)
+warning: `aster-fuse` (lib) generated 72 warnings
+    Checking aster-cmdline v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/cmdline)
+kernel/core/comps/cmdline/src/lib.rs:52:12: warning: the feature `int_from_ascii` has been stable since 1.102.0-nightly and no longer requires an attribute to enable
+warning: `aster-cmdline` (lib) generated 1 warning
+    Checking aster-time v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/time)
+FLUX checking: DefId(0:49 ~ aster_device[5a18]::bus::device::{impl#0}::builder) kernel/core/comps/device/src/bus/device.rs:43:5: 47:29 (#0)
+FLUX checking: DefId(0:51 ~ aster_device[5a18]::bus::device::{impl#0}::bus) kernel/core/comps/device/src/bus/device.rs:52:5: 52:44 (#0)
+FLUX checking: DefId(0:52 ~ aster_device[5a18]::bus::device::{impl#0}::payload) kernel/core/comps/device/src/bus/device.rs:57:5: 57:40 (#0)
+FLUX checking: DefId(0:53 ~ aster_device[5a18]::bus::device::{impl#0}::driver) kernel/core/comps/device/src/bus/device.rs:62:5: 62:57 (#0)
+FLUX checking: DefId(0:54 ~ aster_device[5a18]::bus::device::{impl#0}::bind_lock) kernel/core/comps/device/src/bus/device.rs:67:5: 67:49 (#0)
+FLUX checking: DefId(0:55 ~ aster_device[5a18]::bus::device::{impl#0}::take_driver) kernel/core/comps/device/src/bus/device.rs:72:5: 72:69 (#0)
+FLUX checking: DefId(0:56 ~ aster_device[5a18]::bus::device::{impl#0}::set_driver) kernel/core/comps/device/src/bus/device.rs:77:5: 77:66 (#0)
+FLUX checking: DefId(0:57 ~ aster_device[5a18]::bus::device::{impl#0}::this) kernel/core/comps/device/src/bus/device.rs:82:5: 82:43 (#0)
+FLUX checking: DefId(0:58 ~ aster_device[5a18]::bus::device::{impl#0}::add_driver_attrs) kernel/core/comps/device/src/bus/device.rs:89:5: 89:87 (#0)
+FLUX checking: DefId(0:59 ~ aster_device[5a18]::bus::device::{impl#0}::remove_attrs) kernel/core/comps/device/src/bus/device.rs:94:5: 94:60 (#0)
+FLUX checking: DefId(0:62 ~ aster_device[5a18]::bus::device::{impl#1}::build) kernel/core/comps/device/src/bus/device.rs:110:5: 110:44 (#0)
+kernel/core/comps/device/src/bus/device.rs:113:50: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:66 ~ aster_device[5a18]::bus::device::{impl#2}::subsystem) kernel/core/comps/device/src/bus/device.rs:128:5: 128:37 (#0)
+kernel/core/comps/device/src/bus/device.rs:129:24: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:70 ~ aster_device[5a18]::bus::device::{impl#3}::deref) kernel/core/comps/device/src/bus/device.rs:136:5: 136:34 (#0)
+FLUX checking: DefId(0:73 ~ aster_device[5a18]::bus::device::{impl#4}::base) kernel/core/comps/device/src/bus/device.rs:142:5: 142:34 (#0)
+FLUX checking: DefId(0:74 ~ aster_device[5a18]::bus::device::{impl#4}::attr_groups) kernel/core/comps/device/src/bus/device.rs:146:5: 146:47 (#0)
+FLUX checking: DefId(0:75 ~ aster_device[5a18]::bus::device::{impl#4}::devnode_override) kernel/core/comps/device/src/bus/device.rs:150:5: 150:50 (#0)
+FLUX checking: DefId(0:76 ~ aster_device[5a18]::bus::device::{impl#4}::append_uevent_vars) kernel/core/comps/device/src/bus/device.rs:154:5: 154:70 (#0)
+FLUX checking: DefId(0:79 ~ aster_device[5a18]::bus::device::{impl#5}::fmt) kernel/core/comps/device/src/bus/device.rs:168:5: 168:73 (#0)
+FLUX checking: DefId(0:111 ~ aster_device[5a18]::bus::driver::Driver::on_release) kernel/core/comps/device/src/bus/driver.rs:103:5: 103:51 (#0)
+FLUX checking: DefId(0:124 ~ aster_device[5a18]::bus::driver::{impl#0}::new) kernel/core/comps/device/src/bus/driver.rs:135:5: 135:96 (#0)
+kernel/core/comps/device/src/bus/driver.rs:147:38: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [Driver<B>]
+                                 right: [Driver<{ B | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:124 ~ aster_device[5a18]::bus::driver::{impl#0}::new), span: kernel/core/comps/device/src/bus/driver.rs:135:5: 135:96 (#0)]
+
+FLUX checking: DefId(0:126 ~ aster_device[5a18]::bus::driver::{impl#0}::dev_attrs) kernel/core/comps/device/src/bus/driver.rs:164:5: 164:68 (#0)
+FLUX checking: DefId(0:127 ~ aster_device[5a18]::bus::driver::{impl#0}::dir) kernel/core/comps/device/src/bus/driver.rs:169:5: 169:42 (#0)
+FLUX checking: DefId(0:128 ~ aster_device[5a18]::bus::driver::{impl#0}::state) kernel/core/comps/device/src/bus/driver.rs:174:5: 174:57 (#0)
+FLUX checking: DefId(0:129 ~ aster_device[5a18]::bus::driver::{impl#0}::bus) kernel/core/comps/device/src/bus/driver.rs:179:5: 179:47 (#0)
+FLUX checking: DefId(0:133 ~ aster_device[5a18]::bus::driver::{impl#1}::deref) kernel/core/comps/device/src/bus/driver.rs:187:5: 187:38 (#0)
+kernel/core/comps/device/src/bus/driver.rs:188:9: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [Driver<B>]
+                                 right: [Driver<{ B | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:133 ~ aster_device[5a18]::bus::driver::{impl#1}::deref), span: kernel/core/comps/device/src/bus/driver.rs:187:5: 187:38 (#0)]
+
+FLUX checking: DefId(0:134 ~ aster_device[5a18]::bus::driver::remove_driver_links) kernel/core/comps/device/src/bus/driver.rs:194:1: 194:98 (#0)
+FLUX checking: DefId(0:145 ~ aster_device[5a18]::bus::driver::{impl#2}::start_binding) kernel/core/comps/device/src/bus/driver.rs:217:5: 217:82 (#0)
+FLUX checking: DefId(0:146 ~ aster_device[5a18]::bus::driver::{impl#2}::finish_binding) kernel/core/comps/device/src/bus/driver.rs:226:5: 226:69 (#0)
+FLUX checking: DefId(0:148 ~ aster_device[5a18]::bus::driver::{impl#2}::abort_binding) kernel/core/comps/device/src/bus/driver.rs:235:5: 235:68 (#0)
+FLUX checking: DefId(0:150 ~ aster_device[5a18]::bus::driver::{impl#2}::forget_bound) kernel/core/comps/device/src/bus/driver.rs:242:5: 242:67 (#0)
+FLUX checking: DefId(0:152 ~ aster_device[5a18]::bus::driver::{impl#2}::set_unregistered) kernel/core/comps/device/src/bus/driver.rs:249:5: 249:80 (#0)
+FLUX checking: DefId(0:153 ~ aster_device[5a18]::bus::driver::{impl#2}::new) kernel/core/comps/device/src/bus/driver.rs:260:5: 260:21 (#0)
+FLUX checking: DefId(0:159 ~ aster_device[5a18]::bus::driver::{impl#3}::store) kernel/core/comps/device/src/bus/driver.rs:274:5: 274:59 (#0)
+FLUX checking: DefId(0:162 ~ aster_device[5a18]::bus::driver::{impl#4}::fmt) kernel/core/comps/device/src/bus/driver.rs:287:5: 287:73 (#0)
+FLUX checking: DefId(0:212 ~ aster_device[5a18]::bus::register) kernel/core/comps/device/src/bus/mod.rs:96:1: 96:61 (#0)
+kernel/core/comps/device/src/bus/mod.rs:106:22: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:227 ~ aster_device[5a18]::bus::{impl#0}::register_driver) kernel/core/comps/device/src/bus/mod.rs:146:5: 146:94 (#0)
+kernel/core/comps/device/src/bus/mod.rs:151:18: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [Driver<B>]
+                                 right: [Driver<{ B | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:227 ~ aster_device[5a18]::bus::{impl#0}::register_driver), span: kernel/core/comps/device/src/bus/mod.rs:146:5: 146:94 (#0)]
+
+FLUX checking: DefId(0:229 ~ aster_device[5a18]::bus::{impl#0}::unregister_driver) kernel/core/comps/device/src/bus/mod.rs:174:5: 174:81 (#0)
+    Checking aster-logger v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/logger)
+FLUX checking: DefId(0:231 ~ aster_device[5a18]::bus::{impl#0}::unbind) kernel/core/comps/device/src/bus/mod.rs:206:5: 206:64 (#0)
+FLUX checking: DefId(0:232 ~ aster_device[5a18]::bus::{impl#0}::bind) kernel/core/comps/device/src/bus/mod.rs:211:5: 215:20 (#0)
+FLUX checking: DefId(0:233 ~ aster_device[5a18]::bus::{impl#0}::probe) kernel/core/comps/device/src/bus/mod.rs:223:5: 223:59 (#0)
+FLUX checking: DefId(0:234 ~ aster_device[5a18]::bus::{impl#0}::unbind_from) kernel/core/comps/device/src/bus/mod.rs:238:5: 238:98 (#0)
+FLUX checking: DefId(0:235 ~ aster_device[5a18]::bus::{impl#0}::try_bind) kernel/core/comps/device/src/bus/mod.rs:242:5: 242:93 (#0)
+FLUX checking: DefId(0:236 ~ aster_device[5a18]::bus::{impl#0}::bind_inner) kernel/core/comps/device/src/bus/mod.rs:273:5: 273:95 (#0)
+FLUX checking: DefId(0:237 ~ aster_device[5a18]::bus::{impl#0}::unbind_inner) kernel/core/comps/device/src/bus/mod.rs:304:5: 308:20 (#0)
+FLUX checking: DefId(0:239 ~ aster_device[5a18]::bus::{impl#0}::is_autoprobe_enabled) kernel/core/comps/device/src/bus/mod.rs:336:5: 336:43 (#0)
+FLUX checking: DefId(0:240 ~ aster_device[5a18]::bus::{impl#0}::set_autoprobe) kernel/core/comps/device/src/bus/mod.rs:341:5: 341:38 (#0)
+FLUX checking: DefId(0:241 ~ aster_device[5a18]::bus::{impl#0}::bus) kernel/core/comps/device/src/bus/mod.rs:346:5: 346:24 (#0)
+FLUX checking: DefId(0:242 ~ aster_device[5a18]::bus::{impl#0}::devices) kernel/core/comps/device/src/bus/mod.rs:351:5: 351:48 (#0)
+FLUX checking: DefId(0:243 ~ aster_device[5a18]::bus::{impl#0}::drivers) kernel/core/comps/device/src/bus/mod.rs:356:5: 356:51 (#0)
+FLUX checking: DefId(0:17 ~ aster_logger[6a97]::aster_logger::LOGGER) kernel/core/comps/logger/src/aster_logger.rs:13:1: 13:27 (#0)
+FLUX checking: DefId(0:244 ~ aster_device[5a18]::bus::{impl#0}::find_device) kernel/core/comps/device/src/bus/mod.rs:361:5: 361:67 (#0)
+FLUX checking: DefId(0:19 ~ aster_logger[6a97]::aster_logger::{impl#0}::log) kernel/core/comps/logger/src/aster_logger.rs:16:5: 16:35 (#0)
+FLUX checking: DefId(0:248 ~ aster_device[5a18]::bus::{impl#1}::name) kernel/core/comps/device/src/bus/mod.rs:371:5: 371:35 (#0)
+FLUX checking: DefId(0:249 ~ aster_device[5a18]::bus::{impl#1}::dir) kernel/core/comps/device/src/bus/mod.rs:375:5: 375:30 (#0)
+FLUX checking: DefId(0:250 ~ aster_device[5a18]::bus::{impl#1}::index_dir) kernel/core/comps/device/src/bus/mod.rs:379:5: 379:36 (#0)
+FLUX checking: DefId(0:251 ~ aster_device[5a18]::bus::{impl#1}::keeps_glue_dir) kernel/core/comps/device/src/bus/mod.rs:383:5: 383:37 (#0)
+FLUX checking: DefId(0:252 ~ aster_device[5a18]::bus::{impl#1}::on_added) kernel/core/comps/device/src/bus/mod.rs:387:5: 387:49 (#0)
+FLUX checking: DefId(0:253 ~ aster_device[5a18]::bus::{impl#1}::on_removed) kernel/core/comps/device/src/bus/mod.rs:401:5: 401:51 (#0)
+FLUX checking: DefId(0:20 ~ aster_logger[6a97]::aster_logger::print_logs) kernel/core/comps/logger/src/aster_logger.rs:23:1: 23:53 (#0)
+FLUX checking: DefId(0:22 ~ aster_logger[6a97]::aster_logger::init) kernel/core/comps/logger/src/aster_logger.rs:64:1: 64:21 (#0)
+FLUX checking: DefId(0:34 ~ aster_logger[6a97]::console::_print) kernel/core/comps/logger/src/console.rs:15:1: 15:36 (#0)
+FLUX checking: DefId(0:257 ~ aster_device[5a18]::bus::{impl#2}::fmt) kernel/core/comps/device/src/bus/mod.rs:421:5: 421:73 (#0)
+FLUX checking: DefId(0:40 ~ aster_logger[6a97]::console::_print::{impl#0}::write_str) kernel/core/comps/logger/src/console.rs:27:9: 27:56 (#0)
+FLUX checking: DefId(0:263 ~ aster_device[5a18]::bus::{impl#3}::show) kernel/core/comps/device/src/bus/mod.rs:432:5: 432:64 (#0)
+FLUX checking: DefId(0:44 ~ aster_logger[6a97]::init) kernel/core/comps/logger/src/lib.rs:34:1: 34:44 (#0)
+FLUX checking: DefId(0:46 ~ aster_logger[6a97]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#23)
+FLUX checking: DefId(0:47 ~ aster_logger[6a97]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#23)
+FLUX checking: DefId(0:48 ~ aster_logger[6a97]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#23)
+FLUX checking: DefId(0:264 ~ aster_device[5a18]::bus::{impl#3}::store) kernel/core/comps/device/src/bus/mod.rs:444:5: 444:59 (#0)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  39.62ms
+Functions checked:                                        10
+Min:                                                 86.04µs
+Max:                                                 20.68ms
+Mean:                                                 3.80ms
+Std. Dev.:                                            6.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …er_logger::AsterLogger as ostd::log::Log>::log    20.68ms
+• …t::Printer<'_> as core::fmt::Write>::write_str     7.03ms
+• aster_logger::print_logs                            6.52ms
+• console::_print                                     1.30ms
+• _::__INVENTORY                                      1.10ms
+────────────────────────────────────────────────────────────
+summary. 7 functions processed: 10 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 94.48ms
+FLUX checking: DefId(0:301 ~ aster_device[5a18]::class::device::{impl#0}::builder) kernel/core/comps/device/src/class/device.rs:37:5: 41:31 (#0)
+FLUX checking: DefId(0:303 ~ aster_device[5a18]::class::device::{impl#0}::class) kernel/core/comps/device/src/class/device.rs:46:5: 46:48 (#0)
+FLUX checking: DefId(0:304 ~ aster_device[5a18]::class::device::{impl#0}::payload) kernel/core/comps/device/src/class/device.rs:51:5: 51:40 (#0)
+FLUX checking: DefId(0:305 ~ aster_device[5a18]::class::device::{impl#0}::this) kernel/core/comps/device/src/class/device.rs:56:5: 56:43 (#0)
+FLUX checking: DefId(0:308 ~ aster_device[5a18]::class::device::{impl#1}::build) kernel/core/comps/device/src/class/device.rs:73:5: 73:46 (#0)
+kernel/core/comps/device/src/class/device.rs:76:50: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:312 ~ aster_device[5a18]::class::device::{impl#2}::subsystem) kernel/core/comps/device/src/class/device.rs:89:5: 89:37 (#0)
+warning: `aster-logger` (lib) generated 2 warnings (2 duplicates)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/ring-buffer)
+kernel/core/comps/device/src/class/device.rs:90:26: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:316 ~ aster_device[5a18]::class::device::{impl#3}::deref) kernel/core/comps/device/src/class/device.rs:97:5: 97:34 (#0)
+FLUX checking: DefId(0:319 ~ aster_device[5a18]::class::device::{impl#4}::base) kernel/core/comps/device/src/class/device.rs:103:5: 103:34 (#0)
+FLUX checking: DefId(0:320 ~ aster_device[5a18]::class::device::{impl#4}::attr_groups) kernel/core/comps/device/src/class/device.rs:107:5: 107:47 (#0)
+FLUX checking: DefId(0:321 ~ aster_device[5a18]::class::device::{impl#4}::devnode_override) kernel/core/comps/device/src/class/device.rs:111:5: 111:50 (#0)
+FLUX checking: DefId(0:323 ~ aster_device[5a18]::class::device::{impl#4}::wants_device_link) kernel/core/comps/device/src/class/device.rs:129:5: 129:40 (#0)
+FLUX checking: DefId(0:324 ~ aster_device[5a18]::class::device::{impl#4}::append_uevent_vars) kernel/core/comps/device/src/class/device.rs:133:5: 133:70 (#0)
+FLUX checking: DefId(0:327 ~ aster_device[5a18]::class::device::{impl#5}::fmt) kernel/core/comps/device/src/class/device.rs:143:5: 143:73 (#0)
+FLUX checking: DefId(0:336 ~ aster_device[5a18]::class::observer::ClassObserver::on_device_removed) kernel/core/comps/device/src/class/observer.rs:37:5: 37:60 (#0)
+FLUX checking: DefId(0:362 ~ aster_device[5a18]::class::Class::devnode) kernel/core/comps/device/src/class/mod.rs:56:5: 56:67 (#0)
+FLUX checking: DefId(0:366 ~ aster_device[5a18]::class::register) kernel/core/comps/device/src/class/mod.rs:81:1: 81:67 (#0)
+kernel/core/comps/device/src/class/mod.rs:83:47: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:377 ~ aster_device[5a18]::class::{impl#0}::register_observer) kernel/core/comps/device/src/class/mod.rs:115:5: 115:87 (#0)
+kernel/core/comps/device/src/class/mod.rs:118:33: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [ClassObserver<C>]
+                                 right: [ClassObserver<{ C | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:377 ~ aster_device[5a18]::class::{impl#0}::register_observer), span: kernel/core/comps/device/src/class/mod.rs:115:5: 115:87 (#0)]
+
+FLUX checking: DefId(0:379 ~ aster_device[5a18]::class::{impl#0}::unregister_observer) kernel/core/comps/device/src/class/mod.rs:136:5: 136:90 (#0)
+kernel/core/comps/device/src/class/mod.rs:139:33: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [ClassObserver<C>]
+                                 right: [ClassObserver<{ C | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:379 ~ aster_device[5a18]::class::{impl#0}::unregister_observer), span: kernel/core/comps/device/src/class/mod.rs:136:5: 136:90 (#0)]
+
+FLUX checking: DefId(0:381 ~ aster_device[5a18]::class::{impl#0}::class) kernel/core/comps/device/src/class/mod.rs:154:5: 154:30 (#0)
+FLUX checking: DefId(0:382 ~ aster_device[5a18]::class::{impl#0}::devices) kernel/core/comps/device/src/class/mod.rs:159:5: 159:54 (#0)
+FLUX checking: DefId(0:383 ~ aster_device[5a18]::class::{impl#0}::find_device) kernel/core/comps/device/src/class/mod.rs:164:5: 164:73 (#0)
+FLUX checking: DefId(0:385 ~ aster_device[5a18]::class::{impl#0}::observers) kernel/core/comps/device/src/class/mod.rs:172:5: 172:58 (#0)
+kernel/core/comps/device/src/class/mod.rs:173:9: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [ClassObserver<C>]
+                                 right: [ClassObserver<{ C | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:385 ~ aster_device[5a18]::class::{impl#0}::observers), span: kernel/core/comps/device/src/class/mod.rs:172:5: 172:58 (#0)]
+
+FLUX checking: DefId(0:388 ~ aster_device[5a18]::class::{impl#1}::name) kernel/core/comps/device/src/class/mod.rs:178:5: 178:35 (#0)
+FLUX checking: DefId(0:389 ~ aster_device[5a18]::class::{impl#1}::dir) kernel/core/comps/device/src/class/mod.rs:182:5: 182:30 (#0)
+FLUX checking: DefId(0:390 ~ aster_device[5a18]::class::{impl#1}::index_dir) kernel/core/comps/device/src/class/mod.rs:186:5: 186:36 (#0)
+FLUX checking: DefId(0:391 ~ aster_device[5a18]::class::{impl#1}::keeps_glue_dir) kernel/core/comps/device/src/class/mod.rs:190:5: 190:37 (#0)
+FLUX checking: DefId(0:392 ~ aster_device[5a18]::class::{impl#1}::on_added) kernel/core/comps/device/src/class/mod.rs:194:5: 194:49 (#0)
+kernel/core/comps/device/src/class/mod.rs:203:25: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [ClassObserver<C>]
+                                 right: [ClassObserver<{ C | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:392 ~ aster_device[5a18]::class::{impl#1}::on_added), span: kernel/core/comps/device/src/class/mod.rs:194:5: 194:49 (#0)]
+
+FLUX checking: DefId(0:393 ~ aster_device[5a18]::class::{impl#1}::on_removed) kernel/core/comps/device/src/class/mod.rs:208:5: 208:51 (#0)
+kernel/core/comps/device/src/class/mod.rs:224:25: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [ClassObserver<C>]
+                                 right: [ClassObserver<{ C | * }>]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:393 ~ aster_device[5a18]::class::{impl#1}::on_removed), span: kernel/core/comps/device/src/class/mod.rs:208:5: 208:51 (#0)]
+
+FLUX checking: DefId(0:398 ~ aster_device[5a18]::class::{impl#2}::fmt) kernel/core/comps/device/src/class/mod.rs:232:5: 232:73 (#0)
+FLUX checking: DefId(0:448 ~ aster_device[5a18]::common::attr::{impl#0}::ro) kernel/core/comps/device/src/common/attr.rs:51:5: 51:65 (#0)
+FLUX checking: DefId(0:449 ~ aster_device[5a18]::common::attr::{impl#0}::rw) kernel/core/comps/device/src/common/attr.rs:61:5: 61:84 (#0)
+FLUX checking: DefId(0:450 ~ aster_device[5a18]::common::attr::{impl#0}::wo) kernel/core/comps/device/src/common/attr.rs:71:5: 71:67 (#0)
+FLUX checking: DefId(0:451 ~ aster_device[5a18]::common::attr::{impl#0}::name) kernel/core/comps/device/src/common/attr.rs:81:5: 81:39 (#0)
+kernel/core/comps/device/src/common/attr.rs:82:9: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 0, kind: Named(DefId(0:1611 ~ aster_device[5a18]::common::attr::StoreFn::'_)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:451 ~ aster_device[5a18]::common::attr::{impl#0}::name), span: kernel/core/comps/device/src/common/attr.rs:81:5: 81:39 (#0)]
+
+FLUX checking: DefId(0:452 ~ aster_device[5a18]::common::attr::{impl#0}::perms) kernel/core/comps/device/src/common/attr.rs:86:5: 86:36 (#0)
+kernel/core/comps/device/src/common/attr.rs:87:9: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 0, kind: Named(DefId(0:1611 ~ aster_device[5a18]::common::attr::StoreFn::'_)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:452 ~ aster_device[5a18]::common::attr::{impl#0}::perms), span: kernel/core/comps/device/src/common/attr.rs:86:5: 86:36 (#0)]
+
+FLUX checking: DefId(0:455 ~ aster_device[5a18]::common::attr::{impl#1}::clone) kernel/core/comps/device/src/common/attr.rs:92:5: 92:28 (#0)
+FLUX checking: DefId(0:460 ~ aster_device[5a18]::common::attr::{impl#3}::fmt) kernel/core/comps/device/src/common/attr.rs:100:5: 100:61 (#0)
+kernel/core/comps/device/src/common/attr.rs:102:28: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 0, kind: Named(DefId(0:1611 ~ aster_device[5a18]::common::attr::StoreFn::'_)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:460 ~ aster_device[5a18]::common::attr::{impl#3}::fmt), span: kernel/core/comps/device/src/common/attr.rs:100:5: 100:61 (#0)]
+
+FLUX checking: DefId(0:462 ~ aster_device[5a18]::common::attr::{impl#4}::fmt) kernel/core/comps/device/src/common/attr.rs:118:5: 118:61 (#0)
+FLUX checking: DefId(0:464 ~ aster_device[5a18]::common::attr::{impl#5}::from_typed_slice) kernel/core/comps/device/src/common/attr.rs:128:5: 128:81 (#0)
+FLUX checking: DefId(0:466 ~ aster_device[5a18]::common::attr::{impl#5}::from_typed) kernel/core/comps/device/src/common/attr.rs:133:5: 133:67 (#0)
+kernel/core/comps/device/src/common/attr.rs:134:20: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 0, kind: Named(DefId(0:1611 ~ aster_device[5a18]::common::attr::StoreFn::'_)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:466 ~ aster_device[5a18]::common::attr::{impl#5}::from_typed), span: kernel/core/comps/device/src/common/attr.rs:133:5: 133:67 (#0)]
+
+FLUX checking: DefId(0:472 ~ aster_device[5a18]::common::attr::{impl#5}::from_driver) kernel/core/comps/device/src/common/attr.rs:158:5: 158:82 (#0)
+kernel/core/comps/device/src/common/attr.rs:161:24: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 0, kind: Named(DefId(0:1611 ~ aster_device[5a18]::common::attr::StoreFn::'_)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:472 ~ aster_device[5a18]::common::attr::{impl#5}::from_driver), span: kernel/core/comps/device/src/common/attr.rs:158:5: 158:82 (#0)]
+
+FLUX checking: DefId(0:478 ~ aster_device[5a18]::common::attr::{impl#5}::from_dyn) kernel/core/comps/device/src/common/attr.rs:196:5: 196:63 (#0)
+kernel/core/comps/device/src/common/attr.rs:198:19: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 0, kind: Named(DefId(0:1611 ~ aster_device[5a18]::common::attr::StoreFn::'_)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:478 ~ aster_device[5a18]::common::attr::{impl#5}::from_dyn), span: kernel/core/comps/device/src/common/attr.rs:196:5: 196:63 (#0)]
+
+FLUX checking: DefId(0:482 ~ aster_device[5a18]::common::attr::{impl#6}::new) kernel/core/comps/device/src/common/attr.rs:226:5: 226:32 (#0)
+FLUX checking: DefId(0:483 ~ aster_device[5a18]::common::attr::{impl#6}::set) kernel/core/comps/device/src/common/attr.rs:236:5: 236:48 (#0)
+FLUX checking: DefId(0:484 ~ aster_device[5a18]::common::attr::{impl#6}::add) kernel/core/comps/device/src/common/attr.rs:244:5: 244:69 (#0)
+FLUX checking: DefId(0:486 ~ aster_device[5a18]::common::attr::{impl#6}::remove) kernel/core/comps/device/src/common/attr.rs:270:5: 270:56 (#0)
+FLUX checking: DefId(0:487 ~ aster_device[5a18]::common::attr::{impl#6}::show) kernel/core/comps/device/src/common/attr.rs:287:5: 293:38 (#0)
+kernel/core/comps/device/src/common/attr.rs:297:13: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 1, kind: Named(DefId(0:1654 ~ aster_device[5a18]::common::attr::TyErasedShowFn::'_#1)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:487 ~ aster_device[5a18]::common::attr::{impl#6}::show), span: kernel/core/comps/device/src/common/attr.rs:287:5: 293:38 (#0)]
+
+FLUX checking: DefId(0:488 ~ aster_device[5a18]::common::attr::{impl#6}::store) kernel/core/comps/device/src/common/attr.rs:310:5: 315:38 (#0)
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [Fn<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1655 ~ aster_device[5a18]::common::attr::TyErasedStoreFn::'_)) } dyn AnyDevice + '_, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(0:1656 ~ aster_device[5a18]::common::attr::TyErasedStoreFn::'_#1)) } str)>, (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1655 ~ aster_device[5a18]::common::attr::TyErasedStoreFn::'_)) } dyn AnyDevice + '_, &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(0:1656 ~ aster_device[5a18]::common::attr::TyErasedStoreFn::'_#1)) } str)> = for<?b1> Result<(), Error>[b1]), Sync, Send]
+                                 right: [for<'<annon>, '<annon>> Fn<(&'<annon> dyn AnyDevice + '_, &'<annon> str)>, for<'<annon>, '<annon>> (Output<(&'<annon> dyn AnyDevice + '_, &'<annon> str)> = for<?b1> Result<(), Error>[b1]), Sync, Send]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:488 ~ aster_device[5a18]::common::attr::{impl#6}::store), span: kernel/core/comps/device/src/common/attr.rs:310:5: 315:38 (#0)]
+
+FLUX checking: DefId(0:489 ~ aster_device[5a18]::common::attr::read_text) kernel/core/comps/device/src/common/attr.rs:333:1: 333:89 (#0)
+FLUX checking: DefId(0:514 ~ aster_device[5a18]::common::bare_device::{impl#0}::new_root) kernel/core/comps/device/src/common/bare_device.rs:30:5: 30:58 (#0)
+FLUX checking: DefId(0:516 ~ aster_device[5a18]::common::bare_device::{impl#0}::with_parent) kernel/core/comps/device/src/common/bare_device.rs:35:5: 35:89 (#0)
+kernel/core/comps/device/src/common/bare_device.rs:36:30: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:518 ~ aster_device[5a18]::common::bare_device::{impl#0}::new) kernel/core/comps/device/src/common/bare_device.rs:39:5: 39:85 (#0)
+kernel/core/comps/device/src/common/bare_device.rs:41:50: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:522 ~ aster_device[5a18]::common::bare_device::{impl#1}::subsystem) kernel/core/comps/device/src/common/bare_device.rs:50:5: 50:37 (#0)
+FLUX checking: DefId(0:524 ~ aster_device[5a18]::common::bare_device::{impl#2}::base) kernel/core/comps/device/src/common/bare_device.rs:56:5: 56:34 (#0)
+FLUX checking: DefId(0:525 ~ aster_device[5a18]::common::bare_device::{impl#2}::attr_groups) kernel/core/comps/device/src/common/bare_device.rs:60:5: 60:47 (#0)
+FLUX checking: DefId(0:526 ~ aster_device[5a18]::common::bare_device::{impl#2}::devnode_override) kernel/core/comps/device/src/common/bare_device.rs:64:5: 64:50 (#0)
+FLUX checking: DefId(0:527 ~ aster_device[5a18]::common::bare_device::{impl#2}::append_uevent_vars) kernel/core/comps/device/src/common/bare_device.rs:68:5: 68:86 (#0)
+FLUX checking: DefId(0:529 ~ aster_device[5a18]::common::bare_device::{impl#3}::fmt) kernel/core/comps/device/src/common/bare_device.rs:74:5: 74:73 (#0)
+FLUX checking: DefId(0:534 ~ aster_device[5a18]::common::devnum::{impl#0}::char) kernel/core/comps/device/src/common/devnum.rs:25:5: 25:38 (#0)
+FLUX checking: DefId(0:535 ~ aster_device[5a18]::common::devnum::{impl#0}::block) kernel/core/comps/device/src/common/devnum.rs:33:5: 33:39 (#0)
+FLUX checking: DefId(0:536 ~ aster_device[5a18]::common::devnum::{impl#0}::kind) kernel/core/comps/device/src/common/devnum.rs:41:5: 41:34 (#0)
+FLUX checking: DefId(0:537 ~ aster_device[5a18]::common::devnum::{impl#0}::id) kernel/core/comps/device/src/common/devnum.rs:46:5: 46:33 (#0)
+FLUX checking: DefId(0:540 ~ aster_device[5a18]::common::devnum::{impl#1}::fmt) kernel/core/comps/device/src/common/devnum.rs:56:5: 56:61 (#0)
+FLUX checking: DefId(0:44 ~ ring_buffer[6aaf]::{impl#0}::new) kernel/libs/ring-buffer/src/lib.rs:91:5: 91:40 (#0)
+FLUX checking: DefId(0:547 ~ aster_device[5a18]::common::error::{impl#0}::fmt) kernel/core/comps/device/src/common/error.rs:55:5: 55:61 (#0)
+FLUX checking: DefId(0:549 ~ aster_device[5a18]::common::error::{impl#1}::from) kernel/core/comps/device/src/common/error.rs:82:5: 82:45 (#0)
+FLUX checking: DefId(0:551 ~ aster_device[5a18]::common::error::{impl#2}::from) kernel/core/comps/device/src/common/error.rs:94:5: 94:35 (#0)
+FLUX checking: DefId(0:553 ~ aster_device[5a18]::common::error::{impl#3}::from) kernel/core/comps/device/src/common/error.rs:100:5: 100:30 (#0)
+FLUX checking: DefId(0:595 ~ aster_device[5a18]::common::internals::DeviceInternals::wants_device_link) kernel/core/comps/device/src/common/internals.rs:46:5: 46:40 (#0)
+FLUX checking: DefId(0:608 ~ aster_device[5a18]::common::internals::{impl#0}::name) kernel/core/comps/device/src/common/internals.rs:75:5: 75:41 (#0)
+FLUX checking: DefId(0:609 ~ aster_device[5a18]::common::internals::{impl#0}::parent) kernel/core/comps/device/src/common/internals.rs:80:5: 80:63 (#0)
+FLUX checking: DefId(0:610 ~ aster_device[5a18]::common::internals::{impl#0}::is_added) kernel/core/comps/device/src/common/internals.rs:85:5: 85:42 (#0)
+FLUX checking: DefId(0:611 ~ aster_device[5a18]::common::internals::{impl#0}::new) kernel/core/comps/device/src/common/internals.rs:94:5: 99:14 (#0)
+kernel/core/comps/device/src/common/internals.rs:101:42: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:612 ~ aster_device[5a18]::common::internals::{impl#0}::fields) kernel/core/comps/device/src/common/internals.rs:114:5: 114:61 (#0)
+FLUX checking: DefId(0:613 ~ aster_device[5a18]::common::internals::{impl#0}::children) kernel/core/comps/device/src/common/internals.rs:118:5: 118:81 (#0)
+FLUX checking: DefId(0:614 ~ aster_device[5a18]::common::internals::{impl#0}::attrs) kernel/core/comps/device/src/common/internals.rs:122:5: 122:45 (#0)
+FLUX checking: DefId(0:615 ~ aster_device[5a18]::common::internals::{impl#0}::tree_parent) kernel/core/comps/device/src/common/internals.rs:126:5: 126:58 (#0)
+FLUX checking: DefId(0:616 ~ aster_device[5a18]::common::internals::{impl#0}::devnum) kernel/core/comps/device/src/common/internals.rs:130:5: 130:50 (#0)
+FLUX checking: DefId(0:617 ~ aster_device[5a18]::common::internals::{impl#0}::state) kernel/core/comps/device/src/common/internals.rs:134:5: 134:48 (#0)
+FLUX checking: DefId(0:618 ~ aster_device[5a18]::common::internals::{impl#0}::glue_dirs) kernel/core/comps/device/src/common/internals.rs:138:5: 138:48 (#0)
+FLUX checking: DefId(0:619 ~ aster_device[5a18]::common::internals::{impl#0}::links) kernel/core/comps/device/src/common/internals.rs:142:5: 142:48 (#0)
+FLUX checking: DefId(0:620 ~ aster_device[5a18]::common::internals::{impl#0}::devnode) kernel/core/comps/device/src/common/internals.rs:146:5: 146:67 (#0)
+FLUX checking: DefId(0:622 ~ aster_device[5a18]::common::internals::{impl#1}::attach_child) kernel/core/comps/device/src/common/internals.rs:152:5: 152:65 (#0)
+kernel/core/comps/device/src/common/internals.rs:158:45: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:623 ~ aster_device[5a18]::common::internals::{impl#1}::detach_child) kernel/core/comps/device/src/common/internals.rs:164:5: 164:66 (#0)
+FLUX checking: DefId(0:45 ~ ring_buffer[6aaf]::{impl#0}::split) kernel/libs/ring-buffer/src/lib.rs:119:5: 119:57 (#0)
+FLUX checking: DefId(0:624 ~ aster_device[5a18]::common::internals::{impl#1}::has_children) kernel/core/comps/device/src/common/internals.rs:168:5: 168:35 (#0)
+FLUX checking: DefId(0:46 ~ ring_buffer[6aaf]::{impl#0}::capacity) kernel/libs/ring-buffer/src/lib.rs:132:5: 132:36 (#0)
+FLUX checking: DefId(0:47 ~ ring_buffer[6aaf]::{impl#0}::segment) kernel/libs/ring-buffer/src/lib.rs:139:5: 139:42 (#0)
+FLUX checking: DefId(0:48 ~ ring_buffer[6aaf]::{impl#0}::is_empty) kernel/libs/ring-buffer/src/lib.rs:144:5: 144:35 (#0)
+FLUX checking: DefId(0:625 ~ aster_device[5a18]::common::internals::{impl#1}::tree_path) kernel/core/comps/device/src/common/internals.rs:173:5: 173:34 (#0)
+FLUX checking: DefId(0:49 ~ ring_buffer[6aaf]::{impl#0}::is_full) kernel/libs/ring-buffer/src/lib.rs:149:5: 149:34 (#0)
+FLUX checking: DefId(0:50 ~ ring_buffer[6aaf]::{impl#0}::len) kernel/libs/ring-buffer/src/lib.rs:154:5: 154:31 (#0)
+FLUX checking: DefId(0:51 ~ ring_buffer[6aaf]::{impl#0}::free_len) kernel/libs/ring-buffer/src/lib.rs:163:5: 163:36 (#0)
+FLUX checking: DefId(0:52 ~ ring_buffer[6aaf]::{impl#0}::head) kernel/libs/ring-buffer/src/lib.rs:171:5: 171:42 (#0)
+FLUX checking: DefId(0:53 ~ ring_buffer[6aaf]::{impl#0}::tail) kernel/libs/ring-buffer/src/lib.rs:179:5: 179:42 (#0)
+FLUX checking: DefId(0:54 ~ ring_buffer[6aaf]::{impl#0}::advance_tail) kernel/libs/ring-buffer/src/lib.rs:187:5: 187:77 (#0)
+FLUX checking: DefId(0:55 ~ ring_buffer[6aaf]::{impl#0}::advance_head) kernel/libs/ring-buffer/src/lib.rs:196:5: 196:77 (#0)
+FLUX checking: DefId(0:627 ~ aster_device[5a18]::common::internals::{impl#2}::fmt) kernel/core/comps/device/src/common/internals.rs:187:5: 187:73 (#0)
+FLUX checking: DefId(0:56 ~ ring_buffer[6aaf]::{impl#0}::reset_head) kernel/libs/ring-buffer/src/lib.rs:204:5: 204:36 (#0)
+FLUX checking: DefId(0:57 ~ ring_buffer[6aaf]::{impl#0}::clear) kernel/libs/ring-buffer/src/lib.rs:213:5: 213:28 (#0)
+FLUX checking: DefId(0:59 ~ ring_buffer[6aaf]::{impl#1}::commit_read) kernel/libs/ring-buffer/src/lib.rs:229:5: 229:46 (#0)
+FLUX checking: DefId(0:668 ~ aster_device[5a18]::common::node::add_link) kernel/core/comps/device/src/common/node.rs:60:1: 60:91 (#0)
+FLUX checking: DefId(0:62 ~ ring_buffer[6aaf]::{impl#2}::push) kernel/libs/ring-buffer/src/lib.rs:243:5: 243:50 (#0)
+kernel/core/comps/device/src/common/node.rs:63:22: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:669 ~ aster_device[5a18]::common::node::remove_link) kernel/core/comps/device/src/common/node.rs:67:1: 67:61 (#0)
+FLUX checking: DefId(0:673 ~ aster_device[5a18]::common::node::{impl#0}::new) kernel/core/comps/device/src/common/node.rs:82:5: 82:38 (#0)
+FLUX checking: DefId(0:63 ~ ring_buffer[6aaf]::{impl#2}::push_slice) kernel/libs/ring-buffer/src/lib.rs:256:5: 256:60 (#0)
+FLUX checking: DefId(0:674 ~ aster_device[5a18]::common::node::{impl#0}::attach_into) kernel/core/comps/device/src/common/node.rs:94:5: 99:26 (#0)
+FLUX checking: DefId(0:64 ~ ring_buffer[6aaf]::{impl#2}::pop) kernel/libs/ring-buffer/src/lib.rs:267:5: 267:39 (#0)
+FLUX checking: DefId(0:65 ~ ring_buffer[6aaf]::{impl#2}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:280:5: 280:63 (#0)
+kernel/core/comps/device/src/common/node.rs:102:30: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:675 ~ aster_device[5a18]::common::node::{impl#0}::drop_if_empty) kernel/core/comps/device/src/common/node.rs:116:5: 116:76 (#0)
+FLUX checking: DefId(0:70 ~ ring_buffer[6aaf]::{impl#3}::push) kernel/libs/ring-buffer/src/lib.rs:295:5: 295:50 (#0)
+FLUX checking: DefId(0:71 ~ ring_buffer[6aaf]::{impl#3}::push_slice) kernel/libs/ring-buffer/src/lib.rs:318:5: 318:60 (#0)
+FLUX checking: DefId(0:677 ~ aster_device[5a18]::common::node::DirAttrOps::show) kernel/core/comps/device/src/common/node.rs:131:5: 131:66 (#0)
+FLUX checking: DefId(0:678 ~ aster_device[5a18]::common::node::DirAttrOps::store) kernel/core/comps/device/src/common/node.rs:136:5: 136:61 (#0)
+FLUX checking: DefId(0:683 ~ aster_device[5a18]::common::node::{impl#1}::new) kernel/core/comps/device/src/common/node.rs:153:5: 153:49 (#0)
+FLUX checking: DefId(0:685 ~ aster_device[5a18]::common::node::{impl#1}::with_attrs) kernel/core/comps/device/src/common/node.rs:176:5: 179:27 (#0)
+FLUX checking: DefId(0:75 ~ ring_buffer[6aaf]::{impl#4}::commit_write) kernel/libs/ring-buffer/src/lib.rs:368:5: 368:43 (#0)
+FLUX checking: DefId(0:687 ~ aster_device[5a18]::common::node::{impl#1}::set_ops) kernel/core/comps/device/src/common/node.rs:195:5: 195:59 (#0)
+FLUX checking: DefId(0:80 ~ ring_buffer[6aaf]::{impl#5}::pop) kernel/libs/ring-buffer/src/lib.rs:384:5: 384:39 (#0)
+kernel/core/comps/device/src/common/node.rs:196:31: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:690 ~ aster_device[5a18]::common::node::{impl#2}::attach_child) kernel/core/comps/device/src/common/node.rs:201:5: 201:65 (#0)
+kernel/core/comps/device/src/common/node.rs:202:31: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:691 ~ aster_device[5a18]::common::node::{impl#2}::detach_child) kernel/core/comps/device/src/common/node.rs:205:5: 205:66 (#0)
+FLUX checking: DefId(0:692 ~ aster_device[5a18]::common::node::{impl#2}::has_children) kernel/core/comps/device/src/common/node.rs:209:5: 209:35 (#0)
+FLUX checking: DefId(0:81 ~ ring_buffer[6aaf]::{impl#5}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:407:5: 407:63 (#0)
+FLUX checking: DefId(0:693 ~ aster_device[5a18]::common::node::{impl#2}::tree_path) kernel/core/comps/device/src/common/node.rs:213:5: 213:34 (#0)
+FLUX checking: DefId(0:695 ~ aster_device[5a18]::common::node::{impl#3}::as_any) kernel/core/comps/device/src/common/node.rs:223:5: 223:44 (#0)
+FLUX checking: DefId(0:696 ~ aster_device[5a18]::common::node::{impl#3}::cast_to_node) kernel/core/comps/device/src/common/node.rs:227:5: 227:55 (#0)
+kernel/core/comps/device/src/common/node.rs:231:24: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:698 ~ aster_device[5a18]::common::node::{impl#3}::cast_to_branch) kernel/core/comps/device/src/common/node.rs:234:5: 234:63 (#0)
+kernel/core/comps/device/src/common/node.rs:238:24: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:700 ~ aster_device[5a18]::common::node::{impl#3}::id) kernel/core/comps/device/src/common/node.rs:241:5: 241:31 (#0)
+FLUX checking: DefId(0:701 ~ aster_device[5a18]::common::node::{impl#3}::type_) kernel/core/comps/device/src/common/node.rs:245:5: 245:35 (#0)
+FLUX checking: DefId(0:702 ~ aster_device[5a18]::common::node::{impl#3}::name) kernel/core/comps/device/src/common/node.rs:249:5: 249:30 (#0)
+FLUX checking: DefId(0:703 ~ aster_device[5a18]::common::node::{impl#3}::init_parent) kernel/core/comps/device/src/common/node.rs:253:5: 253:59 (#0)
+kernel/core/comps/device/src/common/node.rs:254:33: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:704 ~ aster_device[5a18]::common::node::{impl#3}::parent) kernel/core/comps/device/src/common/node.rs:257:5: 257:55 (#0)
+FLUX checking: DefId(0:706 ~ aster_device[5a18]::common::node::{impl#4}::node_attrs) kernel/core/comps/device/src/common/node.rs:263:5: 263:44 (#0)
+FLUX checking: DefId(0:707 ~ aster_device[5a18]::common::node::{impl#4}::is_attr_absent) kernel/core/comps/device/src/common/node.rs:267:5: 267:50 (#0)
+FLUX checking: DefId(0:708 ~ aster_device[5a18]::common::node::{impl#4}::read_attr) kernel/core/comps/device/src/common/node.rs:271:5: 271:91 (#0)
+FLUX checking: DefId(0:709 ~ aster_device[5a18]::common::node::{impl#4}::write_attr_at) kernel/core/comps/device/src/common/node.rs:275:5: 280:38 (#0)
+FLUX checking: DefId(0:710 ~ aster_device[5a18]::common::node::{impl#4}::write_attr) kernel/core/comps/device/src/common/node.rs:284:5: 284:92 (#0)
+FLUX checking: DefId(0:82 ~ ring_buffer[6aaf]::{impl#5}::skip) kernel/libs/ring-buffer/src/lib.rs:439:5: 439:41 (#0)
+FLUX checking: DefId(0:83 ~ ring_buffer[6aaf]::{impl#5}::clear) kernel/libs/ring-buffer/src/lib.rs:451:5: 451:28 (#0)
+FLUX checking: DefId(0:87 ~ ring_buffer[6aaf]::{impl#6}::ring_buffer) kernel/libs/ring-buffer/src/lib.rs:470:5: 470:48 (#0)
+FLUX checking: DefId(0:88 ~ ring_buffer[6aaf]::{impl#6}::commit_read) kernel/libs/ring-buffer/src/lib.rs:483:5: 483:46 (#0)
+FLUX checking: DefId(0:92 ~ ring_buffer[6aaf]::{impl#7}::capacity) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:93 ~ ring_buffer[6aaf]::{impl#7}::is_empty) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:94 ~ ring_buffer[6aaf]::{impl#7}::is_full) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:95 ~ ring_buffer[6aaf]::{impl#7}::len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:96 ~ ring_buffer[6aaf]::{impl#7}::free_len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:97 ~ ring_buffer[6aaf]::{impl#7}::head) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:711 ~ aster_device[5a18]::common::node::{impl#4}::read_attr_at) kernel/core/comps/device/src/common/node.rs:297:5: 302:38 (#0)
+FLUX checking: DefId(0:98 ~ ring_buffer[6aaf]::{impl#7}::tail) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:99 ~ ring_buffer[6aaf]::{impl#7}::segment) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:103 ~ ring_buffer[6aaf]::{impl#8}::capacity) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:104 ~ ring_buffer[6aaf]::{impl#8}::is_empty) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:105 ~ ring_buffer[6aaf]::{impl#8}::is_full) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:106 ~ ring_buffer[6aaf]::{impl#8}::len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:107 ~ ring_buffer[6aaf]::{impl#8}::free_len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:108 ~ ring_buffer[6aaf]::{impl#8}::head) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:109 ~ ring_buffer[6aaf]::{impl#8}::tail) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:712 ~ aster_device[5a18]::common::node::{impl#4}::perms) kernel/core/comps/device/src/common/node.rs:309:5: 309:32 (#0)
+FLUX checking: DefId(0:110 ~ ring_buffer[6aaf]::{impl#8}::segment) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+                                 right: [FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1813 ~ aster_device[5a18]::common::node::{impl#5}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1813 ~ aster_device[5a18]::common::node::{impl#5}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:714 ~ aster_device[5a18]::common::node::{impl#5}::visit_child_with), span: kernel/core/comps/device/src/common/node.rs:315:5: 315:88 (#0)]
+
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+                                 right: [FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:716 ~ aster_device[5a18]::common::node::{impl#5}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:716 ~ aster_device[5a18]::common::node::{impl#5}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+
+───────────────────── Timing Report ────────────────────────
+note: bug caught [def_id: DefId(0:715 ~ aster_device[5a18]::common::node::{impl#5}::visit_children_with), span: kernel/core/comps/device/src/common/node.rs:319:5: 323:6 (#0)]
+
+FLUX checking: DefId(0:717 ~ aster_device[5a18]::common::node::{impl#5}::child) kernel/core/comps/device/src/common/node.rs:327:5: 327:59 (#0)
+FLUX checking: DefId(0:719 ~ aster_device[5a18]::common::node::{impl#6}::fmt) kernel/core/comps/device/src/common/node.rs:333:5: 333:73 (#0)
+Total running time:                                  98.02ms
+Functions checked:                                        44
+Min:                                                315.50µs
+Max:                                                 26.43ms
+Mean:                                                 2.10ms
+Std. Dev.:                                            4.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• RingBuffer::<T>::new                               26.43ms
+• Consumer::<T, R>::pop_slice                        11.43ms
+• Producer::<T, R>::push_slice                       10.88ms
+• Producer::<T, R>::push                              5.04ms
+• Consumer::<T, R>::pop                               4.47ms
+────────────────────────────────────────────────────────────
+FLUX checking: DefId(0:721 ~ aster_device[5a18]::common::node::{impl#7}::new) kernel/core/comps/device/src/common/node.rs:352:5: 352:65 (#0)
+FLUX checking: DefId(0:761 ~ aster_device[5a18]::common::registration::add) kernel/core/comps/device/src/common/registration.rs:35:1: 35:62 (#0)
+kernel/core/comps/device/src/common/registration.rs:36:16: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:763 ~ aster_device[5a18]::common::registration::remove) kernel/core/comps/device/src/common/registration.rs:43:1: 43:65 (#0)
+FLUX checking: DefId(0:765 ~ aster_device[5a18]::common::registration::register_legacy_virtual_node) kernel/core/comps/device/src/common/registration.rs:69:1: 69:86 (#0)
+kernel/core/comps/device/src/common/registration.rs:70:57: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:781 ~ aster_device[5a18]::common::registration::{impl#0}::parent) kernel/core/comps/device/src/common/registration.rs:96:5: 96:64 (#0)
+kernel/core/comps/device/src/common/registration.rs:97:28: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:782 ~ aster_device[5a18]::common::registration::{impl#0}::devnum) kernel/core/comps/device/src/common/registration.rs:112:5: 112:52 (#0)
+summary. 44 functions processed: 44 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 174.01ms
+FLUX checking: DefId(0:783 ~ aster_device[5a18]::common::registration::{impl#0}::dev_type) kernel/core/comps/device/src/common/registration.rs:118:5: 118:72 (#0)
+FLUX checking: DefId(0:784 ~ aster_device[5a18]::common::registration::{impl#0}::attrs) kernel/core/comps/device/src/common/registration.rs:124:5: 124:62 (#0)
+FLUX checking: DefId(0:785 ~ aster_device[5a18]::common::registration::{impl#0}::new) kernel/core/comps/device/src/common/registration.rs:129:5: 129:67 (#0)
+FLUX checking: DefId(0:786 ~ aster_device[5a18]::common::registration::{impl#0}::declared_parts) kernel/core/comps/device/src/common/registration.rs:142:5: 142:60 (#0)
+FLUX checking: DefId(0:787 ~ aster_device[5a18]::common::registration::add_erased) kernel/core/comps/device/src/common/registration.rs:150:1: 150:54 (#0)
+FLUX checking: DefId(0:788 ~ aster_device[5a18]::common::registration::add_steps) kernel/core/comps/device/src/common/registration.rs:177:1: 177:54 (#0)
+warning: `ring-buffer` (lib) generated 2 warnings (2 duplicates)
+    Checking xarray v0.1.0 (/root/no-panic-tools/aster-exp/kernel/libs/xarray)
+FLUX checking: DefId(0:794 ~ aster_device[5a18]::common::registration::teardown) kernel/core/comps/device/src/common/registration.rs:245:1: 245:68 (#0)
+FLUX checking: DefId(0:797 ~ aster_device[5a18]::common::registration::place) kernel/core/comps/device/src/common/registration.rs:346:1: 346:49 (#0)
+kernel/core/comps/device/src/common/registration.rs:355:23: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:799 ~ aster_device[5a18]::common::registration::uses_glue_dir) kernel/core/comps/device/src/common/registration.rs:394:1: 394:77 (#0)
+FLUX checking: DefId(0:800 ~ aster_device[5a18]::common::registration::devnode_request) kernel/core/comps/device/src/common/registration.rs:400:1: 400:74 (#0)
+FLUX checking: DefId(0:804 ~ aster_device[5a18]::common::registration::show_dev) kernel/core/comps/device/src/common/registration.rs:416:1: 416:66 (#0)
+FLUX checking: DefId(0:821 ~ aster_device[5a18]::common::registry::get) kernel/core/comps/device/src/common/registry.rs:21:1: 21:41 (#0)
+FLUX checking: DefId(0:822 ~ aster_device[5a18]::common::registry::init) kernel/core/comps/device/src/common/registry.rs:26:1: 26:21 (#0)
+FLUX checking: DefId(0:834 ~ aster_device[5a18]::common::registry::{impl#0}::devices_root) kernel/core/comps/device/src/common/registry.rs:44:5: 44:51 (#0)
+FLUX checking: DefId(0:835 ~ aster_device[5a18]::common::registry::{impl#0}::bus_root) kernel/core/comps/device/src/common/registry.rs:48:5: 48:47 (#0)
+FLUX checking: DefId(0:836 ~ aster_device[5a18]::common::registry::{impl#0}::class_root) kernel/core/comps/device/src/common/registry.rs:52:5: 52:49 (#0)
+FLUX checking: DefId(0:837 ~ aster_device[5a18]::common::registry::{impl#0}::dev_index) kernel/core/comps/device/src/common/registry.rs:56:5: 56:63 (#0)
+FLUX checking: DefId(0:838 ~ aster_device[5a18]::common::registry::{impl#0}::keep_subsystem) kernel/core/comps/device/src/common/registry.rs:64:5: 64:74 (#0)
+kernel/core/comps/device/src/common/registry.rs:65:37: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:839 ~ aster_device[5a18]::common::registry::{impl#0}::attach_into_virtual_glue_dir) kernel/core/comps/device/src/common/registry.rs:74:5: 78:26 (#0)
+kernel/core/comps/device/src/common/registry.rs:80:60: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:840 ~ aster_device[5a18]::common::registry::{impl#0}::drop_virtual_glue_dir_if_empty) kernel/core/comps/device/src/common/registry.rs:83:5: 83:69 (#0)
+FLUX checking: DefId(0:841 ~ aster_device[5a18]::common::registry::{impl#0}::new) kernel/core/comps/device/src/common/registry.rs:88:5: 88:29 (#0)
+kernel/core/comps/device/src/common/registry.rs:97:30: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:842 ~ aster_device[5a18]::common::registry::REGISTRY) kernel/core/comps/device/src/common/registry.rs:119:1: 119:32 (#0)
+FLUX checking: DefId(0:849 ~ aster_device[5a18]::common::subsystem::{impl#0}::kind) kernel/core/comps/device/src/common/subsystem.rs:32:5: 32:40 (#0)
+FLUX checking: DefId(0:850 ~ aster_device[5a18]::common::subsystem::{impl#0}::is_bus) kernel/core/comps/device/src/common/subsystem.rs:37:5: 37:33 (#0)
+FLUX checking: DefId(0:851 ~ aster_device[5a18]::common::subsystem::{impl#0}::is_class) kernel/core/comps/device/src/common/subsystem.rs:42:5: 42:35 (#0)
+FLUX checking: DefId(0:852 ~ aster_device[5a18]::common::subsystem::{impl#0}::is_bare) kernel/core/comps/device/src/common/subsystem.rs:47:5: 47:34 (#0)
+FLUX checking: DefId(0:853 ~ aster_device[5a18]::common::subsystem::{impl#0}::name) kernel/core/comps/device/src/common/subsystem.rs:52:5: 52:47 (#0)
+FLUX checking: DefId(0:855 ~ aster_device[5a18]::common::subsystem::{impl#0}::bus) kernel/core/comps/device/src/common/subsystem.rs:56:5: 56:58 (#0)
+kernel/core/comps/device/src/common/subsystem.rs:59:23: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:856 ~ aster_device[5a18]::common::subsystem::{impl#0}::class) kernel/core/comps/device/src/common/subsystem.rs:63:5: 63:60 (#0)
+kernel/core/comps/device/src/common/subsystem.rs:66:23: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:857 ~ aster_device[5a18]::common::subsystem::{impl#0}::bare) kernel/core/comps/device/src/common/subsystem.rs:70:5: 70:39 (#0)
+FLUX checking: DefId(0:858 ~ aster_device[5a18]::common::subsystem::{impl#0}::ops) kernel/core/comps/device/src/common/subsystem.rs:78:5: 78:63 (#0)
+FLUX checking: DefId(0:859 ~ aster_device[5a18]::common::subsystem::{impl#0}::dir) kernel/core/comps/device/src/common/subsystem.rs:83:5: 83:49 (#0)
+FLUX checking: DefId(0:861 ~ aster_device[5a18]::common::subsystem::{impl#0}::index_dir) kernel/core/comps/device/src/common/subsystem.rs:89:5: 89:55 (#0)
+FLUX checking: DefId(0:863 ~ aster_device[5a18]::common::subsystem::{impl#0}::keeps_glue_dir) kernel/core/comps/device/src/common/subsystem.rs:94:5: 94:48 (#0)
+FLUX checking: DefId(0:866 ~ aster_device[5a18]::common::subsystem::{impl#1}::fmt) kernel/core/comps/device/src/common/subsystem.rs:100:5: 100:73 (#0)
+FLUX checking: DefId(0:907 ~ aster_device[5a18]::common::AnyDevice::devnum) kernel/core/comps/device/src/common/mod.rs:76:5: 76:39 (#0)
+FLUX checking: DefId(0:909 ~ aster_device[5a18]::common::AnyDevice::to_arc) kernel/core/comps/device/src/common/mod.rs:84:5: 84:43 (#0)
+kernel/core/comps/device/src/common/mod.rs:85:9: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:919 ~ aster_device[5a18]::common::{impl#0}::named) kernel/core/comps/device/src/common/mod.rs:120:5: 120:51 (#0)
+FLUX checking: DefId(0:926 ~ aster_device[5a18]::common::{impl#1}::type_name) kernel/core/comps/device/src/common/mod.rs:148:5: 148:59 (#0)
+FLUX checking: DefId(0:928 ~ aster_device[5a18]::common::{impl#1}::attr_groups) kernel/core/comps/device/src/common/mod.rs:154:5: 154:87 (#0)
+FLUX checking: DefId(0:929 ~ aster_device[5a18]::common::{impl#1}::type_devnode) kernel/core/comps/device/src/common/mod.rs:164:5: 164:66 (#0)
+FLUX checking: DefId(0:932 ~ aster_device[5a18]::common::{impl#1}::has_device_link) kernel/core/comps/device/src/common/mod.rs:169:5: 169:49 (#0)
+FLUX checking: DefId(0:934 ~ aster_device[5a18]::common::{impl#1}::append_uevent_vars) kernel/core/comps/device/src/common/mod.rs:174:5: 178:20 (#0)
+FLUX checking: DefId(0:945 ~ aster_device[5a18]::common::{impl#2}::with_edit) kernel/core/comps/device/src/common/mod.rs:230:5: 230:79 (#0)
+FLUX checking: DefId(0:961 ~ aster_device[5a18]::hooks::install_hooks) kernel/core/comps/device/src/hooks.rs:26:1: 26:54 (#0)
+    Checking aster-framebuffer v0.1.0 (/root/no-panic-tools/aster-exp/kernel/core/comps/framebuffer)
+FLUX checking: DefId(0:966 ~ aster_device[5a18]::hooks::create_devnode) kernel/core/comps/device/src/hooks.rs:68:1: 68:68 (#0)
+FLUX checking: DefId(0:967 ~ aster_device[5a18]::hooks::delete_devnode) kernel/core/comps/device/src/hooks.rs:72:1: 72:69 (#0)
+FLUX checking: DefId(0:968 ~ aster_device[5a18]::hooks::broadcast_uevent) kernel/core/comps/device/src/hooks.rs:76:1: 76:49 (#0)
+FLUX checking: DefId(0:973 ~ aster_device[5a18]::hooks::{impl#0}::new) kernel/core/comps/device/src/hooks.rs:89:5: 89:38 (#0)
+FLUX checking: DefId(0:974 ~ aster_device[5a18]::hooks::{impl#0}::install) kernel/core/comps/device/src/hooks.rs:102:5: 102:66 (#0)
+FLUX checking: DefId(0:976 ~ aster_device[5a18]::hooks::{impl#0}::create_devnode) kernel/core/comps/device/src/hooks.rs:112:5: 112:79 (#0)
+FLUX checking: DefId(0:978 ~ aster_device[5a18]::hooks::{impl#0}::delete_devnode) kernel/core/comps/device/src/hooks.rs:126:5: 126:80 (#0)
+FLUX checking: DefId(0:981 ~ aster_device[5a18]::hooks::HOOKS) kernel/core/comps/device/src/hooks.rs:143:1: 143:23 (#0)
+FLUX checking: DefId(0:1000 ~ aster_device[5a18]::uevent::CURRENT_SEQNUM) kernel/core/comps/device/src/uevent.rs:47:1: 47:33 (#0)
+FLUX checking: DefId(0:1001 ~ aster_device[5a18]::uevent::emit) kernel/core/comps/device/src/uevent.rs:65:1: 65:69 (#0)
+FLUX checking: DefId(0:1002 ~ aster_device[5a18]::uevent::emit_unchecked) kernel/core/comps/device/src/uevent.rs:78:1: 82:16 (#0)
+FLUX checking: DefId(0:1003 ~ aster_device[5a18]::uevent::current_seqnum) kernel/core/comps/device/src/uevent.rs:101:1: 101:31 (#0)
+FLUX checking: DefId(0:1005 ~ aster_device[5a18]::uevent::{impl#0}::as_str) kernel/core/comps/device/src/uevent.rs:146:5: 146:47 (#0)
+FLUX checking: DefId(0:1006 ~ aster_device[5a18]::uevent::{impl#0}::parse) kernel/core/comps/device/src/uevent.rs:159:5: 159:42 (#0)
+FLUX checking: DefId(0:1008 ~ aster_device[5a18]::uevent::{impl#1}::fmt) kernel/core/comps/device/src/uevent.rs:175:5: 175:61 (#0)
+FLUX checking: DefId(0:1010 ~ aster_device[5a18]::uevent::{impl#2}::new) kernel/core/comps/device/src/uevent.rs:196:5: 196:25 (#0)
+FLUX checking: DefId(0:1011 ~ aster_device[5a18]::uevent::{impl#2}::len) kernel/core/comps/device/src/uevent.rs:201:5: 201:27 (#0)
+FLUX checking: DefId(0:1012 ~ aster_device[5a18]::uevent::{impl#2}::total_bytes) kernel/core/comps/device/src/uevent.rs:206:5: 206:39 (#0)
+FLUX checking: DefId(0:1013 ~ aster_device[5a18]::uevent::{impl#2}::iter) kernel/core/comps/device/src/uevent.rs:211:5: 211:61 (#0)
+FLUX checking: DefId(0:1016 ~ aster_device[5a18]::uevent::{impl#2}::from_dev) kernel/core/comps/device/src/uevent.rs:226:5: 226:64 (#0)
+FLUX checking: DefId(0:1018 ~ aster_device[5a18]::uevent::{impl#2}::serialize_into) kernel/core/comps/device/src/uevent.rs:255:5: 255:52 (#0)
+FLUX checking: DefId(0:1019 ~ aster_device[5a18]::uevent::{impl#2}::add) kernel/core/comps/device/src/uevent.rs:272:5: 272:77 (#0)
+FLUX checking: DefId(0:1021 ~ aster_device[5a18]::uevent::{impl#2}::append) kernel/core/comps/device/src/uevent.rs:309:5: 309:56 (#0)
+FLUX checking: DefId(0:1027 ~ aster_device[5a18]::uevent::{impl#3}::new) kernel/core/comps/device/src/uevent.rs:332:5: 332:33 (#0)
+FLUX checking: DefId(0:1029 ~ aster_device[5a18]::uevent::{impl#4}::write_str) kernel/core/comps/device/src/uevent.rs:342:5: 342:55 (#0)
+FLUX checking: DefId(0:1036 ~ aster_device[5a18]::uevent::{impl#5}::from_dev) kernel/core/comps/device/src/uevent.rs:376:5: 376:94 (#0)
+FLUX checking: DefId(0:1037 ~ aster_device[5a18]::uevent::{impl#5}::append_vars) kernel/core/comps/device/src/uevent.rs:394:5: 394:73 (#0)
+FLUX checking: DefId(0:1038 ~ aster_device[5a18]::uevent::{impl#5}::build) kernel/core/comps/device/src/uevent.rs:403:5: 403:48 (#0)
+FLUX checking: DefId(0:1040 ~ aster_device[5a18]::uevent::{impl#6}::commit) kernel/core/comps/device/src/uevent.rs:437:5: 437:31 (#0)
+FLUX checking: DefId(0:1041 ~ aster_device[5a18]::uevent::parse_synthetic) kernel/core/comps/device/src/uevent.rs:464:1: 464:81 (#0)
+FLUX checking: DefId(0:1048 ~ aster_device[5a18]::uevent::is_valid_uuid) kernel/core/comps/device/src/uevent.rs:511:1: 511:37 (#0)
+FLUX checking: DefId(0:1050 ~ aster_device[5a18]::uevent::show) kernel/core/comps/device/src/uevent.rs:527:1: 527:78 (#0)
+FLUX checking: DefId(0:1051 ~ aster_device[5a18]::uevent::store) kernel/core/comps/device/src/uevent.rs:545:1: 545:67 (#0)
+FLUX checking: DefId(0:1062 ~ aster_device[5a18]::bus::device::{impl#6}::as_any) kernel/core/comps/device/src/common/mod.rs:245:13: 245:52 (#26)
+FLUX checking: DefId(0:1063 ~ aster_device[5a18]::bus::device::{impl#6}::cast_to_node) kernel/core/comps/device/src/common/mod.rs:249:13: 249:95 (#26)
+kernel/core/comps/device/src/common/mod.rs:254:30: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:1065 ~ aster_device[5a18]::bus::device::{impl#6}::cast_to_branch) kernel/core/comps/device/src/common/mod.rs:257:13: 259:80 (#26)
+kernel/core/comps/device/src/common/mod.rs:264:30: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:1067 ~ aster_device[5a18]::bus::device::{impl#6}::id) kernel/core/comps/device/src/common/mod.rs:267:13: 267:56 (#26)
+FLUX checking: DefId(0:1068 ~ aster_device[5a18]::bus::device::{impl#6}::type_) kernel/core/comps/device/src/common/mod.rs:271:13: 271:60 (#26)
+FLUX checking: DefId(0:1069 ~ aster_device[5a18]::bus::device::{impl#6}::name) kernel/core/comps/device/src/common/mod.rs:275:13: 275:54 (#26)
+FLUX checking: DefId(0:1070 ~ aster_device[5a18]::bus::device::{impl#6}::init_parent) kernel/core/comps/device/src/common/mod.rs:279:13: 279:99 (#26)
+kernel/core/comps/device/src/common/mod.rs:280:50: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:1071 ~ aster_device[5a18]::bus::device::{impl#6}::parent) kernel/core/comps/device/src/common/mod.rs:283:13: 283:95 (#26)
+FLUX checking: DefId(0:1074 ~ aster_device[5a18]::bus::device::{impl#7}::node_attrs) kernel/core/comps/device/src/common/mod.rs:289:13: 289:84 (#26)
+FLUX checking: DefId(0:1075 ~ aster_device[5a18]::bus::device::{impl#7}::is_attr_absent) kernel/core/comps/device/src/common/mod.rs:293:13: 293:58 (#26)
+FLUX checking: DefId(0:1076 ~ aster_device[5a18]::bus::device::{impl#7}::read_attr) kernel/core/comps/device/src/common/mod.rs:297:13: 301:46 (#26)
+FLUX checking: DefId(0:1077 ~ aster_device[5a18]::bus::device::{impl#7}::write_attr_at) kernel/core/comps/device/src/common/mod.rs:305:13: 310:46 (#26)
+FLUX checking: DefId(0:1078 ~ aster_device[5a18]::bus::device::{impl#7}::write_attr) kernel/core/comps/device/src/common/mod.rs:314:13: 318:46 (#26)
+FLUX checking: DefId(0:1079 ~ aster_device[5a18]::bus::device::{impl#7}::read_attr_at) kernel/core/comps/device/src/common/mod.rs:331:13: 336:46 (#26)
+FLUX checking: DefId(0:1080 ~ aster_device[5a18]::bus::device::{impl#7}::perms) kernel/core/comps/device/src/common/mod.rs:343:13: 343:57 (#26)
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+                                 right: [FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1440 ~ aster_device[5a18]::bus::device::{impl#8}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1440 ~ aster_device[5a18]::bus::device::{impl#8}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1083 ~ aster_device[5a18]::bus::device::{impl#8}::visit_child_with), span: kernel/core/comps/device/src/common/mod.rs:349:13: 353:14 (#26)]
+
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+                                 right: [FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1085 ~ aster_device[5a18]::bus::device::{impl#8}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1085 ~ aster_device[5a18]::bus::device::{impl#8}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1084 ~ aster_device[5a18]::bus::device::{impl#8}::visit_children_with), span: kernel/core/comps/device/src/common/mod.rs:358:13: 364:14 (#26)]
+
+FLUX checking: DefId(0:1086 ~ aster_device[5a18]::bus::device::{impl#8}::child) kernel/core/comps/device/src/common/mod.rs:376:13: 376:99 (#26)
+FLUX checking: DefId(0:1091 ~ aster_device[5a18]::class::device::{impl#6}::as_any) kernel/core/comps/device/src/common/mod.rs:245:13: 245:52 (#45)
+FLUX checking: DefId(0:1092 ~ aster_device[5a18]::class::device::{impl#6}::cast_to_node) kernel/core/comps/device/src/common/mod.rs:249:13: 249:95 (#45)
+FLUX checking: DefId(0:1094 ~ aster_device[5a18]::class::device::{impl#6}::cast_to_branch) kernel/core/comps/device/src/common/mod.rs:257:13: 259:80 (#45)
+FLUX checking: DefId(0:1096 ~ aster_device[5a18]::class::device::{impl#6}::id) kernel/core/comps/device/src/common/mod.rs:267:13: 267:56 (#45)
+FLUX checking: DefId(0:1097 ~ aster_device[5a18]::class::device::{impl#6}::type_) kernel/core/comps/device/src/common/mod.rs:271:13: 271:60 (#45)
+FLUX checking: DefId(0:1098 ~ aster_device[5a18]::class::device::{impl#6}::name) kernel/core/comps/device/src/common/mod.rs:275:13: 275:54 (#45)
+FLUX checking: DefId(0:1099 ~ aster_device[5a18]::class::device::{impl#6}::init_parent) kernel/core/comps/device/src/common/mod.rs:279:13: 279:99 (#45)
+FLUX checking: DefId(0:1100 ~ aster_device[5a18]::class::device::{impl#6}::parent) kernel/core/comps/device/src/common/mod.rs:283:13: 283:95 (#45)
+FLUX checking: DefId(0:1103 ~ aster_device[5a18]::class::device::{impl#7}::node_attrs) kernel/core/comps/device/src/common/mod.rs:289:13: 289:84 (#45)
+FLUX checking: DefId(0:1104 ~ aster_device[5a18]::class::device::{impl#7}::is_attr_absent) kernel/core/comps/device/src/common/mod.rs:293:13: 293:58 (#45)
+FLUX checking: DefId(0:1105 ~ aster_device[5a18]::class::device::{impl#7}::read_attr) kernel/core/comps/device/src/common/mod.rs:297:13: 301:46 (#45)
+FLUX checking: DefId(0:1106 ~ aster_device[5a18]::class::device::{impl#7}::write_attr_at) kernel/core/comps/device/src/common/mod.rs:305:13: 310:46 (#45)
+FLUX checking: DefId(0:1107 ~ aster_device[5a18]::class::device::{impl#7}::write_attr) kernel/core/comps/device/src/common/mod.rs:314:13: 318:46 (#45)
+FLUX checking: DefId(0:1108 ~ aster_device[5a18]::class::device::{impl#7}::read_attr_at) kernel/core/comps/device/src/common/mod.rs:331:13: 336:46 (#45)
+FLUX checking: DefId(0:1109 ~ aster_device[5a18]::class::device::{impl#7}::perms) kernel/core/comps/device/src/common/mod.rs:343:13: 343:57 (#45)
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+                                 right: [FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1575 ~ aster_device[5a18]::class::device::{impl#8}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1575 ~ aster_device[5a18]::class::device::{impl#8}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1112 ~ aster_device[5a18]::class::device::{impl#8}::visit_child_with), span: kernel/core/comps/device/src/common/mod.rs:349:13: 353:14 (#45)]
+
+kernel/core/comps/device/src/common/attr.rs:319:13: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+                                 right: [FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1114 ~ aster_device[5a18]::class::device::{impl#8}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1114 ~ aster_device[5a18]::class::device::{impl#8}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1113 ~ aster_device[5a18]::class::device::{impl#8}::visit_children_with), span: kernel/core/comps/device/src/common/mod.rs:358:13: 364:14 (#45)]
+
+FLUX checking: DefId(0:1115 ~ aster_device[5a18]::class::device::{impl#8}::child) kernel/core/comps/device/src/common/mod.rs:376:13: 376:99 (#45)
+FLUX checking: DefId(0:1122 ~ aster_device[5a18]::common::attr::{impl#7}::clone) kernel/core/comps/device/src/common/attr.rs:109:10: 109:15 (#46)
+kernel/core/comps/device/src/common/attr.rs:113:5: error: internal compiler error: crates/flux-middle/src/rty/binder.rs:214:18: unexpected escaping region BoundRegion { var: 1, kind: Named(DefId(0:1654 ~ aster_device[5a18]::common::attr::TyErasedShowFn::'_#1)) }
+
+thread 'rustc' (2466) panicked at crates/flux-middle/src/rty/binder.rs:214:18:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1122 ~ aster_device[5a18]::common::attr::{impl#7}::clone), span: kernel/core/comps/device/src/common/attr.rs:109:10: 109:15 (#46)]
+
+FLUX checking: DefId(0:1126 ~ aster_device[5a18]::common::attr::{impl#8}::fmt) kernel/core/comps/device/src/common/attr.rs:220:10: 220:15 (#47)
+FLUX checking: DefId(0:1131 ~ aster_device[5a18]::common::attr::{impl#9}::fmt) kernel/core/comps/device/src/common/attr.rs:344:10: 344:15 (#49)
+FLUX checking: DefId(0:1133 ~ aster_device[5a18]::common::bare_device::{impl#4}::as_any) kernel/core/comps/device/src/common/mod.rs:245:13: 245:52 (#50)
+FLUX checking: DefId(0:1134 ~ aster_device[5a18]::common::bare_device::{impl#4}::cast_to_node) kernel/core/comps/device/src/common/mod.rs:249:13: 249:95 (#50)
+FLUX checking: DefId(0:1136 ~ aster_device[5a18]::common::bare_device::{impl#4}::cast_to_branch) kernel/core/comps/device/src/common/mod.rs:257:13: 259:80 (#50)
+FLUX checking: DefId(0:1138 ~ aster_device[5a18]::common::bare_device::{impl#4}::id) kernel/core/comps/device/src/common/mod.rs:267:13: 267:56 (#50)
+FLUX checking: DefId(0:1139 ~ aster_device[5a18]::common::bare_device::{impl#4}::type_) kernel/core/comps/device/src/common/mod.rs:271:13: 271:60 (#50)
+FLUX checking: DefId(0:1140 ~ aster_device[5a18]::common::bare_device::{impl#4}::name) kernel/core/comps/device/src/common/mod.rs:275:13: 275:54 (#50)
+FLUX checking: DefId(0:1141 ~ aster_device[5a18]::common::bare_device::{impl#4}::init_parent) kernel/core/comps/device/src/common/mod.rs:279:13: 279:99 (#50)
+FLUX checking: DefId(0:1142 ~ aster_device[5a18]::common::bare_device::{impl#4}::parent) kernel/core/comps/device/src/common/mod.rs:283:13: 283:95 (#50)
+FLUX checking: DefId(0:1144 ~ aster_device[5a18]::common::bare_device::{impl#5}::node_attrs) kernel/core/comps/device/src/common/mod.rs:289:13: 289:84 (#50)
+FLUX checking: DefId(0:1145 ~ aster_device[5a18]::common::bare_device::{impl#5}::is_attr_absent) kernel/core/comps/device/src/common/mod.rs:293:13: 293:58 (#50)
+FLUX checking: DefId(0:1146 ~ aster_device[5a18]::common::bare_device::{impl#5}::read_attr) kernel/core/comps/device/src/common/mod.rs:297:13: 301:46 (#50)
+FLUX checking: DefId(0:1147 ~ aster_device[5a18]::common::bare_device::{impl#5}::write_attr_at) kernel/core/comps/device/src/common/mod.rs:305:13: 310:46 (#50)
+FLUX checking: DefId(0:1148 ~ aster_device[5a18]::common::bare_device::{impl#5}::write_attr) kernel/core/comps/device/src/common/mod.rs:314:13: 318:46 (#50)
+FLUX checking: DefId(0:1149 ~ aster_device[5a18]::common::bare_device::{impl#5}::read_attr_at) kernel/core/comps/device/src/common/mod.rs:331:13: 336:46 (#50)
+FLUX checking: DefId(0:1150 ~ aster_device[5a18]::common::bare_device::{impl#5}::perms) kernel/core/comps/device/src/common/mod.rs:343:13: 343:57 (#50)
+kernel/core/comps/device/src/common/attr.rs:113:5: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, for<'DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)> (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:805 ~ aster_systree[fe5e]::node::SysBranchNode::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+                                 right: [FnMut<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1698 ~ aster_device[5a18]::common::bare_device::{impl#6}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)>, (Output<(Option<&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1698 ~ aster_device[5a18]::common::bare_device::{impl#6}::visit_child_with::'_#3)) } Arc<dyn SysObj + '_>>,)> = for<?b0> ()[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1152 ~ aster_device[5a18]::common::bare_device::{impl#6}::visit_child_with), span: kernel/core/comps/device/src/common/mod.rs:349:13: 353:14 (#50)]
+
+kernel/core/comps/device/src/common/attr.rs:113:5: error: internal compiler error: crates/flux-infer/src/infer.rs:1107:17: assertion `left == right` failed
+                                  left: [for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, for<'DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)> (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(56:69 ~ aster_systree[fe5e]::node::SysBranchNode::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+                                 right: [FnMut<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1154 ~ aster_device[5a18]::common::bare_device::{impl#6}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)>, (Output<(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:1154 ~ aster_device[5a18]::common::bare_device::{impl#6}::visit_children_with::'a)) } Arc<dyn SysObj + '_>,)> = for<?b0> Option<()>[b0])]
+
+thread 'rustc' (2466) panicked at crates/flux-infer/src/infer.rs:1107:17:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:1153 ~ aster_device[5a18]::common::bare_device::{impl#6}::visit_children_with), span: kernel/core/comps/device/src/common/mod.rs:358:13: 364:14 (#50)]
+
+FLUX checking: DefId(0:1155 ~ aster_device[5a18]::common::bare_device::{impl#6}::child) kernel/core/comps/device/src/common/mod.rs:376:13: 376:99 (#50)
+FLUX checking: DefId(0:1163 ~ aster_device[5a18]::common::devnum::{impl#3}::clone) kernel/core/comps/device/src/common/devnum.rs:10:10: 10:15 (#51)
+FLUX checking: DefId(0:1166 ~ aster_device[5a18]::common::devnum::{impl#5}::fmt) kernel/core/comps/device/src/common/devnum.rs:10:23: 10:28 (#53)
+FLUX checking: DefId(0:1169 ~ aster_device[5a18]::common::devnum::{impl#7}::eq) kernel/core/comps/device/src/common/devnum.rs:10:30: 10:39 (#54)
+FLUX checking: DefId(0:1176 ~ aster_device[5a18]::common::devnum::{impl#10}::clone) kernel/core/comps/device/src/common/devnum.rs:17:10: 17:15 (#56)
+FLUX checking: DefId(0:1179 ~ aster_device[5a18]::common::devnum::{impl#12}::fmt) kernel/core/comps/device/src/common/devnum.rs:17:23: 17:28 (#58)
+FLUX checking: DefId(0:1182 ~ aster_device[5a18]::common::devnum::{impl#14}::eq) kernel/core/comps/device/src/common/devnum.rs:17:30: 17:39 (#59)
+FLUX checking: DefId(0:1184 ~ aster_device[5a18]::common::devnum::{impl#15}::assert_fields_are_eq) kernel/core/comps/device/src/common/devnum.rs:17:41: 17:43 (#60)
+FLUX checking: DefId(0:1228 ~ aster_device[5a18]::common::error::{impl#4}::fmt) kernel/core/comps/device/src/common/error.rs:8:10: 8:15 (#63)
+FLUX checking: DefId(0:1232 ~ aster_device[5a18]::common::node::{impl#8}::fmt) kernel/core/comps/device/src/common/node.rs:341:10: 341:15 (#105)
+    Checking osdk-frame-allocator v0.19.0 (/root/no-panic-tools/aster-exp/osdk/deps/frame-allocator)
+FLUX checking: DefId(0:1234 ~ aster_device[5a18]::common::node::{impl#9}::field) kernel/core/comps/systree/src/utils.rs:797:13: 797:64 (#107)
+FLUX checking: DefId(0:1236 ~ aster_device[5a18]::common::node::{impl#10}::as_any) kernel/core/comps/systree/src/utils.rs:805:13: 805:52 (#107)
+FLUX checking: DefId(0:1237 ~ aster_device[5a18]::common::node::{impl#10}::cast_to_symlink) kernel/core/comps/systree/src/utils.rs:809:13: 809:77 (#107)
+kernel/core/comps/device/src/common/node.rs:360:1: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+FLUX checking: DefId(0:1239 ~ aster_device[5a18]::common::node::{impl#10}::type_) kernel/core/comps/systree/src/utils.rs:816:13: 816:51 (#107)
+FLUX checking: DefId(0:1240 ~ aster_device[5a18]::common::node::{impl#10}::id) kernel/core/comps/systree/src/utils.rs:820:13: 820:47 (#107)
+FLUX checking: DefId(0:1241 ~ aster_device[5a18]::common::node::{impl#10}::name) kernel/core/comps/systree/src/utils.rs:824:13: 824:46 (#107)
+FLUX checking: DefId(0:1242 ~ aster_device[5a18]::common::node::{impl#10}::is_root) kernel/core/comps/systree/src/utils.rs:828:13: 828:38 (#107)
+FLUX checking: DefId(0:1243 ~ aster_device[5a18]::common::node::{impl#10}::init_parent) kernel/core/comps/systree/src/utils.rs:832:13: 832:88 (#107)
+FLUX checking: DefId(0:1244 ~ aster_device[5a18]::common::node::{impl#10}::parent) kernel/core/comps/systree/src/utils.rs:836:13: 836:84 (#107)
+FLUX checking: DefId(0:1246 ~ aster_device[5a18]::common::node::{impl#11}::target_path) kernel/core/comps/systree/src/utils.rs:842:13: 842:42 (#107)
+FLUX checking: DefId(0:1259 ~ aster_device[5a18]::common::subsystem::{impl#3}::clone) kernel/core/comps/device/src/common/subsystem.rs:10:10: 10:15 (#146)
+FLUX checking: DefId(0:1262 ~ aster_device[5a18]::common::subsystem::{impl#5}::fmt) kernel/core/comps/device/src/common/subsystem.rs:10:23: 10:28 (#148)
+FLUX checking: DefId(0:1265 ~ aster_device[5a18]::common::subsystem::{impl#7}::eq) kernel/core/comps/device/src/common/subsystem.rs:10:30: 10:39 (#149)
+FLUX checking: DefId(0:1271 ~ aster_device[5a18]::common::subsystem::{impl#9}::clone) kernel/core/comps/device/src/common/subsystem.rs:23:10: 23:15 (#151)
+FLUX checking: DefId(0:1276 ~ aster_device[5a18]::common::{impl#3}::clone) kernel/core/comps/device/src/common/mod.rs:132:10: 132:15 (#155)
+FLUX checking: DefId(0:1278 ~ aster_device[5a18]::common::{impl#4}::fmt) kernel/core/comps/device/src/common/mod.rs:132:17: 132:22 (#156)
+FLUX checking: DefId(0:1280 ~ aster_device[5a18]::common::{impl#5}::default) kernel/core/comps/device/src/common/mod.rs:132:24: 132:31 (#157)
+FLUX checking: DefId(0:1283 ~ aster_device[5a18]::common::{impl#7}::eq) kernel/core/comps/device/src/common/mod.rs:132:33: 132:42 (#158)
+FLUX checking: DefId(0:1285 ~ aster_device[5a18]::common::{impl#8}::assert_fields_are_eq) kernel/core/comps/device/src/common/mod.rs:132:44: 132:46 (#159)
+FLUX checking: DefId(0:1300 ~ aster_device[5a18]::common::{impl#9}::fmt) kernel/core/comps/device/src/common/mod.rs:193:10: 193:15 (#160)
+FLUX checking: DefId(0:1307 ~ aster_device[5a18]::common::{impl#10}::default) kernel/core/comps/device/src/common/mod.rs:213:10: 213:17 (#161)
+FLUX checking: DefId(0:1313 ~ aster_device[5a18]::hooks::{impl#1}::clone) kernel/core/comps/device/src/hooks.rs:50:10: 50:15 (#162)
+FLUX checking: DefId(0:1315 ~ aster_device[5a18]::hooks::{impl#2}::fmt) kernel/core/comps/device/src/hooks.rs:50:17: 50:22 (#163)
+FLUX checking: DefId(0:1318 ~ aster_device[5a18]::hooks::{impl#4}::eq) kernel/core/comps/device/src/hooks.rs:50:24: 50:33 (#164)
+FLUX checking: DefId(0:1320 ~ aster_device[5a18]::hooks::{impl#5}::assert_fields_are_eq) kernel/core/comps/device/src/hooks.rs:50:35: 50:37 (#165)
+FLUX checking: DefId(0:1325 ~ aster_device[5a18]::hooks::{impl#7}::clone) kernel/core/comps/device/src/hooks.rs:65:10: 65:15 (#166)
+FLUX checking: DefId(0:1328 ~ aster_device[5a18]::hooks::{impl#9}::fmt) kernel/core/comps/device/src/hooks.rs:65:23: 65:28 (#168)
+FLUX checking: DefId(0:1348 ~ aster_device[5a18]::uevent::{impl#8}::clone) kernel/core/comps/device/src/uevent.rs:108:10: 108:15 (#169)
+FLUX checking: DefId(0:1351 ~ aster_device[5a18]::uevent::{impl#10}::fmt) kernel/core/comps/device/src/uevent.rs:108:23: 108:28 (#171)
+FLUX checking: DefId(0:1355 ~ aster_device[5a18]::uevent::{impl#13}::eq) kernel/core/comps/device/src/uevent.rs:108:34: 108:43 (#173)
+FLUX checking: DefId(0:1360 ~ aster_device[5a18]::uevent::{impl#14}::clone) kernel/core/comps/device/src/uevent.rs:188:10: 188:15 (#174)
+FLUX checking: DefId(0:1362 ~ aster_device[5a18]::uevent::{impl#15}::fmt) kernel/core/comps/device/src/uevent.rs:188:17: 188:22 (#175)
+FLUX checking: DefId(0:1364 ~ aster_device[5a18]::uevent::{impl#16}::default) kernel/core/comps/device/src/uevent.rs:188:24: 188:31 (#176)
+FLUX checking: DefId(0:1366 ~ aster_device[5a18]::uevent::{impl#17}::assert_fields_are_eq) kernel/core/comps/device/src/uevent.rs:188:33: 188:35 (#177)
+FLUX checking: DefId(0:1369 ~ aster_device[5a18]::uevent::{impl#19}::eq) kernel/core/comps/device/src/uevent.rs:188:37: 188:46 (#178)
+FLUX checking: DefId(0:1373 ~ aster_device[5a18]::uevent::{impl#20}::clone) kernel/core/comps/device/src/uevent.rs:430:10: 430:15 (#198)
+FLUX checking: DefId(0:1375 ~ aster_device[5a18]::uevent::{impl#21}::fmt) kernel/core/comps/device/src/uevent.rs:430:17: 430:22 (#199)
+FLUX checking: DefId(0:1377 ~ aster_device[5a18]::uevent::{impl#22}::assert_fields_are_eq) kernel/core/comps/device/src/uevent.rs:430:24: 430:26 (#200)
+FLUX checking: DefId(0:1380 ~ aster_device[5a18]::uevent::{impl#24}::eq) kernel/core/comps/device/src/uevent.rs:430:28: 430:37 (#201)
+FLUX checking: DefId(0:1381 ~ aster_device[5a18]::init) kernel/core/comps/device/src/lib.rs:59:1: 59:44 (#0)
+FLUX checking: DefId(0:1383 ~ aster_device[5a18]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#214)
+FLUX checking: DefId(0:1384 ~ aster_device[5a18]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#214)
+FLUX checking: DefId(0:1385 ~ aster_device[5a18]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#214)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                    1.22s
+Functions checked:                                       345
+Min:                                                 99.17µs
+Max:                                                174.06ms
+Mean:                                                 3.15ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• bus::device::BusDevice::<B>::builder              174.06ms
+• common::registration::add_steps                    58.95ms
+• common::registration::teardown                     55.65ms
+• common::TreeParent::with_edit                      43.55ms
+• bus::BusHandle::<B>::try_bind                      34.52ms
+────────────────────────────────────────────────────────────
+warning: `aster-device` (lib) generated 1 warning (1 duplicate)
+error: could not compile `aster-device` (lib) due to 38 previous errors; 1 warning emitted

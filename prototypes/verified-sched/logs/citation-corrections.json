@@ -1,0 +1,9 @@
+{
+  "corrections": {
+    "spin.rs:171-174": "spin.rs:151-154",
+    "spin.rs:178-182": "spin.rs:158-161",
+    "id.rs:66-72,236": "id.rs:66-72,215-220"
+  },
+  "comment_only": true,
+  "noncomment_contract_sha256": "50322723dcd794bc311d35384a1bf61d5cd8a5e63b22a091239b67def98ba440"
+}

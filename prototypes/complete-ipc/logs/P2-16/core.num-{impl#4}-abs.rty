@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1313 ~ core[c3cc]::num::{impl#4}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1313 ~ core[c3cc]::num::{impl#4}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(i128[@num]) -> i128[if num >= 0 { num } else { if num > core::num::<impl i128>::MIN { -num } else { num } }],
+)

@@ -1,0 +1,102 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:228:1: 228:42>::fmt` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:228:1: 228:42>::fmt(_1: &sched::sched_class::policy::SchedPolicyKind, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::Formatter<'_>;
+    let mut _4: &str;
+    let mut _5: u8;
+    let _6: &str;
+    let _7: &str;
+    let _8: &str;
+    let _9: &str;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &mut (*_2);
+        StorageLive(_4);
+        PlaceMention(_1);
+        _5 = discriminant((*_1));
+        switchInt(move _5) -> [0: bb2, 1: bb3, 2: bb4, 3: bb5, otherwise: bb1];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb8, imaginary: bb3];
+    }
+
+    bb3: {
+        falseEdge -> [real: bb7, imaginary: bb4];
+    }
+
+    bb4: {
+        falseEdge -> [real: bb6, imaginary: bb5];
+    }
+
+    bb5: {
+        StorageLive(_9);
+        _9 = const "Idle";
+        _4 = &(*_9);
+        StorageDead(_9);
+        goto -> bb9;
+    }
+
+    bb6: {
+        StorageLive(_8);
+        _8 = const "Fair";
+        _4 = &(*_8);
+        StorageDead(_8);
+        goto -> bb9;
+    }
+
+    bb7: {
+        StorageLive(_7);
+        _7 = const "RealTime";
+        _4 = &(*_7);
+        StorageDead(_7);
+        goto -> bb9;
+    }
+
+    bb8: {
+        StorageLive(_6);
+        _6 = const "Stop";
+        _4 = &(*_6);
+        StorageDead(_6);
+        goto -> bb9;
+    }
+
+    bb9: {
+        _0 = core::fmt::Formatter::<'_>::write_str(move _3, move _4) -> [return: bb10, unwind: bb11];
+    }
+
+    bb10: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb11 (cleanup): {
+        resume;
+    }
+}
+
+alloc53542 (size: 4, align: 1) {
+    49 64 6c 65                                     │ Idle
+}
+
+alloc53541 (size: 4, align: 1) {
+    46 61 69 72                                     │ Fair
+}
+
+alloc53538 (size: 8, align: 1) {
+    52 65 61 6c 54 69 6d 65                         │ RealTime
+}
+
+alloc53537 (size: 4, align: 1) {
+    53 74 6f 70                                     │ Stop
+}

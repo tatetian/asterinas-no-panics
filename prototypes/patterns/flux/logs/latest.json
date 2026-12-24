@@ -1,0 +1,46 @@
+{
+  "p13_caller_assert.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.278,
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs"
+      ]
+    },
+    "bad": {}
+  },
+  "p17_conversions.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.41,
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs"
+      ]
+    },
+    "bad": {}
+  }
+}

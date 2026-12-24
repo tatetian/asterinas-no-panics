@@ -1,0 +1,9 @@
+$ /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/logs/p13_caller_assert.test-bin
+
+running 3 tests
+test tests::parent_entry - should panic ... ok
+test tests::dot_entry - should panic ... ok
+test tests::ordinary_and_special_entries ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

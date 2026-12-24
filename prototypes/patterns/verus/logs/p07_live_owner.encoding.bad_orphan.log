@@ -1,0 +1,28 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_orphan /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p07_live_owner.rs
+error[E0382]: the type `Arc` does not implement `Copy`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p07_live_owner.rs:42:26
+   |
+39 |         let owner = Arc::new(value);
+   |             ----- this move could be avoided by cloning the original `Arc`, which is inexpensive
+40 |         let child = downgrade(&owner);
+41 |         release(owner);
+   |                 ----- value moved here
+42 |         *upgrade(&child, &owner)
+   |                          ^^^^^^ value borrowed here after move
+   |
+   = note: consider using `Arc::clone`
+note: consider changing this parameter type in function `release` to borrow instead if owning the value isn't necessary
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p07_live_owner.rs:24:19
+   |
+24 | fn release(owner: Arc<u64>) { drop(owner); }
+   |    -------        ^^^^^^^^ this parameter takes ownership of the value
+   |    |
+   |    in this function
+help: clone the value to increment its reference count
+   |
+41 |         release(owner.clone());
+   |                      ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.

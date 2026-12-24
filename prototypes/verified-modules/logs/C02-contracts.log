@@ -1,0 +1,12 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p ring-buffer --target x86_64-unknown-none --message-format short
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 39.58ms
+    Checking stoic-ostd-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs/src/lib.rs:17:20: error[E0999]: invalid extern spec for struct: generic parameters don't match the external struct
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs/src/lib.rs:22:20: error[E0999]: invalid extern spec for struct: generic parameters don't match the external struct
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs/src/lib.rs:25:9: error[E0999]: invalid extern spec for implementation: generic parameters don't match the external implementation
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs/src/lib.rs:36:9: error[E0999]: invalid extern spec for implementation: generic parameters don't match the external implementation
+error: could not compile `stoic-ostd-specs` (lib) due to 4 previous errors; 4 warnings emitted
+EXIT: 101
+ELAPSED_SECONDS: 0.362

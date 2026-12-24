@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:9992 ~ alloc[95af]::vec::{impl#14}::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:9993 ~ alloc[95af]::vec::{impl#14}::A),
+            index: 1,
+            name: "A",
+        },
+    ],
+    has_self: false,
+}

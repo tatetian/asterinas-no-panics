@@ -1,0 +1,30 @@
+// MIR for `sched::stats::loadavg::LOAD_FREQ` after analysis
+
+const sched::stats::loadavg::LOAD_FREQ: u64 = {
+    let mut _0: u64;
+    let mut _1: u64;
+    let mut _2: (u64, bool);
+    let mut _3: (u64, bool);
+
+    bb0: {
+        StorageLive(_1);
+        _2 = MulWithOverflow(const 5_u64, const ostd::timer::TIMER_FREQ);
+        assert(!move (_2.1: bool), "attempt to compute `{} * {}`, which would overflow", const 5_u64, const ostd::timer::TIMER_FREQ) -> [success: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _1 = move (_2.0: u64);
+        _3 = AddWithOverflow(copy _1, const 1_u64);
+        assert(!move (_3.1: bool), "attempt to compute `{} + {}`, which would overflow", move _1, const 1_u64) -> [success: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        _0 = move (_3.0: u64);
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

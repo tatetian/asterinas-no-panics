@@ -1,0 +1,37 @@
+{
+  "label": "p2-mut-removed-validation",
+  "file": "sched_class/real_time.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::sched_class::real_time::PrioArray::pop",
+      "primary": true,
+      "owned": true,
+      "message": "assertion might fail: possible out-of-bounds access",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+          "byte_start": 4431,
+          "byte_end": 4447,
+          "line_start": 142,
+          "line_end": 142,
+          "column_start": 30,
+          "column_end": 46,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "            let queue = &mut self.queue[prio];",
+              "highlight_start": 30,
+              "highlight_end": 46
+            }
+          ],
+          "label": null,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

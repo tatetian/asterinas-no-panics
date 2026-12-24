@@ -1,0 +1,37 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:11925 ~ core[c3cc]::option::{impl#0}::and_then::U),
+                index: 1,
+                name: "U",
+            },
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:11926 ~ core[c3cc]::option::{impl#0}::and_then::F),
+                index: 2,
+                name: "F",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Option<T>[@b], F) -> {s. Option<U>[s] | s.0 => b.0 },
+)

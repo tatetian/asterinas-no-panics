@@ -1,0 +1,21 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(2:5847 ~ alloc[95af]::collections::linked_list::Iter::'a),
+            index: 0,
+            name: "'a",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:5848 ~ alloc[95af]::collections::linked_list::Iter::T),
+            index: 1,
+            name: "T",
+        },
+    ],
+    has_self: false,
+}

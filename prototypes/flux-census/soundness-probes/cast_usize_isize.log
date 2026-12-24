@@ -1,0 +1,9 @@
+error[E0999]: call to core[223e]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/cast_usize_isize.rs:10:45
+   |
+10 | pub fn bad(x: usize) { if x == usize::MAX { assert!((x as isize) >= 0); } }
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

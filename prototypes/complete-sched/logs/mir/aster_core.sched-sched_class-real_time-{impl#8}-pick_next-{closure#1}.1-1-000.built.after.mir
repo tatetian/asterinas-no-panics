@@ -1,0 +1,17 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::pick_next::{closure#1}` after built
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::pick_next::{closure#1}(_1: {closure@kernel/core/src/sched/sched_class/real_time.rs:230:22: 230:25}, _2: &(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)) -> () {
+    debug self__nr_running => (*(_1.0: &mut usize));
+    let mut _0: ();
+
+    bb0: {
+        (*(_1.0: &mut usize)) = Sub(copy (*(_1.0: &mut usize)), const 1_usize);
+        _0 = const ();
+        return;
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+}

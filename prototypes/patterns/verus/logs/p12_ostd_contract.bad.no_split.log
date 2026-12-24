@@ -1,0 +1,14 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_no_split /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p12_ostd_contract.rs
+verification results:: 4 verified, 1 errors
+error: precondition not satisfied
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p12_ostd_contract.rs:108:9
+    |
+108 |         Segment([0; 8]).write_slice(tail & 7, items).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   --> std_specs/result.rs:181:8
+    |
+    = note: failed precondition
+
+error: aborting due to 1 previous error
+

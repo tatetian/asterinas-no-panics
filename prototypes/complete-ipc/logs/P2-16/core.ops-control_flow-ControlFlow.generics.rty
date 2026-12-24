@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:50438 ~ core[c3cc]::ops::control_flow::ControlFlow::B),
+            index: 0,
+            name: "B",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:50439 ~ core[c3cc]::ops::control_flow::ControlFlow::C),
+            index: 1,
+            name: "C",
+        },
+    ],
+    has_self: false,
+}

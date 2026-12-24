@@ -1,0 +1,11 @@
+ROOT: /root/no-panic-tools/aster-exp2-negative
+COMMAND: cargo +nightly-2026-11-23 flux check -p jhash --target x86_64-unknown-none --message-format short
+FLUXFLAGS: 
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 333.88ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 46.67ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 31.62ms
+    Checking jhash v0.1.0 (/root/no-panic-tools/aster-exp2-negative/kernel/libs/jhash)
+summary. 8 functions processed: 8 checked; 0 trusted; 0 ignored. 30 constraints solved. Finished in 872.35ms
+    Finished `flux` profile [unoptimized + debuginfo] target(s) in 1.03s
+EXIT: 0
+ELAPSED_SECONDS: 1.202

@@ -1,0 +1,21 @@
+error[E0999]: call to alloc[2c3a]::boxed::box_assume_init_into_vec_unsafe may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs:46:37
+   |
+46 |         let mut children = Children(vec![Some(7)]);
+   |                                     ^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::boxed::{impl#9}::new_uninit may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs:46:37
+   |
+46 |         let mut children = Children(vec![Some(7)]);
+   |                                     ^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs:47:9
+   |
+47 |         assert!(index >= NUM_SPECIAL_ENTRIES);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

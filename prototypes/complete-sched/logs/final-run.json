@@ -1,0 +1,33 @@
+{
+  "label": "p2-final-full",
+  "mode": "full",
+  "command": "cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none --message-format short",
+  "cwd": "/root/no-panic-tools/aster-exp7/kernel",
+  "manifest": {
+    "enabled": true,
+    "no_panic": true,
+    "check_overflow": "lazy",
+    "include": null
+  },
+  "profile": {
+    "debug_assertions": false,
+    "opt_level": 0,
+    "rustc_overflow_checks": true
+  },
+  "exit": 101,
+  "invocation": "p2-final-full-invocation.json",
+  "raw_diagnostics": "p2-final-full-raw.jsonl.gz",
+  "source_hashes": "p2-final-full-source-sha256.json",
+  "environment": {
+    "CARGO_TARGET_DIR": "/root/no-panic-tools/target-flux7",
+    "VDSO_LIBRARY_DIR": "/root/linux_vdso",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_UNSTABLE_BUILD_STD": "core,alloc,compiler_builtins",
+    "CARGO_UNSTABLE_BUILD_STD_FEATURES": "compiler-builtins-mem",
+    "RUSTFLAGS": "--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb",
+    "FLUXFLAGS": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20",
+    "FLUX_DRIVER": "/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/scripts/capture.py",
+    "STOIC_RUN_LABEL": "p2-final-full"
+  }
+}

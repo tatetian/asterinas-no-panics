@@ -1,0 +1,25 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 91,
+    "column": 12,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::PendingOp::new",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::PendingOp::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 197,
+    "column": 1,
+    "message": "fixpoint query timed out",
+    "owner": "",
+    "notes": [
+      "the timeout is set to 20s with `-Ffixpoint-timeout`"
+    ],
+    "expansion_target": null
+  }
+]

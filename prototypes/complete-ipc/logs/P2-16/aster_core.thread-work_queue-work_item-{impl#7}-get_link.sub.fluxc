@@ -1,0 +1,5 @@
+∀ .  
+  ∀ a0: ptr.  
+    true ~ Subtype(Input) at 213:13: 213:148
+    (a0 == a0) ~ Subtype(Input) at 213:13: 213:148
+    ∀ a1: NonNull. (a1 == a1) ~ Subtype(Output) at 213:13: 213:148

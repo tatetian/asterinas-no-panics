@@ -1,0 +1,21 @@
+error[E0999]: assertion might fail: possible division by zero
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs:52:9
+   |
+52 |         block / group as u64
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs:58:9
+   |
+58 |         block_size.ilog2()
+   |         ^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs:90:27
+   |
+90 |     #[flux::sig(fn(u32{v: v > 0}) -> u32)]
+   |                           ^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,1519 @@
+diff --git a/flux-core/Cargo.toml b/flux-core/Cargo.toml
+index 017d50b..1b328f2 100644
+--- a/flux-core/Cargo.toml
++++ b/flux-core/Cargo.toml
+@@ -1,13 +1,12 @@
+ [package]
+ name = "flux-core"
+ version = "0.1.0"
+-edition.workspace = true
++edition = "2024"
+ 
+ [dependencies]
+-flux-attrs = { path = "../flux-attrs", version = "0.1.0" }
++flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs", version = "0.1.0" }
+ 
+-[lints]
+-workspace = true
++[workspace]
+ 
+ [package.metadata.flux]
+ enabled = true
+diff --git a/root/Workspace/asterinas-no-panic/no-panic/prototypes/contract-ablation/specs/flux-core/log/flux_core-timings.json b/flux-core/log/flux_core-timings.json
+new file mode 100644
+index 0000000..bcf244b
+--- /dev/null
++++ b/flux-core/log/flux_core-timings.json
+@@ -0,0 +1 @@
++{"total":53,"functions":[],"queries":[]}
+\ No newline at end of file
+diff --git a/flux-core/src/alloc/allocator.rs b/flux-core/src/alloc/allocator.rs
+index f420f45..3fea18a 100644
+--- a/flux-core/src/alloc/allocator.rs
++++ b/flux-core/src/alloc/allocator.rs
+@@ -21,6 +21,7 @@ use core::{alloc::Layout, ptr::NonNull};
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/alloc/mod.rs; inherited allocation API schemas, without an unconditional allocation-success or panic claim.
+ #[extern_spec(core::alloc)]
+ trait Allocator {
+     /// Core impl: https://github.com/rust-lang/rust/blob/dab8d9d1066c4c95008163c7babf275106ce3f32/library/core/src/alloc/mod.rs#L133
+diff --git a/flux-core/src/alloc/layout.rs b/flux-core/src/alloc/layout.rs
+index e13af6f..f78ef9d 100644
+--- a/flux-core/src/alloc/layout.rs
++++ b/flux-core/src/alloc/layout.rs
+@@ -21,6 +21,7 @@
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/alloc/layout.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::alloc)]
+ #[opaque]
+ #[refined_by(size: int, align: int)]
+@@ -28,6 +29,7 @@ use flux_attrs::*;
+ #[invariant(size + align - 1 <= isize::MAX)]
+ struct Layout;
+ 
++// Source: rust/library/core/src/alloc/layout.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::alloc)]
+ impl Layout {
+     // Core impl: https://github.com/rust-lang/rust/blob/dab8d9d1066c4c95008163c7babf275106ce3f32/library/core/src/alloc/layout.rs#L206-L208
+diff --git a/flux-core/src/array/mod.rs b/flux-core/src/array/mod.rs
+index e6a7fec..4cb0ef3 100644
+--- a/flux-core/src/array/mod.rs
++++ b/flux-core/src/array/mod.rs
+@@ -5,6 +5,7 @@ use core::ops::IndexMut;
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/array/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::array)]
+ impl<T, I, const N: usize> Index<I> for [T; N]
+ where
+@@ -24,6 +25,7 @@ where
+     fn index(&self, index: I) -> &<[T; N] as Index<I>>::Output;
+ }
+ 
++// Source: rust/library/core/src/array/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::array)]
+ impl<T, I, const N: usize> IndexMut<I> for [T; N]
+ where
+diff --git a/flux-core/src/clone.rs b/flux-core/src/clone.rs
+index e587887..084b740 100644
+--- a/flux-core/src/clone.rs
++++ b/flux-core/src/clone.rs
+@@ -1,10 +1,14 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/clone.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[assoc(
++    fn clone_no_panic() -> bool { false }
+     fn cloned(old: Self, new: Self) -> bool { true }
+ )]
+ trait Clone: Sized {
+     #[spec(fn(&Self[@old]) -> Self{ new: Self::cloned(old, new) })]
++    // T-effect. Source: rust/library/core/src/clone.rs; false by default, must be established per implementation.
++    #[no_panic_if(Self::clone_no_panic())]
+     fn clone(&self) -> Self;
+ }
+diff --git a/flux-core/src/cmp.rs b/flux-core/src/cmp.rs
+index 7db011a..2f3c669 100644
+--- a/flux-core/src/cmp.rs
++++ b/flux-core/src/cmp.rs
+@@ -6,6 +6,7 @@ defs! {
+     use crate::num::{max, min};
+ }
+ 
++// Source: rust/library/core/src/cmp.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[assoc(
+     fn is_eq(x: Self, y: Rhs, res: bool) -> bool { true }
+@@ -19,6 +20,7 @@ trait PartialEq<Rhs: PointeeSized = Self>: PointeeSized {
+     fn ne(&self, other: &Rhs) -> bool;
+ }
+ 
++// Source: rust/library/core/src/cmp.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::cmp)]
+ #[assoc(
+     fn min_res(a: Self, b: Self, res: Self) -> bool { true }
+@@ -36,6 +38,7 @@ trait Ord {
+         Self: Sized;
+ }
+ 
++// Source: rust/library/core/src/cmp.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::cmp)]
+ #[assoc(
+     fn min_res(a: int, b: int, res: int) -> bool { res == min(a, b) }
+@@ -43,8 +46,10 @@ trait Ord {
+ )]
+ impl Ord for usize {
+     #[spec(fn(usize[@a], usize[@b]) -> usize[min(a, b)])]
++    #[no_panic]
+     fn min(self, other: usize) -> usize;
+ 
+     #[spec(fn(usize[@a], usize[@b]) -> usize[max(a, b)])]
++    #[no_panic]
+     fn max(self, other: usize) -> usize;
+ }
+diff --git a/flux-core/src/convert/mod.rs b/flux-core/src/convert/mod.rs
+index defc984..7bb3771 100644
+--- a/flux-core/src/convert/mod.rs
++++ b/flux-core/src/convert/mod.rs
+@@ -3,6 +3,7 @@ mod num;
+ use flux_attrs::*;
+ 
+ /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/convert/mod.rs#L612
++// Source: rust/library/core/src/convert/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::convert)]
+ #[assoc(fn succeeds(s: Self, out: Result) -> bool { true })]
+ #[assoc(fn into_val(s: Self, into: T) -> bool { true })]
+@@ -12,6 +13,7 @@ trait TryInto<T>: Sized {
+ }
+ 
+ /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/convert/mod.rs#L687
++// Source: rust/library/core/src/convert/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::convert)]
+ #[assoc(fn succeeds(s: T, out: Result) -> bool { true })]
+ #[assoc(fn from_val(s: T, into: Self) -> bool { true })]
+@@ -21,6 +23,7 @@ trait TryFrom<T>: Sized {
+ }
+ 
+ /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/convert/mod.rs#L740
++// Source: rust/library/core/src/convert/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::convert)]
+ #[assoc(fn succeeds(s: T, out: Result) -> bool { <U as TryFrom<T>>::succeeds(s, out) })]
+ #[assoc(fn into_val(s: T, into: U) -> bool { <U as TryFrom<T>>::from_val(s, into) })]
+@@ -28,3 +31,27 @@ impl<T, U: TryFrom<T>> TryInto<U> for T {
+     #[spec(fn(T[@s]) -> Result<U{v: <U as TryFrom<T>>::from_val(s, v)}, U::Error>{out: <U as TryFrom<T>>::succeeds(s, out)})]
+     fn try_into(self) -> Result<U, U::Error>;
+ }
++
++// T-effect. Source: rust/library/core/src/convert/mod.rs; an arbitrary From implementation may panic, so the default effect is false.
++#[extern_spec(core::convert)]
++#[assoc(fn from_no_panic() -> bool { false })]
++trait From<T>: Sized {
++ #[no_panic_if(Self::from_no_panic())]
++ #[sig(fn(T) -> Self)]
++ fn from(value: T) -> Self;
++}
++// T-effect. Source: rust/library/core/src/convert/mod.rs; identity From moves the value unchanged without dropping it.
++#[extern_spec(core::convert)]
++#[assoc(fn from_no_panic() -> bool { true })]
++impl<T> From<T> for T {
++ #[no_panic]
++ #[sig(fn(T) -> T)]
++ fn from(value: T) -> T;
++}
++// T-effect. Source: rust/library/core/src/convert/mod.rs; blanket Into calls U::from exactly once.
++#[extern_spec(core::convert)]
++impl<T,U: From<T>> Into<U> for T {
++ #[no_panic_if(<U as From<T>>::from_no_panic())]
++ #[sig(fn(T) -> U)]
++ fn into(self) -> U;
++}
+diff --git a/flux-core/src/convert/num.rs b/flux-core/src/convert/num.rs
+index 5ad6c9a..6611bf2 100644
+--- a/flux-core/src/convert/num.rs
++++ b/flux-core/src/convert/num.rs
+@@ -7,6 +7,7 @@ use flux_attrs::*;
+ // no possible bounds violation — always Ok
+ macro_rules! try_from_unbounded {
+     ($Src:ident => $($Dst:ident),+) => {$(
++        // Source: rust/library/core/src/convert/num.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::convert)]
+         #[assoc(fn succeeds(x: int, out: Result) -> bool { true })]
+         #[assoc(fn from_val(x: int, into: int) -> bool { x == into })]
+@@ -22,6 +23,7 @@ macro_rules! try_from_unbounded {
+ // only negative bound — signed source, unsigned dest of same or wider width
+ macro_rules! try_from_lower_bounded {
+     ($Src:ident => $($Dst:ident),+) => {$(
++        // Source: rust/library/core/src/convert/num.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::convert)]
+         #[assoc(fn succeeds(x: int, out: Result) -> bool { out.is_ok == (x >= 0) })]
+         #[assoc(fn from_val(x: int, into: int) -> bool { x == into })]
+@@ -37,6 +39,7 @@ macro_rules! try_from_lower_bounded {
+ // only upper bound — unsigned source
+ macro_rules! try_from_upper_bounded {
+     ($Src:ident => $($Dst:ident),+) => {$(
++        // Source: rust/library/core/src/convert/num.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::convert)]
+         #[assoc(fn succeeds(x: int, out: Result) -> bool { out.is_ok == (x <= $Dst::MAX) })]
+         #[assoc(fn from_val(x: int, into: int) -> bool { x == into })]
+@@ -52,6 +55,7 @@ macro_rules! try_from_upper_bounded {
+ // both bounds — signed source, narrower dest
+ macro_rules! try_from_both_bounded {
+     ($Src:ident => $($Dst:ident),+) => {$(
++        // Source: rust/library/core/src/convert/num.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::convert)]
+         #[assoc(fn succeeds(x: int, out: Result) -> bool { out.is_ok == ($Dst::MIN <= x && x <= $Dst::MAX) })]
+         #[assoc(fn from_val(x: int, into: int) -> bool { x == into })]
+diff --git a/flux-core/src/iter/adapters/cloned.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/cloned.rs
+deleted file mode 100644
+index 4876439..0000000
+--- a/flux-core/src/iter/adapters/cloned.rs
++++ /dev/null
+@@ -1,17 +0,0 @@
+-use flux_attrs::*;
+-
+-#[extern_spec(core::iter)]
+-#[refined_by(inner: I)]
+-struct Cloned<I>;
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn size(x: Cloned<I>) -> int { <I as Iterator>::size(x.inner) }
+-    fn done(x: Cloned<I>) -> bool { <I as Iterator>::done(x.inner) }
+-    fn step(x: Cloned<I>, y: Cloned<I>) -> bool { <I as Iterator>::step(x.inner, y.inner) }
+-)]
+-impl<'a, I: Iterator<Item = &'a T>, T: 'a + Clone> Iterator for Cloned<I> {
+-    #[spec(fn(self: &mut Self[@curr_s]) -> Option<T>[!<Self as Iterator>::done(curr_s)]
+-           ensures self: Self{next_s: <Self as Iterator>::step(curr_s, next_s)})]
+-    fn next(&mut self) -> Option<T>;
+-}
+diff --git a/flux-core/src/iter/adapters/copied.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/copied.rs
+deleted file mode 100644
+index 85d932f..0000000
+--- a/flux-core/src/iter/adapters/copied.rs
++++ /dev/null
+@@ -1,17 +0,0 @@
+-use flux_attrs::*;
+-
+-#[extern_spec(core::iter)]
+-#[refined_by(inner: I)]
+-struct Copied<I>;
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn size(x: Copied<I>) -> int { <I as Iterator>::size(x.inner) }
+-    fn done(x: Copied<I>) -> bool { <I as Iterator>::done(x.inner) }
+-    fn step(x: Copied<I>, y: Copied<I>) -> bool { <I as Iterator>::step(x.inner, y.inner) }
+-)]
+-impl<'a, I: Iterator<Item = &'a T>, T: 'a + Copy> Iterator for Copied<I> {
+-    #[spec(fn(self: &mut Self[@curr_s]) -> Option<T>[!<Self as Iterator>::done(curr_s)]
+-           ensures self: Self{next_s: <Self as Iterator>::step(curr_s, next_s)})]
+-    fn next(&mut self) -> Option<T>;
+-}
+diff --git a/flux-core/src/iter/adapters/enumerate.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/enumerate.rs
+deleted file mode 100644
+index 2e723ee..0000000
+--- a/flux-core/src/iter/adapters/enumerate.rs
++++ /dev/null
+@@ -1,27 +0,0 @@
+-use flux_attrs::*;
+-
+-#[extern_spec(core::iter)]
+-#[refined_by(idx: int, inner: I)]
+-struct Enumerate<I>;
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn size(x: Enumerate<I>) -> int { <I as Iterator>::size(x.inner) }
+-    fn done(x: Enumerate<I>) -> bool { <I as Iterator>::done(x.inner) }
+-    fn step(x: Enumerate<I>, y: Enumerate<I>) -> bool {
+-        x.idx + 1 == y.idx && <I as Iterator>::step(x.inner, y.inner)
+-    }
+-)]
+-impl<I: Iterator> Iterator for Enumerate<I> {
+-    #[spec(fn(self: &mut Enumerate<I>[@curr_s]) -> Option<(usize[curr_s.idx], _)>[!<I as Iterator>::done(curr_s.inner)]
+-           ensures self: Enumerate<I>[#next_s],
+-                   curr_s.idx + 1 == next_s.idx,
+-                   <I as Iterator>::step(curr_s.inner, next_s.inner),
+-                   if <I as Iterator>::done(curr_s.inner) {
+-                       <I as Iterator>::size(curr_s.inner) == 0
+-                   } else {
+-                       <I as Iterator>::size(curr_s.inner) > 0
+-                           && <I as Iterator>::size(next_s.inner) == <I as Iterator>::size(curr_s.inner) - 1
+-                   })]
+-    fn next(&mut self) -> Option<(usize, <I as Iterator>::Item)>;
+-}
+diff --git a/flux-core/src/iter/adapters/map.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/map.rs
+deleted file mode 100644
+index f1516fd..0000000
+--- a/flux-core/src/iter/adapters/map.rs
++++ /dev/null
+@@ -1,17 +0,0 @@
+-use flux_attrs::*;
+-
+-#[extern_spec(core::iter)]
+-#[refined_by(inner: I)]
+-struct Map<I, F>;
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn size(x: Map<I>) -> int { <I as Iterator>::size(x.inner) }
+-    fn done(x: Map<I>) -> bool { <I as Iterator>::done(x.inner) }
+-    fn step(x: Map<I>, y: Map<I>) -> bool { <I as Iterator>::step(x.inner, y.inner) }
+-)]
+-impl<B, I: Iterator, F: FnMut(I::Item) -> B> Iterator for Map<I, F> {
+-    #[spec(fn(self: &mut Self[@curr_s]) -> Option<B>[!<Self as Iterator>::done(curr_s)]
+-           ensures self: Self{next_s: <Self as Iterator>::step(curr_s, next_s)})]
+-    fn next(&mut self) -> Option<B>;
+-}
+diff --git a/flux-core/src/iter/adapters/mod.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/mod.rs
+deleted file mode 100644
+index ad7df7d..0000000
+--- a/flux-core/src/iter/adapters/mod.rs
++++ /dev/null
+@@ -1,6 +0,0 @@
+-mod cloned;
+-mod copied;
+-mod enumerate;
+-mod map;
+-mod skip;
+-mod take;
+diff --git a/flux-core/src/iter/adapters/skip.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/skip.rs
+deleted file mode 100644
+index f40910c..0000000
+--- a/flux-core/src/iter/adapters/skip.rs
++++ /dev/null
+@@ -1,26 +0,0 @@
+-use flux_attrs::*;
+-
+-#[extern_spec(core::iter)]
+-#[refined_by(size: int)]
+-struct Skip<I>;
+-
+-// TODO: See discussion here: https://github.com/flux-rs/flux/pull/1170#discussion_r2198219054
+-// We should store the number of skipped elements in the refined_by and compute the size
+-// based on the inner iterator here, but you can’t quite do that because that requires
+-// “stepping” the inner iterator N times (when you construct the Skip). We could possibly generalize
+-// the `step` to take an `int` count ...
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn size(r: Skip) -> int { r.size }
+-    fn step(self: Skip, other: Skip) -> bool {
+-        other.size == if self.size > 0 { self.size - 1 } else { self.size }
+-    }
+-)]
+-impl<I: Iterator> Iterator for Skip<I> {
+-    #[spec(
+-        fn(self: &mut Self[@curr_s]) -> Option<_>[!<Self as Iterator>::done(curr_s)]
+-        ensures self: Self{next_s: <Self as Iterator>::step(curr_s, next_s)}
+-    )]
+-    fn next(&mut self) -> Option<I::Item>;
+-}
+diff --git a/flux-core/src/iter/adapters/take.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/adapters/take.rs
+deleted file mode 100644
+index 713f975..0000000
+--- a/flux-core/src/iter/adapters/take.rs
++++ /dev/null
+@@ -1,33 +0,0 @@
+-use flux_attrs::*;
+-
+-defs! {
+-    use crate::num::min;
+-}
+-
+-/// `Take` is refined by the number of elements left to take (`n`) together with the inner
+-/// iterator, so that `done` can be stated exactly: a `Take` is exhausted when it has taken its
+-/// quota *or* the inner iterator has run out. Refining by `n` alone would let `next` claim a
+-/// `Some` that the inner iterator cannot supply.
+-#[extern_spec(core::iter)]
+-#[refined_by(n: int, inner: I)]
+-struct Take<I>;
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn size(x: Take<I>) -> int { min(x.n, <I as Iterator>::size(x.inner)) }
+-    fn done(x: Take<I>) -> bool { x.n <= 0 || <I as Iterator>::done(x.inner) }
+-    fn step(x: Take<I>, y: Take<I>) -> bool {
+-        if x.n > 0 {
+-            y.n == x.n - 1 && <I as Iterator>::step(x.inner, y.inner)
+-        } else {
+-            y.n == x.n && y.inner == x.inner
+-        }
+-    }
+-)]
+-impl<I: Iterator> Iterator for Take<I> {
+-    #[spec(
+-        fn(self: &mut Self[@curr_s]) -> Option<_>[!<Self as Iterator>::done(curr_s)]
+-        ensures self: Self{next_s: <Self as Iterator>::step(curr_s, next_s)}
+-    )]
+-    fn next(&mut self) -> Option<I::Item>;
+-}
+diff --git a/flux-core/src/iter/mod.rs b/flux-core/src/iter/mod.rs
+index 9de477f..1d41afe 100644
+--- a/flux-core/src/iter/mod.rs
++++ b/flux-core/src/iter/mod.rs
+@@ -1,4 +1,2 @@
+-mod adapters;
+-#[cfg(any(flux, doc))]
+-mod range;
++// Generic iterator adapters/ranges use lifted Rust signatures; see rejected-iterator-models.tar.gz.
+ mod traits;
+diff --git a/flux-core/src/iter/range.rs b/root/no-panic-tools/flux-src/lib/flux-core/src/iter/range.rs
+deleted file mode 100644
+index 1ec4572..0000000
+--- a/flux-core/src/iter/range.rs
++++ /dev/null
+@@ -1,60 +0,0 @@
+-use core::{iter::Step, ops};
+-
+-use flux_attrs::*;
+-// The below are "default" implementations of the associated refinements
+-// for the `Step` trait, that we put in so that types for which no explicit
+-// implementation is given can be analyzed without Flux complaining about missing
+-// implementations. Note that the implementations are "uninterpreted" to make verification
+-// sound. However, you may get "false positives" if you use these defaults.
+-
+-defs! {
+-    fn default_step_step_forward<T>(start: T, count: int) -> T;
+-    fn default_step_size<T>(lo: T, hi: T) -> int;
+-}
+-
+-/// We define the following associated refinements for the `Step` trait, which are then
+-/// used to specify the API for the `Iterator` implementation for `Range<A>`.
+-///  - `step_forward` computes the new value after stepping forward from `start` by `count`,
+-///  - `size` computes the number of steps needed to go from `lo` to `hi
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn step_forward(start: Self, count: int) -> Self {
+-        default_step_step_forward(start, count)
+-    }
+-    fn size(lo: Self, hi: Self) -> int {
+-        default_step_size(lo, hi)
+-    }
+-)]
+-trait Step {}
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn step_forward(start: int, count: int) -> int { start + count }
+-    fn size(lo: int, hi: int) -> int { hi - lo }
+-)]
+-impl Step for usize {}
+-
+-#[extern_spec(core::iter)]
+-#[assoc(
+-    fn step_forward(start: int, count: int) -> int { start + count }
+-    fn size(lo: int, hi: int) -> int { hi - lo }
+-)]
+-impl Step for i32 {}
+-
+-#[extern_spec(core::ops)]
+-#[assoc(
+-    fn valid_item(self: Range<A>, item: A) -> bool { self.start <= item && item < self.end }
+-    fn size(self: Range<A>) -> int { <A as Step>::size(self.start, self.end) }
+-    fn done(self: Range<A>) -> bool { <A as Step>::size(self.start, self.end) <= 0 }
+-)]
+-impl<A: Step> Iterator for ops::Range<A> {
+-    #[spec(
+-        fn(self: &mut Range<A>[@old]) -> Option<A[old.start]>[old.start < old.end]
+-        ensures self: Range<A>{r:
+-            (old.start < old.end => r.start == <A as Step>::step_forward(old.start, 1)) &&
+-            (!(old.start < old.end) => r.start == old.start) &&
+-            r.end == old.end
+-        }
+-    )]
+-    fn next(&mut self) -> Option<A>;
+-}
+diff --git a/flux-core/src/iter/traits/collect.rs b/flux-core/src/iter/traits/collect.rs
+index bbd9c1d..8a870d9 100644
+--- a/flux-core/src/iter/traits/collect.rs
++++ b/flux-core/src/iter/traits/collect.rs
+@@ -1,9 +1,11 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/iter/traits/collect.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[assoc(fn with_size(self: Self, n:int) -> bool { true })] // default: don't know!
+ trait FromIterator<T> {}
+ 
++// Source: rust/library/core/src/iter/traits/collect.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::iter)]
+ trait IntoIterator {
+     #[spec(fn(self: Self) -> Self::IntoIter)]
+@@ -12,6 +14,7 @@ trait IntoIterator {
+         Self: Sized;
+ }
+ 
++// Source: rust/library/core/src/iter/traits/collect.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ impl<I: Iterator> IntoIterator for I {
+     #[spec(fn(self: I[@s]) -> I[s])]
+diff --git a/flux-core/src/iter/traits/iterator.rs b/flux-core/src/iter/traits/iterator.rs
+index be7b373..a351b47 100644
+--- a/flux-core/src/iter/traits/iterator.rs
++++ b/flux-core/src/iter/traits/iterator.rs
+@@ -7,6 +7,7 @@ defs! {
+     use crate::num::max;
+ }
+ 
++// Source: rust/library/core/src/iter/traits/iterator.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::iter)]
+ #[assoc(
+     fn valid_item(self: Self, item: Self::Item) -> bool { true }
+@@ -14,71 +15,58 @@ defs! {
+     fn done(self: Self) -> bool { default_iterator_done(self) }
+     fn step(self: Self, other: Self) -> bool { true }
+ )]
++// The default size/done functions are uninterpreted; generic methods make no claims about them.
++// Source: rust/library/core/src/iter/traits/iterator.rs; Iterator may be infinite or non-fused.
+ trait Iterator {
+-    #[spec(
+-        fn(self: &mut Self[@curr_s]) -> Option<Self::Item>[!<Self as Iterator>::done(curr_s)]
+-        ensures self: Self[#next_s],
+-                <Self as Iterator>::step(curr_s, next_s),
+-                if <Self as Iterator>::done(curr_s) {
+-                    <Self as Iterator>::size(curr_s) == 0
+-                } else {
+-                    <Self as Iterator>::size(curr_s) > 0
+-                        && <Self as Iterator>::size(next_s) == <Self as Iterator>::size(curr_s) - 1
+-                }
+-    )]
++    
+     fn next(&mut self) -> Option<Self::Item>;
+ 
+-    #[spec(fn(Self[@s]) -> Enumerate<Self>[0, s])]
++    
+     fn enumerate(self) -> Enumerate<Self>
+     where
+         Self: Sized;
+ 
+-    #[spec(
+-        fn(Self[@s], f: F) -> Map<Self, F>[s]
+-        where
+-            F: FnMut(Self::Item{item: <Self as Iterator>::valid_item(s, item)}) -> B
+-    )]
++    
+     fn map<B, F>(self, f: F) -> Map<Self, F>
+     where
+         Self: Sized,
+         F: FnMut(Self::Item) -> B;
+ 
+-    #[spec(fn(Self[@s]) -> Cloned<Self>[s])]
++    
+     fn cloned<'a, T>(self) -> Cloned<Self>
+     where
+         T: 'a + Clone,
+         Self: Sized + Iterator<Item = &'a T>;
+ 
+-    #[spec(fn(Self[@s]) -> Copied<Self>[s])]
++    
+     fn copied<'a, T>(self) -> Copied<Self>
+     where
+         T: 'a + Copy,
+         Self: Sized + Iterator<Item = &'a T>;
+ 
+-    #[spec(fn(Self[@s], n: usize) -> Skip<Self>[max(0, <Self as Iterator>::size(s) - n)])]
++    
+     fn skip(self, n: usize) -> Skip<Self>
+     where
+         Self: Sized;
+ 
+-    #[spec(fn(Self[@s], n: usize) -> Take<Self>[n, s])]
++    
+     fn take(self, n: usize) -> Take<Self>
+     where
+         Self: Sized;
+ 
+-    #[spec(fn(Self[@s], f: F) where F: FnMut(Self::Item{item: <Self as Iterator>::valid_item(s, item)}) -> () )]
++    
+     fn for_each<F>(self, f: F)
+     where
+         Self: Sized,
+         F: FnMut(Self::Item);
+ 
+-    #[spec(fn (Self[@s]) -> B{v: <B as FromIterator<Self::Item>>::with_size(v, <Self as Iterator>::size(s))})]
++    
+     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     where
+         Self: Sized;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/iter/traits/iterator.rs#L3049
+-    #[spec(fn(self: &mut Self[@s], P) -> Option<usize{n: n < <Self as Iterator>::size(s)}>
+-           where P: FnMut(Self::Item) -> bool)]
++    
+     fn position<P>(&mut self, predicate: P) -> Option<usize>
+     where
+         Self: Sized,
+diff --git a/flux-core/src/lib.rs b/flux-core/src/lib.rs
+index 68e5703..c0eda24 100644
+--- a/flux-core/src/lib.rs
++++ b/flux-core/src/lib.rs
+@@ -59,7 +59,7 @@ macro_rules! eq {
+             flux,
+             flux::specs {
+                 $(#[$attr])*
+-                impl std::cmp::PartialEq for $type_name {
++                impl core::cmp::PartialEq for $type_name {
+                     #[reft] fn is_eq(self: $type_name, other: $type_name, res: bool) -> bool {
+                         res <=> (self == other)
+                     }
+diff --git a/flux-core/src/mem/mod.rs b/flux-core/src/mem/mod.rs
+index 6f2d65f..3be0c2a 100644
+--- a/flux-core/src/mem/mod.rs
++++ b/flux-core/src/mem/mod.rs
+@@ -1,18 +1,22 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/mem/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::mem)]
+ #[spec(fn() -> usize[T::size_of()])]
+ fn size_of<T>() -> usize;
+ 
++// Source: rust/library/core/src/mem/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::mem)]
+ #[spec(fn() -> usize[T::align_of()])]
+ fn align_of<T>() -> usize;
+ 
+ /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/mem/maybe_uninit.rs#L346
++// Source: rust/library/core/src/mem/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::mem)]
+ #[refined_by(init: bool)]
+ struct MaybeUninit<T>;
+ 
++// Source: rust/library/core/src/mem/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::mem)]
+ impl<T: Copy> MaybeUninit<T> {
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/mem/maybe_uninit.rs#L420
+diff --git a/flux-core/src/num/mod.rs b/flux-core/src/num/mod.rs
+index f7269aa..e53a28b 100644
+--- a/flux-core/src/num/mod.rs
++++ b/flux-core/src/num/mod.rs
+@@ -22,6 +22,7 @@ use flux_attrs::*;
+ 
+ macro_rules! int_spec {
+     ($T:ident) => {
++        // Source: rust/library/core/src/num/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::num)]
+         impl $T {
+             /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/num/int_macros.rs#L1818-L1820
+@@ -118,6 +119,7 @@ macro_rules! int_spec {
+ 
+ macro_rules! uint_spec {
+     ($T:ident) => {
++        // Source: rust/library/core/src/num/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::num)]
+         impl $T {
+             /// Core impl: https://github.com/rust-lang/rust/blob/0e95a0f4c677002a5d4ac5bc59d97885e6f51f71/library/core/src/num/uint_macros.rs#L2384-L2400
+diff --git a/flux-core/src/ops/control_flow.rs b/flux-core/src/ops/control_flow.rs
+index 5c004fc..76852c3 100644
+--- a/flux-core/src/ops/control_flow.rs
++++ b/flux-core/src/ops/control_flow.rs
+@@ -5,6 +5,7 @@ use flux_attrs::*;
+ /// This is what lets the `?` operator carry a discriminant across the desugaring: `?` expands to
+ /// `Try::branch` followed by `FromResidual::from_residual`, routed through a `ControlFlow`. See
+ /// the `Try`/`FromResidual` impls for `Option` in `crate::option`.
++// Source: rust/library/core/src/ops/control_flow.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ #[refined_by(is_continue: bool)]
+ enum ControlFlow<B, C> {
+diff --git a/flux-core/src/ops/deref.rs b/flux-core/src/ops/deref.rs
+index 100df9b..f28558b 100644
+--- a/flux-core/src/ops/deref.rs
++++ b/flux-core/src/ops/deref.rs
+@@ -1,5 +1,6 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/ops/deref.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ #[assoc(fn as_deref(v: Self, target: Self::Target) -> bool { true })]
+ trait Deref {
+@@ -7,6 +8,7 @@ trait Deref {
+     fn deref(&self) -> &Self::Target;
+ }
+ 
++// Source: rust/library/core/src/ops/deref.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ trait DerefMut: Deref {
+     #[sig(fn(self: &mut Self[@v]) -> &mut Self::Target{target: Self::as_deref(v, target)})]
+diff --git a/flux-core/src/ops/index.rs b/flux-core/src/ops/index.rs
+index 552bb28..b20a197 100644
+--- a/flux-core/src/ops/index.rs
++++ b/flux-core/src/ops/index.rs
+@@ -1,6 +1,7 @@
+ use flux_attrs::*;
+ 
+ /// See the note at [`IndexMut`] about also implementing the [`index_mut`] method for any type that implements [`Index`].
++// Source: rust/library/core/src/ops/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ trait Index<Idx> {
+     #![assoc(fn in_bounds(v: Self, idx: Idx) -> bool { true })]
+@@ -16,6 +17,7 @@ trait Index<Idx> {
+ /// the latter will either
+ /// - fail the impl-subtyping, (e.g. in the case of regular specs), or worse
+ /// - be silently inconsistent (e.g. in the case of extern-specs).
++// Source: rust/library/core/src/ops/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ trait IndexMut<Idx>: Index<Idx> {
+     #[sig(fn(self: &mut Self[@v], index: Idx { <Self as Index<Idx>>::in_bounds(v, index) }) -> &mut Self::Output{out: <Self as Index<Idx>>::output_pred(v, index, out)})]
+diff --git a/flux-core/src/ops/range.rs b/flux-core/src/ops/range.rs
+index 73b3faf..6c03d57 100644
+--- a/flux-core/src/ops/range.rs
++++ b/flux-core/src/ops/range.rs
+@@ -1,5 +1,6 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/ops/range.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ #[refined_by(start: Idx, end: Idx)]
+ struct Range<Idx> {
+@@ -9,6 +10,7 @@ struct Range<Idx> {
+     end: Idx,
+ }
+ 
++// Source: rust/library/core/src/ops/range.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ #[refined_by(end: Idx)]
+ struct RangeTo<Idx> {
+@@ -16,6 +18,7 @@ struct RangeTo<Idx> {
+     end: Idx,
+ }
+ 
++// Source: rust/library/core/src/ops/range.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ops)]
+ #[refined_by(start: Idx)]
+ struct RangeFrom<Idx> {
+diff --git a/flux-core/src/option.rs b/flux-core/src/option.rs
+index 3239aea..7298884 100644
+--- a/flux-core/src/option.rs
++++ b/flux-core/src/option.rs
+@@ -1,5 +1,6 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/option.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[refined_by(is_some: bool)]
+ enum Option<T> {
+@@ -15,9 +16,11 @@ enum Option<T> {
+ ///
+ /// `Some(x)` continues with `x` and `None` breaks, so the `ControlFlow`'s arm is exactly the
+ /// `Option`'s discriminant.
++// Source: rust/library/core/src/option.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::option)]
+ impl<T> core::ops::Try for Option<T> {
+     #[spec(fn(Option<T>[@b]) -> core::ops::ControlFlow<<Option<T> as core::ops::Try>::Residual, <Option<T> as core::ops::Try>::Output>[b])]
++    #[no_panic]
+     fn branch(
+         self,
+     ) -> core::ops::ControlFlow<
+@@ -28,18 +31,23 @@ impl<T> core::ops::Try for Option<T> {
+ 
+ /// The residual of an `Option` is always the `None` arm, so a `?` propagating out of an
+ /// `Option`-returning function yields `None`.
++// Source: rust/library/core/src/option.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::option)]
+ impl<T> core::ops::FromResidual<Option<core::convert::Infallible>> for Option<T> {
+     #[spec(fn(Option<core::convert::Infallible>) -> Option<T>[false])]
++    #[no_panic]
+     fn from_residual(residual: Option<core::convert::Infallible>) -> Option<T>;
+ }
+ 
++// Source: rust/library/core/src/option.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T> Option<T> {
+     #[sig(fn(&Self[@b]) -> bool[b])]
++    #[no_panic]
+     const fn is_some(&self) -> bool;
+ 
+     #[sig(fn(&Self[@b]) -> bool[!b])]
++    #[no_panic]
+     const fn is_none(&self) -> bool;
+ 
+     #[no_panic]
+@@ -52,50 +60,60 @@ impl<T> Option<T> {
+     const fn expect(self, msg: &str) -> T;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/option.rs#L1025
+-    #[no_panic]
++    // No panic effect: the unused generic value may have a panicking Drop.
+     #[spec(fn(Option<T>[@b], T) -> T)]
+     fn unwrap_or(self, default: T) -> T;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/option.rs#L1044
+-    #[flux_rs::no_panic_if(F::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Option<T>[@b], F) -> T where F: FnOnce() -> T)]
++    // T-effect: rust/library/core/src/option.rs; certify only the arm consuming the closure, avoiding unused-capture Drop.
++    #[no_panic_if(!b && F::no_panic())]
+     fn unwrap_or_else<F: FnOnce() -> T>(self, f: F) -> T;
+ 
+     #[sig(fn(&Self[@b]) -> Option<&T>[b])]
++    #[no_panic]
+     fn as_ref(&self) -> Option<&T>;
+ 
+     #[sig(fn(&mut Self[@b]) -> Option<&mut T>[b])]
++    #[no_panic]
+     fn as_mut(&mut self) -> Option<&mut T>;
+ 
+     #[sig(fn(&Self[@b]) -> &[T][if b { 1 } else { 0 }])]
++    #[no_panic]
+     fn as_slice(&self) -> &[T];
+ 
+     #[sig(fn(&mut Self[@b]) -> &mut [T][if b { 1 } else { 0 }])]
++    #[no_panic]
+     fn as_mut_slice(&mut self) -> &mut [T];
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/option.rs#L1465
+-    #[no_panic]
++    // No panic effect: the unused generic value may have a panicking Drop.
+     #[spec(fn(Option<T>[@a], Option<U>[@b]) -> Option<U>[a && b])]
+     fn and<U>(self, optb: Option<U>) -> Option<U>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/option.rs#L1581
+-    #[no_panic]
++    // No panic effect: the unused generic value may have a panicking Drop.
+     #[spec(fn(Option<T>[@a], Option<T>[@b]) -> Option<T>[a || b])]
+     fn or(self, optb: Option<T>) -> Option<T>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/option.rs#L1309
+-    #[no_panic]
++    // No panic effect: the unused generic value may have a panicking Drop.
+     #[spec(fn(Option<T>[@b], E) -> Result<T, E>[b])]
+     fn ok_or<E>(self, err: E) -> Result<T, E>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/option.rs#L1334
+-    #[flux_rs::no_panic_if(F::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Option<T>[@b], F) -> Result<T, E>[b] where F: FnOnce() -> E)]
++    // T-effect: rust/library/core/src/option.rs; certify only the arm consuming the closure, avoiding unused-capture Drop.
++    #[no_panic_if(!b && F::no_panic())]
+     fn ok_or_else<E, F: FnOnce() -> E>(self, err: F) -> Result<T, E>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/option.rs#L1504
+-    #[flux_rs::no_panic_if(F::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Option<T>[@b], F) -> Option<U>{s: s => b} where F: FnOnce(T) -> Option<U>)]
++    // T-effect: rust/library/core/src/option.rs; certify only the arm consuming the closure, avoiding unused-capture Drop.
++    #[no_panic_if(b && F::no_panic())]
+     fn and_then<U, F: FnOnce(T) -> Option<U>>(self, f: F) -> Option<U>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/option.rs#L1783
+@@ -111,12 +129,14 @@ impl<T> Option<T> {
+     const fn replace(&mut self, value: T) -> Option<T>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/option.rs#L1160
+-    #[flux_rs::no_panic_if(F::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Option<T>[@b], F) -> Option<U>[b] where F: FnOnce(T) -> U)]
++    // T-effect: rust/library/core/src/option.rs; certify only the arm consuming the closure, avoiding unused-capture Drop.
++    #[no_panic_if(b && F::no_panic())]
+     fn map<U, F: FnOnce(T) -> U>(self, f: F) -> Option<U>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/option.rs#L1224
+-    #[flux_rs::no_panic_if(F::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Option<T>[@b], U, F) -> U where F: FnOnce(T) -> U)]
+     fn map_or<U, F: FnOnce(T) -> U>(self, default: U, f: F) -> U;
+ }
+diff --git a/flux-core/src/ptr/mod.rs b/flux-core/src/ptr/mod.rs
+index bbdca5c..e624b32 100644
+--- a/flux-core/src/ptr/mod.rs
++++ b/flux-core/src/ptr/mod.rs
+@@ -79,6 +79,7 @@ use flux_attrs::*;
+ 
+ macro_rules! ptr_specs {
+     ($mutable:tt $(, $($extra:tt)*)?) => {
++        // Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::ptr)]
+         impl<T> *$mutable T {
+             #[spec(fn (me: *$mutable[@p] T, count: usize)
+@@ -196,6 +197,7 @@ macro_rules! ptr_specs {
+             $($($extra)*)?
+         }
+ 
++        // Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+         #[extern_spec(core::ptr)]
+         impl<T> PartialEq for *$mutable T {
+             /// Core impl: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/ptr/const_ptr.rs#L1614
+@@ -234,30 +236,35 @@ ptr_specs!(
+     fn cast_mut(self) -> *mut T;
+ );
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // See: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/ptr/mod.rs#L828
+ #[no_panic]
+ #[spec(fn() -> *const[0, 0, 0] T)]
+ fn null<T>() -> *const T;
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // See: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/ptr/mod.rs#L853
+ #[no_panic]
+ #[spec(fn() -> *mut[0, 0, 0] T)]
+ fn null_mut<T>() -> *mut T;
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // See: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/ptr/mod.rs#L917
+ #[no_panic]
+ #[spec(fn() -> *const{p: p.size == 0 && p.addr != 0 && aligned_to(p, T::align_of())} T)]
+ fn dangling<T>() -> *const T;
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // See: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/ptr/mod.rs#L962
+ #[no_panic]
+ #[spec(fn() -> *mut{p: p.size == 0 && p.addr != 0 && aligned_to(p, T::align_of())} T)]
+ fn dangling_mut<T>() -> *mut T;
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - `src` must be valid for reads or `T` must be a ZST.
+ // - `src` must be properly aligned. Use `read_unaligned` if this is not the case.
+@@ -266,6 +273,7 @@ fn dangling_mut<T>() -> *mut T;
+     valid(p, T::size_of()) && aligned_to(p, T::align_of()))]
+ unsafe fn read<T>(src: *const T) -> T;
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ #[spec(fn (src: *const[@p] T) -> T requires valid(p, T::size_of()))]
+ // - `src` must be valid for reads.
+@@ -273,6 +281,7 @@ unsafe fn read<T>(src: *const T) -> T;
+ // TODO: Why are the rules for ZSTs different here?
+ unsafe fn read_unaligned<T>(src: *const T) -> T;
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - `dst` must be valid for writes or `T` must be a ZST.
+ // - `dst` must be properly aligned. Use `write_unaligned` if this is not the case.
+@@ -281,12 +290,14 @@ unsafe fn read_unaligned<T>(src: *const T) -> T;
+     valid(p, T::size_of()) && aligned_to(p, T::align_of()))]
+ unsafe fn write<T>(dst: *mut T, src: T);
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - `dst` must be valid for writes or `T` must be a ZST.
+ // See: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/ptr/mod.rs#L1843-L1846
+ #[spec(fn (dst: *mut[@p] T, src: T) requires valid(p, T::size_of()))]
+ unsafe fn write_unaligned<T>(dst: *mut T, src: T);
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - `dst` must be valid for writes of `count * size_of::<T>()` bytes.
+ // - `dst` must be properly aligned to `align_of::<T>()`, even for zero-size writes.
+@@ -295,6 +306,7 @@ unsafe fn write_unaligned<T>(dst: *mut T, src: T);
+     valid(p, count * T::size_of()) && aligned_to(p, T::align_of()))]
+ unsafe fn write_bytes<T>(dst: *mut T, val: u8, count: usize);
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - `src` must be valid for reads of `count * size_of::<T>()` bytes, or that number must be 0.
+ // - `dst` must be valid for writes of `count * size_of::<T>()` bytes, or that number must be 0.
+@@ -306,6 +318,7 @@ unsafe fn write_bytes<T>(dst: *mut T, val: u8, count: usize);
+     valid(dst_p, count * T::size_of()) && aligned_to(dst_p, T::align_of()))]
+ unsafe fn copy<T>(src: *const T, dst: *mut T, count: usize);
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - `src` must be valid for reads of `count * size_of::<T>()` bytes, or that number must be 0.
+ // - `dst` must be valid for writes of `count * size_of::<T>()` bytes, or that number must be 0.
+@@ -319,6 +332,7 @@ unsafe fn copy<T>(src: *const T, dst: *mut T, count: usize);
+     nonoverlapping(src_p, dst_p, count * T::size_of()))]
+ unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize);
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - Both `x` and `y` must be valid for both reads and writes of `size_of::<T>()` bytes.
+ // - Both `x` and `y` must be properly aligned, even if `T` has size 0.
+@@ -329,6 +343,7 @@ unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize);
+     valid(yp, T::size_of()) && aligned_to(yp, T::align_of()))]
+ unsafe fn swap<T>(x: *mut T, y: *mut T);
+ 
++// Source: rust/library/core/src/ptr/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ // - Both `x` and `y` must be valid for both reads and writes of `count * size_of::<T>()` bytes.
+ // - Both `x` and `y` must be properly aligned, even for zero-size swaps.
+diff --git a/flux-core/src/ptr/non_null.rs b/flux-core/src/ptr/non_null.rs
+index 2cc59ef..cfed4a6 100644
+--- a/flux-core/src/ptr/non_null.rs
++++ b/flux-core/src/ptr/non_null.rs
+@@ -26,11 +26,13 @@
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/ptr/non_null.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ #[refined_by(base: int, addr: int, size: int)]
+ #[invariant(base >= 0 && addr > 0 && addr <= usize::MAX && addr + size <= usize::MAX)]
+ struct NonNull<T>;
+ 
++// Source: rust/library/core/src/ptr/non_null.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ impl<T: Sized> NonNull<T> {
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/ptr/non_null.rs#L131
+@@ -38,6 +40,7 @@ impl<T: Sized> NonNull<T> {
+     fn dangling() -> Self;
+ }
+ 
++// Source: rust/library/core/src/ptr/non_null.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ impl<T> NonNull<T> {
+     /// Need to enforce that the pointer value is non-null, because as the name suggests, this function does not check.
+@@ -131,6 +134,7 @@ impl<T> NonNull<T> {
+         T: Sized;
+ }
+ 
++// Source: rust/library/core/src/ptr/non_null.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ impl<T> NonNull<[T]> {
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/ptr/non_null.rs#L1420
+@@ -146,6 +150,7 @@ impl<T> NonNull<[T]> {
+     fn slice_from_raw_parts(data: NonNull<T>, len: usize) -> Self;
+ }
+ 
++// Source: rust/library/core/src/ptr/non_null.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::ptr)]
+ impl<T> PartialEq for NonNull<T> {
+     /// Core impl: https://github.com/rust-lang/rust/blob/c871d09d1cc32a649f4c5177bb819646260ed120/library/core/src/ptr/non_null.rs#L1691
+diff --git a/flux-core/src/result.rs b/flux-core/src/result.rs
+index e0ff886..069120e 100644
+--- a/flux-core/src/result.rs
++++ b/flux-core/src/result.rs
+@@ -1,5 +1,6 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/result.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[refined_by(is_ok: bool)]
+ enum Result<T, E> {
+@@ -15,9 +16,11 @@ enum Result<T, E> {
+ ///
+ /// `Ok(x)` continues with `x` and `Err(e)` breaks, so the `ControlFlow`'s arm is exactly the
+ /// `Result`'s discriminant.
++// Source: rust/library/core/src/result.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::result)]
+ impl<T, E> core::ops::Try for Result<T, E> {
+     #[spec(fn(Result<T, E>[@b]) -> core::ops::ControlFlow<<Result<T, E> as core::ops::Try>::Residual, <Result<T, E> as core::ops::Try>::Output>[b])]
++    #[no_panic]
+     fn branch(
+         self,
+     ) -> core::ops::ControlFlow<
+@@ -29,14 +32,18 @@ impl<T, E> core::ops::Try for Result<T, E> {
+ /// The residual of a `Result` is always the `Err` arm, so a `?` propagating out of a
+ /// `Result`-returning function yields `Err`. Note the error is converted via `From`, which is
+ /// what lets `?` bridge different error types.
++// Source: rust/library/core/src/result.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::result)]
+ impl<T, E, F: From<E>> core::ops::FromResidual<Result<core::convert::Infallible, E>>
+     for Result<T, F>
+ {
+     #[spec(fn(Result<core::convert::Infallible, E>) -> Result<T, F>[false])]
++    // T-effect. Source: rust/library/core/src/result.rs; Err branch calls From::from, Infallible rules out Ok.
++    #[no_panic_if(<F as From<E>>::from_no_panic())]
+     fn from_residual(residual: Result<core::convert::Infallible, E>) -> Result<T, F>;
+ }
+ 
++// Source: rust/library/core/src/result.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, E> Result<T, E> {
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/result.rs#L584
+@@ -50,12 +57,12 @@ impl<T, E> Result<T, E> {
+     const fn is_err(&self) -> bool;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/result.rs#L686
+-    #[no_panic]
++    // No panic effect: the unused generic value may have a panicking Drop.
+     #[spec(fn(Result<T, E>[@b]) -> Option<T>[b])]
+     fn ok(self) -> Option<T>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/result.rs#L709
+-    #[no_panic]
++    // No panic effect: the unused generic value may have a panicking Drop.
+     #[spec(fn(Result<T, E>[@b]) -> Option<E>[!b])]
+     fn err(self) -> Option<E>;
+ 
+@@ -70,13 +77,17 @@ impl<T, E> Result<T, E> {
+     fn as_mut(&mut self) -> Result<&mut T, &mut E>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/result.rs#L799
+-    #[flux_rs::no_panic_if(F::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Result<T, E>[@b], F) -> Result<U, E>[b] where F: FnOnce(T) -> U)]
++    // T-effect: rust/library/core/src/result.rs; certify only the arm consuming the closure, avoiding unused-capture Drop.
++    #[no_panic_if(b && F::no_panic())]
+     fn map<U, F: FnOnce(T) -> U>(self, op: F) -> Result<U, E>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/result.rs#L911
+-    #[flux_rs::no_panic_if(O::no_panic())]
++    // Effect deferred: unused closure captures can have a panicking Drop.
+     #[spec(fn(Result<T, E>[@b], O) -> Result<T, F>[b] where O: FnOnce(E) -> F)]
++    // T-effect: rust/library/core/src/result.rs; certify only the arm consuming the closure, avoiding unused-capture Drop.
++    #[no_panic_if(!b && O::no_panic())]
+     fn map_err<F, O: FnOnce(E) -> F>(self, op: O) -> Result<T, F>;
+ 
+     /// Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/result.rs#L1113
+diff --git a/flux-core/src/slice/index.rs b/flux-core/src/slice/index.rs
+index bf5942d..8b072ac 100644
+--- a/flux-core/src/slice/index.rs
++++ b/flux-core/src/slice/index.rs
+@@ -7,6 +7,7 @@ use flux_attrs::*;
+ /// Extern Specs for `ops::Index` which delegate to SliceIndex::index //////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////////////////////
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ impl<T, I: SliceIndex<[T]>> ops::Index<I> for [T] {
+     #![assoc(
+@@ -27,6 +28,7 @@ impl<T, I: SliceIndex<[T]>> ops::Index<I> for [T] {
+ 
+ /// Extern Specs for `ops::IndexMut` which delegate to SliceIndex::index
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ impl<T, I: SliceIndex<[T]>> ops::IndexMut<I> for [T] {
+     /// See `index`. Core impl: https://github.com/rust-lang/rust/blob/c6a955468b025dbe3d1de3e8f3e30496d1fb7f40/library/core/src/slice/index.rs#L26
+@@ -39,25 +41,30 @@ impl<T, I: SliceIndex<[T]>> ops::IndexMut<I> for [T] {
+ /// Extern Specs for SliceIndex::index /////////////////////////////////////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////////////////////
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[flux::assoc(fn in_bounds(idx: Self, v: T) -> bool)]
+ #[flux::assoc(fn output_pred(idx: Self, v: T, out: Self::Output) -> bool { true })]
+ trait SliceIndex<T> {}
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[flux::assoc(fn in_bounds(idx: int, len: int) -> bool { idx < len })]
+ impl<T> SliceIndex<[T]> for usize {}
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[flux::assoc(fn in_bounds(r: Self, len: int) -> bool { r.start <= r.end && r.end <= len })]
+ #[flux::assoc(fn output_pred(r: Self, len: int, out: int) -> bool { out == r.end - r.start })]
+ impl<T> SliceIndex<[T]> for ops::Range<usize> {}
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[flux::assoc(fn in_bounds(r: Self, len: int) -> bool { r.end <= len })]
+ #[flux::assoc(fn output_pred(r: Self, len: int, out: int) -> bool { out == r.end })]
+ impl<T> SliceIndex<[T]> for ops::RangeTo<usize> {}
+ 
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[flux::assoc(fn in_bounds(r: Self, len: int) -> bool { r.start <= len })]
+ #[flux::assoc(fn output_pred(r: Self, len: int, out: int) -> bool { out == len - r.start })]
+@@ -66,6 +73,7 @@ impl<T> SliceIndex<[T]> for ops::RangeFrom<usize> {}
+ /// A full range is always in bounds and yields the whole slice. Without this impl, `v[..]` cannot
+ /// be resolved once a spec mentions `<I as SliceIndex<[T]>>::in_bounds` — which matters for any
+ /// `Index`/`IndexMut` impl generic over `I: SliceIndex<[T]>`, since `RangeFull` can instantiate it.
++// Source: rust/library/core/src/slice/index.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[flux::assoc(fn in_bounds(r: Self, len: int) -> bool { true })]
+ #[flux::assoc(fn output_pred(r: Self, len: int, out: int) -> bool { out == len })]
+diff --git a/flux-core/src/slice/iter.rs b/flux-core/src/slice/iter.rs
+index 8a8b005..994b741 100644
+--- a/flux-core/src/slice/iter.rs
++++ b/flux-core/src/slice/iter.rs
+@@ -1,9 +1,11 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/slice/iter.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[refined_by(idx: int, len: int)]
+ struct Iter<'a, T>;
+ 
++// Source: rust/library/core/src/slice/iter.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ impl<'a, T> Iter<'a, T> {
+     #[no_panic]
+@@ -11,6 +13,7 @@ impl<'a, T> Iter<'a, T> {
+     fn as_slice(&self) -> &'a [T];
+ }
+ 
++// Source: rust/library/core/src/slice/iter.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[assoc(
+     fn size(x: Iter) -> int { x.len - x.idx }
+@@ -38,6 +41,7 @@ impl<'a, T> Iterator for Iter<'a, T> {
+         P: FnMut(&'a T) -> bool;
+ }
+ 
++// Source: rust/library/core/src/slice/iter.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ impl<'a, T> IntoIterator for &'a [T] {
+     #[no_panic]
+@@ -45,10 +49,12 @@ impl<'a, T> IntoIterator for &'a [T] {
+     fn into_iter(v: &'a [T]) -> Iter<'a, T>;
+ }
+ 
++// Source: rust/library/core/src/slice/iter.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[refined_by(remaining: int, window_size: int)]
+ struct Windows<'a, T>;
+ 
++// Source: rust/library/core/src/slice/iter.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ #[assoc(
+     fn size(x: Windows) -> int { if x.window_size > x.remaining { 0 } else { x.remaining - x.window_size + 1 } }
+diff --git a/flux-core/src/slice/mod.rs b/flux-core/src/slice/mod.rs
+index c8922ac..be11b4b 100644
+--- a/flux-core/src/slice/mod.rs
++++ b/flux-core/src/slice/mod.rs
+@@ -13,6 +13,7 @@ mod iter;
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/slice/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::slice)]
+ impl<T> [T] {
+     #[no_panic]
+diff --git a/flux-core/src/task/wake.rs b/flux-core/src/task/wake.rs
+index 74ab4bb..6b1b69e 100644
+--- a/flux-core/src/task/wake.rs
++++ b/flux-core/src/task/wake.rs
+@@ -1,9 +1,11 @@
+ use flux_attrs::*;
+ 
++// Source: rust/library/core/src/task/wake.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::task)]
+ #[refined_by(data: ptr)]
+ struct RawWaker;
+ 
++// Source: rust/library/core/src/task/wake.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::task)]
+ impl RawWaker {
+     // Core impl: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/task/wake.rs#L56
+@@ -11,10 +13,12 @@ impl RawWaker {
+     const fn new(data: *const (), vtable: &'static RawWakerVTable) -> RawWaker;
+ }
+ 
++// Source: rust/library/core/src/task/wake.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::task)]
+ #[refined_by(data: ptr)]
+ struct Waker;
+ 
++// Source: rust/library/core/src/task/wake.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(core::task)]
+ impl Waker {
+     // Core impl: https://github.com/rust-lang/rust/blob/7517636f510adf0a797e10cf655c21c0eb0723fb/library/core/src/task/wake.rs#L513
+diff --git a/flux-alloc/Cargo.toml b/flux-alloc/Cargo.toml
+index a2ef92a..9dc2cb4 100644
+--- a/flux-alloc/Cargo.toml
++++ b/flux-alloc/Cargo.toml
+@@ -1,14 +1,13 @@
+ [package]
+ name = "flux-alloc"
+ version = "0.1.0"
+-edition.workspace = true
++edition = "2024"
+ 
+ [dependencies]
+-flux-attrs = { path = "../flux-attrs", version = "0.1.0" }
++flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs", version = "0.1.0" }
+ flux-core = { path = "../flux-core", version = "0.1.0" }
+ 
+-[lints]
+-workspace = true
++[workspace]
+ 
+ [package.metadata.flux]
+ enabled = true
+diff --git a/flux-alloc/src/boxed.rs b/flux-alloc/src/boxed.rs
+index 73aa864..341ef50 100644
+--- a/flux-alloc/src/boxed.rs
++++ b/flux-alloc/src/boxed.rs
+@@ -1,6 +1,7 @@
++use alloc::{boxed::Box, vec::Vec};
+ extern crate alloc;
+ 
+-use std::mem::MaybeUninit;
++use core::mem::MaybeUninit;
+ 
+ use flux_attrs::*;
+ 
+@@ -8,6 +9,7 @@ use flux_attrs::*;
+ /// `vec![1, 2, 3]` has length 3.
+ ///
+ /// https://github.com/rust-lang/rust/blob/a8a1e6fd9df2e094d6f09c0d57991508680acc1c/library/alloc/src/boxed.rs#L266
++// Source: rust/library/alloc/src/boxed.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec(alloc::boxed)]
+ #[spec(fn(Box<MaybeUninit<[T; N]>>) -> Vec<T>[N])]
+ fn box_assume_init_into_vec_unsafe<T, const N: usize>(b: Box<MaybeUninit<[T; N]>>) -> Vec<T>;
+diff --git a/flux-alloc/src/lib.rs b/flux-alloc/src/lib.rs
+index 79923a8..5d6cd9f 100644
+--- a/flux-alloc/src/lib.rs
++++ b/flux-alloc/src/lib.rs
+@@ -1,4 +1,4 @@
+-// #![no_std]
++#![no_std]
+ #![cfg_attr(doc, deny(rustdoc::broken_intra_doc_links))]
+ #![cfg_attr(flux, allow(internal_features))]
+ #![cfg_attr(flux, feature(allocator_ext, liballoc_internals))]
+@@ -24,3 +24,5 @@ pub mod rc;
+ #[cfg(any(flux, doc))]
+ #[allow(unused_extern_crates)]
+ extern crate flux_core;
++
++extern crate alloc;
+diff --git a/flux-alloc/src/rc.rs b/flux-alloc/src/rc.rs
+index 59ccc16..27393ae 100644
+--- a/flux-alloc/src/rc.rs
++++ b/flux-alloc/src/rc.rs
+@@ -1,27 +1,31 @@
+-use std::{
++use core::ops::Deref;
++use alloc::{
+     alloc::{Allocator, AllocatorClone, Global},
+-    ops::Deref,
+     rc::Rc,
+ };
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/alloc/src/rcs/rc.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[refined_by(inner: T)]
+ struct Rc<T, A: Allocator = Global>;
+ 
++// Source: rust/library/alloc/src/rcs/rc.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, A: Allocator> Deref for Rc<T, A> {
+     #[spec(fn (&Self[@me]) -> &T[me.inner])]
+     fn deref(&self) -> &T;
+ }
+ 
++// Source: rust/library/alloc/src/rcs/rc.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, A: AllocatorClone> Clone for Rc<T, A> {
+     #[spec(fn (&Self[@me]) -> Self[me.inner])]
+     fn clone(&self) -> Self;
+ }
+ 
++// Source: rust/library/alloc/src/rcs/rc.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T> Rc<T> {
+     #[spec(fn(T[@a]) -> Self[a])]
+diff --git a/flux-alloc/src/slice.rs b/flux-alloc/src/slice.rs
+index b925dc0..dc531ee 100644
+--- a/flux-alloc/src/slice.rs
++++ b/flux-alloc/src/slice.rs
+@@ -1,7 +1,9 @@
+-use std::alloc::Allocator;
++use alloc::{boxed::Box, vec::Vec};
++use alloc::alloc::Allocator;
+ 
+ use flux_attrs::*;
+ 
++// Source: rust/library/alloc/src/slice.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T> [T] {
+     #[spec(fn(self: Box<[T][@n], A>) -> Vec<T, A>[n])]
+diff --git a/flux-alloc/src/string.rs b/flux-alloc/src/string.rs
+index cd6e3c1..68b0386 100644
+--- a/flux-alloc/src/string.rs
++++ b/flux-alloc/src/string.rs
+@@ -1,9 +1,12 @@
++use alloc::string::{String, ToString};
+ use flux_attrs::*;
+ 
++// Source: rust/library/alloc/src/string.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[flux::refined_by(val: str)]
+ struct String;
+ 
++// Source: rust/library/alloc/src/string.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[assoc(
+     fn is_eq(x: String, y: String, res: bool) -> bool { res <=> (x.val == y.val) }
+@@ -14,6 +17,7 @@ impl PartialEq for String {
+     fn eq(&self, other: &String) -> bool;
+ }
+ 
++// Source: rust/library/alloc/src/string.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[assoc(fn cloned(old: Self, new: Self) -> bool { old == new } )]
+ impl Clone for String {
+diff --git a/flux-alloc/src/vec/mod.rs b/flux-alloc/src/vec/mod.rs
+index 2d1b69b..f94f954 100644
+--- a/flux-alloc/src/vec/mod.rs
++++ b/flux-alloc/src/vec/mod.rs
+@@ -1,12 +1,12 @@
+-use std::{
++use core::{ops::{Deref, DerefMut, Index, IndexMut}, slice::SliceIndex};
++use alloc::{vec::Vec,
+     alloc::{Allocator, Global},
+-    ops::{Deref, DerefMut, Index, IndexMut},
+-    slice::SliceIndex,
+ };
+ 
+ use flux_attrs::*;
+ 
+ //---------------------------------------------------------------------------------------
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[refined_by(len: int)]
+ #[invariant(0 <= len)]
+@@ -14,30 +14,38 @@ struct Vec<T, A: Allocator = Global>;
+ 
+ //---------------------------------------------------------------------------------------
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T> Vec<T> {
+     #[flux::sig(fn() -> Vec<T>[0])]
++    #[no_panic]
+     fn new() -> Vec<T>;
+ }
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, A: Allocator> Vec<T, A> {
+     #[spec(fn(self: &mut Vec<T, A>[@n], T) ensures self: Vec<T, A>[n+1])]
+     fn push(v: &mut Vec<T, A>, value: T);
+ }
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, A: Allocator> Vec<T, A> {
+     #[spec(fn(&Vec<T, A>[@n]) -> usize[n])]
++    #[no_panic]
+     fn len(v: &Vec<T, A>) -> usize;
+ 
+     #[spec(fn(self: &mut Vec<T, A>[@n]) -> Option<T>[n > 0] ensures self: Vec<T, A>[if n > 0 { n-1 } else { 0 }])]
++    #[no_panic]
+     fn pop(&mut self) -> Option<T>;
+ 
+     #[spec(fn(self: &Vec<T, A>[@n]) -> bool[n == 0])]
++    #[no_panic]
+     fn is_empty(&self) -> bool;
+ }
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T: Clone, A: Allocator + Clone> Clone for Vec<T, A> {
+     #[spec(fn(self: &Vec<T, A>[@n]) -> Vec<T, A>[n])]
+@@ -46,42 +54,55 @@ impl<T: Clone, A: Allocator + Clone> Clone for Vec<T, A> {
+ 
+ //---------------------------------------------------------------------------------------
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, I: SliceIndex<[T]>, A: Allocator> Index<I> for Vec<T, A> {
+     #[assume_parametric(T)]
+     #[spec(fn(&Vec<T, A>[@len], {I[@idx] | <I as SliceIndex<[T]>>::in_bounds(idx, len)}) -> _)]
++    // T-cond. Source: rust/library/alloc/src/vec/mod.rs; delegates to sealed slice index under the preceding bounds precondition.
++    #[no_panic]
+     fn index(z: &Vec<T, A>, index: I) -> &<I as SliceIndex<[T]>>::Output;
+ }
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<T, I: SliceIndex<[T]>, A: Allocator> IndexMut<I> for Vec<T, A> {
+     #[assume_parametric(T)]
+     #[spec(fn(&mut Vec<T,A>[@len], {I[@idx] | <I as SliceIndex<[T]>>::in_bounds(idx, len)}) -> _)]
++    // T-cond. Source: rust/library/alloc/src/vec/mod.rs; delegates to sealed slice index under the preceding bounds precondition.
++    #[no_panic]
+     fn index_mut(z: &mut Vec<T, A>, index: I) -> &mut <I as SliceIndex<[T]>>::Output;
+ }
+ 
+ //---------------------------------------------------------------------------------------
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ impl<'a, T, A: Allocator> IntoIterator for &'a Vec<T, A> {
+     #[spec(fn (&Vec<T, A>[@n]) -> <&Vec<T, A> as IntoIterator>::IntoIter[0,n])]
++    #[no_panic]
+     fn into_iter(v: &'a Vec<T, A>) -> <&'a Vec<T, A> as IntoIterator>::IntoIter;
+ }
+ 
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
+ #[extern_spec]
+ #[assoc(fn with_size(self: Self, n:int) -> bool { self.len == n })]
+ impl<T> FromIterator<T> for Vec<T> {}
+ 
+ // ---------------------------------------------------------------------------------------
+ 
+-#[extern_spec(std::vec)]
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
++#[extern_spec(alloc::vec)]
+ #[assoc(fn as_deref(v: Self, target: int) -> bool { v.len == target })]
+ impl<T, A: Allocator> Deref for Vec<T, A> {
+     #[sig(fn(self: &Self[@v]) -> &[T][v])]
++    #[no_panic]
+     fn deref(&self) -> &[T];
+ }
+ 
+-#[extern_spec(std::vec)]
++// Source: rust/library/alloc/src/vec/mod.rs; inherited Flux 94a2273 schema; panic conditions are the explicit preconditions/effects below.
++#[extern_spec(alloc::vec)]
+ impl<T, A: Allocator> DerefMut for Vec<T, A> {
+     #[sig(fn(self: &mut Self[@v]) -> &mut [T][v])]
++    #[no_panic]
+     fn deref_mut(&mut self) -> &mut [T];
+ }

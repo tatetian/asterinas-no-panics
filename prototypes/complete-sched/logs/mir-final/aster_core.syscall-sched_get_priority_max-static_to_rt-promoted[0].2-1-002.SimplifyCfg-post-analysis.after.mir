@@ -1,0 +1,12 @@
+// MIR for `syscall::sched_get_priority_max::static_to_rt::promoted[0]` after SimplifyCfg-post-analysis
+
+const syscall::sched_get_priority_max::static_to_rt::promoted[0]: &core::ops::RangeInclusive<u32> = {
+    let mut _0: &core::ops::RangeInclusive<u32>;
+    let mut _1: core::ops::RangeInclusive<u32>;
+
+    bb0: {
+        _1 = const syscall::sched_get_priority_max::RT_PRIORITY_RANGE;
+        _0 = &_1;
+        return;
+    }
+}

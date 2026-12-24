@@ -1,0 +1,15 @@
+{
+  "primary": 1,
+  "owned": 1,
+  "extra": 0,
+  "compiler_error_records": 16,
+  "checked_target_bodies": 395,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {
+    "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+  },
+  "by_message": {
+    "assertion might fail: possible out-of-bounds access": 1
+  }
+}

@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:14935 ~ core[c3cc]::slice::index::SliceIndex),
+            index: 0,
+            name: "Self",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:14936 ~ core[c3cc]::slice::index::SliceIndex::T),
+            index: 1,
+            name: "T",
+        },
+    ],
+    has_self: true,
+}

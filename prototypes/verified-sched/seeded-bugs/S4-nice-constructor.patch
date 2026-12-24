@@ -1,0 +1,11 @@
+--- a/kernel/core/src/sched/nice.rs
++++ b/kernel/core/src/sched/nice.rs
+@@ -39,7 +39,7 @@
+ 
+ impl Default for Nice {
+     fn default() -> Self {
+-        Self::new(NiceValue::new(0))
++        Self::new(NiceValue::new(20))
+     }
+ }
+ 

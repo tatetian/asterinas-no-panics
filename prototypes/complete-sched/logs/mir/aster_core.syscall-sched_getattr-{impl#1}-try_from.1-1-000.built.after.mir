@@ -1,0 +1,592 @@
+// MIR for `syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:95:1: 95:45>::try_from` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<^c_0>>::try_from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/syscall/sched_getattr.rs:99:28: 99:54, inferred_ty: fn(u32) -> core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, <sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<u32>>::Error> {<sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<u32>>::try_from}
+| 1: user_ty: Canonical { value: TypeOf(<i8 as core::convert::TryFrom<^c_0>>::try_from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/syscall/sched_getattr.rs:118:17: 118:29, inferred_ty: fn(i32) -> core::result::Result<i8, <i8 as core::convert::TryFrom<i32>>::Error> {<i8 as core::convert::TryFrom<i32>>::try_from}
+|
+fn syscall::sched_getattr::<impl at kernel/core/src/syscall/sched_getattr.rs:95:1: 95:45>::try_from(_1: syscall::sched_getattr::LinuxSchedAttr) -> core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error> {
+    debug value => _1;
+    let mut _0: core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error>;
+    let _2: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _3: core::ops::ControlFlow<core::result::Result<!, int_to_c_enum::TryFromIntError>, sched::sched_class::policy::LinuxSchedPolicy>;
+    let mut _4: core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError>;
+    let mut _5: u32;
+    let mut _6: isize;
+    let _7: core::result::Result<!, int_to_c_enum::TryFromIntError>;
+    let mut _8: !;
+    let mut _9: core::result::Result<!, int_to_c_enum::TryFromIntError>;
+    let _10: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _11: sched::sched_class::policy::SchedPolicy;
+    let mut _12: &sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _13: u32;
+    let mut _14: u32;
+    let mut _15: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _16: core::ops::ControlFlow<core::result::Result<!, error::Error>, aster_util::ranged_integer::RangedU8<1, 99>>;
+    let mut _17: core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, error::Error>;
+    let mut _18: u32;
+    let mut _19: isize;
+    let mut _21: !;
+    let mut _22: core::result::Result<!, error::Error>;
+    let mut _24: sched::sched_class::real_time::RealTimePolicy;
+    let mut _25: u32;
+    let mut _26: core::option::Option<core::num::NonZero<u32>>;
+    let mut _27: !;
+    let mut _28: bool;
+    let mut _29: u32;
+    let mut _30: !;
+    let mut _31: error::Error;
+    let mut _32: error::Errno;
+    let mut _33: sched::nice::Nice;
+    let mut _34: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _35: core::ops::ControlFlow<core::result::Result<!, error::Error>, aster_util::ranged_integer::RangedI8<-20, 19>>;
+    let mut _36: core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, error::Error>;
+    let mut _37: core::option::Option<aster_util::ranged_integer::RangedI8<-20, 19>>;
+    let mut _38: core::option::Option<i8>;
+    let mut _39: core::result::Result<i8, core::num::TryFromIntError>;
+    let mut _40: i32;
+    let mut _41: {closure@kernel/core/src/syscall/sched_getattr.rs:120:31: 120:34};
+    let mut _42: {closure@kernel/core/src/syscall/sched_getattr.rs:121:33: 121:35};
+    let mut _43: isize;
+    let mut _45: !;
+    let mut _46: core::result::Result<!, error::Error>;
+    let mut _48: !;
+    let mut _49: error::Error;
+    let mut _50: error::Errno;
+    scope 1 {
+        debug linux_policy => _2;
+        let _20: core::result::Result<!, error::Error>;
+        let _23: aster_util::ranged_integer::RangedU8<1, 99>;
+        let _44: core::result::Result<!, error::Error>;
+        let _47: aster_util::ranged_integer::RangedI8<-20, 19>;
+        scope 4 {
+            debug residual => _20;
+        }
+        scope 5 {
+            debug val => _23;
+        }
+        scope 6 {
+            debug residual => _44;
+        }
+        scope 7 {
+            debug val => _47;
+        }
+    }
+    scope 2 {
+        debug residual => _7;
+    }
+    scope 3 {
+        debug val => _10;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy (_1.1: u32);
+        _4 = <sched::sched_class::policy::LinuxSchedPolicy as core::convert::TryFrom<u32>>::try_from(move _5) -> [return: bb1, unwind: bb93];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        _3 = <core::result::Result<sched::sched_class::policy::LinuxSchedPolicy, int_to_c_enum::TryFromIntError> as core::ops::Try>::branch(move _4) -> [return: bb2, unwind: bb93];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        PlaceMention(_3);
+        _6 = discriminant(_3);
+        switchInt(move _6) -> [0: bb6, 1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        FakeRead(ForMatchedPlace(None), _3);
+        unreachable;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb8, imaginary: bb6];
+    }
+
+    bb5: {
+        goto -> bb3;
+    }
+
+    bb6: {
+        StorageLive(_10);
+        _10 = copy ((_3 as Continue).0: sched::sched_class::policy::LinuxSchedPolicy);
+        _2 = copy _10;
+        StorageDead(_10);
+        goto -> bb12;
+    }
+
+    bb7: {
+        goto -> bb3;
+    }
+
+    bb8: {
+        StorageLive(_7);
+        _7 = copy ((_3 as Break).0: core::result::Result<!, int_to_c_enum::TryFromIntError>);
+        StorageLive(_9);
+        _9 = copy _7;
+        _0 = <core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error> as core::ops::FromResidual<core::result::Result<!, int_to_c_enum::TryFromIntError>>>::from_residual(move _9) -> [return: bb9, unwind: bb93];
+    }
+
+    bb9: {
+        StorageDead(_9);
+        goto -> bb90;
+    }
+
+    bb10: {
+        unreachable;
+    }
+
+    bb11: {
+        StorageDead(_7);
+        goto -> bb12;
+    }
+
+    bb12: {
+        FakeRead(ForLet(None), _2);
+        StorageDead(_3);
+        StorageLive(_11);
+        PlaceMention(_2);
+        _13 = discriminant(_2);
+        switchInt(move _13) -> [1: bb14, 2: bb16, otherwise: bb13];
+    }
+
+    bb13: {
+        falseEdge -> [real: bb36, imaginary: bb18];
+    }
+
+    bb14: {
+        goto -> bb32;
+    }
+
+    bb15: {
+        goto -> bb13;
+    }
+
+    bb16: {
+        goto -> bb32;
+    }
+
+    bb17: {
+        goto -> bb13;
+    }
+
+    bb18: {
+        _14 = discriminant(_2);
+        switchInt(move _14) -> [0: bb20, 3: bb24, 4: bb26, 5: bb22, 6: bb28, 7: bb30, otherwise: bb19];
+    }
+
+    bb19: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb20: {
+        falseEdge -> [real: bb35, imaginary: bb22];
+    }
+
+    bb21: {
+        goto -> bb19;
+    }
+
+    bb22: {
+        falseEdge -> [real: bb34, imaginary: bb24];
+    }
+
+    bb23: {
+        goto -> bb19;
+    }
+
+    bb24: {
+        goto -> bb33;
+    }
+
+    bb25: {
+        goto -> bb19;
+    }
+
+    bb26: {
+        goto -> bb33;
+    }
+
+    bb27: {
+        goto -> bb19;
+    }
+
+    bb28: {
+        goto -> bb33;
+    }
+
+    bb29: {
+        goto -> bb19;
+    }
+
+    bb30: {
+        goto -> bb33;
+    }
+
+    bb31: {
+        goto -> bb19;
+    }
+
+    bb32: {
+        falseEdge -> [real: bb38, imaginary: bb13];
+    }
+
+    bb33: {
+        StorageLive(_49);
+        StorageLive(_50);
+        _50 = error::Errno::EINVAL;
+        _49 = error::Error::new(move _50) -> [return: bb83, unwind: bb93];
+    }
+
+    bb34: {
+        _11 = sched::sched_class::policy::SchedPolicy::Fair(const sched::nice::Nice::MAX);
+        goto -> bb86;
+    }
+
+    bb35: {
+        StorageLive(_33);
+        StorageLive(_34);
+        StorageLive(_35);
+        StorageLive(_36);
+        StorageLive(_37);
+        StorageLive(_38);
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = copy (_1.3: i32);
+        _39 = <i8 as core::convert::TryFrom<i32>>::try_from(move _40) -> [return: bb67, unwind: bb93];
+    }
+
+    bb36: {
+        _12 = &fake shallow _2;
+        StorageLive(_28);
+        StorageLive(_29);
+        _29 = copy (_1.4: u32);
+        _28 = Ne(move _29, const 0_u32);
+        switchInt(move _28) -> [0: bb62, otherwise: bb61];
+    }
+
+    bb37: {
+        goto -> bb18;
+    }
+
+    bb38: {
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = copy (_1.4: u32);
+        _17 = syscall::sched_get_priority_max::static_to_rt(move _18) -> [return: bb39, unwind: bb93];
+    }
+
+    bb39: {
+        StorageDead(_18);
+        _16 = <core::result::Result<aster_util::ranged_integer::RangedU8<1, 99>, error::Error> as core::ops::Try>::branch(move _17) -> [return: bb40, unwind: bb93];
+    }
+
+    bb40: {
+        StorageDead(_17);
+        PlaceMention(_16);
+        _19 = discriminant(_16);
+        switchInt(move _19) -> [0: bb44, 1: bb42, otherwise: bb41];
+    }
+
+    bb41: {
+        FakeRead(ForMatchedPlace(None), _16);
+        unreachable;
+    }
+
+    bb42: {
+        falseEdge -> [real: bb46, imaginary: bb44];
+    }
+
+    bb43: {
+        goto -> bb41;
+    }
+
+    bb44: {
+        StorageLive(_23);
+        _23 = copy ((_16 as Continue).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        _15 = copy _23;
+        StorageDead(_23);
+        goto -> bb50;
+    }
+
+    bb45: {
+        goto -> bb41;
+    }
+
+    bb46: {
+        StorageLive(_20);
+        _20 = copy ((_16 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_22);
+        _22 = copy _20;
+        _0 = <core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _22) -> [return: bb47, unwind: bb93];
+    }
+
+    bb47: {
+        StorageDead(_22);
+        goto -> bb88;
+    }
+
+    bb48: {
+        unreachable;
+    }
+
+    bb49: {
+        StorageDead(_20);
+        goto -> bb50;
+    }
+
+    bb50: {
+        StorageLive(_24);
+        PlaceMention(_2);
+        _25 = discriminant(_2);
+        switchInt(move _25) -> [1: bb52, 2: bb54, otherwise: bb51];
+    }
+
+    bb51: {
+        StorageLive(_27);
+        _27 = core::panicking::unreachable_default_msg() -> [return: bb59, unwind: bb93];
+    }
+
+    bb52: {
+        falseEdge -> [real: bb58, imaginary: bb54];
+    }
+
+    bb53: {
+        goto -> bb51;
+    }
+
+    bb54: {
+        falseEdge -> [real: bb57, imaginary: bb51];
+    }
+
+    bb55: {
+        goto -> bb51;
+    }
+
+    bb56: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb57: {
+        StorageLive(_26);
+        _26 = core::option::Option::<core::num::NonZero<u32>>::None;
+        _24 = sched::sched_class::real_time::RealTimePolicy::RoundRobin { base_slice_factor: move _26 };
+        StorageDead(_26);
+        goto -> bb60;
+    }
+
+    bb58: {
+        _24 = sched::sched_class::real_time::RealTimePolicy::Fifo;
+        goto -> bb60;
+    }
+
+    bb59: {
+        StorageDead(_27);
+        goto -> bb60;
+    }
+
+    bb60: {
+        _11 = sched::sched_class::policy::SchedPolicy::RealTime { rt_prio: move _15, rt_policy: move _24 };
+        StorageDead(_24);
+        StorageDead(_15);
+        StorageDead(_16);
+        goto -> bb86;
+    }
+
+    bb61: {
+        StorageDead(_29);
+        StorageDead(_28);
+        FakeRead(ForMatchGuard, _12);
+        StorageLive(_31);
+        StorageLive(_32);
+        _32 = error::Errno::EINVAL;
+        _31 = error::Error::new(move _32) -> [return: bb64, unwind: bb93];
+    }
+
+    bb62: {
+        goto -> bb63;
+    }
+
+    bb63: {
+        StorageDead(_29);
+        StorageDead(_28);
+        goto -> bb37;
+    }
+
+    bb64: {
+        StorageDead(_32);
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicy, error::Error>::Err(move _31);
+        StorageDead(_31);
+        goto -> bb89;
+    }
+
+    bb65: {
+        unreachable;
+    }
+
+    bb66: {
+        goto -> bb86;
+    }
+
+    bb67: {
+        StorageDead(_40);
+        _38 = core::result::Result::<i8, core::num::TryFromIntError>::ok(move _39) -> [return: bb68, unwind: bb93];
+    }
+
+    bb68: {
+        StorageDead(_39);
+        StorageLive(_41);
+        _41 = {closure@kernel/core/src/syscall/sched_getattr.rs:120:31: 120:34};
+        _37 = core::option::Option::<i8>::and_then::<aster_util::ranged_integer::RangedI8<-20, 19>, {closure@kernel/core/src/syscall/sched_getattr.rs:120:31: 120:34}>(move _38, move _41) -> [return: bb69, unwind: bb93];
+    }
+
+    bb69: {
+        StorageDead(_41);
+        StorageDead(_38);
+        StorageLive(_42);
+        _42 = {closure@kernel/core/src/syscall/sched_getattr.rs:121:33: 121:35};
+        _36 = core::option::Option::<aster_util::ranged_integer::RangedI8<-20, 19>>::ok_or_else::<error::Error, {closure@kernel/core/src/syscall/sched_getattr.rs:121:33: 121:35}>(move _37, move _42) -> [return: bb70, unwind: bb93];
+    }
+
+    bb70: {
+        StorageDead(_42);
+        StorageDead(_37);
+        _35 = <core::result::Result<aster_util::ranged_integer::RangedI8<-20, 19>, error::Error> as core::ops::Try>::branch(move _36) -> [return: bb71, unwind: bb93];
+    }
+
+    bb71: {
+        StorageDead(_36);
+        PlaceMention(_35);
+        _43 = discriminant(_35);
+        switchInt(move _43) -> [0: bb75, 1: bb73, otherwise: bb72];
+    }
+
+    bb72: {
+        FakeRead(ForMatchedPlace(None), _35);
+        unreachable;
+    }
+
+    bb73: {
+        falseEdge -> [real: bb77, imaginary: bb75];
+    }
+
+    bb74: {
+        goto -> bb72;
+    }
+
+    bb75: {
+        StorageLive(_47);
+        _47 = copy ((_35 as Continue).0: aster_util::ranged_integer::RangedI8<-20, 19>);
+        _34 = copy _47;
+        StorageDead(_47);
+        goto -> bb81;
+    }
+
+    bb76: {
+        goto -> bb72;
+    }
+
+    bb77: {
+        StorageLive(_44);
+        _44 = copy ((_35 as Break).0: core::result::Result<!, error::Error>);
+        StorageLive(_46);
+        _46 = copy _44;
+        _0 = <core::result::Result<sched::sched_class::policy::SchedPolicy, error::Error> as core::ops::FromResidual<core::result::Result<!, error::Error>>>::from_residual(move _46) -> [return: bb78, unwind: bb93];
+    }
+
+    bb78: {
+        StorageDead(_46);
+        goto -> bb87;
+    }
+
+    bb79: {
+        unreachable;
+    }
+
+    bb80: {
+        StorageDead(_44);
+        goto -> bb81;
+    }
+
+    bb81: {
+        _33 = sched::nice::Nice::new(move _34) -> [return: bb82, unwind: bb93];
+    }
+
+    bb82: {
+        StorageDead(_34);
+        _11 = sched::sched_class::policy::SchedPolicy::Fair(move _33);
+        StorageDead(_33);
+        StorageDead(_35);
+        goto -> bb86;
+    }
+
+    bb83: {
+        StorageDead(_50);
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicy, error::Error>::Err(move _49);
+        StorageDead(_49);
+        goto -> bb89;
+    }
+
+    bb84: {
+        unreachable;
+    }
+
+    bb85: {
+        goto -> bb86;
+    }
+
+    bb86: {
+        _0 = core::result::Result::<sched::sched_class::policy::SchedPolicy, error::Error>::Ok(move _11);
+        StorageDead(_11);
+        StorageDead(_2);
+        goto -> bb92;
+    }
+
+    bb87: {
+        StorageDead(_44);
+        StorageDead(_34);
+        StorageDead(_33);
+        StorageDead(_35);
+        goto -> bb89;
+    }
+
+    bb88: {
+        StorageDead(_20);
+        StorageDead(_15);
+        StorageDead(_16);
+        goto -> bb89;
+    }
+
+    bb89: {
+        StorageDead(_11);
+        goto -> bb91;
+    }
+
+    bb90: {
+        StorageDead(_7);
+        StorageDead(_3);
+        goto -> bb91;
+    }
+
+    bb91: {
+        StorageDead(_2);
+        goto -> bb92;
+    }
+
+    bb92: {
+        return;
+    }
+
+    bb93 (cleanup): {
+        resume;
+    }
+}

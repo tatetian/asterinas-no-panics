@@ -1,0 +1,25 @@
+// MIR for `thread::kernel_thread::<impl at kernel/core/src/thread/kernel_thread.rs:53:1: 53:19>::sched_policy` after analysis
+
+fn thread::kernel_thread::<impl at kernel/core/src/thread/kernel_thread.rs:53:1: 53:19>::sched_policy(_1: thread::kernel_thread::ThreadOptions, _2: sched::sched_class::policy::SchedPolicy) -> thread::kernel_thread::ThreadOptions {
+    debug self => _1;
+    debug sched_policy => _2;
+    let mut _0: thread::kernel_thread::ThreadOptions;
+    let mut _3: sched::sched_class::policy::SchedPolicy;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy _2;
+        (_1.2: sched::sched_class::policy::SchedPolicy) = move _3;
+        StorageDead(_3);
+        _0 = move _1;
+        drop(_1) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

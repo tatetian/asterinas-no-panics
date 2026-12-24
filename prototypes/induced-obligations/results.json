@@ -1,0 +1,86 @@
+{
+ "scheduler": {
+  "counts": {
+   "errors": 17824,
+   "outside module": 17824,
+   "outside, depends on a shared specification": 1791
+  },
+  "induced_examples": [],
+  "shared_spec_files": [
+   [
+    "flux-core/src/option.rs",
+    1289
+   ],
+   [
+    "flux-core/src/result.rs",
+    248
+   ],
+   [
+    "flux-core/src/slice/index.rs",
+    171
+   ],
+   [
+    "stoic-sched-specs/src/atomics.rs",
+    52
+   ],
+   [
+    "flux-core/src/iter/traits/iterator.rs",
+    20
+   ],
+   [
+    "stoic-sched-specs/src/bits.rs",
+    5
+   ],
+   [
+    "flux-core/src/slice/mod.rs",
+    2
+   ],
+   [
+    "stoic-sched-specs/src/ranged.rs",
+    2
+   ]
+  ]
+ },
+ "ipc": {
+  "counts": {
+   "errors": 10467,
+   "outside module": 10467,
+   "outside, depends on a shared specification": 1979
+  },
+  "induced_examples": [],
+  "shared_spec_files": [
+   [
+    "flux-core/src/option.rs",
+    1358
+   ],
+   [
+    "flux-core/src/result.rs",
+    255
+   ],
+   [
+    "flux-core/src/slice/index.rs",
+    171
+   ],
+   [
+    "flux-alloc/src/vec/mod.rs",
+    131
+   ],
+   [
+    "stoic-core-specs/src/lib.rs",
+    32
+   ],
+   [
+    "flux-core/src/iter/traits/iterator.rs",
+    20
+   ],
+   [
+    "stoic-ostd-specs/src/lib.rs",
+    10
+   ],
+   [
+    "flux-core/src/slice/mod.rs",
+    2
+   ]
+  ]
+ }
+}

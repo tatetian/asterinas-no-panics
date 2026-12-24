@@ -1,0 +1,10 @@
+--- a/kernel/core/src/sched/sched_class/mod.rs
++++ b/kernel/core/src/sched/sched_class/mod.rs
+@@ -323,6 +323,7 @@
+ 
+     // Evaluate a candidate independently of the iterator that visits it.
+     fn consider_cpu(&self, candidate: CpuId, minimum_load: &mut u32, selected: &mut CpuId) {
++        assert!(false, "P9 helper coverage probe");
+         let PerCpuLoadStats { queue_len, .. } =
+             self.rqs[candidate.as_usize()].lock().load_stats();
+         if queue_len < *minimum_load {

@@ -1,0 +1,273 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:198:1: 198:38>::fmt` after built
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:198:1: 198:38>::fmt(_1: &sched::sched_class::policy::SchedPolicy, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: isize;
+    let mut _4: &mut core::fmt::Formatter<'_>;
+    let mut _5: &str;
+    let _6: &str;
+    let _7: &aster_util::ranged_integer::RangedU8<1, 99>;
+    let _8: &sched::sched_class::real_time::RealTimePolicy;
+    let mut _9: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _10: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _11: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _12: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _13: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _14: core::fmt::DebugStruct<'_, '_>;
+    let mut _15: &mut core::fmt::Formatter<'_>;
+    let mut _16: &str;
+    let _17: &str;
+    let mut _18: &str;
+    let _19: &str;
+    let mut _20: &dyn core::fmt::Debug;
+    let mut _21: &aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _22: &str;
+    let _23: &str;
+    let mut _24: &dyn core::fmt::Debug;
+    let mut _25: &sched::sched_class::real_time::RealTimePolicy;
+    let _26: &sched::nice::Nice;
+    let mut _27: &mut core::fmt::DebugTuple<'_, '_>;
+    let mut _28: &mut core::fmt::DebugTuple<'_, '_>;
+    let mut _29: &mut core::fmt::DebugTuple<'_, '_>;
+    let mut _30: core::fmt::DebugTuple<'_, '_>;
+    let mut _31: &mut core::fmt::Formatter<'_>;
+    let mut _32: &str;
+    let _33: &str;
+    let mut _34: &dyn core::fmt::Debug;
+    let mut _35: &sched::nice::Nice;
+    let mut _36: &mut core::fmt::Formatter<'_>;
+    let mut _37: &str;
+    let _38: &str;
+    scope 1 {
+        debug rt_prio => _7;
+        debug rt_policy => _8;
+    }
+    scope 2 {
+        debug nice => _26;
+    }
+
+    bb0: {
+        PlaceMention(_1);
+        _3 = discriminant((*_1));
+        switchInt(move _3) -> [0: bb2, 1: bb4, 2: bb6, 3: bb8, otherwise: bb1];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb12, imaginary: bb4];
+    }
+
+    bb3: {
+        goto -> bb1;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb11, imaginary: bb6];
+    }
+
+    bb5: {
+        goto -> bb1;
+    }
+
+    bb6: {
+        falseEdge -> [real: bb10, imaginary: bb8];
+    }
+
+    bb7: {
+        goto -> bb1;
+    }
+
+    bb8: {
+        StorageLive(_36);
+        _36 = &mut (*_2);
+        StorageLive(_37);
+        StorageLive(_38);
+        _38 = const "Idle";
+        _37 = &(*_38);
+        _0 = core::fmt::Formatter::<'_>::write_str(move _36, move _37) -> [return: bb21, unwind: bb23];
+    }
+
+    bb9: {
+        goto -> bb1;
+    }
+
+    bb10: {
+        StorageLive(_26);
+        _26 = &(((*_1) as Fair).0: sched::nice::Nice);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        StorageLive(_31);
+        _31 = &mut (*_2);
+        StorageLive(_32);
+        StorageLive(_33);
+        _33 = const "Fair";
+        _32 = &(*_33);
+        _30 = core::fmt::Formatter::<'_>::debug_tuple(move _31, move _32) -> [return: bb18, unwind: bb23];
+    }
+
+    bb11: {
+        StorageLive(_7);
+        _7 = &(((*_1) as RealTime).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        StorageLive(_8);
+        _8 = &(((*_1) as RealTime).1: sched::sched_class::real_time::RealTimePolicy);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = &mut (*_2);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = const "RealTime";
+        _16 = &(*_17);
+        _14 = core::fmt::Formatter::<'_>::debug_struct(move _15, move _16) -> [return: bb14, unwind: bb23];
+    }
+
+    bb12: {
+        StorageLive(_4);
+        _4 = &mut (*_2);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = const "Stop";
+        _5 = &(*_6);
+        _0 = core::fmt::Formatter::<'_>::write_str(move _4, move _5) -> [return: bb13, unwind: bb23];
+    }
+
+    bb13: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_6);
+        goto -> bb22;
+    }
+
+    bb14: {
+        _13 = &mut _14;
+        StorageDead(_16);
+        StorageDead(_15);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = const "rt_prio";
+        _18 = &(*_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &(*_7);
+        _20 = move _21 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_21);
+        _12 = core::fmt::DebugStruct::<'_, '_>::field(move _13, move _18, move _20) -> [return: bb15, unwind: bb23];
+    }
+
+    bb15: {
+        _11 = &mut (*_12);
+        StorageDead(_20);
+        StorageDead(_18);
+        StorageDead(_13);
+        StorageLive(_22);
+        StorageLive(_23);
+        _23 = const "rt_policy";
+        _22 = &(*_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = &(*_8);
+        _24 = move _25 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_25);
+        _10 = core::fmt::DebugStruct::<'_, '_>::field(move _11, move _22, move _24) -> [return: bb16, unwind: bb23];
+    }
+
+    bb16: {
+        _9 = &mut (*_10);
+        StorageDead(_24);
+        StorageDead(_22);
+        StorageDead(_11);
+        _0 = core::fmt::DebugStruct::<'_, '_>::finish(move _9) -> [return: bb17, unwind: bb23];
+    }
+
+    bb17: {
+        StorageDead(_9);
+        StorageDead(_23);
+        StorageDead(_19);
+        StorageDead(_17);
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_7);
+        goto -> bb22;
+    }
+
+    bb18: {
+        _29 = &mut _30;
+        StorageDead(_32);
+        StorageDead(_31);
+        StorageLive(_34);
+        StorageLive(_35);
+        _35 = &(*_26);
+        _34 = move _35 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_35);
+        _28 = core::fmt::DebugTuple::<'_, '_>::field(move _29, move _34) -> [return: bb19, unwind: bb23];
+    }
+
+    bb19: {
+        _27 = &mut (*_28);
+        StorageDead(_34);
+        StorageDead(_29);
+        _0 = core::fmt::DebugTuple::<'_, '_>::finish(move _27) -> [return: bb20, unwind: bb23];
+    }
+
+    bb20: {
+        StorageDead(_27);
+        StorageDead(_33);
+        StorageDead(_30);
+        StorageDead(_28);
+        StorageDead(_26);
+        goto -> bb22;
+    }
+
+    bb21: {
+        StorageDead(_37);
+        StorageDead(_36);
+        StorageDead(_38);
+        goto -> bb22;
+    }
+
+    bb22: {
+        return;
+    }
+
+    bb23 (cleanup): {
+        resume;
+    }
+}
+
+alloc53542 (size: 4, align: 1) {
+    49 64 6c 65                                     │ Idle
+}
+
+alloc53541 (size: 4, align: 1) {
+    46 61 69 72                                     │ Fair
+}
+
+alloc53540 (size: 9, align: 1) {
+    72 74 5f 70 6f 6c 69 63 79                      │ rt_policy
+}
+
+alloc53539 (size: 7, align: 1) {
+    72 74 5f 70 72 69 6f                            │ rt_prio
+}
+
+alloc53538 (size: 8, align: 1) {
+    52 65 61 6c 54 69 6d 65                         │ RealTime
+}
+
+alloc53537 (size: 4, align: 1) {
+    53 74 6f 70                                     │ Stop
+}

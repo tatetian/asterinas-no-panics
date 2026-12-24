@@ -1,0 +1,12 @@
+[
+  {
+    "patch": "kernel-and-wiring.patch",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "patch": "specs.patch",
+    "exit": 0,
+    "output": ""
+  }
+]

@@ -1,0 +1,17 @@
+error: internal compiler error: crates/flux-infer/src/projections.rs:402:13: impossible case reached
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/iterator_projection.rs:3:5
+  |
+3 | /     handlers.iter()
+4 | |         .filter(|h| bound.is_none_or(|b| h.priority() < b))
+5 | |         .map(Handler::priority)
+  | |_______________________________^
+
+
+thread 'rustc' (21) panicked at crates/flux-infer/src/projections.rs:402:13:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:5 ~ iterator_projection[43b6]::next), span: /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/repros/iterator_projection.rs:2:1: 2:75 (#0)]
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

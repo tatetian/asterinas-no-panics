@@ -1,0 +1,10 @@
+// MIR for `fs::fs_impls::procfs::pid::task::stat::sched_values::NICE_TO_PRIORITY_OFFSET` after built
+
+const fs::fs_impls::procfs::pid::task::stat::sched_values::NICE_TO_PRIORITY_OFFSET: i32 = {
+    let mut _0: i32;
+
+    bb0: {
+        _0 = const 20_i32;
+        return;
+    }
+}

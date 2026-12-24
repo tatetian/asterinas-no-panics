@@ -1,0 +1,143 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:123:1: 123:15>::enqueue` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<usize as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/real_time.rs:126:37: 126:48, inferred_ty: fn(u8) -> usize {<usize as core::convert::From<u8>>::from}
+| 1: user_ty: Canonical { value: TypeOf(<usize as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/real_time.rs:130:26: 130:37, inferred_ty: fn(u8) -> usize {<usize as core::convert::From<u8>>::from}
+|
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:123:1: 123:15>::enqueue(_1: &mut sched::sched_class::real_time::PrioArray, _2: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), _3: u8) -> () {
+    debug self => _1;
+    debug thread => _2;
+    debug prio => _3;
+    let mut _0: ();
+    let _4: &mut alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _5: usize;
+    let mut _6: u8;
+    let mut _7: bool;
+    let mut _9: &alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _10: ();
+    let mut _11: &mut alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _12: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _13: bool;
+    let _14: ();
+    let mut _15: &mut bitvec::slice::BitSlice;
+    let mut _16: &mut bitvec::slice::BitSlice;
+    let mut _17: &mut bitvec::array::BitArray<[usize; 2]>;
+    let mut _18: usize;
+    let mut _19: u8;
+    scope 1 {
+        debug queue => _4;
+        let _8: bool;
+        scope 2 {
+            debug is_empty => _8;
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _3;
+        _5 = <usize as core::convert::From<u8>>::from(move _6) -> [return: bb1, unwind: bb14];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        FakeRead(ForIndex, ((*_1).1: [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100]));
+        _7 = Lt(copy _5, const 100_usize);
+        assert(move _7, "index out of bounds: the length is {} but the index is {}", const 100_usize, copy _5) -> [success: bb2, unwind: bb14];
+    }
+
+    bb2: {
+        _4 = &mut ((*_1).1: [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100])[_5];
+        FakeRead(ForLet(None), _4);
+        StorageDead(_5);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(*_4);
+        _8 = alloc::collections::VecDeque::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::is_empty(move _9) -> [return: bb3, unwind: bb14];
+    }
+
+    bb3: {
+        StorageDead(_9);
+        FakeRead(ForLet(None), _8);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &mut (*_4);
+        StorageLive(_12);
+        _12 = move _2;
+        _10 = alloc::collections::VecDeque::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::push_back(move _11, move _12) -> [return: bb4, unwind: bb13];
+    }
+
+    bb4: {
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageLive(_13);
+        _13 = copy _8;
+        switchInt(move _13) -> [0: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = &mut ((*_1).0: bitvec::array::BitArray<[usize; 2]>);
+        _16 = <bitvec::array::BitArray<[usize; 2]> as core::ops::DerefMut>::deref_mut(move _17) -> [return: bb7, unwind: bb14];
+    }
+
+    bb6: {
+        goto -> bb10;
+    }
+
+    bb7: {
+        _15 = &mut (*_16);
+        StorageDead(_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = copy _3;
+        _18 = <usize as core::convert::From<u8>>::from(move _19) -> [return: bb8, unwind: bb14];
+    }
+
+    bb8: {
+        StorageDead(_19);
+        _14 = bitvec::slice::BitSlice::set(move _15, move _18, const true) -> [return: bb9, unwind: bb14];
+    }
+
+    bb9: {
+        StorageDead(_18);
+        StorageDead(_15);
+        StorageDead(_16);
+        StorageDead(_14);
+        _0 = const ();
+        goto -> bb11;
+    }
+
+    bb10: {
+        _0 = const ();
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_13);
+        StorageDead(_8);
+        StorageDead(_4);
+        drop(_2) -> [return: bb12, unwind: bb15];
+    }
+
+    bb12: {
+        return;
+    }
+
+    bb13 (cleanup): {
+        drop(_12) -> [return: bb14, unwind terminate(cleanup)];
+    }
+
+    bb14 (cleanup): {
+        drop(_2) -> [return: bb15, unwind terminate(cleanup)];
+    }
+
+    bb15 (cleanup): {
+        resume;
+    }
+}

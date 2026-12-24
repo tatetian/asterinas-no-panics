@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:3512 ~ alloc[95af]::collections::btree::map::{impl#20}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:3512 ~ alloc[95af]::collections::btree::map::{impl#20}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:12253 ~ alloc[95af]::collections::btree::map::{impl#20}::insert::'_)) } mut BTreeMap<K, V, A>, K, V) -> Option<V>,
+)

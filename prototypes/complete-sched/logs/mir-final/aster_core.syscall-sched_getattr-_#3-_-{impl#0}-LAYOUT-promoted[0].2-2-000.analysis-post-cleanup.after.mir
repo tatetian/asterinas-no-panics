@@ -1,0 +1,57 @@
+// MIR for `syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT::promoted[0]` after analysis-post-cleanup
+
+const syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::LAYOUT::promoted[0]: &[zerocopy::DstLayout; 10] = {
+    let mut _0: &[zerocopy::DstLayout; 10];
+    let mut _1: [zerocopy::DstLayout; 10];
+    let mut _2: zerocopy::DstLayout;
+    let mut _3: zerocopy::DstLayout;
+    let mut _4: zerocopy::DstLayout;
+    let mut _5: zerocopy::DstLayout;
+    let mut _6: zerocopy::DstLayout;
+    let mut _7: zerocopy::DstLayout;
+    let mut _8: zerocopy::DstLayout;
+    let mut _9: zerocopy::DstLayout;
+    let mut _10: zerocopy::DstLayout;
+
+    bb0: {
+        _2 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _3 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        _4 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        _5 = zerocopy::DstLayout::for_type::<i32>() -> [return: bb4, unwind continue];
+    }
+
+    bb4: {
+        _6 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb5, unwind continue];
+    }
+
+    bb5: {
+        _7 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb6, unwind continue];
+    }
+
+    bb6: {
+        _8 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb7, unwind continue];
+    }
+
+    bb7: {
+        _9 = zerocopy::DstLayout::for_type::<u64>() -> [return: bb8, unwind continue];
+    }
+
+    bb8: {
+        _10 = zerocopy::DstLayout::for_type::<u32>() -> [return: bb9, unwind continue];
+    }
+
+    bb9: {
+        _1 = [move _2, move _3, move _4, move _5, move _6, move _7, move _8, move _9, move _10, const <u32 as ostd_pod::KnownLayout>::LAYOUT];
+        _0 = &_1;
+        return;
+    }
+}

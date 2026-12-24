@@ -1,0 +1,8 @@
+ROOT: /root/no-panic-tools/aster-exp2-negative
+COMMAND: cargo +nightly-2026-11-16 check -Zbuild-std=core,alloc,compiler_builtins -p ring-buffer --target x86_64-unknown-none --message-format short
+FLUXFLAGS: 
+    Checking stoic-ostd-specs v0.1.0 (/root/no-panic-tools/aster-exp2-negative/scratch-specs/stoic-ostd-specs)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp2-negative/kernel/libs/ring-buffer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+EXIT: 0
+ELAPSED_SECONDS: 0.269

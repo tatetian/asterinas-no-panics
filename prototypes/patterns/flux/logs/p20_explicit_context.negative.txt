@@ -1,0 +1,30 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p20_explicit_context.rs:45:5
+   |
+45 |     wait(&ctx);
+   |     ^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p20_explicit_context.rs:19:25
+   |
+19 | #[flux::sig(fn(&Context[0, true]))]
+   |                         ^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p20_explicit_context.rs:49:5
+   |
+49 | /     wait(&Context {
+50 | |         count: 0,
+51 | |         irq: false,
+52 | |     });
+   | |______^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p20_explicit_context.rs:19:28
+   |
+19 | #[flux::sig(fn(&Context[0, true]))]
+   |                            ^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

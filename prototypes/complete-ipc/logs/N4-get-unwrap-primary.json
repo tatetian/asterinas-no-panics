@@ -1,0 +1,14 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 218,
+    "column": 19,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::get",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::get'`"
+    ],
+    "expansion_target": null
+  }
+]

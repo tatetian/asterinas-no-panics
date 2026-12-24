@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:9760 ~ core[c3cc]::iter::adapters::skip::{impl#1}),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

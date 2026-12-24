@@ -1,0 +1,23 @@
+{
+  "label": "P13",
+  "mode": "filtered",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-23",
+    "flux",
+    "check",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "flags": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P13 -Fdump-rty -Fdump-checker-trace=info -Fdump-constraint",
+  "config": "[package.aster-core]\nfluxflags = [\"-Finclude=def:ipc::semaphore::system_v::sem::PendingOp::blocker\"]\n",
+  "exit_code": 101,
+  "wall_seconds": 20.371561140287668,
+  "max_rss_kib": 1891952,
+  "disk_free_bytes": 16253624320,
+  "target_bytes": 1593745064
+}

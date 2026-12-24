@@ -1,0 +1,16 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_split_check /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p11_locked_collection.rs
+error: `std::sync::poison::mutex::Mutex` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p11_locked_collection.rs:17:1
+   |
+17 | struct Mutex<T>(StdMutex<T>);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExMutex<T>(std::sync::Mutex<T>)
+           where
+           T: std::marker::MetaSized + ?Sized,;
+
+error: aborting due to 1 previous error
+

@@ -1,0 +1,10 @@
+// MIR for `sched::nice::NiceValue::{constant#0}` after built
+
+sched::nice::NiceValue::{constant#0}: i8 = {
+    let mut _0: i8;
+
+    bb0: {
+        _0 = const -20_i8;
+        return;
+    }
+}

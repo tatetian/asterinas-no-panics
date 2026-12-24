@@ -1,0 +1,2374 @@
+[
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 26,
+    "column": 9,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::new",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 26,
+    "column": 9,
+    "message": "call to id_alloc[8257]::{impl#0}::alloc_specific may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::new",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 24,
+    "column": 32,
+    "message": "call to id_alloc[8257]::{impl#0}::with_capacity may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::new",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 55,
+    "column": 9,
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ns::IpcNamespace::get_init_singleton",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::get_init_singleton'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 202,
+    "column": 17,
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::setval",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::setval'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 321,
+    "column": 17,
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 312,
+    "column": 17,
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 25,
+    "column": 15,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semctl.rs",
+      "line": 25
+    }
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 50,
+    "column": 17,
+    "message": "call to aster_core[be3b]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 42,
+    "column": 20,
+    "message": "call to ostd[379f]::mm::io::VmIo::write_val may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 42,
+    "column": 20,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semctl.rs",
+      "line": 42
+    }
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 60,
+    "column": 17,
+    "message": "call to aster_core[be3b]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 40,
+    "column": 13,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semop::sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::sys_semtimedop'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semop.rs",
+      "line": 40
+    }
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 40,
+    "column": 13,
+    "message": "call to ostd[379f]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semop::sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::sys_semtimedop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 74,
+    "column": 21,
+    "message": "call to ostd[379f]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semop::do_sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::do_sys_semtimedop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 74,
+    "column": 21,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semop::do_sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::do_sys_semtimedop'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semop.rs",
+      "line": 74
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 44,
+    "column": 28,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::get may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::with",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::with'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 62,
+    "column": 38,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::entry may panic: MightPanic(UnresolvedCall(DefId(1:3733 ~ core[c3cc]::clone::Clone::clone)))",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 66,
+    "column": 20,
+    "message": "call to alloc[95af]::collections::btree::map::entry::{impl#7}::get may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 69,
+    "column": 9,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 67,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::btree::map::entry::{impl#7}::remove may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 69,
+    "column": 9,
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 95,
+    "column": 17,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 23,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 92,
+    "column": 28,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 83,
+    "column": 24,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 83,
+    "column": 24,
+    "message": "call to id_alloc[8257]::{impl#0}::alloc may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 23,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 99,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::insert may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 95,
+    "column": 17,
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 133,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::insert may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 126,
+    "column": 28,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 129,
+    "column": 17,
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 117,
+    "column": 12,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 117,
+    "column": 12,
+    "message": "call to id_alloc[8257]::{impl#0}::alloc_specific may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 129,
+    "column": 17,
+    "message": "call to ostd[379f]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 105,
+    "column": 9,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/ipc_ns.rs",
+      "line": 105
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 107,
+    "column": 13,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 106,
+    "column": 13,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/ipc_ns.rs",
+      "line": 106
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::SemBuf as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::SemBuf as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem::SemBuf>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem::SemBuf>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#6::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem::SemBuf>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem::SemBuf>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#6::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem::SemBuf>::pointer_to_metadata",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem::SemBuf>::pointer_to_metadata'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "owner": "<ipc::semaphore::system_v::sem::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 23,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::pointer_to_metadata",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::pointer_to_metadata'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 33,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::Status as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::Status as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 33
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 33,
+    "column": 30,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::Status as core::cmp::PartialEq>::eq",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::Status as core::cmp::PartialEq>::eq'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 33
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::new",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::new'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::load",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::load'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::load",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::load'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::load",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::load'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::store",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::store'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::store",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::store'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::store",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::store'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::swap",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::swap'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::swap may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::swap",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::swap'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::swap",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::swap'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::compare_exchange",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::compare_exchange'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::compare_exchange may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::compare_exchange",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::compare_exchange'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::compare_exchange",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::compare_exchange'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::update",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::update",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::update",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::try_update",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::try_update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::try_update",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::try_update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "refinement type error",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::try_update",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::try_update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 50,
+    "column": 1,
+    "message": "call to core[c3cc]::sync::atomic::{impl#46}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))",
+    "owner": "ipc::semaphore::system_v::sem::AtomicStatus::try_update",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::AtomicStatus::try_update'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 50
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 66,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::PendingBlocker as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::PendingBlocker as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 66
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 66,
+    "column": 30,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::PendingBlocker as core::cmp::PartialEq>::eq",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::PendingBlocker as core::cmp::PartialEq>::eq'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 66
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 159,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::Semaphore as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::Semaphore as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 159
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 255,
+    "column": 31,
+    "message": "call to ostd[379f]::sync::wait::{impl#4}::new_pair may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 243,
+    "column": 25,
+    "message": "call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 307,
+    "column": 13,
+    "message": "call to alloc[95af]::collections::linked_list::{impl#8}::retain may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 292,
+    "column": 48,
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 235,
+    "column": 16,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 405,
+    "column": 12,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::update_pending_alter'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 34,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 34
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::IpcPerm as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::IpcPerm as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::IpcPerm>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::IpcPerm>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 1,
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::IpcPerm>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::IpcPerm>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::IpcPerm>::pointer_to_metadata",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::IpcPerm>::pointer_to_metadata'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 1,
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "owner": "<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 55,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::pointer_to_metadata",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::pointer_to_metadata'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemidDs as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemidDs as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::SemidDs>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::SemidDs>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 1,
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::SemidDs>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::SemidDs>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::SemidDs>::pointer_to_metadata",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::_::_::<impl ostd_pod::KnownLayout for ipc::semaphore::system_v::sem_set::SemidDs>::pointer_to_metadata'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 1,
+    "message": "call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)",
+    "owner": "<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 76,
+    "column": 1,
+    "message": "call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::pointer_to_metadata",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::_::_::__ZerocopyKnownLayoutMaybeUninit as ostd_pod::KnownLayout>::pointer_to_metadata'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 101,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemSetInner as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemSetInner as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 101
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+    "line": 11,
+    "column": 27,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::PermissionMode as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::PermissionMode as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 11
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/mod.rs",
+    "line": 27,
+    "column": 27,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::IpcFlags as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::IpcFlags as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 27
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/mod.rs",
+    "line": 43,
+    "column": 23,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::IpcControlCmd as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::IpcControlCmd as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 43
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/mod.rs",
+    "line": 58,
+    "column": 10,
+    "message": "call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::IpcPermission as core::fmt::Debug>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::IpcPermission as core::fmt::Debug>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 58
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 23
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 55
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs",
+    "line": 2859,
+    "column": 5,
+    "message": "use of unsupported associated function",
+    "owner": "",
+    "notes": [
+      "this associated function has unsupported features",
+      "raw pointer dereferences are not allowed without allow_raw_deref=ok"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 76
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 20,
+    "column": 39,
+    "message": "call to core[c3cc]::hash::impls::{impl#10}::hash may panic: MightPanic(UnresolvedCall(DefId(1:14193 ~ core[c3cc]::hash::Hasher::write_u16)))",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::hash::Hash>::hash",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::hash::Hash>::hash'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 74,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::to_writer may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Display>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Display>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 82,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::from_str may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::str::FromStr>::from_str",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::str::FromStr>::from_str'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "call to bitflags[9a35]::traits::{impl#0}::value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::all",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::InternalBitFlags::all'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::all",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::InternalBitFlags::all'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 224,
+    "column": 44,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::from_name",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::InternalBitFlags::from_name'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 365,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#20}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Binary>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Binary>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 376,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#22}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Octal>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::Octal>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 387,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#24}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::LowerHex>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::LowerHex>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 398,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#26}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::UpperHex>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::fmt::UpperHex>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::iter::Extend<ipc::semaphore::system_v::_::InternalBitFlags>>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::iter::Extend<ipc::semaphore::system_v::_::InternalBitFlags>>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::semaphore::system_v::_::InternalBitFlags as core::iter::Extend<ipc::semaphore::system_v::_::InternalBitFlags>>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::_::InternalBitFlags as core::iter::Extend<ipc::semaphore::system_v::_::InternalBitFlags>>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::iter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::InternalBitFlags::iter'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::InternalBitFlags::iter_names",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::InternalBitFlags::iter_names'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::_::<impl core::iter::Extend<ipc::semaphore::system_v::PermissionMode> for ipc::semaphore::system_v::PermissionMode>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::<impl core::iter::Extend<ipc::semaphore::system_v::PermissionMode> for ipc::semaphore::system_v::PermissionMode>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::semaphore::system_v::_::<impl core::iter::Extend<ipc::semaphore::system_v::PermissionMode> for ipc::semaphore::system_v::PermissionMode>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::<impl core::iter::Extend<ipc::semaphore::system_v::PermissionMode> for ipc::semaphore::system_v::PermissionMode>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::<impl ipc::semaphore::system_v::PermissionMode>::iter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::<impl ipc::semaphore::system_v::PermissionMode>::iter'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::_::<impl ipc::semaphore::system_v::PermissionMode>::iter_names",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::_::<impl ipc::semaphore::system_v::PermissionMode>::iter_names'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/mod.rs",
+      "line": 10
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 20,
+    "column": 39,
+    "message": "call to core[c3cc]::hash::impls::{impl#11}::hash may panic: MightPanic(UnresolvedCall(DefId(1:14194 ~ core[c3cc]::hash::Hasher::write_u32)))",
+    "owner": "<ipc::_::InternalBitFlags as core::hash::Hash>::hash",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::hash::Hash>::hash'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 74,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::to_writer may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Display>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::fmt::Display>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/internal.rs",
+    "line": 82,
+    "column": 17,
+    "message": "call to bitflags[9a35]::parser::from_str may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::str::FromStr>::from_str",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::str::FromStr>::from_str'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "assertion might fail: possible out-of-bounds access",
+    "owner": "ipc::_::InternalBitFlags::all",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::InternalBitFlags::all'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 171,
+    "column": 44,
+    "message": "call to bitflags[9a35]::traits::{impl#0}::value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::InternalBitFlags::all",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::InternalBitFlags::all'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 224,
+    "column": 44,
+    "message": "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)",
+    "owner": "ipc::_::InternalBitFlags::from_name",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::InternalBitFlags::from_name'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 365,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#28}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Binary>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::fmt::Binary>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 376,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#30}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::Octal>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::fmt::Octal>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 387,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#32}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::LowerHex>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::fmt::LowerHex>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 398,
+    "column": 17,
+    "message": "call to core[c3cc]::fmt::num::{impl#34}::fmt may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::_::InternalBitFlags as core::fmt::UpperHex>::fmt",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::fmt::UpperHex>::fmt'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::_::InternalBitFlags as core::iter::Extend<ipc::_::InternalBitFlags>>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::iter::Extend<ipc::_::InternalBitFlags>>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "<ipc::_::InternalBitFlags as core::iter::Extend<ipc::_::InternalBitFlags>>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::_::InternalBitFlags as core::iter::Extend<ipc::_::InternalBitFlags>>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::InternalBitFlags::iter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::InternalBitFlags::iter'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::InternalBitFlags::iter_names",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::InternalBitFlags::iter_names'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::collect::IntoIterator::into_iter may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::_::<impl core::iter::Extend<ipc::IpcFlags> for ipc::IpcFlags>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::<impl core::iter::Extend<ipc::IpcFlags> for ipc::IpcFlags>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 506,
+    "column": 29,
+    "message": "call to core[c3cc]::iter::traits::iterator::Iterator::next may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::_::<impl core::iter::Extend<ipc::IpcFlags> for ipc::IpcFlags>::extend",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::<impl core::iter::Extend<ipc::IpcFlags> for ipc::IpcFlags>::extend'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 316,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#1}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::<impl ipc::IpcFlags>::iter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::<impl ipc::IpcFlags>::iter'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  },
+  {
+    "file": "flux-vendor/bitflags/src/public.rs",
+    "line": 329,
+    "column": 17,
+    "message": "call to bitflags[9a35]::iter::{impl#4}::__private_const_new may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::_::<impl ipc::IpcFlags>::iter_names",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::_::<impl ipc::IpcFlags>::iter_names'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/mod.rs",
+      "line": 26
+    }
+  }
+]

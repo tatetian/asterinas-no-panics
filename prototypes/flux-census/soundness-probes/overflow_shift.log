@@ -1,0 +1,9 @@
+error[E0999]: call to core[223e]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/overflow_shift.rs:10:35
+   |
+10 | pub fn bad(x: u8) { if x == 128 { assert!(x << 1 >= x); } }
+   |                                   ^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

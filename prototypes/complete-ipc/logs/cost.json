@@ -1,0 +1,32 @@
+{
+  "annotation_lines_by_kind": {
+    "defs": 1,
+    "refined_by": 4,
+    "field": 9,
+    "sig": 15,
+    "no_panic_if": 1,
+    "trusted": 1
+  },
+  "nonblank_executable_diff_lines": {
+    "fix_proposal_added": 26,
+    "fix_proposal_removed": 7,
+    "behavior_preserving_removed": 31,
+    "behavior_preserving_added": 62
+  },
+  "changed_tree_files": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "kernel/core/Cargo.toml",
+    "kernel/core/src/ipc/ipc_ids.rs",
+    "kernel/core/src/ipc/ipc_ns.rs",
+    "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "kernel/core/src/syscall/semctl.rs",
+    "kernel/core/src/syscall/semop.rs",
+    "kernel/libs/atomic-integer-wrapper/src/lib.rs"
+  ],
+  "flux_runs": 60,
+  "flux_wall_seconds": 2649.607744952664,
+  "normal_runs": 2,
+  "target_bytes": 1946073690
+}

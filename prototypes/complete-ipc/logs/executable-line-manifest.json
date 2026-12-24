@@ -1,0 +1,730 @@
+[
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 9,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "pub(crate) type IpcId = RangedU32<1, { i32::MAX as u32 }>;"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 14,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "pub(crate) type IpcId = RangedU32<1, 2147483647>;"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 23,
+    "side": "added",
+    "category": "fix_proposal",
+    "text": "max_id: IpcId,"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 38,
+    "side": "added",
+    "category": "fix_proposal",
+    "text": "max_id,"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 63,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "pub(super) fn with_checked<R, V, F>(&self, id: IpcId, validate: V, op: F) -> Result<R>"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 64,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "where"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 65,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "V: FnOnce(&T) -> Result<()>,"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 66,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "F: FnOnce(&T) -> Result<R>,"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 67,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "{"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 68,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let objects = self.objects.read();"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 69,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let Some(object) = objects.get(&id) else {"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 70,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "return Err(IdNotExistError.into());"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 71,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "};"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 72,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "validate(object)?;"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 73,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "op(object)"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 74,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 85,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if id.get() > self.max_id.get() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 86,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "return Err(errno!(EINVAL, \"the ID does not exist\"));"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 81,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "let Some(id) = self"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 82,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".id_allocator"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 83,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".lock()"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 84,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".alloc()"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 85,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".map(|id| IpcId::new(id as u32))"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 86,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "else {"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 111,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let Some(raw_id) = self.id_allocator.lock().alloc() else {"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 115,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let id = IpcId::new(raw_id as u32);"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 136,
+    "side": "added",
+    "category": "fix_proposal",
+    "text": "if id.get() > self.max_id.get() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 137,
+    "side": "added",
+    "category": "fix_proposal",
+    "text": "return Err(errno!(EINVAL, \"the ID exceeds this table's capacity\"));"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 138,
+    "side": "added",
+    "category": "fix_proposal",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 105,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "self.sem_ids.with(semid, |sem_set| {"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 106,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "Self::validate_sem_set(sem_set, required_perm)?;"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 107,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "op(sem_set)"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 108,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "})?"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 105,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "self.sem_ids.with_checked("
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 106,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "semid,"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 107,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "|sem_set| Self::validate_sem_set(sem_set, required_perm),"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 108,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "op,"
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 109,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": ")"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 58,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "_num_sems: usize,"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 69,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "for op in sops.iter() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 76,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let mut validated = Vec::new();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 77,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let mut i = 0;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 78,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "while i < sops.len() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 79,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let op = &sops[i];"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 87,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "validated.push(SemBuf { sem_num: op.sem_num, sem_op: op.sem_op, sem_flags: op.sem_flags });"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 88,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "i += 1;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 80,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "sops,"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 92,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "_num_sems: num_sems,"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 93,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "sops: validated,"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 219,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "if status != Status::Normal {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 235,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if !matches!(status, Status::Normal) {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 387,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "if status != Status::Normal {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 405,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if !matches!(status, Status::Normal) {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 413,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "for sop in pending_op.sops_iter() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 414,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "if sems.get(sop.sem_num as usize).unwrap().val == 0 {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 432,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "for sop in pending_op.sops.iter() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 433,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if sems[sop.sem_num as usize].val == 0 {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 134,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "let inner = self.inner.lock();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 135,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "let count_const = inner"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 136,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".pending_const"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 137,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".iter()"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 138,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".filter(|op| op.blocker(&inner.sems) == Ok(PendingBlocker::Zero(sem_num)))"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 139,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".count();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 140,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "let count_alter = inner"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 141,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".pending_alter"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 142,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".iter()"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 143,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".filter(|op| op.blocker(&inner.sems) == Ok(PendingBlocker::Zero(sem_num)))"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 144,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".count();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 140,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let inner = self.inner();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 141,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let mut count_const = 0;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 142,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "for op in inner.pending_const.iter() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 143,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if matches!(op.blocker(&inner.sems), Ok(PendingBlocker::Zero(n)) if n == sem_num) {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 144,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "count_const += 1;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 145,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 146,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 147,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let mut count_alter = 0;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 148,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "for op in inner.pending_alter.iter() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 149,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if matches!(op.blocker(&inner.sems), Ok(PendingBlocker::Zero(n)) if n == sem_num) {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 150,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "count_alter += 1;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 151,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 152,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 155,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "let inner = self.inner.lock();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 156,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "let count = inner"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 157,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".pending_alter"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 158,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".iter()"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 159,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".filter(|op| op.blocker(&inner.sems) == Ok(PendingBlocker::Decrease(sem_num)))"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 160,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": ".count();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 163,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let inner = self.inner();"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 164,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let mut count = 0;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 165,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "for op in inner.pending_alter.iter() {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 166,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "if matches!(op.blocker(&inner.sems), Ok(PendingBlocker::Decrease(n)) if n == sem_num) {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 167,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "count += 1;"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 168,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 169,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "}"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 253,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "for _ in 0..num_sems {"
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 263,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "while sems.len() < num_sems {"
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 50,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "sem_set.get(semnum as usize, sem_pid)"
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 50,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "sem_set.get(semnum as usize, |sem| sem_pid(sem))"
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 60,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "sem_set.get(semnum as usize, sem_val)"
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 60,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "sem_set.get(semnum as usize, |sem| sem_val(sem))"
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 72,
+    "side": "removed",
+    "category": "behavior_preserving",
+    "text": "for i in 0..nsops {"
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 72,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "while semops.len() < nsops {"
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 73,
+    "side": "added",
+    "category": "behavior_preserving",
+    "text": "let i = semops.len();"
+  }
+]

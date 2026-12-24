@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:13133 ~ core[c3cc]::result::{impl#27}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:13133 ~ core[c3cc]::result::{impl#27}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Result<T, E>[@b]) -> ControlFlow<<Result<T, E> as Try>::Residual, <Result<T, E> as Try>::Output>[ControlFlow { b.0 }],
+)

@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:54328 ~ core[c3cc]::option::Option),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

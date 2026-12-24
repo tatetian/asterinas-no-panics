@@ -1,0 +1,10 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -116,6 +116,7 @@
+     /// `PendingOp`. Otherwise, this method may panic.
+     #[cfg_attr(flux, flux::sig(fn(&PendingOp[@n], &[Semaphore][n]) -> Result<PendingBlocker, Status>))]
+     pub(super) fn blocker(&self, sems: &[Semaphore]) -> Result<PendingBlocker, Status> {
++        assert!(false);
+         for op in self.sops.iter() {
+             let sem_num = op.sem_num as usize;
+             let sem = sems.get(sem_num).unwrap();

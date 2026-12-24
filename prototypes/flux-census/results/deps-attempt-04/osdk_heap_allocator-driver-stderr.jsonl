@@ -1,0 +1,67 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/osdk-heap-allocator/89474188f2b5acb1/out/osdk_heap_allocator-89474188f2b5acb1.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:28 ~ osdk_heap_allocator[19d1]::allocator::{impl#0}::from_layout) osdk/deps/heap-allocator/src/allocator.rs:36:5: 36:68 (#0)
+FLUX checking: DefId(0:29 ~ osdk_heap_allocator[19d1]::allocator::{impl#0}::from_size) osdk/deps/heap-allocator/src/allocator.rs:69:5: 69:63 (#0)
+FLUX checking: DefId(0:30 ~ osdk_heap_allocator[19d1]::allocator::type_from_layout) osdk/deps/heap-allocator/src/allocator.rs:88:1: 88:66 (#0)
+FLUX checking: DefId(0:51 ~ osdk_heap_allocator[19d1]::allocator::{impl#1}::new) osdk/deps/heap-allocator/src/allocator.rs:113:5: 113:27 (#0)
+FLUX checking: DefId(0:52 ~ osdk_heap_allocator[19d1]::allocator::{impl#1}::alloc) osdk/deps/heap-allocator/src/allocator.rs:127:5: 127:80 (#0)
+FLUX checking: DefId(0:53 ~ osdk_heap_allocator[19d1]::allocator::{impl#1}::dealloc) osdk/deps/heap-allocator/src/allocator.rs:141:5: 141:92 (#0)
+FLUX checking: DefId(0:54 ~ osdk_heap_allocator[19d1]::allocator::GLOBAL_POOL) osdk/deps/heap-allocator/src/allocator.rs:156:1: 156:53 (#0)
+FLUX checking: DefId(0:63 ~ osdk_heap_allocator[19d1]::allocator::{impl#2}::new) osdk/deps/heap-allocator/src/allocator.rs:172:5: 172:27 (#0)
+FLUX checking: DefId(0:64 ~ osdk_heap_allocator[19d1]::allocator::{impl#2}::alloc) osdk/deps/heap-allocator/src/allocator.rs:179:5: 179:56 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible division by zero","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"osdk/deps/heap-allocator/src/allocator.rs","byte_start":6304,"byte_end":6339,"line_start":187,"line_end":187,"column_start":21,"column_end":56,"is_primary":true,"text":[{"text":"        for _ in 0..OBJ_CACHE_EXPECTED_SIZE / SLOT_SIZE {","highlight_start":21,"highlight_end":56}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p osdk-heap-allocator --only-check='def:allocator::ObjectCache::<SLOT_SIZE>::alloc'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"osdk/deps/heap-allocator/src/allocator.rs:187:21: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible division by zero\n"}
+FLUX checking: DefId(0:65 ~ osdk_heap_allocator[19d1]::allocator::{impl#2}::dealloc) osdk/deps/heap-allocator/src/allocator.rs:206:5: 206:92 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible division by zero","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"osdk/deps/heap-allocator/src/allocator.rs","byte_start":7205,"byte_end":7259,"line_start":215,"line_end":215,"column_start":21,"column_end":75,"is_primary":true,"text":[{"text":"        for _ in 0..(self.list_size - OBJ_CACHE_EXPECTED_SIZE) / SLOT_SIZE {","highlight_start":21,"highlight_end":75}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p osdk-heap-allocator --only-check='def:allocator::ObjectCache::<SLOT_SIZE>::dealloc'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"osdk/deps/heap-allocator/src/allocator.rs:215:21: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible division by zero\n"}
+FLUX checking: DefId(0:86 ~ osdk_heap_allocator[19d1]::allocator::{impl#3}::new) osdk/deps/heap-allocator/src/allocator.rs:238:5: 238:27 (#0)
+FLUX checking: DefId(0:87 ~ osdk_heap_allocator[19d1]::allocator::{impl#3}::alloc) osdk/deps/heap-allocator/src/allocator.rs:252:5: 252:80 (#0)
+FLUX checking: DefId(0:88 ~ osdk_heap_allocator[19d1]::allocator::{impl#3}::dealloc) osdk/deps/heap-allocator/src/allocator.rs:266:5: 266:92 (#0)
+FLUX checking: DefId(0:92 ~ osdk_heap_allocator[19d1]::allocator::{impl#4}::alloc) osdk/deps/heap-allocator/src/allocator.rs:293:5: 293:68 (#0)
+FLUX checking: DefId(0:93 ~ osdk_heap_allocator[19d1]::allocator::{impl#4}::dealloc) osdk/deps/heap-allocator/src/allocator.rs:306:5: 306:64 (#0)
+FLUX checking: DefId(0:114 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::{impl#0}::new) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:23:5: 23:37 (#0)
+FLUX checking: DefId(0:115 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::{impl#0}::alloc) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:30:5: 33:36 (#0)
+FLUX checking: DefId(0:118 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::{impl#0}::dealloc) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:51:5: 51:66 (#0)
+FLUX checking: DefId(0:128 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::{impl#1}::deref) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:79:5: 79:37 (#0)
+FLUX checking: DefId(0:131 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::{impl#2}::drop) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:85:5: 85:23 (#0)
+FLUX checking: DefId(0:132 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::ALLOCATOR_8) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:92:1: 92:41 (#0)
+FLUX checking: DefId(0:134 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::ALLOCATOR_16) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:93:1: 93:43 (#0)
+FLUX checking: DefId(0:136 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::ALLOCATOR_32) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:94:1: 94:43 (#0)
+FLUX checking: DefId(0:138 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::alloc_cpu_local) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:100:1: 100:93 (#0)
+FLUX checking: DefId(0:141 ~ osdk_heap_allocator[19d1]::cpu_local_allocator::dealloc_cpu_local) osdk/deps/heap-allocator/src/cpu_local_allocator.rs:117:1: 117:55 (#0)
+FLUX checking: DefId(0:162 ~ osdk_heap_allocator[19d1]::slab_cache::{impl#0}::new) osdk/deps/heap-allocator/src/slab_cache.rs:32:5: 32:38 (#0)
+FLUX checking: DefId(0:163 ~ osdk_heap_allocator[19d1]::slab_cache::{impl#0}::alloc) osdk/deps/heap-allocator/src/slab_cache.rs:44:5: 44:67 (#0)
+FLUX checking: DefId(0:164 ~ osdk_heap_allocator[19d1]::slab_cache::{impl#0}::dealloc) osdk/deps/heap-allocator/src/slab_cache.rs:87:5: 87:79 (#0)
+FLUX checking: DefId(0:167 ~ osdk_heap_allocator[19d1]::slab_cache::{impl#0}::alloc_slab) osdk/deps/heap-allocator/src/slab_cache.rs:122:5: 122:47 (#0)
+FLUX checking: DefId(0:168 ~ osdk_heap_allocator[19d1]::slab_cache::{impl#0}::add_slab) osdk/deps/heap-allocator/src/slab_cache.rs:128:5: 128:50 (#0)
+FLUX checking: DefId(0:171 ~ osdk_heap_allocator[19d1]::slab_cache::{impl#1}::drop) osdk/deps/heap-allocator/src/slab_cache.rs:142:5: 142:23 (#0)
+FLUX checking: DefId(0:172 ~ osdk_heap_allocator[19d1]::slab_cache::which_slab) osdk/deps/heap-allocator/src/slab_cache.rs:157:1: 157:48 (#0)
+FLUX checking: DefId(0:186 ~ osdk_heap_allocator[19d1]::slab_counter::{impl#0}::new) osdk/deps/heap-allocator/src/slab_counter.rs:26:5: 26:91 (#0)
+FLUX checking: DefId(0:187 ~ osdk_heap_allocator[19d1]::slab_counter::{impl#0}::add) osdk/deps/heap-allocator/src/slab_counter.rs:31:5: 31:43 (#0)
+FLUX checking: DefId(0:188 ~ osdk_heap_allocator[19d1]::slab_counter::{impl#0}::sub) osdk/deps/heap-allocator/src/slab_counter.rs:39:5: 39:43 (#0)
+FLUX checking: DefId(0:189 ~ osdk_heap_allocator[19d1]::slab_counter::{impl#0}::get) osdk/deps/heap-allocator/src/slab_counter.rs:47:5: 47:38 (#0)
+FLUX checking: DefId(0:196 ~ osdk_heap_allocator[19d1]::TOTAL_SLAB_ALLOCATED) osdk/deps/heap-allocator/src/lib.rs:34:1: 34:66 (#0)
+FLUX checking: DefId(0:197 ~ osdk_heap_allocator[19d1]::load_total_slab_size) osdk/deps/heap-allocator/src/lib.rs:38:1: 38:39 (#0)
+FLUX checking: DefId(0:228 ~ osdk_heap_allocator[19d1]::allocator::{impl#6}::clone) osdk/deps/heap-allocator/src/allocator.rs:22:10: 22:15 (#18)
+FLUX checking: DefId(0:231 ~ osdk_heap_allocator[19d1]::allocator::{impl#8}::fmt) osdk/deps/heap-allocator/src/allocator.rs:22:23: 22:28 (#20)
+FLUX checking: DefId(0:234 ~ osdk_heap_allocator[19d1]::allocator::{impl#10}::cmp) osdk/deps/heap-allocator/src/allocator.rs:22:34: 22:37 (#22)
+FLUX checking: DefId(0:237 ~ osdk_heap_allocator[19d1]::allocator::{impl#12}::eq) osdk/deps/heap-allocator/src/allocator.rs:22:39: 22:48 (#23)
+FLUX checking: DefId(0:239 ~ osdk_heap_allocator[19d1]::allocator::{impl#13}::partial_cmp) osdk/deps/heap-allocator/src/allocator.rs:22:50: 22:60 (#24)
+FLUX checking: DefId(0:240 ~ osdk_heap_allocator[19d1]::allocator::LOCAL_POOL) ostd/src/cpu/local/static_cpu_local.rs:61:26: 61:83 (#25)
+FLUX checking: DefId(0:241 ~ osdk_heap_allocator[19d1]::LOCAL_TOTAL_SLAB_ALLOCATED) ostd/src/cpu/local/static_cpu_local.rs:61:26: 61:83 (#49)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 247.69ms
+Functions checked:                                        45
+Min:                                                 96.79µs
+Max:                                                 60.35ms
+Mean:                                                 5.31ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• allocator::CommonSizeClass::from_layout            60.35ms
+• allocator::ObjectCache::<SLOT_SIZE>::dealloc       37.35ms
+• allocator::ObjectCache::<SLOT_SIZE>::alloc         26.01ms
+• slab_cache::SlabCache::<SLOT_SIZE>::dealloc        15.37ms
+• …cator::CpuLocalAllocator::<ITEM_SIZE>::dealloc    15.06ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 2 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 2 previous errors\n"}

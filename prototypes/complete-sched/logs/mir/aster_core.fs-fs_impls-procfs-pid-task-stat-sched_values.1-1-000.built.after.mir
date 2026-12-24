@@ -1,0 +1,261 @@
+// MIR for `fs::fs_impls::procfs::pid::task::stat::sched_values` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<i32 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs:372:32: 372:41, inferred_ty: fn(u8) -> i32 {<i32 as core::convert::From<u8>>::from}
+| 1: user_ty: Canonical { value: TypeOf(<i32 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs:383:15: 383:24, inferred_ty: fn(u8) -> i32 {<i32 as core::convert::From<u8>>::from}
+| 2: user_ty: Canonical { value: TypeOf(<sched::sched_class::policy::LinuxSchedPolicy as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs:388:24: 388:46, inferred_ty: fn(sched::sched_class::policy::SchedPolicy) -> sched::sched_class::policy::LinuxSchedPolicy {<sched::sched_class::policy::LinuxSchedPolicy as core::convert::From<sched::sched_class::policy::SchedPolicy>>::from}
+|
+fn fs::fs_impls::procfs::pid::task::stat::sched_values(_1: &thread::Thread) -> (i32, u8, i32) {
+    debug thread => _1;
+    let mut _0: (i32, u8, i32);
+    let _2: sched::sched_class::policy::SchedPolicy;
+    let mut _3: &sched::sched_class::SchedAttr;
+    let _4: &sched::sched_class::SchedAttr;
+    let mut _5: &thread::Thread;
+    let mut _8: (i32, u8);
+    let mut _9: isize;
+    let mut _10: i32;
+    let mut _11: i32;
+    let mut _12: i32;
+    let mut _15: u8;
+    let mut _16: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _17: i32;
+    let mut _18: i32;
+    let mut _19: i32;
+    let mut _20: u8;
+    let mut _21: u8;
+    let mut _23: i32;
+    let mut _24: i32;
+    let mut _25: i8;
+    let mut _26: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _27: &aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _28: &sched::nice::Nice;
+    let mut _30: sched::sched_class::policy::SchedPolicy;
+    let mut _31: i32;
+    let mut _32: u8;
+    let mut _33: i32;
+    let _34: sched::sched_class::policy::LinuxSchedPolicy;
+    let mut _35: u32;
+    scope 1 {
+        debug policy => _2;
+        let _6: i32;
+        let _7: u8;
+        let _13: aster_util::ranged_integer::RangedU8<1, 99>;
+        let _22: sched::nice::Nice;
+        scope 2 {
+            debug priority => _6;
+            debug rt_priority => _7;
+            let _29: sched::sched_class::policy::LinuxSchedPolicy;
+            scope 6 {
+                debug linux_policy => _29;
+            }
+        }
+        scope 3 {
+            debug rt_prio => _13;
+            let _14: u8;
+            scope 4 {
+                debug rt_priority => _14;
+            }
+        }
+        scope 5 {
+            debug nice => _22;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &(*_1);
+        _4 = thread::Thread::sched_attr(move _5) -> [return: bb1, unwind: bb23];
+    }
+
+    bb1: {
+        _3 = &(*_4);
+        StorageDead(_5);
+        _2 = sched::sched_class::SchedAttr::policy(move _3) -> [return: bb2, unwind: bb23];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageDead(_4);
+        StorageLive(_8);
+        PlaceMention(_2);
+        _9 = discriminant(_2);
+        switchInt(move _9) -> [0: bb4, 1: bb6, 2: bb8, 3: bb10, otherwise: bb3];
+    }
+
+    bb3: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb4: {
+        falseEdge -> [real: bb14, imaginary: bb6];
+    }
+
+    bb5: {
+        goto -> bb3;
+    }
+
+    bb6: {
+        falseEdge -> [real: bb13, imaginary: bb8];
+    }
+
+    bb7: {
+        goto -> bb3;
+    }
+
+    bb8: {
+        falseEdge -> [real: bb12, imaginary: bb10];
+    }
+
+    bb9: {
+        goto -> bb3;
+    }
+
+    bb10: {
+        _8 = (const fs::fs_impls::procfs::pid::task::stat::sched_values::NICE_TO_PRIORITY_OFFSET, const 0_u8);
+        goto -> bb20;
+    }
+
+    bb11: {
+        goto -> bb3;
+    }
+
+    bb12: {
+        StorageLive(_22);
+        _22 = copy ((_2 as Fair).0: sched::nice::Nice);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        _28 = &_22;
+        _27 = sched::nice::Nice::value(move _28) -> [return: bb18, unwind: bb23];
+    }
+
+    bb13: {
+        StorageLive(_13);
+        _13 = copy ((_2 as RealTime).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = copy _13;
+        _15 = aster_util::ranged_integer::RangedU8::<1, 99>::get(move _16) -> [return: bb16, unwind: bb23];
+    }
+
+    bb14: {
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = <i32 as core::convert::From<u8>>::from(const fs::fs_impls::procfs::pid::task::stat::sched_values::MAX_RT_PRIORITY) -> [return: bb15, unwind: bb23];
+    }
+
+    bb15: {
+        _11 = Neg(move _12);
+        StorageDead(_12);
+        _10 = Sub(move _11, const 1_i32);
+        StorageDead(_11);
+        _8 = (move _10, const fs::fs_impls::procfs::pid::task::stat::sched_values::MAX_RT_PRIORITY);
+        StorageDead(_10);
+        goto -> bb20;
+    }
+
+    bb16: {
+        StorageDead(_16);
+        _14 = Sub(const fs::fs_impls::procfs::pid::task::stat::sched_values::RT_PRIORITY_LIMIT, move _15);
+        StorageDead(_15);
+        FakeRead(ForLet(None), _14);
+        StorageLive(_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = copy _14;
+        _19 = <i32 as core::convert::From<u8>>::from(move _20) -> [return: bb17, unwind: bb23];
+    }
+
+    bb17: {
+        StorageDead(_20);
+        _18 = Neg(move _19);
+        StorageDead(_19);
+        _17 = Sub(move _18, const 1_i32);
+        StorageDead(_18);
+        StorageLive(_21);
+        _21 = copy _14;
+        _8 = (move _17, move _21);
+        StorageDead(_21);
+        StorageDead(_17);
+        StorageDead(_14);
+        StorageDead(_13);
+        goto -> bb20;
+    }
+
+    bb18: {
+        _26 = copy (*_27);
+        StorageDead(_28);
+        _25 = aster_util::ranged_integer::RangedI8::<-20, 19>::get(move _26) -> [return: bb19, unwind: bb23];
+    }
+
+    bb19: {
+        StorageDead(_26);
+        _24 = move _25 as i32 (IntToInt);
+        StorageDead(_25);
+        _23 = Add(const fs::fs_impls::procfs::pid::task::stat::sched_values::NICE_TO_PRIORITY_OFFSET, move _24);
+        StorageDead(_24);
+        _8 = (move _23, const 0_u8);
+        StorageDead(_23);
+        StorageDead(_27);
+        StorageDead(_22);
+        goto -> bb20;
+    }
+
+    bb20: {
+        PlaceMention(_8);
+        StorageLive(_6);
+        _6 = copy (_8.0: i32);
+        StorageLive(_7);
+        _7 = copy (_8.1: u8);
+        StorageDead(_8);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = copy _2;
+        _29 = <sched::sched_class::policy::LinuxSchedPolicy as core::convert::From<sched::sched_class::policy::SchedPolicy>>::from(move _30) -> [return: bb22, unwind: bb23];
+    }
+
+    bb21: {
+        FakeRead(ForMatchedPlace(None), _8);
+        unreachable;
+    }
+
+    bb22: {
+        StorageDead(_30);
+        FakeRead(ForLet(None), _29);
+        StorageLive(_31);
+        _31 = copy _6;
+        StorageLive(_32);
+        _32 = copy _7;
+        StorageLive(_33);
+        StorageLive(_34);
+        _34 = copy _29;
+        _35 = discriminant(_34);
+        _33 = move _35 as i32 (IntToInt);
+        StorageDead(_34);
+        _0 = (move _31, move _32, move _33);
+        StorageDead(_33);
+        StorageDead(_32);
+        StorageDead(_31);
+        StorageDead(_29);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_2);
+        return;
+    }
+
+    bb23 (cleanup): {
+        resume;
+    }
+}

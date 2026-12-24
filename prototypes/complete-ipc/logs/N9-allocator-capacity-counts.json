@@ -1,0 +1,15 @@
+{
+  "primary": 2,
+  "owned": 2,
+  "extra": 0,
+  "compiler_error_records": 17,
+  "checked_target_bodies": 395,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {
+    "kernel/core/src/ipc/ipc_ids.rs": 2
+  },
+  "by_message": {
+    "refinement type error": 2
+  }
+}

@@ -1,0 +1,151 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:327:1: 327:35>::fmt` after built
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:327:1: 327:35>::fmt(_1: &sched::sched_class::fair::FairAttr, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _4: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _5: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _6: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _7: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _8: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _9: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _10: core::fmt::DebugStruct<'_, '_>;
+    let mut _11: &mut core::fmt::Formatter<'_>;
+    let mut _12: &str;
+    let _13: &str;
+    let mut _14: &str;
+    let _15: &str;
+    let mut _16: &dyn core::fmt::Debug;
+    let mut _17: &core::sync::atomic::Atomic<u64>;
+    let _18: &core::sync::atomic::Atomic<u64>;
+    let mut _19: &str;
+    let _20: &str;
+    let mut _21: &dyn core::fmt::Debug;
+    let mut _22: &ostd::sync::SpinLock<sched::sched_class::fair::FairWeight>;
+    let _23: &ostd::sync::SpinLock<sched::sched_class::fair::FairWeight>;
+    let mut _24: &str;
+    let _25: &str;
+    let mut _26: &dyn core::fmt::Debug;
+    let mut _27: &core::sync::atomic::Atomic<u64>;
+    let _28: &core::sync::atomic::Atomic<u64>;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &mut (*_2);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = const "FairAttr";
+        _12 = &(*_13);
+        _10 = core::fmt::Formatter::<'_>::debug_struct(move _11, move _12) -> [return: bb1, unwind: bb6];
+    }
+
+    bb1: {
+        _9 = &mut _10;
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = const "weight";
+        _14 = &(*_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &((*_1).0: core::sync::atomic::Atomic<u64>);
+        _17 = &(*_18);
+        _16 = move _17 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_17);
+        _8 = core::fmt::DebugStruct::<'_, '_>::field(move _9, move _14, move _16) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        _7 = &mut (*_8);
+        StorageDead(_16);
+        StorageDead(_14);
+        StorageDead(_9);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = const "pending_weight";
+        _19 = &(*_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        _23 = &((*_1).1: ostd::sync::SpinLock<sched::sched_class::fair::FairWeight>);
+        _22 = &(*_23);
+        _21 = move _22 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_22);
+        _6 = core::fmt::DebugStruct::<'_, '_>::field(move _7, move _19, move _21) -> [return: bb3, unwind: bb6];
+    }
+
+    bb3: {
+        _5 = &mut (*_6);
+        StorageDead(_21);
+        StorageDead(_19);
+        StorageDead(_7);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = const "vruntime";
+        _24 = &(*_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        _28 = &((*_1).2: core::sync::atomic::Atomic<u64>);
+        _27 = &(*_28);
+        _26 = move _27 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_27);
+        _4 = core::fmt::DebugStruct::<'_, '_>::field(move _5, move _24, move _26) -> [return: bb4, unwind: bb6];
+    }
+
+    bb4: {
+        _3 = &mut (*_4);
+        StorageDead(_26);
+        StorageDead(_24);
+        StorageDead(_5);
+        _0 = core::fmt::DebugStruct::<'_, '_>::finish(move _3) -> [return: bb5, unwind: bb6];
+    }
+
+    bb5: {
+        StorageDead(_28);
+        StorageDead(_25);
+        StorageDead(_23);
+        StorageDead(_20);
+        StorageDead(_18);
+        StorageDead(_15);
+        StorageDead(_13);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb6 (cleanup): {
+        resume;
+    }
+}
+
+alloc53553 (size: 8, align: 1) {
+    76 72 75 6e 74 69 6d 65                         │ vruntime
+}
+
+alloc53552 (size: 14, align: 1) {
+    70 65 6e 64 69 6e 67 5f 77 65 69 67 68 74       │ pending_weight
+}
+
+alloc53551 (size: 6, align: 1) {
+    77 65 69 67 68 74                               │ weight
+}
+
+alloc53550 (size: 8, align: 1) {
+    46 61 69 72 41 74 74 72                         │ FairAttr
+}

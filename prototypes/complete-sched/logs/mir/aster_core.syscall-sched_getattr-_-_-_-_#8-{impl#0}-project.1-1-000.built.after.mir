@@ -1,0 +1,30 @@
+// MIR for `syscall::sched_getattr::_::_::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::project` after built
+
+fn syscall::sched_getattr::_::_::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::project(_1: zerocopy::PtrInner<'_, syscall::sched_getattr::LinuxSchedAttr>) -> *mut u64 {
+    debug slf => _1;
+    let mut _0: *mut u64;
+    let _2: *mut syscall::sched_getattr::LinuxSchedAttr;
+    let mut _3: &zerocopy::PtrInner<'_, syscall::sched_getattr::LinuxSchedAttr>;
+    scope 1 {
+        debug slf => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &_1;
+        _2 = zerocopy::PtrInner::<'_, syscall::sched_getattr::LinuxSchedAttr>::as_ptr(move _3) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        _0 = &raw mut ((*_2).7: u64);
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:14921 ~ core[c3cc]::slice::index::{impl#0}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:14921 ~ core[c3cc]::slice::index::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80149 ~ core[c3cc]::slice::index::{impl#0}::index::'_)) } [T][@len], { I[@idx] | <([T]) as Index<I>>::in_bounds(len, idx) }) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(1:80149 ~ core[c3cc]::slice::index::{impl#0}::index::'_)) } {out. <I as SliceIndex<[T]>>::Output[out] | <(I) as SliceIndex<[T]>>::output_pred(idx, len, out) },
+)

@@ -1,0 +1,37 @@
+{
+  "label": "p2-mut-zero-divisor",
+  "file": "sched_class/fair.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::sched_class::fair::FairAttr::update_vruntime",
+      "primary": true,
+      "owned": true,
+      "message": "assertion might fail: possible division by zero",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+          "byte_start": 4846,
+          "byte_end": 4882,
+          "line_start": 130,
+          "line_end": 130,
+          "column_start": 21,
+          "column_end": 57,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "        let delta = delta * WEIGHT_0 / (weight - weight);",
+              "highlight_start": 21,
+              "highlight_end": 57
+            }
+          ],
+          "label": null,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

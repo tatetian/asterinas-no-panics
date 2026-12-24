@@ -1,0 +1,127 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:275:1: 275:20>::with_local_rq` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<u32 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/mod.rs:288:22: 288:31, inferred_ty: fn(ostd::cpu::CpuId) -> u32 {<u32 as core::convert::From<ostd::cpu::CpuId>>::from}
+|
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:275:1: 275:20>::with_local_rq(_1: &sched::sched_class::ClassScheduler, _2: F) -> T {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: T;
+    let _3: ostd::irq::DisabledLocalIrqGuard;
+    let mut _4: F;
+    let mut _5: (&sched::sched_class::PerCpuClassRqSet,);
+    let mut _6: &sched::sched_class::PerCpuClassRqSet;
+    let _7: &sched::sched_class::PerCpuClassRqSet;
+    let _8: &sched::sched_class::PerCpuClassRqSet;
+    let mut _9: &ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let _10: ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let mut _11: &ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let _12: usize;
+    let mut _13: u32;
+    let mut _14: ostd::cpu::CpuId;
+    let mut _15: *const [ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>];
+    let mut _16: usize;
+    let mut _17: bool;
+    scope 1 {
+        debug _guard => _3;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = ostd::irq::disable_local() -> [return: bb1, unwind: bb14];
+    }
+
+    bb1: {
+        FakeRead(ForLet(None), _3);
+        StorageLive(_4);
+        _4 = move _2;
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = ostd::cpu::id::current::<impl ostd::cpu::CpuId>::current_racy() -> [return: bb2, unwind: bb12];
+    }
+
+    bb2: {
+        _13 = <u32 as core::convert::From<ostd::cpu::CpuId>>::from(move _14) -> [return: bb3, unwind: bb12];
+    }
+
+    bb3: {
+        StorageDead(_14);
+        _12 = move _13 as usize (IntToInt);
+        StorageDead(_13);
+        _15 = &raw const (fake) (*((*_1).0: alloc::boxed::Box<[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>));
+        _16 = PtrMetadata(move _15);
+        _17 = Lt(copy _12, copy _16);
+        assert(move _17, "index out of bounds: the length is {} but the index is {}", move _16, copy _12) -> [success: bb4, unwind: bb12];
+    }
+
+    bb4: {
+        _11 = &(*((*_1).0: alloc::boxed::Box<[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>))[_12];
+        _10 = ostd::sync::SpinLock::<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>::lock(move _11) -> [return: bb5, unwind: bb12];
+    }
+
+    bb5: {
+        _9 = &_10;
+        StorageDead(_11);
+        _8 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _9) -> [return: bb6, unwind: bb11];
+    }
+
+    bb6: {
+        StorageDead(_9);
+        _7 = &(*_8);
+        _6 = &(*_7);
+        _5 = (move _6,);
+        _0 = <F as core::ops::FnOnce<(&sched::sched_class::PerCpuClassRqSet,)>>::call_once(move _4, move _5) -> [return: bb7, unwind: bb11];
+    }
+
+    bb7: {
+        drop(_10) -> [return: bb8, unwind: bb12];
+    }
+
+    bb8: {
+        StorageDead(_12);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        drop(_3) -> [return: bb9, unwind: bb14];
+    }
+
+    bb9: {
+        StorageDead(_3);
+        drop(_2) -> [return: bb10, unwind: bb15];
+    }
+
+    bb10: {
+        return;
+    }
+
+    bb11 (cleanup): {
+        drop(_10) -> [return: bb12, unwind terminate(cleanup)];
+    }
+
+    bb12 (cleanup): {
+        drop(_4) -> [return: bb13, unwind terminate(cleanup)];
+    }
+
+    bb13 (cleanup): {
+        drop(_3) -> [return: bb14, unwind terminate(cleanup)];
+    }
+
+    bb14 (cleanup): {
+        drop(_2) -> [return: bb15, unwind terminate(cleanup)];
+    }
+
+    bb15 (cleanup): {
+        resume;
+    }
+}

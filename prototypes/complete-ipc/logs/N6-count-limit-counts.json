@@ -1,0 +1,17 @@
+{
+  "primary": 4,
+  "owned": 4,
+  "extra": 0,
+  "compiler_error_records": 19,
+  "checked_target_bodies": 395,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {
+    "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 3,
+    "kernel/core/src/ipc/semaphore/system_v/sem.rs": 1
+  },
+  "by_message": {
+    "refinement type error": 3,
+    "fixpoint query timed out": 1
+  }
+}

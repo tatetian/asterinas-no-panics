@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:7105 ~ core[c3cc]::ffi::c_str::{impl#5}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:7105 ~ core[c3cc]::ffi::c_str::{impl#5}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:76265 ~ core[c3cc]::ffi::c_str::{impl#5}::from_bytes_with_nul::'_)) } [u8]) -> Result<&DebruijnIndex(2)BoundRegion { var: 0, kind: Named(DefId(1:76265 ~ core[c3cc]::ffi::c_str::{impl#5}::from_bytes_with_nul::'_)) } CStr, FromBytesWithNulError>,
+)

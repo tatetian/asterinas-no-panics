@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:8378 ~ core[c3cc]::iter::adapters::enumerate::{impl#1}),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

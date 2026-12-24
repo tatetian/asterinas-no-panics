@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3340 ~ core[c3cc]::ptr::const_ptr::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3340 ~ core[c3cc]::ptr::const_ptr::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*const T)[@p], usize[@count]) -> {q. (*const T)[q] | is_wrapping_offset(p, -count, <(T) as Sized>::size_of(), q) },
+)

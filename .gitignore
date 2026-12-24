@@ -1,0 +1,7 @@
+book/
+__pycache__/
+*.pyc
+*.rlib
+.work/
+# compiled helper; its source is next to it
+prototypes/complete-sched/supplemental/clock-host

@@ -1,0 +1,33 @@
+diff --git a/kernel/libs/jhash/Cargo.toml b/kernel/libs/jhash/Cargo.toml
+index 5f043178e..f38c34d6a 100644
+--- a/kernel/libs/jhash/Cargo.toml
++++ b/kernel/libs/jhash/Cargo.toml
+@@ -7,3 +7,11 @@ edition.workspace = true
+ 
+ [lints]
+ workspace = true
++
++[package.metadata.flux]
++enabled = true
++no-panic = true
++check-overflow = "lazy"
++
++[dependencies.stoic-core-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs"
+diff --git a/kernel/libs/jhash/src/lib.rs b/kernel/libs/jhash/src/lib.rs
+index ead7cd3bc..b68170c9d 100644
+--- a/kernel/libs/jhash/src/lib.rs
++++ b/kernel/libs/jhash/src/lib.rs
+@@ -11,6 +11,12 @@
+ 
+ #![no_std]
+ #![deny(unsafe_code)]
++#![cfg_attr(flux, flux::defs {
++    qualifier Remaining(i: int, left: int, n: int) { i + left <= n }
++})]
++
++#[cfg(flux)]
++extern crate stoic_core_specs;
+ 
+ /// A randomly chosen initial value
+ const JHASH_INITVAL: u32 = 0xdeadbeef;

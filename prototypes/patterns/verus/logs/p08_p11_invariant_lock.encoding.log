@@ -1,0 +1,10 @@
+error: type annotations needed: this type is only determined by ghost code
+  --> no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs:29:22
+   |
+29 |         let timers = RwLock::new(Vec::<Option<u64>>::new(), Ghost(Bounded));
+   |                      ^^^^^^^^^^^
+   |
+   = note: Verus type-checks ghost code after non-ghost code, so ghost code cannot determine the types of non-ghost code
+
+error: aborting due to 1 previous error
+

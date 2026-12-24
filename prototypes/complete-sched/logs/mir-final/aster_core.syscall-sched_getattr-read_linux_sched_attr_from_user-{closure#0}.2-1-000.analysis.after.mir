@@ -1,0 +1,92 @@
+// MIR for `syscall::sched_getattr::read_linux_sched_attr_from_user::{closure#0}` after analysis
+
+fn syscall::sched_getattr::read_linux_sched_attr_from_user::{closure#0}(_1: {closure@kernel/core/src/syscall/sched_getattr.rs:159:22: 159:27}, _2: &error::Error) -> () {
+    debug err => _2;
+    debug user_space => (*(_1.0: &context::CurrentUserSpace<'_>));
+    debug addr => (*(_1.1: &usize));
+    let mut _0: ();
+    let mut _3: bool;
+    let mut _4: &error::Errno;
+    let _5: error::Errno;
+    let mut _6: &error::Error;
+    let mut _7: &error::Errno;
+    let _8: error::Errno;
+    let mut _9: core::result::Result<(), ostd::Error>;
+    let mut _10: &context::CurrentUserSpace<'_>;
+    let mut _11: usize;
+    let mut _12: &u32;
+    let _13: &u32;
+    let _14: u32;
+    let mut _15: usize;
+    let mut _16: &u32;
+    let mut _17: &error::Errno;
+    scope 1 {
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &(*_2);
+        _5 = error::Error::error(move _6) -> [return: bb1, unwind: bb7];
+    }
+
+    bb1: {
+        _4 = &_5;
+        StorageDead(_6);
+        StorageLive(_7);
+        _17 = const syscall::sched_getattr::read_linux_sched_attr_from_user::{closure#0}::promoted[1];
+        _7 = &(*_17);
+        _3 = <error::Errno as core::cmp::PartialEq>::eq(move _4, move _7) -> [return: bb2, unwind: bb7];
+    }
+
+    bb2: {
+        switchInt(move _3) -> [0: bb5, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = &(*(_1.0: &context::CurrentUserSpace<'_>));
+        StorageLive(_11);
+        _11 = copy (*(_1.1: &usize));
+        StorageLive(_12);
+        StorageLive(_13);
+        _16 = const syscall::sched_getattr::read_linux_sched_attr_from_user::{closure#0}::promoted[0];
+        _13 = &(*_16);
+        _12 = &(*_13);
+        _9 = <context::CurrentUserSpace<'_> as ostd::mm::VmIo>::write_val::<u32>(move _10, move _11, move _12) -> [return: bb4, unwind: bb7];
+    }
+
+    bb4: {
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        PlaceMention(_9);
+        StorageDead(_13);
+        StorageDead(_9);
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb5: {
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb7 (cleanup): {
+        resume;
+    }
+}

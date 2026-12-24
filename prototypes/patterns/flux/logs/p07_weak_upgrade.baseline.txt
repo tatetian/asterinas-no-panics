@@ -1,0 +1,60 @@
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#49}::clone may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:19:19
+   |
+19 |             this: this.clone(),
+   |                   ^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new_cyclic may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:18:9
+   |
+18 | /         Arc::new_cyclic(|this| Self {
+19 | |             this: this.clone(),
+20 | |             value,
+21 | |         })
+   | |__________^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:24:9
+   |
+24 |         self.this.upgrade().unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#48}::upgrade may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:24:9
+   |
+24 |         self.this.upgrade().unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:32:9
+   |
+32 |         self.owner.upgrade().unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#48}::upgrade may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:32:9
+   |
+32 |         self.owner.upgrade().unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#25}::downgrade may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:51:20
+   |
+51 |             owner: Arc::downgrade(&owner),
+   |                    ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:49:21
+   |
+49 |         let owner = Arc::new(value);
+   |                     ^^^^^^^^^^^^^^^
+
+error: aborting due to 8 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

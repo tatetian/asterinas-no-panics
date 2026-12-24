@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:10828 ~ alloc[95af]::string::{impl#87}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:10828 ~ alloc[95af]::string::{impl#87}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:14050 ~ alloc[95af]::string::{impl#87}::eq::'_)) } String[@s], &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(2:14051 ~ alloc[95af]::string::{impl#87}::eq::'_#1)) } String[@t]) -> bool[s == t],
+)

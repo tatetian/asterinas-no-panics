@@ -1,0 +1,17 @@
+// MIR for `fs::fs_impls::procfs::pid::task::stat::sched_values::MAX_RT_PRIORITY` after analysis-post-cleanup
+
+const fs::fs_impls::procfs::pid::task::stat::sched_values::MAX_RT_PRIORITY: u8 = {
+    let mut _0: u8;
+
+    bb0: {
+        _0 = aster_util::ranged_integer::RangedU8::<1, 99>::get(const aster_util::ranged_integer::RangedU8::<1, 99>::MAX) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

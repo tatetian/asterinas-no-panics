@@ -1,0 +1,25 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:2492 ~ core[c3cc]::intrinsics::discriminant_value::T),
+                index: 0,
+                name: "T",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:70000 ~ core[c3cc]::intrinsics::discriminant_value::'_)) } T) -> <T as DiscriminantKind>::Discriminant,
+)

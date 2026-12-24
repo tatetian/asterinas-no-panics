@@ -1,0 +1,617 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::enqueue` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<u32 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/mod.rs:235:31: 235:40, inferred_ty: fn(ostd::cpu::CpuId) -> u32 {<u32 as core::convert::From<ostd::cpu::CpuId>>::from}
+|
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::enqueue(_1: &sched::sched_class::ClassScheduler, _2: alloc::sync::Arc<ostd::task::Task>, _3: ostd::task::scheduler::EnqueueFlags) -> core::option::Option<ostd::cpu::CpuId> {
+    debug self => _1;
+    debug task => _2;
+    debug flags => _3;
+    let mut _0: core::option::Option<ostd::cpu::CpuId>;
+    let _4: alloc::sync::Arc<thread::Thread>;
+    let mut _5: &alloc::sync::Arc<thread::Thread>;
+    let _6: &alloc::sync::Arc<thread::Thread>;
+    let mut _7: core::ops::ControlFlow<core::option::Option<!>, &alloc::sync::Arc<thread::Thread>>;
+    let mut _8: core::option::Option<&alloc::sync::Arc<thread::Thread>>;
+    let mut _9: &ostd::task::Task;
+    let _10: &ostd::task::Task;
+    let mut _11: &alloc::sync::Arc<ostd::task::Task>;
+    let mut _12: isize;
+    let _13: core::option::Option<!>;
+    let mut _14: !;
+    let mut _15: core::option::Option<!>;
+    let _16: &alloc::sync::Arc<thread::Thread>;
+    let mut _19: (bool, ostd::cpu::CpuId);
+    let mut _21: &sched::sched_class::ClassScheduler;
+    let mut _22: &thread::Thread;
+    let _23: &thread::Thread;
+    let mut _24: &alloc::sync::Arc<thread::Thread>;
+    let _25: &alloc::sync::Arc<thread::Thread>;
+    let mut _26: ostd::task::scheduler::EnqueueFlags;
+    let mut _27: core::result::Result<(), ostd::cpu::CpuId>;
+    let mut _28: &ostd::task::AtomicCpuId;
+    let _29: &ostd::task::AtomicCpuId;
+    let mut _30: &ostd::task::Task;
+    let _31: &ostd::task::Task;
+    let mut _32: &alloc::sync::Arc<ostd::task::Task>;
+    let mut _33: ostd::cpu::CpuId;
+    let mut _34: isize;
+    let _36: ();
+    let mut _37: bool;
+    let _38: ();
+    let mut _39: bool;
+    let mut _40: isize;
+    let mut _41: !;
+    let mut _42: ostd::cpu::CpuId;
+    let mut _43: ostd::cpu::CpuId;
+    let mut _45: &ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let _46: usize;
+    let mut _47: u32;
+    let mut _48: ostd::cpu::CpuId;
+    let mut _49: *const [ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>];
+    let mut _50: usize;
+    let mut _51: bool;
+    let _52: ();
+    let mut _53: bool;
+    let mut _54: bool;
+    let mut _55: &core::result::Result<(), ostd::cpu::CpuId>;
+    let _56: core::result::Result<(), ostd::cpu::CpuId>;
+    let mut _57: &ostd::task::AtomicCpuId;
+    let _58: &ostd::task::AtomicCpuId;
+    let mut _59: &ostd::task::Task;
+    let _60: &ostd::task::Task;
+    let mut _61: &alloc::sync::Arc<ostd::task::Task>;
+    let mut _62: ostd::cpu::CpuId;
+    let mut _63: !;
+    let mut _65: core::option::Option<&((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _66: &core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let _67: &sched::sched_class::PerCpuClassRqSet;
+    let mut _68: &ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let mut _69: {closure@kernel/core/src/sched/sched_class/mod.rs:246:27: 246:56};
+    let mut _70: &alloc::sync::Arc<thread::Thread>;
+    let _71: ();
+    let mut _72: &sched::sched_class::SchedAttr;
+    let _73: &sched::sched_class::SchedAttr;
+    let mut _74: &thread::Thread;
+    let _75: &thread::Thread;
+    let mut _76: &alloc::sync::Arc<thread::Thread>;
+    let mut _77: ostd::cpu::CpuId;
+    let _78: ();
+    let mut _79: &mut sched::sched_class::PerCpuClassRqSet;
+    let mut _80: &mut sched::sched_class::PerCpuClassRqSet;
+    let mut _81: &mut ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+    let mut _82: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _83: alloc::sync::Arc<ostd::task::Task>;
+    let mut _84: alloc::sync::Arc<thread::Thread>;
+    let mut _85: core::option::Option<ostd::task::scheduler::EnqueueFlags>;
+    let mut _86: ostd::task::scheduler::EnqueueFlags;
+    let mut _87: bool;
+    let mut _88: ostd::cpu::CpuId;
+    scope 1 {
+        debug thread => _4;
+        let _17: bool;
+        let _18: ostd::cpu::CpuId;
+        let _20: ostd::cpu::CpuId;
+        scope 4 {
+            debug still_in_rq => _17;
+            debug cpu => _18;
+            let mut _44: ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>;
+            scope 8 {
+                debug rq => _44;
+                let _64: bool;
+                scope 9 {
+                    debug should_preempt => _64;
+                }
+            }
+        }
+        scope 5 {
+            debug selected_cpu_id => _20;
+            scope 6 {
+                debug task_cpu_id => _35;
+                let _35: ostd::cpu::CpuId;
+                scope 7 {
+                }
+            }
+        }
+    }
+    scope 2 {
+        debug residual => _13;
+    }
+    scope 3 {
+        debug val => _16;
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &_2;
+        _10 = <alloc::sync::Arc<ostd::task::Task> as core::ops::Deref>::deref(move _11) -> [return: bb1, unwind: bb59];
+    }
+
+    bb1: {
+        _9 = &(*_10);
+        StorageDead(_11);
+        _8 = <ostd::task::Task as thread::AsThread>::as_thread(move _9) -> [return: bb2, unwind: bb59];
+    }
+
+    bb2: {
+        StorageDead(_9);
+        _7 = <core::option::Option<&alloc::sync::Arc<thread::Thread>> as core::ops::Try>::branch(move _8) -> [return: bb3, unwind: bb59];
+    }
+
+    bb3: {
+        StorageDead(_8);
+        PlaceMention(_7);
+        _12 = discriminant(_7);
+        switchInt(move _12) -> [0: bb6, 1: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        FakeRead(ForMatchedPlace(None), _7);
+        unreachable;
+    }
+
+    bb5: {
+        falseEdge -> [real: bb7, imaginary: bb6];
+    }
+
+    bb6: {
+        StorageLive(_16);
+        _16 = copy ((_7 as Continue).0: &alloc::sync::Arc<thread::Thread>);
+        _6 = copy _16;
+        StorageDead(_16);
+        _5 = &(*_6);
+        _4 = <alloc::sync::Arc<thread::Thread> as core::clone::Clone>::clone(move _5) -> [return: bb9, unwind: bb59];
+    }
+
+    bb7: {
+        StorageLive(_13);
+        _13 = copy ((_7 as Break).0: core::option::Option<!>);
+        StorageLive(_15);
+        _15 = copy _13;
+        _0 = <core::option::Option<ostd::cpu::CpuId> as core::ops::FromResidual<core::option::Option<!>>>::from_residual(move _15) -> [return: bb8, unwind: bb59];
+    }
+
+    bb8: {
+        StorageDead(_15);
+        StorageDead(_13);
+        StorageDead(_5);
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_6);
+        goto -> bb53;
+    }
+
+    bb9: {
+        StorageDead(_5);
+        FakeRead(ForLet(None), _4);
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &(*_1);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = &_4;
+        _24 = &(*_25);
+        _23 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _24) -> [return: bb10, unwind: bb58];
+    }
+
+    bb10: {
+        _22 = &(*_23);
+        StorageDead(_24);
+        StorageLive(_26);
+        _26 = copy _3;
+        _20 = sched::sched_class::ClassScheduler::select_cpu(move _21, move _22, move _26) -> [return: bb11, unwind: bb58];
+    }
+
+    bb11: {
+        StorageDead(_26);
+        StorageDead(_22);
+        StorageDead(_21);
+        FakeRead(ForLet(None), _20);
+        StorageDead(_25);
+        StorageDead(_23);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        StorageLive(_31);
+        StorageLive(_32);
+        _32 = &_2;
+        _31 = <alloc::sync::Arc<ostd::task::Task> as core::ops::Deref>::deref(move _32) -> [return: bb12, unwind: bb58];
+    }
+
+    bb12: {
+        _30 = &(*_31);
+        StorageDead(_32);
+        _29 = <ostd::task::Task as ostd::task::scheduler::info::CommonSchedInfo>::cpu(move _30) -> [return: bb13, unwind: bb58];
+    }
+
+    bb13: {
+        _28 = &(*_29);
+        StorageDead(_30);
+        StorageLive(_33);
+        _33 = copy _20;
+        _27 = ostd::task::AtomicCpuId::set_if_is_none(move _28, move _33) -> [return: bb14, unwind: bb58];
+    }
+
+    bb14: {
+        StorageDead(_33);
+        StorageDead(_28);
+        PlaceMention(_27);
+        _34 = discriminant(_27);
+        switchInt(move _34) -> [1: bb15, otherwise: bb26];
+    }
+
+    bb15: {
+        falseEdge -> [real: bb16, imaginary: bb26];
+    }
+
+    bb16: {
+        StorageLive(_35);
+        _35 = copy ((_27 as Err).0: ostd::cpu::CpuId);
+        StorageLive(_36);
+        StorageLive(_37);
+        _37 = const false;
+        switchInt(move _37) -> [0: bb24, otherwise: bb17];
+    }
+
+    bb17: {
+        StorageLive(_38);
+        StorageLive(_39);
+        PlaceMention(_3);
+        _40 = discriminant(_3);
+        switchInt(move _40) -> [0: bb19, otherwise: bb18];
+    }
+
+    bb18: {
+        _39 = const false;
+        goto -> bb21;
+    }
+
+    bb19: {
+        falseEdge -> [real: bb20, imaginary: bb18];
+    }
+
+    bb20: {
+        _39 = const true;
+        goto -> bb21;
+    }
+
+    bb21: {
+        switchInt(move _39) -> [0: bb23, otherwise: bb22];
+    }
+
+    bb22: {
+        StorageLive(_41);
+        _41 = core::panicking::panic(const "assertion failed: !matches!(flags, EnqueueFlags::Spawn)") -> bb58;
+    }
+
+    bb23: {
+        _38 = const ();
+        StorageDead(_39);
+        StorageDead(_38);
+        _36 = const ();
+        goto -> bb25;
+    }
+
+    bb24: {
+        _36 = const ();
+        goto -> bb25;
+    }
+
+    bb25: {
+        StorageDead(_37);
+        StorageDead(_36);
+        StorageLive(_42);
+        _42 = copy _35;
+        _19 = (const true, move _42);
+        StorageDead(_42);
+        StorageDead(_35);
+        StorageDead(_31);
+        StorageDead(_29);
+        StorageDead(_27);
+        goto -> bb27;
+    }
+
+    bb26: {
+        StorageDead(_31);
+        StorageDead(_29);
+        StorageDead(_27);
+        StorageLive(_43);
+        _43 = copy _20;
+        _19 = (const false, move _43);
+        StorageDead(_43);
+        goto -> bb27;
+    }
+
+    bb27: {
+        StorageDead(_20);
+        PlaceMention(_19);
+        StorageLive(_17);
+        _17 = copy (_19.0: bool);
+        StorageLive(_18);
+        _18 = copy (_19.1: ostd::cpu::CpuId);
+        StorageDead(_19);
+        StorageLive(_44);
+        StorageLive(_45);
+        StorageLive(_46);
+        StorageLive(_47);
+        StorageLive(_48);
+        _48 = copy _18;
+        _47 = <u32 as core::convert::From<ostd::cpu::CpuId>>::from(move _48) -> [return: bb28, unwind: bb58];
+    }
+
+    bb28: {
+        StorageDead(_48);
+        _46 = move _47 as usize (IntToInt);
+        StorageDead(_47);
+        _49 = &raw const (fake) (*((*_1).0: alloc::boxed::Box<[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>));
+        _50 = PtrMetadata(move _49);
+        _51 = Lt(copy _46, copy _50);
+        assert(move _51, "index out of bounds: the length is {} but the index is {}", move _50, copy _46) -> [success: bb29, unwind: bb58];
+    }
+
+    bb29: {
+        _45 = &(*((*_1).0: alloc::boxed::Box<[ostd::sync::SpinLock<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>]>))[_46];
+        _44 = ostd::sync::SpinLock::<sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled>::lock(move _45) -> [return: bb30, unwind: bb58];
+    }
+
+    bb30: {
+        StorageDead(_45);
+        FakeRead(ForLet(None), _44);
+        StorageDead(_46);
+        StorageLive(_52);
+        StorageLive(_53);
+        _53 = copy _17;
+        switchInt(move _53) -> [0: bb38, otherwise: bb31];
+    }
+
+    bb31: {
+        StorageLive(_54);
+        StorageLive(_55);
+        StorageLive(_56);
+        StorageLive(_57);
+        StorageLive(_58);
+        StorageLive(_59);
+        StorageLive(_60);
+        StorageLive(_61);
+        _61 = &_2;
+        _60 = <alloc::sync::Arc<ostd::task::Task> as core::ops::Deref>::deref(move _61) -> [return: bb32, unwind: bb57];
+    }
+
+    bb32: {
+        _59 = &(*_60);
+        StorageDead(_61);
+        _58 = <ostd::task::Task as ostd::task::scheduler::info::CommonSchedInfo>::cpu(move _59) -> [return: bb33, unwind: bb57];
+    }
+
+    bb33: {
+        _57 = &(*_58);
+        StorageDead(_59);
+        StorageLive(_62);
+        _62 = copy _18;
+        _56 = ostd::task::AtomicCpuId::set_if_is_none(move _57, move _62) -> [return: bb34, unwind: bb57];
+    }
+
+    bb34: {
+        _55 = &_56;
+        StorageDead(_62);
+        StorageDead(_57);
+        _54 = core::result::Result::<(), ostd::cpu::CpuId>::is_err(move _55) -> [return: bb35, unwind: bb57];
+    }
+
+    bb35: {
+        switchInt(move _54) -> [0: bb37, otherwise: bb36];
+    }
+
+    bb36: {
+        StorageDead(_60);
+        StorageDead(_58);
+        StorageDead(_56);
+        StorageDead(_55);
+        _0 = core::option::Option::<ostd::cpu::CpuId>::None;
+        StorageDead(_54);
+        StorageDead(_53);
+        StorageDead(_52);
+        drop(_44) -> [return: bb52, unwind: bb58];
+    }
+
+    bb37: {
+        StorageDead(_60);
+        StorageDead(_58);
+        StorageDead(_56);
+        StorageDead(_55);
+        goto -> bb38;
+    }
+
+    bb38: {
+        _52 = const ();
+        StorageDead(_54);
+        StorageDead(_53);
+        StorageDead(_52);
+        StorageLive(_64);
+        StorageLive(_65);
+        StorageLive(_66);
+        StorageLive(_67);
+        StorageLive(_68);
+        _68 = &_44;
+        _67 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _68) -> [return: bb39, unwind: bb57];
+    }
+
+    bb39: {
+        StorageDead(_68);
+        _66 = &((*_67).4: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>);
+        _65 = core::option::Option::<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::as_ref(move _66) -> [return: bb40, unwind: bb57];
+    }
+
+    bb40: {
+        StorageDead(_66);
+        StorageLive(_69);
+        StorageLive(_70);
+        _70 = &_4;
+        _69 = {closure@kernel/core/src/sched/sched_class/mod.rs:246:27: 246:56} { thread: move _70 };
+        StorageDead(_70);
+        _64 = core::option::Option::<&((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>::map_or::<bool, {closure@kernel/core/src/sched/sched_class/mod.rs:246:27: 246:56}>(move _65, const true, move _69) -> [return: bb41, unwind: bb57];
+    }
+
+    bb41: {
+        StorageDead(_69);
+        StorageDead(_65);
+        FakeRead(ForLet(None), _64);
+        StorageDead(_67);
+        StorageLive(_71);
+        StorageLive(_72);
+        StorageLive(_73);
+        StorageLive(_74);
+        StorageLive(_75);
+        StorageLive(_76);
+        _76 = &_4;
+        _75 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _76) -> [return: bb42, unwind: bb57];
+    }
+
+    bb42: {
+        _74 = &(*_75);
+        StorageDead(_76);
+        _73 = thread::Thread::sched_attr(move _74) -> [return: bb43, unwind: bb57];
+    }
+
+    bb43: {
+        _72 = &(*_73);
+        StorageDead(_74);
+        StorageLive(_77);
+        _77 = copy _18;
+        _71 = sched::sched_class::SchedAttr::set_last_cpu(move _72, move _77) -> [return: bb44, unwind: bb57];
+    }
+
+    bb44: {
+        StorageDead(_77);
+        StorageDead(_72);
+        StorageDead(_75);
+        StorageDead(_73);
+        StorageDead(_71);
+        StorageLive(_78);
+        StorageLive(_79);
+        StorageLive(_80);
+        StorageLive(_81);
+        _81 = &mut _44;
+        _80 = <ostd::sync::SpinLockGuard<'_, sched::sched_class::PerCpuClassRqSet, ostd::sync::LocalIrqDisabled> as core::ops::DerefMut>::deref_mut(move _81) -> [return: bb45, unwind: bb57];
+    }
+
+    bb45: {
+        _79 = &mut (*_80);
+        StorageDead(_81);
+        StorageLive(_82);
+        StorageLive(_83);
+        _83 = move _2;
+        StorageLive(_84);
+        _84 = move _4;
+        _82 = (move _83, move _84);
+        drop(_84) -> [return: bb46, unwind: bb55];
+    }
+
+    bb46: {
+        StorageDead(_84);
+        drop(_83) -> [return: bb47, unwind: bb56];
+    }
+
+    bb47: {
+        StorageDead(_83);
+        StorageLive(_85);
+        StorageLive(_86);
+        _86 = copy _3;
+        _85 = core::option::Option::<ostd::task::scheduler::EnqueueFlags>::Some(move _86);
+        StorageDead(_86);
+        _78 = sched::sched_class::PerCpuClassRqSet::enqueue_entity(move _79, move _82, move _85) -> [return: bb48, unwind: bb56];
+    }
+
+    bb48: {
+        StorageDead(_85);
+        StorageDead(_82);
+        StorageDead(_79);
+        StorageDead(_80);
+        StorageDead(_78);
+        StorageLive(_87);
+        _87 = copy _64;
+        StorageLive(_88);
+        _88 = copy _18;
+        _0 = core::bool::<impl bool>::then_some::<ostd::cpu::CpuId>(move _87, move _88) -> [return: bb49, unwind: bb57];
+    }
+
+    bb49: {
+        StorageDead(_88);
+        StorageDead(_87);
+        StorageDead(_64);
+        drop(_44) -> [return: bb50, unwind: bb58];
+    }
+
+    bb50: {
+        StorageDead(_44);
+        StorageDead(_18);
+        StorageDead(_17);
+        drop(_4) -> [return: bb51, unwind: bb59];
+    }
+
+    bb51: {
+        StorageDead(_4);
+        drop(_2) -> [return: bb54, unwind: bb60];
+    }
+
+    bb52: {
+        StorageDead(_44);
+        StorageDead(_18);
+        StorageDead(_17);
+        drop(_4) -> [return: bb53, unwind: bb59];
+    }
+
+    bb53: {
+        StorageDead(_4);
+        drop(_2) -> [return: bb54, unwind: bb60];
+    }
+
+    bb54: {
+        return;
+    }
+
+    bb55 (cleanup): {
+        drop(_83) -> [return: bb56, unwind terminate(cleanup)];
+    }
+
+    bb56 (cleanup): {
+        drop(_82) -> [return: bb57, unwind terminate(cleanup)];
+    }
+
+    bb57 (cleanup): {
+        drop(_44) -> [return: bb58, unwind terminate(cleanup)];
+    }
+
+    bb58 (cleanup): {
+        drop(_4) -> [return: bb59, unwind terminate(cleanup)];
+    }
+
+    bb59 (cleanup): {
+        drop(_2) -> [return: bb60, unwind terminate(cleanup)];
+    }
+
+    bb60 (cleanup): {
+        resume;
+    }
+}
+
+alloc53573 (size: 55, align: 1) {
+    0x00 │ 61 73 73 65 72 74 69 6f 6e 20 66 61 69 6c 65 64 │ assertion failed
+    0x10 │ 3a 20 21 6d 61 74 63 68 65 73 21 28 66 6c 61 67 │ : !matches!(flag
+    0x20 │ 73 2c 20 45 6e 71 75 65 75 65 46 6c 61 67 73 3a │ s, EnqueueFlags:
+    0x30 │ 3a 53 70 61 77 6e 29                            │ :Spawn)
+}

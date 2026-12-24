@@ -1,0 +1,8 @@
+{
+  "closure_probe_detected_at_site": false,
+  "closure_probe_scope": "already-failing filtered owner; not an accepted-program soundness claim",
+  "helper_probe_line": 326,
+  "helper_probe_diagnostics": [
+    "kernel/core/src/sched/sched_class/mod.rs:326:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)"
+  ]
+}

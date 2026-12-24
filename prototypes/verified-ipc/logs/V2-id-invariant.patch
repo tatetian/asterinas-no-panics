@@ -1,0 +1,10 @@
+--- a/kernel/core/src/syscall/semop.rs
++++ b/kernel/core/src/syscall/semop.rs
+@@ -60,6 +60,7 @@
+         return Err(errno!(EINVAL, "non-positive semaphore IDs are invalid"));
+     };
+ 
++    assert!(false);
+     if nsops == 0 {
+         return Err(errno!(EINVAL, "the number of operations is zero"));
+     }

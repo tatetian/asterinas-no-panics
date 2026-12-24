@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:10025 ~ core[c3cc]::iter::adapters::take::{impl#1}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:10025 ~ core[c3cc]::iter::adapters::take::{impl#1}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:77233 ~ core[c3cc]::iter::adapters::take::{impl#1}::next::'_)) } strg Take<I>[@curr_s]) -> Option<<I as Iterator>::Item>[Option { !<(Take<I>) as Iterator>::done(curr_s) }] ensures self: {next_s. Take<I>[next_s] | <(Take<I>) as Iterator>::step(curr_s, next_s) },
+)

@@ -1,0 +1,32 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:37:1: 37:20>::to_time_slice::{closure#0}` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<u64 as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/real_time.rs:43:69: 43:78, inferred_ty: fn(u32) -> u64 {<u64 as core::convert::From<u32>>::from}
+|
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:37:1: 37:20>::to_time_slice::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/real_time.rs:43:60: 43:68}, _2: core::num::NonZero<u32>) -> u64 {
+    debug factor => _2;
+    let mut _0: u64;
+    let mut _3: u32;
+    let mut _4: core::num::NonZero<u32>;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _2;
+        _3 = core::num::NonZero::<u32>::get(move _4) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _0 = <u64 as core::convert::From<u32>>::from(move _3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

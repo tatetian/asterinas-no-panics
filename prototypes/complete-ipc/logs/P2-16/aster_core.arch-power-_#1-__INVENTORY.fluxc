@@ -1,0 +1,17 @@
+∀ .  
+  true ~ NoPanic(DefId(0:12320 ~ aster_core[9fb1]::power::{impl#3}::new), MightPanic(NotInCallGraph)) at 142:13: 142:69
+  $k0() ~ Ret at 516:24: 516:39
+  $k1() ~ Ret at 516:24: 516:39
+  ($k0() && $k1()) =>  
+    true ~ NoPanic(DefId(1:6766 ~ core[c3cc]::cell::{impl#60}::new), MightPanic(NotInCallGraph)) at 517:23: 517:90
+    $k5(false) ~ Call at 517:23: 517:90
+    ($k3() && $k2()) => $k4() ~ Call at 517:23: 517:90
+    (false == false) ~ Call at 517:23: 517:90
+    ∀ a0: Option.  
+      $k5(a0.0) =>  
+        $k4() => true
+        (a0 == a0) ~ Call at 515:48: 520:14
+    ∀ a0: Option.  
+      $k5(a0.0) ~ Call at 515:48: 520:14
+      $k4() ~ Call at 515:48: 520:14
+      (a0 == a0) ~ Call at 515:48: 520:14

@@ -1,0 +1,28 @@
+{
+  "ledger_schema_valid": true,
+  "unique_ledger_ids": 639,
+  "residual_counts_valid": true,
+  "starting_accounting_entries": 152,
+  "source_exclusion_attributes": [
+    {
+      "file": "/root/no-panic-tools/aster-exp7/kernel/core/src/sched/sched_class/mod.rs",
+      "line": 262,
+      "text": "#[cfg_attr(flux, flux::trusted)]"
+    },
+    {
+      "file": "/root/no-panic-tools/aster-exp7/kernel/core/src/sched/sched_class/mod.rs",
+      "line": 263,
+      "text": "#[cfg_attr(flux, flux::ignore)]"
+    },
+    {
+      "file": "/root/no-panic-tools/aster-exp7/kernel/core/src/sched/sched_class/mod.rs",
+      "line": 270,
+      "text": "#[cfg_attr(flux, flux::trusted)]"
+    },
+    {
+      "file": "/root/no-panic-tools/aster-exp7/kernel/core/src/sched/sched_class/mod.rs",
+      "line": 271,
+      "text": "#[cfg_attr(flux, flux::ignore)]"
+    }
+  ]
+}

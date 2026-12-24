@@ -1,0 +1,24 @@
+error[E0999]: call to alloc[2c3a]::vec::{impl#4}::resize may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:89:9
+   |
+89 |         timers.resize(id, None);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:90:15
+   |
+90 |         timers[id] = Some(1);
+   |               ^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:90:15
+   |
+90 |         timers[id] = Some(1);
+   |               ^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:48:57
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

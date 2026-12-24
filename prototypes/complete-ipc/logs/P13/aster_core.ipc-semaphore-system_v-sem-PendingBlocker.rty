@@ -1,0 +1,9 @@
+Transparent(
+    EarlyBinder(
+        [
+            (usize) => PendingBlocker {  },
+            (usize) => PendingBlocker {  },
+            () => PendingBlocker {  },
+        ],
+    ),
+)

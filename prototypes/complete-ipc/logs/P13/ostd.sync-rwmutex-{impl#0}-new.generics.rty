@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(7:6186 ~ ostd[379f]::sync::rwmutex::{impl#0}),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

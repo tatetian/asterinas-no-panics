@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:10519 ~ alloc[95af]::collections::linked_list::IntoIter::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: true,
+            },
+            def_id: DefId(2:10520 ~ alloc[95af]::collections::linked_list::IntoIter::A),
+            index: 1,
+            name: "A",
+        },
+    ],
+    has_self: false,
+}

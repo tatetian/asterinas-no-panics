@@ -1,0 +1,18 @@
+error: to dereference a mutable reference parameter in a postcondition, disambiguate by wrapping it in either `old` or `final`
+  --> no-panic/prototypes/patterns/verus/encodings/p20_explicit_context.rs:11:13
+   |
+11 |     ensures p.id() == c.id(), p.value().preempt == old(p).value().preempt + 1,
+   |             ^
+   |
+   = help: for information on the new mutable reference support, see: https://github.com/verus-lang/verus/blob/main/source/docs/migration-mut-ref.md
+
+error: to dereference a mutable reference parameter in a postcondition, disambiguate by wrapping it in either `old` or `final`
+  --> no-panic/prototypes/patterns/verus/encodings/p20_explicit_context.rs:19:13
+   |
+19 |     ensures p.id() == c.id(), p.value().preempt == old(p).value().preempt - 1,
+   |             ^
+   |
+   = help: for information on the new mutable reference support, see: https://github.com/verus-lang/verus/blob/main/source/docs/migration-mut-ref.md
+
+error: aborting due to 2 previous errors
+

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(0:81815 ~ aster_core[8694]::thread::work_queue::work_item::{impl#7}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(0:81815 ~ aster_core[8694]::thread::work_queue::work_item::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(0:109157 ~ aster_core[8694]::thread::work_queue::work_item::{impl#7}::get_link::'_)) } WorkItemAdapter, (*const <<WorkItemAdapter as Adapter>::PointerOps as PointerOps>::Value)) -> <<WorkItemAdapter as Adapter>::LinkOps as LinkOps>::LinkPtr,
+)

@@ -1,0 +1,474 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::update_current` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::update_current(_1: &mut sched::sched_class::PerCpuClassRqSet, _2: ostd::task::scheduler::UpdateFlags) -> bool {
+    debug self => _1;
+    debug flags => _2;
+    let mut _0: bool;
+    let _3: bool;
+    let mut _4: i32;
+    let mut _5: (bool, i32);
+    let mut _6: &mut core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>;
+    let mut _7: isize;
+    let _10: ();
+    let mut _11: &mut sched::sched_class::CurrentRuntime;
+    let _13: &sched::sched_class::SchedAttr;
+    let mut _14: &thread::Thread;
+    let _15: &thread::Thread;
+    let mut _16: &alloc::sync::Arc<thread::Thread>;
+    let mut _17: sched::sched_class::policy::SchedPolicyKind;
+    let mut _18: &sched::sched_class::SchedAttr;
+    let mut _19: u8;
+    let mut _20: bool;
+    let mut _21: &mut sched::sched_class::stop::StopClassRq;
+    let mut _22: &sched::sched_class::CurrentRuntime;
+    let mut _23: &sched::sched_class::SchedAttr;
+    let mut _24: ostd::task::scheduler::UpdateFlags;
+    let mut _25: bool;
+    let mut _26: &mut sched::sched_class::real_time::RealTimeClassRq;
+    let mut _27: &sched::sched_class::CurrentRuntime;
+    let mut _28: &sched::sched_class::SchedAttr;
+    let mut _29: ostd::task::scheduler::UpdateFlags;
+    let mut _30: bool;
+    let mut _31: &mut sched::sched_class::fair::FairClassRq;
+    let mut _32: &sched::sched_class::CurrentRuntime;
+    let mut _33: &sched::sched_class::SchedAttr;
+    let mut _34: ostd::task::scheduler::UpdateFlags;
+    let mut _35: bool;
+    let mut _36: &mut sched::sched_class::idle::IdleClassRq;
+    let mut _37: &sched::sched_class::CurrentRuntime;
+    let mut _38: &sched::sched_class::SchedAttr;
+    let mut _39: ostd::task::scheduler::UpdateFlags;
+    let _40: ();
+    let mut _41: bool;
+    let mut _42: isize;
+    let mut _43: bool;
+    let mut _44: bool;
+    let mut _45: i32;
+    let mut _46: bool;
+    let mut _47: &sched::sched_class::stop::StopClassRq;
+    let mut _48: bool;
+    let mut _49: i32;
+    let mut _50: bool;
+    let mut _51: &sched::sched_class::real_time::RealTimeClassRq;
+    let mut _52: bool;
+    let mut _53: i32;
+    let mut _54: bool;
+    let mut _55: &sched::sched_class::fair::FairClassRq;
+    let mut _56: bool;
+    let mut _57: i32;
+    let mut _58: bool;
+    let mut _59: &sched::sched_class::idle::IdleClassRq;
+    scope 1 {
+        debug should_preempt => _3;
+        debug lookahead => _4;
+        scope 4 {
+        }
+    }
+    scope 2 {
+        debug cur => _8;
+        debug rt => _9;
+        let _8: &mut alloc::sync::Arc<thread::Thread>;
+        let _9: &mut sched::sched_class::CurrentRuntime;
+        let _12: &&sched::sched_class::SchedAttr;
+        scope 3 {
+            debug attr => _12;
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &mut ((*_1).4: core::option::Option<((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)>);
+        PlaceMention(_6);
+        _7 = discriminant((*_6));
+        switchInt(move _7) -> [1: bb1, otherwise: bb20];
+    }
+
+    bb1: {
+        falseEdge -> [real: bb2, imaginary: bb20];
+    }
+
+    bb2: {
+        StorageLive(_8);
+        _8 = &mut (((((*_6) as Some).0: ((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)).0: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)).1: alloc::sync::Arc<thread::Thread>);
+        StorageLive(_9);
+        _9 = &mut ((((*_6) as Some).0: ((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)).1: sched::sched_class::CurrentRuntime);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &mut (*_9);
+        _10 = sched::sched_class::CurrentRuntime::update(move _11) -> [return: bb3, unwind: bb54];
+    }
+
+    bb3: {
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = &(*_8);
+        _15 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _16) -> [return: bb4, unwind: bb54];
+    }
+
+    bb4: {
+        _14 = &(*_15);
+        StorageDead(_16);
+        _13 = thread::Thread::sched_attr(move _14) -> [return: bb5, unwind: bb54];
+    }
+
+    bb5: {
+        StorageDead(_14);
+        _12 = &_13;
+        FakeRead(ForLet(None), _12);
+        StorageDead(_15);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &(*(*_12));
+        _17 = sched::sched_class::SchedAttr::policy_kind(move _18) -> [return: bb6, unwind: bb54];
+    }
+
+    bb6: {
+        StorageDead(_18);
+        PlaceMention(_17);
+        _19 = discriminant(_17);
+        switchInt(move _19) -> [0: bb8, 1: bb9, 2: bb10, 3: bb11, otherwise: bb7];
+    }
+
+    bb7: {
+        FakeRead(ForMatchedPlace(None), _17);
+        unreachable;
+    }
+
+    bb8: {
+        falseEdge -> [real: bb14, imaginary: bb9];
+    }
+
+    bb9: {
+        falseEdge -> [real: bb13, imaginary: bb10];
+    }
+
+    bb10: {
+        falseEdge -> [real: bb12, imaginary: bb11];
+    }
+
+    bb11: {
+        StorageLive(_35);
+        StorageLive(_36);
+        _36 = &mut ((*_1).3: sched::sched_class::idle::IdleClassRq);
+        StorageLive(_37);
+        _37 = &(*_9);
+        StorageLive(_38);
+        _38 = &(*(*_12));
+        StorageLive(_39);
+        _39 = copy _2;
+        _35 = <sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::update_current(move _36, move _37, move _38, move _39) -> [return: bb18, unwind: bb54];
+    }
+
+    bb12: {
+        StorageLive(_30);
+        StorageLive(_31);
+        _31 = &mut ((*_1).2: sched::sched_class::fair::FairClassRq);
+        StorageLive(_32);
+        _32 = &(*_9);
+        StorageLive(_33);
+        _33 = &(*(*_12));
+        StorageLive(_34);
+        _34 = copy _2;
+        _30 = <sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::update_current(move _31, move _32, move _33, move _34) -> [return: bb17, unwind: bb54];
+    }
+
+    bb13: {
+        StorageLive(_25);
+        StorageLive(_26);
+        _26 = &mut ((*_1).1: sched::sched_class::real_time::RealTimeClassRq);
+        StorageLive(_27);
+        _27 = &(*_9);
+        StorageLive(_28);
+        _28 = &(*(*_12));
+        StorageLive(_29);
+        _29 = copy _2;
+        _25 = <sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::update_current(move _26, move _27, move _28, move _29) -> [return: bb16, unwind: bb54];
+    }
+
+    bb14: {
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &mut ((*_1).0: sched::sched_class::stop::StopClassRq);
+        StorageLive(_22);
+        _22 = &(*_9);
+        StorageLive(_23);
+        _23 = &(*(*_12));
+        StorageLive(_24);
+        _24 = copy _2;
+        _20 = <sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::update_current(move _21, move _22, move _23, move _24) -> [return: bb15, unwind: bb54];
+    }
+
+    bb15: {
+        StorageDead(_24);
+        StorageDead(_23);
+        StorageDead(_22);
+        StorageDead(_21);
+        _5 = (move _20, const 0_i32);
+        StorageDead(_20);
+        goto -> bb19;
+    }
+
+    bb16: {
+        StorageDead(_29);
+        StorageDead(_28);
+        StorageDead(_27);
+        StorageDead(_26);
+        _5 = (move _25, const 1_i32);
+        StorageDead(_25);
+        goto -> bb19;
+    }
+
+    bb17: {
+        StorageDead(_34);
+        StorageDead(_33);
+        StorageDead(_32);
+        StorageDead(_31);
+        _5 = (move _30, const 2_i32);
+        StorageDead(_30);
+        goto -> bb19;
+    }
+
+    bb18: {
+        StorageDead(_39);
+        StorageDead(_38);
+        StorageDead(_37);
+        StorageDead(_36);
+        _5 = (move _35, const 3_i32);
+        StorageDead(_35);
+        goto -> bb19;
+    }
+
+    bb19: {
+        StorageDead(_17);
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_6);
+        goto -> bb21;
+    }
+
+    bb20: {
+        StorageDead(_6);
+        _5 = (const false, const 4_i32);
+        goto -> bb21;
+    }
+
+    bb21: {
+        PlaceMention(_5);
+        StorageLive(_3);
+        _3 = copy (_5.0: bool);
+        StorageLive(_4);
+        _4 = copy (_5.1: i32);
+        StorageDead(_5);
+        StorageLive(_40);
+        StorageLive(_41);
+        PlaceMention(_2);
+        _42 = discriminant(_2);
+        switchInt(move _42) -> [1: bb23, 3: bb23, otherwise: bb22];
+    }
+
+    bb22: {
+        _41 = const false;
+        goto -> bb25;
+    }
+
+    bb23: {
+        falseEdge -> [real: bb24, imaginary: bb22];
+    }
+
+    bb24: {
+        _41 = const true;
+        goto -> bb25;
+    }
+
+    bb25: {
+        switchInt(move _41) -> [0: bb27, otherwise: bb26];
+    }
+
+    bb26: {
+        _4 = const 4_i32;
+        _40 = const ();
+        goto -> bb28;
+    }
+
+    bb27: {
+        _40 = const ();
+        goto -> bb28;
+    }
+
+    bb28: {
+        StorageDead(_41);
+        StorageDead(_40);
+        StorageLive(_43);
+        _43 = copy _3;
+        switchInt(move _43) -> [0: bb29, otherwise: bb46];
+    }
+
+    bb29: {
+        StorageLive(_44);
+        StorageLive(_45);
+        _45 = copy _4;
+        _44 = Ge(move _45, const 1_i32);
+        switchInt(move _44) -> [0: bb34, otherwise: bb30];
+    }
+
+    bb30: {
+        StorageDead(_45);
+        StorageLive(_46);
+        StorageLive(_47);
+        _47 = &((*_1).0: sched::sched_class::stop::StopClassRq);
+        _46 = <sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::is_empty(move _47) -> [return: bb31, unwind: bb54];
+    }
+
+    bb31: {
+        switchInt(move _46) -> [0: bb33, otherwise: bb32];
+    }
+
+    bb32: {
+        StorageDead(_47);
+        goto -> bb35;
+    }
+
+    bb33: {
+        StorageDead(_47);
+        goto -> bb46;
+    }
+
+    bb34: {
+        StorageDead(_45);
+        goto -> bb35;
+    }
+
+    bb35: {
+        StorageLive(_48);
+        StorageLive(_49);
+        _49 = copy _4;
+        _48 = Ge(move _49, const 2_i32);
+        switchInt(move _48) -> [0: bb40, otherwise: bb36];
+    }
+
+    bb36: {
+        StorageDead(_49);
+        StorageLive(_50);
+        StorageLive(_51);
+        _51 = &((*_1).1: sched::sched_class::real_time::RealTimeClassRq);
+        _50 = <sched::sched_class::real_time::RealTimeClassRq as sched::sched_class::SchedClassRq>::is_empty(move _51) -> [return: bb37, unwind: bb54];
+    }
+
+    bb37: {
+        switchInt(move _50) -> [0: bb39, otherwise: bb38];
+    }
+
+    bb38: {
+        StorageDead(_51);
+        goto -> bb41;
+    }
+
+    bb39: {
+        StorageDead(_51);
+        goto -> bb46;
+    }
+
+    bb40: {
+        StorageDead(_49);
+        goto -> bb41;
+    }
+
+    bb41: {
+        StorageLive(_52);
+        StorageLive(_53);
+        _53 = copy _4;
+        _52 = Ge(move _53, const 3_i32);
+        switchInt(move _52) -> [0: bb47, otherwise: bb42];
+    }
+
+    bb42: {
+        StorageDead(_53);
+        StorageLive(_54);
+        StorageLive(_55);
+        _55 = &((*_1).2: sched::sched_class::fair::FairClassRq);
+        _54 = <sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::is_empty(move _55) -> [return: bb43, unwind: bb54];
+    }
+
+    bb43: {
+        switchInt(move _54) -> [0: bb45, otherwise: bb44];
+    }
+
+    bb44: {
+        StorageDead(_55);
+        goto -> bb48;
+    }
+
+    bb45: {
+        StorageDead(_55);
+        goto -> bb46;
+    }
+
+    bb46: {
+        _0 = const true;
+        goto -> bb53;
+    }
+
+    bb47: {
+        StorageDead(_53);
+        goto -> bb48;
+    }
+
+    bb48: {
+        StorageLive(_56);
+        StorageLive(_57);
+        _57 = copy _4;
+        _56 = Ge(move _57, const 4_i32);
+        switchInt(move _56) -> [0: bb50, otherwise: bb49];
+    }
+
+    bb49: {
+        StorageDead(_57);
+        StorageLive(_58);
+        StorageLive(_59);
+        _59 = &((*_1).3: sched::sched_class::idle::IdleClassRq);
+        _58 = <sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::is_empty(move _59) -> [return: bb51, unwind: bb54];
+    }
+
+    bb50: {
+        StorageDead(_57);
+        _0 = const false;
+        goto -> bb52;
+    }
+
+    bb51: {
+        StorageDead(_59);
+        _0 = Not(move _58);
+        StorageDead(_58);
+        goto -> bb52;
+    }
+
+    bb52: {
+        StorageDead(_56);
+        goto -> bb53;
+    }
+
+    bb53: {
+        StorageDead(_54);
+        StorageDead(_52);
+        StorageDead(_50);
+        StorageDead(_48);
+        StorageDead(_46);
+        StorageDead(_44);
+        StorageDead(_43);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb54 (cleanup): {
+        resume;
+    }
+}

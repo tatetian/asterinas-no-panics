@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:17932 ~ core[c3cc]::alloc::layout::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(usize[@s], usize[@a]) -> Result<{b0. Layout[b0] | b0 == Layout { s, a } }, LayoutError>[Result { is_valid_layout(s, a) }],
+)

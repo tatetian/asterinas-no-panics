@@ -1,0 +1,72 @@
+[
+  {
+    "case": "S1-nice-offset",
+    "file": "sched_class/fair.rs",
+    "line": 68,
+    "witness": "Nice=19 indexes 40 in a 40-element table.",
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/fair.rs:68:5: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "detected": true
+  },
+  {
+    "case": "S2-active-index",
+    "file": "sched_class/real_time.rs",
+    "line": 176,
+    "witness": "index=true indexes 2 in a two-element array.",
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/real_time.rs:176:14: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "detected": true
+  },
+  {
+    "case": "S3-inactive-index",
+    "file": "sched_class/real_time.rs",
+    "line": 180,
+    "witness": "index=false indexes 2 in a two-element array.",
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/real_time.rs:180:14: error[E0999]: assertion might fail: possible out-of-bounds access"
+    ],
+    "detected": true
+  },
+  {
+    "case": "S4-nice-constructor",
+    "file": "nice.rs",
+    "line": 42,
+    "witness": "Nice::default constructs out-of-range nice=20.",
+    "diagnostics": [
+      "kernel/core/src/sched/nice.rs:42:19: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "detected": true
+  },
+  {
+    "case": "S5-wrong-divisor",
+    "file": "sched_class/fair.rs",
+    "line": 154,
+    "witness": "delta=0, weight=1024 causes division by zero.",
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/fair.rs:154:21: error[E0999]: assertion might fail: possible division by zero"
+    ],
+    "detected": true
+  },
+  {
+    "case": "S6-empty-idle",
+    "file": "sched_class/idle.rs",
+    "line": 54,
+    "witness": "Calling pick_next on IdleClassRq::new unwraps None.",
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/idle.rs:54:14: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "detected": true
+  },
+  {
+    "case": "S7-atomic-order",
+    "file": "sched_class/real_time.rs",
+    "line": 84,
+    "witness": "update(1, Fifo) uses Acquire on an atomic store.",
+    "diagnostics": [
+      "kernel/core/src/sched/sched_class/real_time.rs:84:9: error[E0999]: refinement type error: a precondition cannot be proved"
+    ],
+    "detected": true
+  }
+]

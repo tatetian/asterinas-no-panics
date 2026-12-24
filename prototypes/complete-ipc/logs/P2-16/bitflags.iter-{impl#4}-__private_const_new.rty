@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(16:34 ~ bitflags[9a35]::iter::{impl#4}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(16:34 ~ bitflags[9a35]::iter::{impl#4}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&'static [Flag<B>], B, B) -> IterNames<B>,
+)

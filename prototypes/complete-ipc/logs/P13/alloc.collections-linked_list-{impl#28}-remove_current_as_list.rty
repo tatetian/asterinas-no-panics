@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:6054 ~ alloc[95af]::collections::linked_list::{impl#28}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:6054 ~ alloc[95af]::collections::linked_list::{impl#28}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:12900 ~ alloc[95af]::collections::linked_list::{impl#28}::remove_current_as_list::'_)) } strg CursorMut<'a, T, A>[@b]) -> Option<{b2. LinkedList<T, A>[b2] | b2 == LinkedList { 1 } }>[Option { b.0 }] ensures self: CursorMut<'a, T, A>,
+)

@@ -1,0 +1,49 @@
+// MIR for `syscall::sched_getattr::_` before SimplifyCfg-post-analysis
+
+const syscall::sched_getattr::_: () = {
+    let mut _0: ();
+    let mut _1: bool;
+    let mut _2: usize;
+    let mut _3: usize;
+    let mut _4: !;
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _2 = core::mem::size_of::<syscall::sched_getattr::LinuxSchedAttr>() -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageLive(_3);
+        _3 = const syscall::sched_getattr::SCHED_ATTR_SIZE_VER1 as usize (IntToInt);
+        _1 = Eq(move _2, move _3);
+        switchInt(move _1) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageDead(_2);
+        _0 = const ();
+        StorageDead(_1);
+        return;
+    }
+
+    bb3: {
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageLive(_4);
+        _4 = core::panicking::panic(const "assertion failed: size_of::<LinuxSchedAttr>() == SCHED_ATTR_SIZE_VER1 as usize") -> bb4;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}
+
+alloc32294 (size: 78, align: 1) {
+    0x00 │ 61 73 73 65 72 74 69 6f 6e 20 66 61 69 6c 65 64 │ assertion failed
+    0x10 │ 3a 20 73 69 7a 65 5f 6f 66 3a 3a 3c 4c 69 6e 75 │ : size_of::<Linu
+    0x20 │ 78 53 63 68 65 64 41 74 74 72 3e 28 29 20 3d 3d │ xSchedAttr>() ==
+    0x30 │ 20 53 43 48 45 44 5f 41 54 54 52 5f 53 49 5a 45 │  SCHED_ATTR_SIZE
+    0x40 │ 5f 56 45 52 31 20 61 73 20 75 73 69 7a 65       │ _VER1 as usize
+}

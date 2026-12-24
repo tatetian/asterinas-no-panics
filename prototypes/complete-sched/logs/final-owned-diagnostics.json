@@ -1,0 +1,106 @@
+[
+  {
+    "owner": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+        "line_start": 274,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue'`"
+  },
+  {
+    "owner": "<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+        "line_start": 274,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::fair::FairClassRq as sched::sched_class::SchedClassRq>::enqueue'`"
+  },
+  {
+    "owner": "<sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "message": "call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)",
+    "primary": [
+      {
+        "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic.rs",
+        "line_start": 61,
+        "column_start": 9,
+        "label": null
+      }
+    ],
+    "notes": "to rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::enqueue'`"
+  },
+  {
+    "owner": "<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::enqueue",
+    "message": "call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)",
+    "primary": [
+      {
+        "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic.rs",
+        "line_start": 61,
+        "column_start": 9,
+        "label": null
+      }
+    ],
+    "notes": "to rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::stop::StopClassRq as sched::sched_class::SchedClassRq>::enqueue'`"
+  },
+  {
+    "owner": "<sched::sched_class::ClassScheduler as ostd::task::scheduler::Scheduler>::enqueue",
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "primary": [
+      {
+        "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line_start": 293,
+        "column_start": 13,
+        "label": null
+      }
+    ],
+    "notes": "to rerun: `cargo flux check -p aster-core --only-check='def:<sched::sched_class::ClassScheduler as ostd::task::scheduler::Scheduler>::enqueue'`"
+  },
+  {
+    "owner": "sched::sched_class::ClassScheduler::select_cpu",
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "primary": [
+      {
+        "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line_start": 293,
+        "column_start": 13,
+        "label": null
+      }
+    ],
+    "notes": "to rerun: `cargo flux check -p aster-core --only-check='def:sched::sched_class::ClassScheduler::select_cpu'`"
+  },
+  {
+    "owner": "sched::sched_class::real_time::PrioArray::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line_start": 128,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:sched::sched_class::real_time::PrioArray::enqueue'`"
+  },
+  {
+    "owner": "sched::sched_class::real_time::PrioArray::enqueue",
+    "message": "refinement type error",
+    "primary": [
+      {
+        "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line_start": 128,
+        "column_start": 9,
+        "label": "a precondition cannot be proved"
+      }
+    ],
+    "notes": "this is the condition that cannot be proved\nto rerun: `cargo flux check -p aster-core --only-check='def:sched::sched_class::real_time::PrioArray::enqueue'`"
+  }
+]

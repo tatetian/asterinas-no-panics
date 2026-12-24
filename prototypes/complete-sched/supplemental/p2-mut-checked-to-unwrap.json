@@ -1,0 +1,37 @@
+{
+  "label": "p2-mut-checked-to-unwrap",
+  "file": "sched_class/real_time.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::sched_class::real_time::PrioArray::pop",
+      "primary": true,
+      "owned": true,
+      "message": "refinement type error",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+          "byte_start": 4188,
+          "byte_end": 4224,
+          "line_start": 136,
+          "line_end": 136,
+          "column_start": 24,
+          "column_end": 60,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "            let prio = self.map.iter_ones().next().unwrap();",
+              "highlight_start": 24,
+              "highlight_end": 60
+            }
+          ],
+          "label": "a precondition cannot be proved",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

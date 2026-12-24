@@ -1,0 +1,210 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:259:1: 259:34>::enqueue` after analysis
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:259:1: 259:34>::enqueue(_1: &mut sched::sched_class::fair::FairClassRq, _2: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), _3: core::option::Option<ostd::task::scheduler::EnqueueFlags>) -> () {
+    debug self => _1;
+    debug entity => _2;
+    debug flags => _3;
+    let mut _0: ();
+    let _4: &sched::sched_class::fair::FairAttr;
+    let _5: &sched::sched_class::SchedAttr;
+    let mut _6: &thread::Thread;
+    let _7: &thread::Thread;
+    let mut _8: &alloc::sync::Arc<thread::Thread>;
+    let mut _10: isize;
+    let mut _11: isize;
+    let mut _12: u64;
+    let mut _13: u64;
+    let mut _14: &sched::sched_class::fair::FairClassRq;
+    let mut _17: (u64, u64);
+    let mut _18: &sched::sched_class::fair::FairAttr;
+    let mut _20: u64;
+    let mut _21: &core::sync::atomic::Atomic<u64>;
+    let mut _22: u64;
+    let mut _23: core::sync::atomic::Ordering;
+    let mut _24: u64;
+    let mut _25: u64;
+    let _26: ();
+    let mut _27: &mut alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>;
+    let mut _28: core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>;
+    let mut _29: sched::sched_class::fair::FairQueueItem;
+    let mut _30: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>);
+    let mut _31: u64;
+    scope 1 {
+        debug fair_attr => _4;
+        let _9: u64;
+        scope 2 {
+            debug vruntime => _9;
+            let _15: u64;
+            let _16: u64;
+            scope 3 {
+                debug _old_weight => _15;
+                debug weight => _16;
+                let _19: u64;
+                scope 4 {
+                    debug vruntime => _19;
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = &(_2.1: alloc::sync::Arc<thread::Thread>);
+        _7 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _8) -> [return: bb1, unwind: bb18];
+    }
+
+    bb1: {
+        _6 = &(*_7);
+        StorageDead(_8);
+        _5 = thread::Thread::sched_attr(move _6) -> [return: bb2, unwind: bb18];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        _4 = &((*_5).3: sched::sched_class::fair::FairAttr);
+        FakeRead(ForLet(None), _4);
+        StorageDead(_7);
+        StorageLive(_9);
+        PlaceMention(_3);
+        _11 = discriminant(_3);
+        switchInt(move _11) -> [1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _9 = copy ((*_1).2: u64);
+        goto -> bb8;
+    }
+
+    bb4: {
+        _10 = discriminant(((_3 as Some).0: ostd::task::scheduler::EnqueueFlags));
+        switchInt(move _10) -> [0: bb5, otherwise: bb3];
+    }
+
+    bb5: {
+        falseEdge -> [real: bb6, imaginary: bb3];
+    }
+
+    bb6: {
+        StorageLive(_12);
+        _12 = copy ((*_1).2: u64);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = &(*_1);
+        _13 = sched::sched_class::fair::FairClassRq::vtime_slice(move _14) -> [return: bb7, unwind: bb18];
+    }
+
+    bb7: {
+        StorageDead(_14);
+        _9 = Add(move _12, move _13);
+        StorageDead(_13);
+        StorageDead(_12);
+        goto -> bb8;
+    }
+
+    bb8: {
+        FakeRead(ForLet(None), _9);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &(*_4);
+        _17 = sched::sched_class::fair::FairAttr::fetch_weight(move _18) -> [return: bb9, unwind: bb18];
+    }
+
+    bb9: {
+        StorageDead(_18);
+        PlaceMention(_17);
+        StorageLive(_15);
+        _15 = copy (_17.0: u64);
+        StorageLive(_16);
+        _16 = copy (_17.1: u64);
+        StorageDead(_17);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = &((*_4).2: core::sync::atomic::Atomic<u64>);
+        StorageLive(_22);
+        _22 = copy _9;
+        StorageLive(_23);
+        _23 = core::sync::atomic::Ordering::Relaxed;
+        _20 = core::sync::atomic::Atomic::<u64>::fetch_max(move _21, move _22, move _23) -> [return: bb10, unwind: bb18];
+    }
+
+    bb10: {
+        StorageDead(_23);
+        StorageDead(_22);
+        StorageDead(_21);
+        StorageLive(_24);
+        _24 = copy _9;
+        _19 = <u64 as core::cmp::Ord>::max(move _20, move _24) -> [return: bb11, unwind: bb18];
+    }
+
+    bb11: {
+        StorageDead(_24);
+        StorageDead(_20);
+        FakeRead(ForLet(None), _19);
+        StorageLive(_25);
+        _25 = copy _16;
+        ((*_1).3: u64) = Add(copy ((*_1).3: u64), move _25);
+        StorageDead(_25);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = &mut ((*_1).1: alloc::collections::BinaryHeap<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = move _2;
+        StorageLive(_31);
+        _31 = copy _19;
+        _29 = sched::sched_class::fair::FairQueueItem(move _30, move _31);
+        StorageDead(_31);
+        drop(_30) -> [return: bb12, unwind: bb17];
+    }
+
+    bb12: {
+        StorageDead(_30);
+        _28 = core::cmp::Reverse::<sched::sched_class::fair::FairQueueItem>(move _29);
+        drop(_29) -> [return: bb13, unwind: bb16];
+    }
+
+    bb13: {
+        StorageDead(_29);
+        _26 = alloc::collections::BinaryHeap::<core::cmp::Reverse<sched::sched_class::fair::FairQueueItem>>::push(move _27, move _28) -> [return: bb14, unwind: bb16];
+    }
+
+    bb14: {
+        StorageDead(_28);
+        StorageDead(_27);
+        StorageDead(_26);
+        _0 = const ();
+        StorageDead(_19);
+        StorageDead(_16);
+        StorageDead(_15);
+        StorageDead(_9);
+        StorageDead(_5);
+        StorageDead(_4);
+        drop(_2) -> [return: bb15, unwind: bb19];
+    }
+
+    bb15: {
+        return;
+    }
+
+    bb16 (cleanup): {
+        drop(_28) -> [return: bb18, unwind terminate(cleanup)];
+    }
+
+    bb17 (cleanup): {
+        drop(_29) -> [return: bb18, unwind terminate(cleanup)];
+    }
+
+    bb18 (cleanup): {
+        drop(_2) -> [return: bb19, unwind terminate(cleanup)];
+    }
+
+    bb19 (cleanup): {
+        resume;
+    }
+}

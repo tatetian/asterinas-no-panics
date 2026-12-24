@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:228 ~ alloc[95af]::rcs::rc::{impl#9}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:228 ~ alloc[95af]::rcs::rc::{impl#9}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(T[@a]) -> Rc<T>[Rc { a }],
+)

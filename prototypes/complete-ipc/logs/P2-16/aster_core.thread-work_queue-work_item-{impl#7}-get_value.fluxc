@@ -1,0 +1,22 @@
+∀ .  
+  ∀ a0: NonNull.  
+    (a0.0 >= 0 && a0.1 > 0 && a0.1 <= core::num::<impl usize>::MAX && a0.1 + a0.2 <= core::num::<impl usize>::MAX) =>  
+      true ~ NoPanic(DefId(1:40235 ~ core[c3cc]::ptr::non_null::{impl#3}::as_ptr), WillNotPanic) at 210:39: 210:52
+      $k0() ~ Call at 210:39: 210:52
+      (a0.0 == a0.0) ~ Call at 210:39: 210:52
+      (a0.1 == a0.1) ~ Call at 210:39: 210:52
+      (a0.2 == a0.2) ~ Call at 210:39: 210:52
+      (a0.0 >= 0 && a0.1 >= 0 && a0.1 <= 18446744073709551615 && a0.1 + a0.2 <= 18446744073709551615) =>  
+        false ~ NoPanic(DefId(1:3380 ~ core[c3cc]::ptr::const_ptr::{impl#0}::sub), MightPanic(Transitive)) at 104:13: 104:88
+        (48 * 1 == 0 || in_bounds(ptr { base: a0.0, addr: a0.1, size: a0.2 }) && 48 * 1 <= a0.1 - a0.0) ~ Call at 104:13: 104:88
+        ∀ a1: int.  
+          $k1(a1) ~ Call at 104:13: 104:88
+          (a1 == a1) ~ Call at 104:13: 104:88
+        (a0.0 == a0.0) ~ Call at 104:13: 104:88
+        (a0.1 == a0.1) ~ Call at 104:13: 104:88
+        (a0.2 == a0.2) ~ Call at 104:13: 104:88
+        true ~ Call at 104:13: 104:88
+        ((addr_aligned(a0.1, 1) => addr_aligned(a0.1 - 48 * 1, 1)) && a0.0 >= 0 && a0.1 - 48 * 1 >= 0 && a0.1 - 48 * 1 <= 18446744073709551615 && a0.1 - 48 * 1 + a0.2 + 48 * 1 <= 18446744073709551615) =>  
+          (a0.0 == a0.0) ~ Ret at 104:13: 105:37
+          (a0.1 - 48 * 1 == a0.1 - 48 * 1) ~ Ret at 104:13: 105:37
+          (a0.2 + 48 * 1 == a0.2 + 48 * 1) ~ Ret at 104:13: 105:37

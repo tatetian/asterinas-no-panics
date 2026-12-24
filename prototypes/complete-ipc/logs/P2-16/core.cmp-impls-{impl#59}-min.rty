@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:40837 ~ core[c3cc]::cmp::impls::{impl#59}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:40837 ~ core[c3cc]::cmp::impls::{impl#59}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(usize[@a], usize[@b]) -> usize[min(a, b)],
+)

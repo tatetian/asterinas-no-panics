@@ -1,0 +1,75 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::dequeue_current::{closure#0}` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::dequeue_current::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/mod.rs:434:33: 434:53}, _2: ((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)) -> alloc::sync::Arc<ostd::task::Task> {
+    let mut _0: alloc::sync::Arc<ostd::task::Task>;
+    let _3: alloc::sync::Arc<ostd::task::Task>;
+    let _4: ();
+    let mut _5: &ostd::task::AtomicCpuId;
+    let _6: &ostd::task::TaskScheduleInfo;
+    let mut _7: &ostd::task::Task;
+    let _8: &ostd::task::Task;
+    let mut _9: &alloc::sync::Arc<ostd::task::Task>;
+    scope 1 {
+        debug cur_task => _3;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = move ((_2.0: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)).0: alloc::sync::Arc<ostd::task::Task>);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &_3;
+        _8 = <alloc::sync::Arc<ostd::task::Task> as core::ops::Deref>::deref(move _9) -> [return: bb2, unwind: bb7];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb2: {
+        _7 = &(*_8);
+        StorageDead(_9);
+        _6 = ostd::task::Task::schedule_info(move _7) -> [return: bb3, unwind: bb7];
+    }
+
+    bb3: {
+        StorageDead(_7);
+        _5 = &((*_6).0: ostd::task::AtomicCpuId);
+        _4 = ostd::task::AtomicCpuId::set_to_none(move _5) -> [return: bb4, unwind: bb7];
+    }
+
+    bb4: {
+        StorageDead(_5);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_4);
+        _0 = move _3;
+        drop(_3) -> [return: bb5, unwind: bb8];
+    }
+
+    bb5: {
+        StorageDead(_3);
+        drop(_2) -> [return: bb6, unwind: bb9];
+    }
+
+    bb6: {
+        return;
+    }
+
+    bb7 (cleanup): {
+        drop(_3) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb8 (cleanup): {
+        drop(_2) -> [return: bb9, unwind terminate(cleanup)];
+    }
+
+    bb9 (cleanup): {
+        resume;
+    }
+}

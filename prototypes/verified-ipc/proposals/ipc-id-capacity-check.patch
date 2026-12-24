@@ -1,0 +1,29 @@
+--- a/kernel/core/src/ipc/ipc_ids.rs
++++ b/kernel/core/src/ipc/ipc_ids.rs
+@@ -13,6 +13,7 @@
+ /// Lock ordering:
+ /// `objects` -> `id_allocator`.
+ pub(super) struct IpcIds<T> {
++    max_id: IpcId,
+     objects: RwMutex<BTreeMap<IpcId, T>>,
+     id_allocator: SpinLock<IdAlloc>,
+ }
+@@ -25,6 +26,7 @@
+         id_allocator.alloc_specific(0).unwrap();
+ 
+         Self {
++            max_id,
+             objects: RwMutex::new(BTreeMap::new()),
+             id_allocator: SpinLock::new(id_allocator),
+         }
+@@ -106,6 +108,10 @@
+     where
+         F: FnOnce(IpcId) -> Result<T>,
+     {
++        if id.get() > self.max_id.get() {
++            return Err(errno!(EINVAL, "the ID exceeds this table's capacity"));
++        }
++
+         let mut objects = self.objects.write();
+ 
+         if self

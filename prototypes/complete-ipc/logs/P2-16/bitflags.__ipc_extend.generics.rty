@@ -1,0 +1,31 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(16:215 ~ bitflags[9a35]::__ipc_extend::B),
+            index: 0,
+            name: "B",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(16:216 ~ bitflags[9a35]::__ipc_extend::T),
+            index: 1,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(16:217 ~ bitflags[9a35]::__ipc_extend::F),
+            index: 2,
+            name: "F",
+        },
+    ],
+    has_self: false,
+}

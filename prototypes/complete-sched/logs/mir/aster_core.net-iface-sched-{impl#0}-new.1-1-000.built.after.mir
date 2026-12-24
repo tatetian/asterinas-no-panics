@@ -1,0 +1,32 @@
+// MIR for `net::iface::sched::<impl at kernel/core/src/net/iface/sched.rs:16:1: 16:19>::new` after built
+
+fn net::iface::sched::<impl at kernel/core/src/net/iface/sched.rs:16:1: 16:19>::new() -> net::iface::sched::PollScheduler {
+    let mut _0: net::iface::sched::PollScheduler;
+    let mut _1: core::sync::atomic::Atomic<u64>;
+    let mut _2: ostd::sync::WaitQueue;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = core::sync::atomic::Atomic::<u64>::new(const 0_u64) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageLive(_2);
+        _2 = ostd::sync::WaitQueue::new() -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        _0 = net::iface::sched::PollScheduler { next_poll_at_ms: move _1, polling_wait_queue: move _2 };
+        drop(_2) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

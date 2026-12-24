@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:40530 ~ core[c3cc]::cmp::PartialEq),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:40530 ~ core[c3cc]::cmp::PartialEq),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:70367 ~ core[c3cc]::cmp::PartialEq::eq::'_)) } Self[@s], &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:70368 ~ core[c3cc]::cmp::PartialEq::eq::'_#1)) } Rhs[@t]) -> {v. bool[v] | <(Self) as PartialEq<Rhs>>::is_eq(s, t, v) },
+)

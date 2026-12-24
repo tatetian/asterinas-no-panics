@@ -1,0 +1,99 @@
+∀ .  
+  ∀ a0: IpcIds, a1: RangedU32.  
+    (1 <= a1.0 && a1.0 <= 2147483647) =>  
+      ∀ a2: F::sort.  
+        (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 64:12: 64:20
+        (a1.0 >= 0 && a1.0 <= 4294967295 && 1 <= a0.0 && a0.0 <= 2147483647) =>  
+          (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 64:23: 64:40
+          (a0.0 >= 0 && a0.0 <= 4294967295) =>  
+            !(a1.0 > a0.0) =>  
+              (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(9:6193 ~ ostd[0e74]::sync::rwmutex::{impl#1}::write), MightPanic(NoMIRAvailable)) at 67:27: 67:47
+              $k17() ~ Call at 67:27: 67:47
+              ∀ a3: T::sort. $k15(a3) ~ Call at 67:27: 67:47
+              (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(9:6245 ~ ostd[0e74]::sync::rwmutex::{impl#16}::deref_mut), MightPanic(NoMIRAvailable)) at 69:38: 69:55
+              $k17() =>  
+                $k21() ~ Call at 69:38: 69:55
+                ∀ a3: T::sort.  
+                  $k15(a3) => $k19(a3) ~ Call at 69:38: 69:55
+              $k21() =>  
+                $k17() ~ Call at 69:38: 69:55
+                ∀ a3: T::sort.  
+                  $k19(a3) => $k15(a3) ~ Call at 69:38: 69:55
+              $k21() =>  
+                (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(3:3552 ~ alloc[95af]::collections::btree::map::{impl#20}::entry), MightPanic(UnresolvedCall(DefId(1:3733 ~ core[c3cc]::clone::Clone::clone)))) at 69:38: 69:55
+                ∀ a3: T::sort.  
+                  $k19(a3) => $k23(a3) ~ Call at 69:38: 69:55
+                ∀ a3: T::sort.  
+                  $k23(a3) => $k19(a3) ~ Call at 69:38: 69:55
+                (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(3:3328 ~ alloc[95af]::collections::btree::map::entry::{impl#7}::get), MightPanic(Transitive)) at 73:20: 73:31
+                ∀ a3: T::sort.  
+                  $k23(a3) => $k25(a3) ~ Call at 73:20: 73:31
+                ∀ a3: T::sort.  
+                  $k25(a3) => $k23(a3) ~ Call at 73:20: 73:31
+                ∀ a3: T::sort.  
+                  $k25(a3) =>  
+                    (<(F) as FnOnce<(&'_ T,)>>::no_panic() => <({b14. F[b14] | $k26(b14) }) as FnOnce<(&'_ {b15. T[b15] | $k27(b15) },)>>::no_panic() || false) ~ NoPanic(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once), MightPanic(NotInCallGraph)) at 73:9: 73:32
+                    ∀ a4: Result.  
+                      (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(1:13139 ~ core[c3cc]::result::{impl#27}::branch), WillNotPanic) at 73:9: 73:33
+                      (ControlFlow { a4.0 } == ControlFlow { true }) =>  
+                        (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(3:3332 ~ alloc[95af]::collections::btree::map::entry::{impl#7}::remove), MightPanic(Transitive)) at 74:9: 74:23
+                        ∀ a5: T::sort.  
+                          $k23(a5) => $k30(a5) ~ Call at 74:9: 74:23
+                        ∀ a5: T::sort.  
+                          $k30(a5) => $k23(a5) ~ Call at 74:9: 74:23
+                        ∀ a5: T::sort.  
+                          $k30(a5) =>  
+                            (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(9:6306 ~ ostd[0e74]::sync::spin::{impl#2}::lock), MightPanic(NoMIRAvailable)) at 76:9: 76:33
+                            ∀ a6: IdAlloc.  
+                              (a6 == IdAlloc { a0.0 + 1, 1, false }) => $k31(a6.0, a6.1, a6.2) ~ Call at 76:9: 76:33
+                            ∀ a6: IdAlloc.  
+                              $k31(a6.0, a6.1, a6.2) => (a6 == IdAlloc { a0.0 + 1, 1, false }) ~ Call at 76:9: 76:33
+                            (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(9:6334 ~ ostd[0e74]::sync::spin::{impl#8}::deref_mut), MightPanic(NoMIRAvailable)) at 76:9: 76:57
+                            ∀ a6: IdAlloc.  
+                              $k31(a6.0, a6.1, a6.2) => $k32(a6.0, a6.1, a6.2) ~ Call at 76:9: 76:57
+                            ∀ a6: IdAlloc.  
+                              $k32(a6.0, a6.1, a6.2) => $k31(a6.0, a6.1, a6.2) ~ Call at 76:9: 76:57
+                            (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(61:1106 ~ aster_util[41d3]::ranged_integer::{impl#60}::get), MightPanic(NoMIRAvailable)) at 76:39: 76:47
+                            true =>  
+                              ∀ a6: IdAlloc.  
+                                $k32(a6.0, a6.1, a6.2) =>  
+                                  (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(43:12 ~ id_alloc[8257]::{impl#0}::free), MightPanic(NoMIRAvailable)) at 76:9: 76:57
+                                  !a6.2 ~ Call at 76:9: 76:57
+                                  (a6.1 <= a1.0 && a1.0 < a6.0) ~ Call at 76:9: 76:57
+                      (ControlFlow { a4.0 } == ControlFlow { false }) =>  
+                        ∀ a5: Result.  
+                          (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(1:13144 ~ core[c3cc]::result::{impl#28}::from_residual), WillNotPanic) at 73:9: 73:33
+                          true =>  
+                            $k7() ~ Goto(bb29) at 1:1: 1:1
+                            ∀ a6: T::sort.  
+                              $k19(a6) => $k5(a6) ~ Goto(bb29) at 1:1: 1:1
+                          $k7() =>  
+                            ∀ a6: T::sort.  
+                              $k5(a6) => $k19(a6) ~ Goto(bb29) at 1:1: 1:1
+                          true =>  
+                            $k8() ~ Goto(bb29) at 1:1: 1:1
+                            ∀ a6: T::sort.  
+                              $k19(a6) => $k10(a6) ~ Goto(bb29) at 1:1: 1:1
+                          $k8() =>  
+                            ∀ a6: T::sort.  
+                              $k10(a6) => $k19(a6) ~ Goto(bb29) at 1:1: 1:1
+                (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(0:1974 ~ aster_core[9fb1]::error::{impl#0}::new), MightPanic(Transitive)) at 203:9: 203:64
+                ∀ a3: T::sort.  
+                  $k23(a3) => $k42(a3) ~ Fold at 70:20: 70:64
+                ∀ a3: T::sort.  
+                  $k42(a3) => $k23(a3) ~ Fold at 70:20: 70:64
+                true =>  
+                  $k7() ~ Goto(bb29) at 70:20: 70:64
+                  ∀ a3: T::sort.  
+                    $k19(a3) => $k5(a3) ~ Goto(bb29) at 70:20: 70:64
+                $k7() =>  
+                  ∀ a3: T::sort.  
+                    $k5(a3) => $k19(a3) ~ Goto(bb29) at 70:20: 70:64
+                true =>  
+                  $k8() ~ Goto(bb29) at 70:20: 70:64
+                  ∀ a3: T::sort.  
+                    $k19(a3) => $k10(a3) ~ Goto(bb29) at 70:20: 70:64
+                $k8() =>  
+                  ∀ a3: T::sort.  
+                    $k10(a3) => $k19(a3) ~ Goto(bb29) at 70:20: 70:64
+            (a1.0 > a0.0) => (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(0:1974 ~ aster_core[9fb1]::error::{impl#0}::new), MightPanic(Transitive)) at 203:9: 203:64

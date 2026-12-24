@@ -1,0 +1,21 @@
+error[E0505]: cannot move out of `owner` because it is borrowed
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p07_owner_witness.rs:33:10
+   |
+31 | fn orphan(owner: Arc<u64>) -> u64 {
+   |           ----- binding `owner` declared here
+32 |     let live = LiveWeak::new(&owner);
+   |                              ------ borrow of `owner` occurs here
+33 |     drop(owner);
+   |          ^^^^^ move out of `owner` occurs here
+34 |     *live.get()
+   |      ---- borrow later used here
+   |
+help: clone the value to increment its reference count
+   |
+32 |     let live = LiveWeak::new(&owner.clone());
+   |                                    ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0505`.
+Error: process exited unsuccessfully: exit status: 1

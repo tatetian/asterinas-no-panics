@@ -1,0 +1,124 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/xarray/1ae6e4bf78cc7ba4/out/xarray-1ae6e4bf78cc7ba4.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:54 ~ xarray[e9e0]::cursor::{impl#0}::move_to) kernel/libs/xarray/src/cursor.rs:43:5: 43:65 (#0)
+FLUX checking: DefId(0:55 ~ xarray[e9e0]::cursor::{impl#0}::as_node) kernel/libs/xarray/src/cursor.rs:51:5: 51:60 (#0)
+FLUX checking: DefId(0:56 ~ xarray[e9e0]::cursor::{impl#0}::into_node) kernel/libs/xarray/src/cursor.rs:61:5: 61:60 (#0)
+FLUX checking: DefId(0:57 ~ xarray[e9e0]::cursor::{impl#0}::is_at_node) kernel/libs/xarray/src/cursor.rs:71:5: 71:33 (#0)
+FLUX checking: DefId(0:58 ~ xarray[e9e0]::cursor::{impl#0}::is_at_leaf) kernel/libs/xarray/src/cursor.rs:78:5: 78:33 (#0)
+FLUX checking: DefId(0:71 ~ xarray[e9e0]::cursor::{impl#1}::new) kernel/libs/xarray/src/cursor.rs:113:5: 117:14 (#0)
+FLUX checking: DefId(0:73 ~ xarray[e9e0]::cursor::{impl#1}::traverse_to_target) kernel/libs/xarray/src/cursor.rs:130:5: 130:37 (#0)
+FLUX checking: DefId(0:74 ~ xarray[e9e0]::cursor::{impl#1}::continue_traverse_to_target) kernel/libs/xarray/src/cursor.rs:152:5: 152:46 (#0)
+FLUX checking: DefId(0:76 ~ xarray[e9e0]::cursor::{impl#1}::find_marked) kernel/libs/xarray/src/cursor.rs:173:5: 173:58 (#0)
+FLUX checking: DefId(0:77 ~ xarray[e9e0]::cursor::{impl#1}::load) kernel/libs/xarray/src/cursor.rs:255:5: 255:49 (#0)
+FLUX checking: DefId(0:79 ~ xarray[e9e0]::cursor::{impl#1}::index) kernel/libs/xarray/src/cursor.rs:264:5: 264:31 (#0)
+FLUX checking: DefId(0:80 ~ xarray[e9e0]::cursor::{impl#1}::reset_to) kernel/libs/xarray/src/cursor.rs:269:5: 269:43 (#0)
+FLUX checking: DefId(0:81 ~ xarray[e9e0]::cursor::{impl#1}::reset) kernel/libs/xarray/src/cursor.rs:275:5: 275:28 (#0)
+FLUX checking: DefId(0:82 ~ xarray[e9e0]::cursor::{impl#1}::next) kernel/libs/xarray/src/cursor.rs:283:5: 283:27 (#0)
+FLUX checking: DefId(0:83 ~ xarray[e9e0]::cursor::{impl#1}::next_present) kernel/libs/xarray/src/cursor.rs:320:5: 320:50 (#0)
+FLUX checking: DefId(0:87 ~ xarray[e9e0]::cursor::{impl#2}::is_marked) kernel/libs/xarray/src/cursor.rs:329:5: 329:49 (#0)
+FLUX checking: DefId(0:89 ~ xarray[e9e0]::cursor::{impl#2}::next_marked) kernel/libs/xarray/src/cursor.rs:349:5: 349:58 (#0)
+FLUX checking: DefId(0:100 ~ xarray[e9e0]::cursor::{impl#3}::new) kernel/libs/xarray/src/cursor.rs:371:5: 375:14 (#0)
+FLUX checking: DefId(0:102 ~ xarray[e9e0]::cursor::{impl#3}::lock_guard) kernel/libs/xarray/src/cursor.rs:380:5: 380:43 (#0)
+FLUX checking: DefId(0:103 ~ xarray[e9e0]::cursor::{impl#3}::reserve) kernel/libs/xarray/src/cursor.rs:386:5: 386:34 (#0)
+FLUX checking: DefId(0:104 ~ xarray[e9e0]::cursor::{impl#3}::expand_and_traverse_to_target) kernel/libs/xarray/src/cursor.rs:411:5: 411:48 (#0)
+FLUX checking: DefId(0:105 ~ xarray[e9e0]::cursor::{impl#3}::continue_traverse_to_target_mut) kernel/libs/xarray/src/cursor.rs:428:5: 428:50 (#0)
+FLUX checking: DefId(0:106 ~ xarray[e9e0]::cursor::{impl#3}::store) kernel/libs/xarray/src/cursor.rs:456:5: 456:37 (#0)
+FLUX checking: DefId(0:107 ~ xarray[e9e0]::cursor::{impl#3}::remove) kernel/libs/xarray/src/cursor.rs:473:5: 473:51 (#0)
+FLUX checking: DefId(0:112 ~ xarray[e9e0]::cursor::{impl#4}::set_mark) kernel/libs/xarray/src/cursor.rs:520:5: 520:68 (#0)
+FLUX checking: DefId(0:116 ~ xarray[e9e0]::cursor::{impl#4}::unset_mark) kernel/libs/xarray/src/cursor.rs:540:5: 540:70 (#0)
+FLUX checking: DefId(0:125 ~ xarray[e9e0]::cursor::{impl#5}::deref) kernel/libs/xarray/src/cursor.rs:559:5: 559:37 (#0)
+FLUX checking: DefId(0:129 ~ xarray[e9e0]::cursor::{impl#6}::deref_mut) kernel/libs/xarray/src/cursor.rs:565:5: 565:49 (#0)
+FLUX checking: DefId(0:154 ~ xarray[e9e0]::mark::{impl#0}::new) kernel/libs/xarray/src/mark.rs:19:5: 19:48 (#0)
+FLUX checking: DefId(0:155 ~ xarray[e9e0]::mark::{impl#0}::new_empty) kernel/libs/xarray/src/mark.rs:25:5: 25:44 (#0)
+FLUX checking: DefId(0:156 ~ xarray[e9e0]::mark::{impl#0}::update) kernel/libs/xarray/src/mark.rs:29:5: 29:83 (#0)
+FLUX checking: DefId(0:157 ~ xarray[e9e0]::mark::{impl#0}::is_marked) kernel/libs/xarray/src/mark.rs:42:5: 42:55 (#0)
+FLUX checking: DefId(0:158 ~ xarray[e9e0]::mark::{impl#0}::is_clear) kernel/libs/xarray/src/mark.rs:46:5: 46:42 (#0)
+FLUX checking: DefId(0:159 ~ xarray[e9e0]::mark::{impl#0}::next_marked) kernel/libs/xarray/src/mark.rs:50:5: 50:63 (#0)
+FLUX checking: DefId(0:170 ~ xarray[e9e0]::mark::{impl#1}::index) kernel/libs/xarray/src/mark.rs:86:5: 86:40 (#0)
+FLUX checking: DefId(0:200 ~ xarray[e9e0]::node::{impl#0}::deref) kernel/libs/xarray/src/node.rs:35:5: 35:37 (#0)
+FLUX checking: DefId(0:202 ~ xarray[e9e0]::node::{impl#1}::deref_mut) kernel/libs/xarray/src/node.rs:41:5: 41:49 (#0)
+FLUX checking: DefId(0:204 ~ xarray[e9e0]::node::{impl#2}::eq) kernel/libs/xarray/src/node.rs:47:5: 47:37 (#0)
+FLUX checking: DefId(0:206 ~ xarray[e9e0]::node::{impl#3}::partial_cmp) kernel/libs/xarray/src/node.rs:53:5: 53:58 (#0)
+FLUX checking: DefId(0:208 ~ xarray[e9e0]::node::{impl#4}::new) kernel/libs/xarray/src/node.rs:60:5: 60:42 (#0)
+FLUX checking: DefId(0:209 ~ xarray[e9e0]::node::{impl#4}::from_index) kernel/libs/xarray/src/node.rs:65:5: 65:49 (#0)
+FLUX checking: DefId(0:210 ~ xarray[e9e0]::node::{impl#4}::go_root) kernel/libs/xarray/src/node.rs:74:5: 74:41 (#0)
+FLUX checking: DefId(0:211 ~ xarray[e9e0]::node::{impl#4}::go_leaf) kernel/libs/xarray/src/node.rs:79:5: 79:41 (#0)
+FLUX checking: DefId(0:212 ~ xarray[e9e0]::node::{impl#4}::height_shift) kernel/libs/xarray/src/node.rs:83:5: 83:33 (#0)
+FLUX checking: DefId(0:213 ~ xarray[e9e0]::node::{impl#4}::height_offset) kernel/libs/xarray/src/node.rs:89:5: 89:57 (#0)
+FLUX checking: DefId(0:214 ~ xarray[e9e0]::node::{impl#4}::max_index) kernel/libs/xarray/src/node.rs:95:5: 95:42 (#0)
+FLUX checking: DefId(0:215 ~ xarray[e9e0]::node::{impl#4}::index_step) kernel/libs/xarray/src/node.rs:100:5: 100:43 (#0)
+FLUX checking: DefId(0:227 ~ xarray[e9e0]::node::{impl#5}::new_root) kernel/libs/xarray/src/node.rs:141:5: 141:51 (#0)
+FLUX checking: DefId(0:228 ~ xarray[e9e0]::node::{impl#5}::new) kernel/libs/xarray/src/node.rs:145:5: 145:58 (#0)
+FLUX checking: DefId(0:233 ~ xarray[e9e0]::node::{impl#5}::entry_offset) kernel/libs/xarray/src/node.rs:156:5: 156:63 (#0)
+FLUX checking: DefId(0:234 ~ xarray[e9e0]::node::{impl#5}::height) kernel/libs/xarray/src/node.rs:160:5: 160:42 (#0)
+FLUX checking: DefId(0:235 ~ xarray[e9e0]::node::{impl#5}::parent) kernel/libs/xarray/src/node.rs:164:5: 164:99 (#0)
+FLUX checking: DefId(0:237 ~ xarray[e9e0]::node::{impl#5}::offset_in_parent) kernel/libs/xarray/src/node.rs:169:5: 169:48 (#0)
+FLUX checking: DefId(0:238 ~ xarray[e9e0]::node::{impl#5}::entry_with) kernel/libs/xarray/src/node.rs:173:5: 177:34 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":5406,"byte_end":5433,"line_start":178,"line_end":178,"column_start":9,"column_end":36,"is_primary":true,"text":[{"text":"        self.slots[offset as usize].read_with(guard)","highlight_start":9,"highlight_end":36}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::entry_with'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:178:9: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:240 ~ xarray[e9e0]::node::{impl#5}::is_marked) kernel/libs/xarray/src/node.rs:181:5: 181:68 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":5536,"byte_end":5552,"line_start":182,"line_end":182,"column_start":9,"column_end":25,"is_primary":true,"text":[{"text":"        self.marks[mark].is_marked(offset)","highlight_start":9,"highlight_end":25}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::is_marked'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:182:9: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:241 ~ xarray[e9e0]::node::{impl#5}::is_mark_clear) kernel/libs/xarray/src/node.rs:185:5: 185:60 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":5648,"byte_end":5664,"line_start":186,"line_end":186,"column_start":9,"column_end":25,"is_primary":true,"text":[{"text":"        self.marks[mark].is_clear()","highlight_start":9,"highlight_end":25}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::is_mark_clear'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:186:9: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:242 ~ xarray[e9e0]::node::{impl#5}::is_leaf) kernel/libs/xarray/src/node.rs:189:5: 189:41 (#0)
+FLUX checking: DefId(0:243 ~ xarray[e9e0]::node::{impl#5}::is_empty) kernel/libs/xarray/src/node.rs:193:5: 193:42 (#0)
+FLUX checking: DefId(0:244 ~ xarray[e9e0]::node::{impl#5}::next_marked) kernel/libs/xarray/src/node.rs:197:5: 197:76 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":5936,"byte_end":5952,"line_start":198,"line_end":198,"column_start":9,"column_end":25,"is_primary":true,"text":[{"text":"        self.marks[mark].next_marked(offset)","highlight_start":9,"highlight_end":25}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::next_marked'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:198:9: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:247 ~ xarray[e9e0]::node::{impl#6}::set_parent) kernel/libs/xarray/src/node.rs:204:5: 204:67 (#0)
+FLUX checking: DefId(0:248 ~ xarray[e9e0]::node::{impl#6}::clear_parent) kernel/libs/xarray/src/node.rs:211:5: 211:57 (#0)
+FLUX checking: DefId(0:250 ~ xarray[e9e0]::node::{impl#6}::set_entry) kernel/libs/xarray/src/node.rs:227:5: 232:6 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":7254,"byte_end":7281,"line_start":233,"line_end":233,"column_start":25,"column_end":52,"is_primary":true,"text":[{"text":"        let old_entry = self.slots[offset as usize].read_with(guard.0);","highlight_start":25,"highlight_end":52}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::set_entry'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:233:25: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:252 ~ xarray[e9e0]::node::{impl#6}::set_mark) kernel/libs/xarray/src/node.rs:266:5: 266:78 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":8436,"byte_end":8452,"line_start":267,"line_end":267,"column_start":23,"column_end":39,"is_primary":true,"text":[{"text":"        let changed = self.marks[mark].update(guard, offset, true);","highlight_start":23,"highlight_end":39}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::set_mark'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:267:23: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:253 ~ xarray[e9e0]::node::{impl#6}::unset_mark) kernel/libs/xarray/src/node.rs:277:5: 277:80 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":8889,"byte_end":8905,"line_start":278,"line_end":278,"column_start":23,"column_end":39,"is_primary":true,"text":[{"text":"        let changed = self.marks[mark].update(guard, offset, false);","highlight_start":23,"highlight_end":39}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::unset_mark'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:278:23: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:254 ~ xarray[e9e0]::node::{impl#6}::update_mark) kernel/libs/xarray/src/node.rs:292:5: 292:57 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":9547,"byte_end":9574,"line_start":293,"line_end":293,"column_start":21,"column_end":48,"is_primary":true,"text":[{"text":"        let entry = self.slots[offset as usize].read_with(guard.0);","highlight_start":21,"highlight_end":48}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::update_mark'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:293:21: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":9754,"byte_end":9767,"line_start":299,"line_end":299,"column_start":27,"column_end":40,"is_primary":true,"text":[{"text":"            let changed = self.marks[i].update(guard, offset, !node.is_mark_clear(i));","highlight_start":27,"highlight_end":40}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::update_mark'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:299:27: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:256 ~ xarray[e9e0]::node::{impl#6}::propagate_mark) kernel/libs/xarray/src/node.rs:310:5: 310:61 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/libs/xarray/src/node.rs","byte_start":10306,"byte_end":10324,"line_start":316,"line_end":316,"column_start":13,"column_end":31,"is_primary":true,"text":[{"text":"            parent.marks[mark].update(guard, self.offset_in_parent, !self.is_mark_clear(mark));","highlight_start":13,"highlight_end":31}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p xarray --only-check='def:node::XNode::<P>::propagate_mark'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/libs/xarray/src/node.rs:316:13: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:272 ~ xarray[e9e0]::range::{impl#0}::new) kernel/libs/xarray/src/range.rs:22:5: 22:66 (#0)
+FLUX checking: DefId(0:278 ~ xarray[e9e0]::range::{impl#1}::next) kernel/libs/xarray/src/range.rs:30:5: 30:45 (#0)
+FLUX checking: DefId(0:292 ~ xarray[e9e0]::{impl#0}::default) kernel/libs/xarray/src/lib.rs:120:5: 120:25 (#0)
+FLUX checking: DefId(0:296 ~ xarray[e9e0]::{impl#1}::new) kernel/libs/xarray/src/lib.rs:127:5: 127:31 (#0)
+FLUX checking: DefId(0:297 ~ xarray[e9e0]::{impl#1}::lock) kernel/libs/xarray/src/lib.rs:136:5: 136:49 (#0)
+FLUX checking: DefId(0:298 ~ xarray[e9e0]::{impl#1}::lock_irq_disabled) kernel/libs/xarray/src/lib.rs:145:5: 145:80 (#0)
+FLUX checking: DefId(0:299 ~ xarray[e9e0]::{impl#1}::cursor) kernel/libs/xarray/src/lib.rs:154:5: 158:26 (#0)
+FLUX checking: DefId(0:302 ~ xarray[e9e0]::{impl#1}::range) kernel/libs/xarray/src/lib.rs:163:5: 167:25 (#0)
+FLUX checking: DefId(0:305 ~ xarray[e9e0]::{impl#1}::load) kernel/libs/xarray/src/lib.rs:176:5: 180:28 (#0)
+FLUX checking: DefId(0:311 ~ xarray[e9e0]::{impl#2}::drop) kernel/libs/xarray/src/lib.rs:187:5: 187:23 (#0)
+FLUX checking: DefId(0:324 ~ xarray[e9e0]::{impl#3}::clear) kernel/libs/xarray/src/lib.rs:208:5: 208:28 (#0)
+FLUX checking: DefId(0:325 ~ xarray[e9e0]::{impl#3}::cursor_mut) kernel/libs/xarray/src/lib.rs:218:5: 218:68 (#0)
+FLUX checking: DefId(0:326 ~ xarray[e9e0]::{impl#3}::store) kernel/libs/xarray/src/lib.rs:223:5: 223:49 (#0)
+FLUX checking: DefId(0:327 ~ xarray[e9e0]::{impl#3}::remove) kernel/libs/xarray/src/lib.rs:231:5: 231:63 (#0)
+FLUX checking: DefId(0:328 ~ xarray[e9e0]::{impl#3}::cursor) kernel/libs/xarray/src/lib.rs:237:5: 237:57 (#0)
+FLUX checking: DefId(0:329 ~ xarray[e9e0]::{impl#3}::range) kernel/libs/xarray/src/lib.rs:242:5: 242:73 (#0)
+FLUX checking: DefId(0:330 ~ xarray[e9e0]::{impl#3}::load) kernel/libs/xarray/src/lib.rs:251:5: 251:57 (#0)
+FLUX checking: DefId(0:340 ~ xarray[e9e0]::cursor::{impl#7}::default) kernel/libs/xarray/src/cursor.rs:29:10: 29:17 (#16)
+FLUX checking: DefId(0:346 ~ xarray[e9e0]::cursor::{impl#8}::fmt) kernel/libs/xarray/src/cursor.rs:511:10: 511:15 (#17)
+FLUX checking: DefId(0:350 ~ xarray[e9e0]::mark::{impl#2}::fmt) kernel/libs/xarray/src/mark.rs:13:10: 13:15 (#18)
+FLUX checking: DefId(0:354 ~ xarray[e9e0]::mark::{impl#4}::clone) kernel/libs/xarray/src/mark.rs:101:10: 101:15 (#19)
+FLUX checking: DefId(0:360 ~ xarray[e9e0]::node::{impl#8}::clone) kernel/libs/xarray/src/node.rs:27:10: 27:15 (#21)
+FLUX checking: DefId(0:363 ~ xarray[e9e0]::node::{impl#10}::fmt) kernel/libs/xarray/src/node.rs:27:23: 27:28 (#23)
+FLUX checking: DefId(0:365 ~ xarray[e9e0]::node::{impl#11}::assert_fields_are_eq) kernel/libs/xarray/src/node.rs:27:30: 27:32 (#24)
+FLUX checking: DefId(0:367 ~ xarray[e9e0]::node::{impl#12}::cmp) kernel/libs/xarray/src/node.rs:27:34: 27:37 (#25)
+FLUX checking: DefId(0:370 ~ xarray[e9e0]::node::{impl#14}::eq) kernel/libs/xarray/src/node.rs:27:39: 27:48 (#26)
+FLUX checking: DefId(0:372 ~ xarray[e9e0]::node::{impl#15}::partial_cmp) kernel/libs/xarray/src/node.rs:27:50: 27:60 (#27)
+FLUX checking: DefId(0:381 ~ xarray[e9e0]::{impl#5}::clone) kernel/libs/xarray/src/lib.rs:116:10: 116:15 (#29)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 547.38ms
+Functions checked:                                        94
+Min:                                                 70.61µs
+Max:                                                 72.98ms
+Mean:                                                 5.69ms
+Std. Dev.:                                           11.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• node::XNode::<P>::update_mark                      72.98ms
+• node::XNode::<P>::set_entry                        44.52ms
+• cursor::CursorMut::<'a, P, M>::remove              34.25ms
+• cursor::Cursor::<'a, P, M>::find_marked            30.66ms
+• …t::<'a, P, M>::continue_traverse_to_target_mut    28.17ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 10 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 10 previous errors\n"}

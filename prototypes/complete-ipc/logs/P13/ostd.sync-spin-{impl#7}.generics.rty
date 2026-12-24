@@ -1,0 +1,29 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(7:19728 ~ ostd[379f]::sync::spin::{impl#7}::'_),
+            index: 0,
+            name: "'_",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(7:6327 ~ ostd[379f]::sync::spin::{impl#7}::T),
+            index: 1,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(7:6328 ~ ostd[379f]::sync::spin::{impl#7}::G),
+            index: 2,
+            name: "G",
+        },
+    ],
+    has_self: false,
+}

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3340 ~ core[c3cc]::ptr::const_ptr::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3340 ~ core[c3cc]::ptr::const_ptr::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*const T)[@p], usize[@count]) -> (*const T)[ptr { base: p.base, addr: p.addr - count * <(T) as Sized>::size_of(), size: p.size + count * <(T) as Sized>::size_of() }] requires count * <(T) as Sized>::size_of() == 0 || in_bounds(p) && count * <(T) as Sized>::size_of() <= p.addr - p.base ensures addr_aligned(p.addr, <(T) as Sized>::align_of()) => addr_aligned(p.addr - count * <(T) as Sized>::size_of(), <(T) as Sized>::align_of()),
+)

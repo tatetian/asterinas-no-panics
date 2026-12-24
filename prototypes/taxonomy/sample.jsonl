@@ -1,0 +1,246 @@
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/mod.rs", "line": 160, "kind": "expect", "text": ".expect(\"a non-directory stack keeps its data source in its lowers\")", "id": 0}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 356, "kind": "index", "text": "SYS_TIMER_CREATE = 222     => sys_timer_create(args[..3]);", "id": 1}
+{"file": "kernel/core/src/process/posix_thread/ptrace/util.rs", "line": 98, "kind": "unreachable", "text": "Self::Injected(_) => unreachable!(),", "id": 2}
+{"file": "kernel/core/src/fs/fs_impls/ext2/inode/block_manager/indirect_block_manager.rs", "line": 93, "kind": "expect", "text": ".expect(\"dirty indirect block key must still be cached\");", "id": 3}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 454, "kind": "unwrap", "text": ".unwrap();", "id": 4}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 340, "kind": "index", "text": "SYS_GETSID = 156                 => sys_getsid(args[..1]);", "id": 5}
+{"file": "kernel/core/src/process/rlimit.rs", "line": 53, "kind": "index", "text": "rlimits[ResourceType::RLIMIT_STACK as usize] =", "id": 6}
+{"file": "kernel/core/src/context.rs", "line": 80, "kind": "unwrap", "text": "self.0.as_ref().unwrap()", "id": 7}
+{"file": "kernel/core/src/process/posix_thread/thread_local.rs", "line": 155, "kind": "unwrap", "text": "file_table.as_mut().unwrap()", "id": 8}
+{"file": "kernel/core/src/arch/x86/ptrace.rs", "line": 93, "kind": "unwrap", "text": "_ => (rule.get.unwrap())(user_context.general_regs()),", "id": 9}
+{"file": "kernel/core/src/vdso.rs", "line": 273, "kind": "unwrap", "text": ".unwrap();", "id": 10}
+{"file": "kernel/core/src/fs/fs_impls/exfat/upcase_table.rs", "line": 62, "kind": "index", "text": "res.upcase_table[i] = (buf[2 * i] as u16) | ((buf[2 * i + 1] as u16) << 8);", "id": 11}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 212, "kind": "index", "text": "SYS_LSETXATTR = 6                => sys_lsetxattr(args[..5]);", "id": 12}
+{"file": "kernel/core/src/fs/file/file_table.rs", "line": 184, "kind": "unwrap", "text": "Ok((min_free_fd as RawFileDesc).try_into().unwrap())", "id": 13}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 408, "kind": "index", "text": "SYS_SYNCFS = 306           => sys_syncfs(args[..1]);", "id": 14}
+{"file": "kernel/core/src/net/socket/netlink/route/message/attr/link.rs", "line": 151, "kind": "index", "text": "let mut writer = VmWriter::from(&mut name_bytes[..payload_len]);", "id": 15}
+{"file": "kernel/core/src/fs/vfs/path/mod.rs", "line": 1168, "kind": "index", "text": "name_bytes[0] == DOT_BYTE && name_bytes[1] == DOT_BYTE", "id": 16}
+{"file": "kernel/core/src/fs/fs_impls/exfat/bitmap.rs", "line": 247, "kind": "div_rem", "text": "let mut cur_unit_offset = start_cluster_index % unit_size;", "id": 17}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/mod.rs", "line": 231, "kind": "expect", "text": ".expect(\"the owning fs outlives every overlay inode\")", "id": 18}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 233, "kind": "index", "text": "SYS_INOTIFY_RM_WATCH = 28        => sys_inotify_rm_watch(args[..2]);", "id": 19}
+{"file": "kernel/core/src/fs/fs_impls/ext2/inode/block_manager/block_ptr_tree.rs", "line": 780, "kind": "index", "text": "block.write_bid(start_slot, indirect_blocks[indirect_blk_idx + 1])?;", "id": 20}
+{"file": "kernel/core/src/process/process/timer_manager.rs", "line": 194, "kind": "index", "text": "timers[timer_id] = Some(posix_timer);", "id": 21}
+{"file": "kernel/core/src/device/tty/line_discipline.rs", "line": 62, "kind": "index", "text": "self.buffer[self.len] = ch;", "id": 22}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 377, "kind": "index", "text": "SYS_FUTIMESAT = 261        => sys_futimesat(args[..3]);", "id": 23}
+{"file": "kernel/core/src/util/ioctl/mod.rs", "line": 554, "kind": "assert", "text": "assert!(", "id": 24}
+{"file": "kernel/core/src/fs/fs_impls/exfat/dentry.rs", "line": 479, "kind": "unwrap", "text": "if self.size.is_some() && self.size.unwrap() == 0 {", "id": 25}
+{"file": "kernel/core/src/net/socket/netlink/route/kernel/mod.rs", "line": 89, "kind": "unwrap", "text": "NetlinkRouteProtocol::unicast(dst_port, response).unwrap();", "id": 26}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 333, "kind": "index", "text": "SYS_GETRESUID = 148              => sys_getresuid(args[..3]);", "id": 27}
+{"file": "kernel/core/src/fs/fs_impls/ext2/fs.rs", "line": 549, "kind": "div_rem", "text": "let group_idx = (parent_group_idx + group_search_offset) % nr_block_groups;", "id": 28}
+{"file": "kernel/core/src/thread/work_queue/worker.rs", "line": 54, "kind": "unwrap", "text": "SchedPolicy::Fair(if worker_pool.upgrade().unwrap().is_high_priority() {", "id": 29}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 426, "kind": "index", "text": "SYS_PIDFD_OPEN = 434       => sys_pidfd_open(args[..2]);", "id": 30}
+{"file": "kernel/core/src/net/route/mod.rs", "line": 98, "kind": "unwrap", "text": ".unwrap();", "id": 31}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 254, "kind": "index", "text": "SYS_CHROOT = 51                  => sys_chroot(args[..1]);", "id": 32}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 272, "kind": "index", "text": "$args[1] as _,", "id": 33}
+{"file": "kernel/core/src/device/mem/mod.rs", "line": 58, "kind": "unwrap", "text": "add_device(MemFile::Zero).unwrap();", "id": 34}
+{"file": "kernel/core/src/fs/fs_impls/procfs/sys/kernel/tainted.rs", "line": 46, "kind": "unwrap", "text": "current_thread!().as_posix_thread().unwrap(),", "id": 35}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 351, "kind": "index", "text": "SYS_EPOLL_CREATE = 213     => sys_epoll_create(args[..1]);", "id": 36}
+{"file": "kernel/core/src/fs/fs_impls/procfs/stat.rs", "line": 129, "kind": "index", "text": "softirq_stats[BLOCK_SOFTIRQ_ID as usize],           // BLOCK", "id": 37}
+{"file": "kernel/core/src/thread/task.rs", "line": 33, "kind": "unwrap", "text": "let current_task = Task::current().unwrap();", "id": 38}
+{"file": "kernel/core/src/vm/vmar/interval_set.rs", "line": 135, "kind": "unwrap", "text": "return Some(cursor.remove_next().unwrap().1);", "id": 39}
+{"file": "kernel/core/src/device/mem/mod.rs", "line": 106, "kind": "expect", "text": ".expect(\"memory devices always have a device number\")", "id": 40}
+{"file": "kernel/core/src/util/random.rs", "line": 14, "kind": "unwrap", "text": "RNG.get().unwrap().lock().fill_bytes(dst);", "id": 41}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 341, "kind": "todo", "text": "let parent = self.get_parent_inode().unwrap_or_else(|| unimplemented!());", "id": 42}
+{"file": "kernel/core/src/device/tty/vt/mod.rs", "line": 99, "kind": "unwrap", "text": "Self(NonZeroU8::new(prev).unwrap())", "id": 43}
+{"file": "kernel/core/src/vm/vmar/vmar_impls/mod.rs", "line": 267, "kind": "unwrap", "text": "offset: vm_mapping.vmo().unwrap().offset(),", "id": 44}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 291, "kind": "index", "text": "SYS_WAITID = 95                  => sys_waitid(args[..5]);", "id": 45}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/lookup.rs", "line": 370, "kind": "index", "text": "let layer_root = lower_layers[layer_index - 1].root_dentry();", "id": 46}
+{"file": "kernel/core/src/process/process/mod.rs", "line": 726, "kind": "unwrap", "text": "let parent = parent_guard.process().upgrade().unwrap();", "id": 47}
+{"file": "kernel/core/src/fs/vfs/path/mount.rs", "line": 525, "kind": "unwrap", "text": ".remove(&self.mountpoint().unwrap().key());", "id": 48}
+{"file": "kernel/core/src/fs/vfs/path/mount.rs", "line": 521, "kind": "unwrap", "text": "let parent = parent.upgrade().unwrap();", "id": 49}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 302, "kind": "index", "text": "SYS_GETSID = 124           => sys_getsid(args[..1]);", "id": 50}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 391, "kind": "index", "text": "SYS_ACCEPT4 = 242                => sys_accept4(args[..4]);", "id": 51}
+{"file": "kernel/core/src/vm/vmar/interval_set.rs", "line": 241, "kind": "unwrap", "text": "return Some(self.cursor.remove_next().unwrap().1);", "id": 52}
+{"file": "kernel/core/src/fs/vfs/path/mount_propagation.rs", "line": 367, "kind": "expect", "text": ".expect(\"peer propagation must have a peer group\");", "id": 53}
+{"file": "kernel/core/src/vdso.rs", "line": 342, "kind": "index", "text": ".write_val(secs_offset, &data.basetime[clock_index].secs)", "id": 54}
+{"file": "kernel/core/src/net/socket/util/ioctl.rs", "line": 229, "kind": "index", "text": "data[..6].copy_from_slice(&ether_addr.0)", "id": 55}
+{"file": "kernel/core/src/vm/page_cache/vmo/options.rs", "line": 129, "kind": "div_rem", "text": "let frames_num = size / PAGE_SIZE;", "id": 56}
+{"file": "kernel/core/src/process/posix_thread/exit.rs", "line": 167, "kind": "refcell", "text": "let list_head = match thread_local.robust_list().borrow_mut().take() {", "id": 57}
+{"file": "kernel/core/src/device/tty/vt/manager/mod.rs", "line": 134, "kind": "index", "text": "let start_gen = state_lock.gens[target.to_zero_based()];", "id": 58}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 878, "kind": "unwrap", "text": "Some((self.ino, self.inner.as_direntry().unwrap())),", "id": 59}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 203, "kind": "index", "text": "SYS_RT_SIGPROCMASK = 14    => sys_rt_sigprocmask(args[..4]);", "id": 60}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 425, "kind": "index", "text": "SYS_FSMOUNT = 432          => sys_fsmount(args[..3]);", "id": 61}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 433, "kind": "index", "text": "SYS_LISTMOUNT = 458        => sys_listmount(args[..4]);", "id": 62}
+{"file": "kernel/core/src/device/tty/vt/manager/mod.rs", "line": 490, "kind": "expect", "text": "let vtm = VT_MANAGER.get().expect(\"`VT_MANAGER` is not initialized\");", "id": 63}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 344, "kind": "index", "text": "SYS_NEWUNAME = 160               => sys_uname(args[..1]);", "id": 64}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 290, "kind": "index", "text": "SYS_SETSID = 112           => sys_setsid(args[..0]);", "id": 65}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 224, "kind": "index", "text": "SYS_EVENTFD2 = 19                => sys_eventfd2(args[..2]);", "id": 66}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 226, "kind": "index", "text": "$fn_name($args[0] as _, $args[1] as _, $ctx)", "id": 67}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/copyup/metacopy.rs", "line": 81, "kind": "index", "text": "if value[1] as usize != written {", "id": 68}
+{"file": "kernel/core/src/time/clocks/system_wide.rs", "line": 99, "kind": "unwrap", "text": "CLOCK_MONOTONIC_COARSE_INSTANCE.get().unwrap()", "id": 69}
+{"file": "kernel/core/src/fs/vfs/notify/inotify.rs", "line": 78, "kind": "unwrap", "text": ".unwrap()", "id": 70}
+{"file": "kernel/core/src/fs/fs_impls/cgroupfs/controller/mod.rs", "line": 366, "kind": "unwrap", "text": "let cgroup_child = Arc::downcast::<CgroupNode>(child).unwrap();", "id": 71}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 213, "kind": "index", "text": "SYS_FSETXATTR = 7                => sys_fsetxattr(args[..5]);", "id": 72}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 284, "kind": "index", "text": "SYS_SETGID = 106           => sys_setgid(args[..1]);", "id": 73}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 1721, "kind": "index", "text": "if let Some((_, entries)) = dirs[i] {", "id": 74}
+{"file": "kernel/core/src/fs/vfs/path/dentry.rs", "line": 662, "kind": "unwrap", "text": "fs::vfs::notify::on_link(dentry.parent().unwrap().inode(), dentry.inode(), || {", "id": 75}
+{"file": "kernel/core/src/process/process/mod.rs", "line": 522, "kind": "unwrap", "text": "let process_group = process_group_mut.as_ref().unwrap();", "id": 76}
+{"file": "kernel/core/src/time/clocks/system_wide.rs", "line": 35, "kind": "unwrap", "text": ".unwrap()", "id": 77}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 593, "kind": "div_rem", "text": "let num_to_free = (inner.size as usize / cluster_size) as u32;", "id": 78}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 321, "kind": "index", "text": "SYS_SCHED_GET_PRIORITY_MIN = 147 => sys_sched_get_priority_min(args[..1]);", "id": 79}
+{"file": "kernel/core/src/process/posix_thread/ptrace/mod.rs", "line": 350, "kind": "unwrap", "text": "let tracee = tracee_thread.as_posix_thread().unwrap();", "id": 80}
+{"file": "kernel/core/src/fs/fs_impls/pseudofs/mod.rs", "line": 161, "kind": "unwrap", "text": "crate::fs::vfs::registry::register(&SockFsType).unwrap();", "id": 81}
+{"file": "kernel/core/src/fs/fs_impls/virtiofs/inode/ops.rs", "line": 143, "kind": "unwrap", "text": "let page_cache = inner.page_cache_mut().unwrap();", "id": 82}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 272, "kind": "index", "text": "SYS_CHOWN = 92             => sys_chown(args[..3]);", "id": 83}
+{"file": "kernel/core/src/sched/stats/loadavg.rs", "line": 69, "kind": "index", "text": "load[1] = calc_loadavg(load[1], EXP_5, new_load);", "id": 84}
+{"file": "kernel/core/src/syscall/getxattr.rs", "line": 105, "kind": "index", "text": "let converted_len = convert_file_cap(&mut raw_value[..raw_value_len])?;", "id": 85}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 420, "kind": "index", "text": "SYS_STATX = 332            => sys_statx(args[..5]);", "id": 86}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 298, "kind": "index", "text": "SYS_SETITIMER = 103              => sys_setitimer(args[..3]);", "id": 87}
+{"file": "kernel/core/src/util/net/addr/unix.rs", "line": 63, "kind": "index", "text": "sun_path[1..len + 1].copy_from_slice(&name[..]);", "id": 88}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 257, "kind": "index", "text": "SYS_FTRUNCATE = 77         => sys_ftruncate(args[..2]);", "id": 89}
+{"file": "kernel/core/src/device/tty/vt/keyboard/handler.rs", "line": 399, "kind": "unreachable", "text": "SpecialHandler::DecreaseConsole | SpecialHandler::IncreaseConsole => unreachable!(),", "id": 90}
+{"file": "kernel/core/src/fs/vfs/fs_apis/inode_ext.rs", "line": 82, "kind": "unwrap", "text": "Some(self.extension().group2().get()?.downcast_ref().unwrap())", "id": 91}
+{"file": "kernel/core/src/util/net/addr/unix.rs", "line": 57, "kind": "slice_api", "text": "sun_path[..bytes.len()].copy_from_slice(bytes);", "id": 92}
+{"file": "kernel/core/src/process/wait.rs", "line": 198, "kind": "unwrap", "text": "let tracee = thread.as_posix_thread().unwrap();", "id": 93}
+{"file": "kernel/core/src/fs/fs_impls/ext2/inode/dir/dir_entry.rs", "line": 160, "kind": "div_rem", "text": "let block_remaining = BLOCK_SIZE - offset % BLOCK_SIZE;", "id": 94}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 368, "kind": "index", "text": "SYS_IOPRIO_SET = 251       => sys_ioprio_set(args[..3]);", "id": 95}
+{"file": "kernel/core/src/fs/fs_impls/procfs/pid/task/mod.rs", "line": 298, "kind": "unwrap", "text": ".all(|task| task.as_posix_thread().unwrap().tid() != tid)", "id": 96}
+{"file": "kernel/core/src/fs/fs_impls/ext2/inode/block_manager/block_ptr_tree.rs", "line": 392, "kind": "index", "text": "let bid = self.raw_block_ptrs.block_ptrs[12];", "id": 97}
+{"file": "kernel/core/src/thread/kernel_thread.rs", "line": 120, "kind": "unwrap", "text": "TaskOptions::new(thread_fn).data(thread).build().unwrap()", "id": 98}
+{"file": "kernel/core/src/vm/page_cache/cache_page.rs", "line": 220, "kind": "index", "text": "&PAGE_WAIT_QUEUES[(self.paddr() >> PAGE_SHIFT) & PAGE_WAIT_QUEUE_MASK]", "id": 99}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 302, "kind": "div_rem", "text": "let new_num_clusters = (new_size.align_up(cluster_size) / cluster_size) as u32;", "id": 100}
+{"file": "kernel/core/src/fs/fs_impls/exfat/fs.rs", "line": 378, "kind": "todo", "text": "todo!();", "id": 101}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 209, "kind": "index", "text": "SYS_WRITEV = 20            => sys_writev(args[..3]);", "id": 102}
+{"file": "kernel/core/src/vm/vmar/vmar_impls/fork.rs", "line": 51, "kind": "unwrap", "text": "cur_cursor.jump(base).unwrap();", "id": 103}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 420, "kind": "index", "text": "\"[pid={}][tid={}][id={}][{}]\",", "id": 104}
+{"file": "kernel/core/src/process/signal/sig_disposition.rs", "line": 52, "kind": "index", "text": "self.map[idx] = SigAction::Dfl;", "id": 105}
+{"file": "kernel/core/src/fs/fs_impls/ext2/inode/block_manager/block_ptr_tree.rs", "line": 445, "kind": "index", "text": ".read_bid(path.slots[level] as usize)?;", "id": 106}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 236, "kind": "index", "text": "$fn_name($args[0] as _, $args[1] as _, $args[2] as _, $ctx, $user_ctx)", "id": 107}
+{"file": "kernel/core/src/net/socket/unix/ctrl_msg.rs", "line": 106, "kind": "unwrap", "text": "let mut file_table = current.as_thread_local().unwrap().borrow_file_table_mut();", "id": 108}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/xattr.rs", "line": 129, "kind": "unreachable", "text": "Self::Redirect => unreachable!(\"the redirect record is decoded by read_redirect\"),", "id": 109}
+{"file": "kernel/core/src/process/program_loader/elf/elf_file.rs", "line": 387, "kind": "assert", "text": "const { assert!(PATH_MAX as u64 <= u16::MAX as u64) };", "id": 110}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 325, "kind": "index", "text": "SYS_SETRLIMIT = 160        => sys_setrlimit(args[..2]);", "id": 111}
+{"file": "kernel/core/src/process/clone.rs", "line": 350, "kind": "unwrap", "text": ".unwrap()", "id": 112}
+{"file": "kernel/core/src/vm/vmar/vm_mapping.rs", "line": 816, "kind": "panic", "text": "panic!(\"The mapping does not contain the splitting range\");", "id": 113}
+{"file": "kernel/core/src/init.rs", "line": 44, "kind": "unwrap", "text": "crate::device::init_in_first_process().unwrap();", "id": 114}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 330, "kind": "index", "text": "SYS_REBOOT = 169           => sys_reboot(args[..4]);", "id": 115}
+{"file": "kernel/core/src/syscall/ptrace.rs", "line": 115, "kind": "unwrap", "text": "let tracee = tracee.as_posix_thread().unwrap();", "id": 116}
+{"file": "kernel/core/src/util/net/options/netlink.rs", "line": 58, "kind": "unwrap", "text": "let output = self.get().unwrap();", "id": 117}
+{"file": "kernel/core/src/error.rs", "line": 281, "kind": "panic", "text": "status => panic!(\"Can not convert the status: {:?} to an error\", status),", "id": 118}
+{"file": "kernel/core/src/net/socket/unix/ctrl_msg.rs", "line": 92, "kind": "div_rem", "text": "let nfiles = payload_len / size_of::<i32>();", "id": 119}
+{"file": "kernel/core/src/net/socket/netlink/kobject_uevent/mod.rs", "line": 25, "kind": "unwrap", "text": "let groups = GroupIdSet::from_group_id(KOBJECT_UEVENT_GROUP_ID).unwrap();", "id": 120}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 369, "kind": "index", "text": "SYS_IOPRIO_GET = 252       => sys_ioprio_get(args[..2]);", "id": 121}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 413, "kind": "index", "text": "SYS_SCHED_GETATTR = 315    => sys_sched_getattr(args[..4]);", "id": 122}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 258, "kind": "index", "text": "SYS_FCHOWN = 55                  => sys_fchown(args[..3]);", "id": 123}
+{"file": "kernel/core/src/device/tty/vt/keyboard/keysym.rs", "line": 477, "kind": "unwrap", "text": "(KeyCode::F12, KeySym::SwitchVt(VtIndex::new(12).unwrap())),", "id": 124}
+{"file": "kernel/core/src/device/tty/vt/manager/mod.rs", "line": 463, "kind": "index", "text": "self.state.gens[target.to_zero_based()].wrapping_add(1);", "id": 125}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/dir/rename.rs", "line": 314, "kind": "expect", "text": ".expect(\"the rename target parent is not an overlay inode\");", "id": 126}
+{"file": "kernel/core/src/process/clone.rs", "line": 385, "kind": "refcell", "text": ".borrow()", "id": 127}
+{"file": "kernel/core/src/fs/fs_impls/procfs/pid/task/fd.rs", "line": 119, "kind": "unwrap", "text": "let child = child.downcast_ref::<T::NodeType>().unwrap();", "id": 128}
+{"file": "kernel/core/src/process/posix_thread/thread_local.rs", "line": 222, "kind": "refcell", "text": "RefMut::map(self.ns_proxy.borrow_mut(), |ns_proxy| {", "id": 129}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/fs/mount/inuse.rs", "line": 224, "kind": "index", "text": "let label_component = &label[..label.floor_char_boundary(TEMP_NAME_TARGET_MAX_BYTES)];", "id": 130}
+{"file": "kernel/core/src/fs/utils/systree_inode.rs", "line": 467, "kind": "todo", "text": "unimplemented!(\"fs() method should be implemented by the concrete inode type\");", "id": 131}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/xattr.rs", "line": 225, "kind": "index", "text": "let mut raw_writer = VmWriter::from(&mut raw_list[..]).to_fallible();", "id": 132}
+{"file": "kernel/core/src/fs/fs_impls/exfat/dentry.rs", "line": 373, "kind": "index", "text": "if let ExfatDentry::Stream(stream) = self.dentries[Self::ES_IDX_STREAM] {", "id": 133}
+{"file": "kernel/core/src/security/tsm.rs", "line": 195, "kind": "index", "text": "let mut writer = VmWriter::from(&mut inblob[..]);", "id": 134}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 335, "kind": "index", "text": "SYS_GETRESGID = 150              => sys_getresgid(args[..3]);", "id": 135}
+{"file": "kernel/core/src/fs/vfs/path/mount.rs", "line": 810, "kind": "unwrap", "text": "current = weak_parent.upgrade().unwrap();", "id": 136}
+{"file": "kernel/core/src/fs/fs_impls/ext2/super_block.rs", "line": 226, "kind": "div_rem", "text": "let nr_block_groups = (blocks_after_first_data / nr_blocks_per_group as u64) + 1;", "id": 137}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 1407, "kind": "unwrap", "text": "let (src_idx, src_inode) = self_dir.get_entry(&old_name).unwrap();", "id": 138}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/dir/link.rs", "line": 88, "kind": "expect", "text": ".expect(\"the link source is not an overlay inode\");", "id": 139}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 247, "kind": "index", "text": "SYS_KILL = 62              => sys_kill(args[..2]);", "id": 140}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/xattr.rs", "line": 157, "kind": "unreachable", "text": "unreachable!(\"the two owner-decoded records carry no marker value to call positive\")", "id": 141}
+{"file": "kernel/core/src/fs/fs_impls/cgroupfs/systree_node.rs", "line": 248, "kind": "unwrap", "text": "old_cgroup_processes.remove(&process.pid()).unwrap();", "id": 142}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/dir/rename.rs", "line": 312, "kind": "expect", "text": ".expect(\"the rename source is not an overlay inode\");", "id": 143}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 426, "kind": "unwrap", "text": "let dentry = dentry_result.unwrap()?;", "id": 144}
+{"file": "kernel/core/src/fs/fs_impls/exfat/utils.rs", "line": 103, "kind": "div_rem", "text": "(date_time.second() as u32 % 2 * 100 + date_time.nanosecond() / NSEC_PER_10MSEC) as u8;", "id": 145}
+{"file": "kernel/core/src/process/process/terminal.rs", "line": 127, "kind": "unwrap", "text": "let process_group = process_group_mut.as_ref().unwrap();", "id": 146}
+{"file": "kernel/core/src/fs/fs_impls/virtiofs/inode/mod.rs", "line": 165, "kind": "unwrap", "text": "self.fs.upgrade().unwrap()", "id": 147}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 171, "kind": "div_rem", "text": "let sector_id = inner.get_sector_id(idx * PAGE_SIZE / fs.sector_size())?;", "id": 148}
+{"file": "kernel/core/src/fs/vfs/path/mod.rs", "line": 1168, "kind": "index", "text": "name_bytes[0] == DOT_BYTE && name_bytes[1] == DOT_BYTE", "id": 149}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 251, "kind": "expect", "text": ".expect(\"exfat allocated size overflow\")", "id": 150}
+{"file": "kernel/core/src/fs/fs_impls/exfat/dentry.rs", "line": 369, "kind": "index", "text": "self.dentries[Self::ES_IDX_FILE] = ExfatDentry::File(*file);", "id": 151}
+{"file": "kernel/core/src/fs/fs_impls/exfat/dentry.rs", "line": 719, "kind": "index", "text": "name[..end - start].copy_from_slice(&self.0[start..end]);", "id": 152}
+{"file": "kernel/core/src/process/signal/sig_disposition.rs", "line": 30, "kind": "index", "text": "self.map[idx]", "id": 153}
+{"file": "kernel/core/src/util/ioctl/mod.rs", "line": 419, "kind": "assert", "text": "assert!(", "id": 154}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 214, "kind": "index", "text": "SYS_MSYNC = 26             => sys_msync(args[..3]);", "id": 155}
+{"file": "kernel/core/src/fs/fs_impls/procfs/pid/task/cgroup.rs", "line": 46, "kind": "unwrap", "text": "let thread_local = current_task.as_thread_local().unwrap();", "id": 156}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 405, "kind": "index", "text": "SYS_PREADV = 295           => sys_preadv(args[..5]);", "id": 157}
+{"file": "kernel/core/src/fs/fs_impls/pseudofs/nsfs.rs", "line": 67, "kind": "unwrap", "text": "NSFS_MOUNT.call_once(|| Mount::new_pseudo(Self::singleton().clone()).unwrap())", "id": 158}
+{"file": "kernel/core/src/sched/stats/loadavg.rs", "line": 68, "kind": "index", "text": "load[0] = calc_loadavg(load[0], EXP_1, new_load);", "id": 159}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 980, "kind": "unwrap", "text": "let dev_type = type_.device_type().unwrap();", "id": 160}
+{"file": "kernel/core/src/init.rs", "line": 159, "kind": "expect", "text": ".expect(\"failed to run the init process\")", "id": 161}
+{"file": "kernel/core/src/fs/fs_impls/procfs/sys/kernel/uts.rs", "line": 155, "kind": "index", "text": "let mut writer = VmWriter::from(&mut value[offset..]).to_fallible();", "id": 162}
+{"file": "kernel/core/src/net/socket/vsock/transport/connection/utils.rs", "line": 85, "kind": "unwrap", "text": "let timer_manager = JIFFIES_TIMER_MANAGER.get().unwrap();", "id": 163}
+{"file": "kernel/core/src/device/misc/hwrng.rs", "line": 57, "kind": "unwrap", "text": "Some(DevtmpfsNodeMeta::new(\"hwrng\").unwrap())", "id": 164}
+{"file": "kernel/core/src/device/tty/vt/manager/mod.rs", "line": 75, "kind": "unwrap", "text": "const MIN_DEFAULT_ALLOCATED_VT_INDEX: VtIndex = VtIndex::new(1).unwrap();", "id": 165}
+{"file": "kernel/core/src/sched/sched_class/fair.rs", "line": 153, "kind": "div_rem", "text": "let delta = delta * WEIGHT_0 / weight;", "id": 166}
+{"file": "kernel/core/src/fs/fs_impls/exfat/dentry.rs", "line": 329, "kind": "slice_api", "text": "let (_, to_write) = bytes.split_at_mut(i * DENTRY_SIZE);", "id": 167}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 1042, "kind": "unwrap", "text": "page_cache: PageCache::new_with_backend(size, weak_self.clone() as _).unwrap(),", "id": 168}
+{"file": "kernel/core/src/syscall/flock.rs", "line": 39, "kind": "panic", "text": "panic!(\"invalid flockops\");", "id": 169}
+{"file": "kernel/core/src/device/tty/vt/keyboard/keysym.rs", "line": 476, "kind": "unwrap", "text": "(KeyCode::F11, KeySym::SwitchVt(VtIndex::new(11).unwrap())),", "id": 170}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 1403, "kind": "unwrap", "text": "let mut self_dir = self_dir.unwrap();", "id": 171}
+{"file": "kernel/core/src/process/rlimit.rs", "line": 120, "kind": "assert", "text": "assert!(cur <= max, \"the current rlimit exceeds the max rlimit\");", "id": 172}
+{"file": "kernel/core/src/process/signal/sig_num.rs", "line": 30, "kind": "panic", "text": "panic!(\"invalid signal number\")", "id": 173}
+{"file": "kernel/core/src/syscall/pidfd_getfd.rs", "line": 41, "kind": "unwrap", "text": ".unwrap()", "id": 174}
+{"file": "kernel/core/src/util/net/addr/family.rs", "line": 220, "kind": "unwrap", "text": "let current_task = Task::current().unwrap();", "id": 175}
+{"file": "kernel/core/src/syscall/pidfd_send_signal.rs", "line": 154, "kind": "unwrap", "text": "process.main_thread().as_posix_thread().unwrap().tid(),", "id": 176}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 261, "kind": "index", "text": "SYS_FCHDIR = 81            => sys_fchdir(args[..1]);", "id": 177}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/dir/rename.rs", "line": 773, "kind": "index", "text": "while position > 0 && ordered[position - 1].0 > ordered[position].0 {", "id": 178}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 288, "kind": "index", "text": "SYS_EXIT = 93                    => sys_exit(args[..1], &mut user_ctx);", "id": 179}
+{"file": "kernel/core/src/time/clocks/system_wide.rs", "line": 76, "kind": "unwrap", "text": "CLOCK_REALTIME_COARSE_INSTANCE.get().unwrap()", "id": 180}
+{"file": "kernel/core/src/process/posix_thread/futex.rs", "line": 398, "kind": "unwrap", "text": "FUTEX_BUCKETS.get().unwrap().get_bucket(key)", "id": 181}
+{"file": "kernel/core/src/syscall/select.rs", "line": 240, "kind": "div_rem", "text": "self.fds_bits[fd / USIZE_BITS] &= !(1 << (fd % USIZE_BITS));", "id": 182}
+{"file": "kernel/core/src/fs/vfs/notify/inotify.rs", "line": 162, "kind": "unwrap", "text": ".unwrap()", "id": 183}
+{"file": "kernel/core/src/process/process/terminal.rs", "line": 220, "kind": "unwrap", "text": "let process_group = process_group_mut.as_ref().unwrap();", "id": 184}
+{"file": "kernel/core/src/net/socket/vsock/transport/connection/recv.rs", "line": 179, "kind": "index", "text": "packets: &mut packet_pool[0..num_packets],", "id": 185}
+{"file": "kernel/core/src/device/evdev/mod.rs", "line": 118, "kind": "unwrap", "text": ".unwrap();", "id": 186}
+{"file": "kernel/core/src/fs/fs_impls/pseudofs/mod.rs", "line": 160, "kind": "unwrap", "text": "crate::fs::vfs::registry::register(&PipeFsType).unwrap();", "id": 187}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 274, "kind": "index", "text": "$args[3] as _,", "id": 188}
+{"file": "kernel/core/src/arch/x86/ptrace.rs", "line": 652, "kind": "slice_api", "text": "bytes[word_range(offset)].copy_from_slice(&value.to_ne_bytes());", "id": 189}
+{"file": "kernel/core/src/fs/fs_impls/exfat/bitmap.rs", "line": 54, "kind": "div_rem", "text": "if (buf[idx as usize / BITS_PER_BYTE] & (1 << (idx % BITS_PER_BYTE as u32))) == 0 {", "id": 190}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 253, "kind": "index", "text": "$args[3] as _,", "id": 191}
+{"file": "kernel/core/src/fs/fs_impls/exfat/inode.rs", "line": 1438, "kind": "unwrap", "text": "let parent_inode = inner.get_parent_inode().unwrap();", "id": 192}
+{"file": "kernel/core/src/process/exit.rs", "line": 100, "kind": "unwrap", "text": "let mut parent = current_process.parent().lock().process().upgrade().unwrap();", "id": 193}
+{"file": "kernel/core/src/fs/fs_impls/procfs/sys/kernel/uts.rs", "line": 105, "kind": "unwrap", "text": "let thread_local = current_task.as_thread_local().unwrap();", "id": 194}
+{"file": "kernel/core/src/fs/fs_impls/devpts/mod.rs", "line": 155, "kind": "unwrap", "text": "crate::fs::vfs::registry::register(&DevPtsType).unwrap();", "id": 195}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/fs/mount/inuse.rs", "line": 115, "kind": "expect", "text": ".expect(\"the overlay claim extension group holds only the claim slot\");", "id": 196}
+{"file": "kernel/core/src/syscall/ptrace.rs", "line": 97, "kind": "unwrap", "text": "let tracee = tracee.as_posix_thread().unwrap();", "id": 197}
+{"file": "kernel/core/src/net/socket/netlink/table/mod.rs", "line": 85, "kind": "unwrap", "text": "&NETLINK_SOCKET_TABLE.get().unwrap().uevent", "id": 198}
+{"file": "kernel/core/src/fs/fs_impls/devtmpfs/tree.rs", "line": 112, "kind": "unwrap", "text": "let parent_ram_inode = parent_inode.downcast_ref::<RamInode>().unwrap();", "id": 199}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 295, "kind": "index", "text": "SYS_SETRESUID = 117        => sys_setresuid(args[..3]);", "id": 200}
+{"file": "kernel/core/src/syscall/clock_gettime.rs", "line": 135, "kind": "unwrap", "text": "let posix_thread = thread.as_posix_thread().unwrap();", "id": 201}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 383, "kind": "index", "text": "SYS_MREMAP = 216                 => sys_mremap(args[..5]);", "id": 202}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 305, "kind": "index", "text": "SYS_PTRACE = 117                 => sys_ptrace(args[..4]);", "id": 203}
+{"file": "kernel/core/src/net/socket/util/options.rs", "line": 216, "kind": "unwrap", "text": "let recv_buf = clamp_socket_buf(socket_recv_buf.get().unwrap());", "id": 204}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 403, "kind": "index", "text": "SYS_PREADV2 = 286                => sys_preadv2(args[..6]);", "id": 205}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 251, "kind": "index", "text": "SYS_SEMCTL = 66            => sys_semctl(args[..4]);", "id": 206}
+{"file": "kernel/core/src/fs/mod.rs", "line": 83, "kind": "unwrap", "text": ".unwrap()", "id": 207}
+{"file": "kernel/core/src/fs/fs_impls/ext2/block_group.rs", "line": 522, "kind": "div_rem", "text": "((ino - 1) % self.nr_inodes_per_group) as u16", "id": 208}
+{"file": "kernel/core/src/arch/arm/cpu.rs", "line": 116, "kind": "index", "text": "self.regs[$idx] = $regs.$name as u64;", "id": 209}
+{"file": "kernel/core/src/fs/fs_impls/pseudofs/nsfs.rs", "line": 276, "kind": "unwrap", "text": "let current_task = Task::current().unwrap();", "id": 210}
+{"file": "kernel/core/src/process/posix_thread/exit.rs", "line": 117, "kind": "refcell", "text": "drop_after!(thread_local.vmar().borrow_mut().take());", "id": 211}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 273, "kind": "index", "text": "SYS_PSELECT6 = 72                => sys_pselect6(args[..6]);", "id": 212}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 194, "kind": "index", "text": "SYS_FSTAT = 5              => sys_fstat(args[..2]);", "id": 213}
+{"file": "kernel/core/src/fs/fs_impls/exfat/bitmap.rs", "line": 246, "kind": "div_rem", "text": "let mut cur_unit_index = start_cluster_index / unit_size;", "id": 214}
+{"file": "kernel/core/src/fs/fs_impls/procfs/sys/kernel/uts.rs", "line": 137, "kind": "unwrap", "text": "let current_task = Task::current().unwrap();", "id": 215}
+{"file": "kernel/core/src/net/socket/unix/datagram/message.rs", "line": 217, "kind": "unwrap", "text": "let message = inner.messages.front_mut().unwrap();", "id": 216}
+{"file": "kernel/core/src/process/wait.rs", "line": 255, "kind": "unwrap", "text": "let tracee = thread.as_posix_thread().unwrap();", "id": 217}
+{"file": "kernel/core/src/fs/fs_impls/overlayfs/inode/identity.rs", "line": 324, "kind": "expect", "text": ".expect(\"a real object references a configured lower layer\"),", "id": 218}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 416, "kind": "unwrap", "text": ".unwrap()", "id": 219}
+{"file": "kernel/core/src/fs/fs_impls/exfat/mod.rs", "line": 16, "kind": "unwrap", "text": "crate::fs::vfs::registry::register(&EXFAT_TYPE).unwrap();", "id": 220}
+{"file": "kernel/core/src/fs/fs_impls/exfat/fat.rs", "line": 122, "kind": "unwrap", "text": "self.fs.upgrade().unwrap()", "id": 221}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 395, "kind": "index", "text": "SYS_FALLOCATE = 285        => sys_fallocate(args[..4]);", "id": 222}
+{"file": "kernel/core/src/fs/vfs/fs_apis/inode.rs", "line": 730, "kind": "unwrap", "text": "let thread_local = task.as_thread_local().unwrap();", "id": 223}
+{"file": "kernel/core/src/fs/vfs/path/resolver.rs", "line": 404, "kind": "unwrap", "text": "let parent_mount = self.root.mount.parent().unwrap().upgrade().unwrap();", "id": 224}
+{"file": "kernel/core/src/context.rs", "line": 85, "kind": "unwrap", "text": "VmarSnapshot::from(self.0.as_ref().unwrap().clone_weak())", "id": 225}
+{"file": "kernel/core/src/process/pid_table.rs", "line": 52, "kind": "unwrap", "text": "debug_assert_eq!(tid, thread.as_posix_thread().unwrap().tid());", "id": 226}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 348, "kind": "index", "text": "SYS_FUTEX = 202            => sys_futex(args[..6]);", "id": 227}
+{"file": "kernel/core/src/fs/fs_impls/procfs/pid/task/fd.rs", "line": 147, "kind": "unwrap", "text": "let posix_thread = thread.as_posix_thread().unwrap();", "id": 228}
+{"file": "kernel/core/src/fs/fs_impls/ext2/fs.rs", "line": 550, "kind": "index", "text": "let group = &self.block_groups[group_idx];", "id": 229}
+{"file": "kernel/core/src/fs/fs_impls/ext2/inode/symlink.rs", "line": 41, "kind": "slice_api", "text": "self.block_ptrs.as_mut_bytes()[..target.len()].copy_from_slice(target);", "id": 230}
+{"file": "kernel/core/src/thread/mod.rs", "line": 130, "kind": "unwrap", "text": "self.task.upgrade().unwrap().start();", "id": 231}
+{"file": "kernel/core/src/syscall/arch/x86.rs", "line": 241, "kind": "index", "text": "SYS_CLONE = 56             => sys_clone(args[..5], &user_ctx);", "id": 232}
+{"file": "kernel/core/src/process/signal/mod.rs", "line": 120, "kind": "unwrap", "text": "PtraceStopResult::NotTraced(dequeued) => (dequeued.unwrap().unwrap(), sig_action),", "id": 233}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 256, "kind": "index", "text": "SYS_FCHMODAT = 53                => sys_fchmodat(args[..3]);", "id": 234}
+{"file": "kernel/core/src/thread/work_queue/worker.rs", "line": 75, "kind": "unwrap", "text": "let thread = self.bound_task.as_thread().unwrap();", "id": 235}
+{"file": "kernel/core/src/sched/sched_class/real_time.rs", "line": 179, "kind": "index", "text": "&mut self.array[usize::from(!self.index)]", "id": 236}
+{"file": "kernel/core/src/arch/x86/power.rs", "line": 28, "kind": "unwrap", "text": "let acpi_info = ACPI_INFO.get().unwrap();", "id": 237}
+{"file": "kernel/core/src/syscall/arch/generic.rs", "line": 349, "kind": "index", "text": "SYS_GETRUSAGE = 165              => sys_getrusage(args[..2]);", "id": 238}
+{"file": "kernel/core/src/process/rlimit.rs", "line": 73, "kind": "index", "text": "rlimits[ResourceType::RLIMIT_RTTIME as usize] = RLimit64::new(RLIM_INFINITY, RLIM_INFINITY);", "id": 239}
+{"file": "kernel/core/src/net/socket/unix/datagram/message.rs", "line": 255, "kind": "unwrap", "text": "let inner = inner.as_ref().unwrap();", "id": 240}
+{"file": "kernel/core/src/syscall/mod.rs", "line": 263, "kind": "index", "text": "$args[2] as _,", "id": 241}
+{"file": "kernel/core/src/fs/fs_impls/ramfs/fs.rs", "line": 1301, "kind": "unwrap", "text": "let mut self_dir = self.inner.as_direntry().unwrap().write();", "id": 242}
+{"file": "kernel/core/src/net/socket/netlink/route/message/attr/link.rs", "line": 165, "kind": "unwrap", "text": "(LinkAttrClass::TXQLEN, 4) => Self::TxqLen(reader.read_val_opt::<u32>()?.unwrap()),", "id": 243}
+{"file": "kernel/core/src/device/misc/tdxguest.rs", "line": 126, "kind": "todo", "text": "_ => todo!(),", "id": 244}
+{"file": "kernel/core/src/fs/fs_impls/cgroupfs/controller/cpu.rs", "line": 331, "kind": "unwrap", "text": "node.inner.as_ref().unwrap().account(cpu, stat_kind);", "id": 245}

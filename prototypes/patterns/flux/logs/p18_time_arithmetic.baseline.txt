@@ -1,0 +1,36 @@
+error[E0999]: call to core[223e]::time::{impl#1}::add may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:22:21
+   |
+22 |             coarse: boot + elapsed,
+   |                     ^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::time::{impl#0}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:19:23
+   |
+19 |         let elapsed = Duration::new(elapsed_secs as u64, nanos);
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::time::{impl#3}::sub may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:33:9
+   |
+33 |         clock.coarse - clock.boot
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:39:14
+   |
+39 |         Some(deadline.checked_sub(now).unwrap())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to core[223e]::time::{impl#0}::checked_sub may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs:39:14
+   |
+39 |         Some(deadline.checked_sub(now).unwrap())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 5 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

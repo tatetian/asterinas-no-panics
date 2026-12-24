@@ -1,0 +1,34 @@
+[
+  {
+    "stage": "imported-model",
+    "command": [
+      "cargo",
+      "+nightly-2026-11-23",
+      "flux",
+      "check",
+      "--manifest-path",
+      "/tmp/p8-iterator-control/Cargo.toml",
+      "--target",
+      "x86_64-unknown-none",
+      "--message-format",
+      "short"
+    ],
+    "exit_code": 101
+  },
+  {
+    "stage": "repaired-model",
+    "command": [
+      "cargo",
+      "+nightly-2026-11-23",
+      "flux",
+      "check",
+      "--manifest-path",
+      "/root/Workspace/asterinas-no-panic/no-panic/prototypes/contract-ablation/repros/iterator-control/Cargo.toml",
+      "--target",
+      "x86_64-unknown-none",
+      "--message-format",
+      "short"
+    ],
+    "exit_code": 0
+  }
+]

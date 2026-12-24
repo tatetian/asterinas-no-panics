@@ -1,0 +1,36 @@
+error[E0999]: call to alloc[2c3a]::slice::{impl#0}::to_vec may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs:18:43
+   |
+18 |             file_table: RefCell::new(Some(files.to_vec())),
+   |                                           ^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs:22:52
+   |
+22 |         Ref::map(self.file_table.borrow(), |table| table.as_ref().unwrap())
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to core[223e]::cell::{impl#48}::map may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs:22:9
+   |
+22 |         Ref::map(self.file_table.borrow(), |table| table.as_ref().unwrap())
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs:22:18
+   |
+22 |         Ref::map(self.file_table.borrow(), |table| table.as_ref().unwrap())
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::cell::{impl#31}::borrow_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs:25:9
+   |
+25 |         self.file_table.borrow_mut().take()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 5 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

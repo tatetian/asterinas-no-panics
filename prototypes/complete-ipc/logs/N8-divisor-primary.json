@@ -1,0 +1,24 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 339,
+    "column": 27,
+    "message": "assertion might fail: possible remainder with a divisor of zero",
+    "owner": "ipc::semaphore::system_v::sem::check_dup_sops",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::check_dup_sops'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 197,
+    "column": 1,
+    "message": "fixpoint query timed out",
+    "owner": "",
+    "notes": [
+      "the timeout is set to 20s with `-Ffixpoint-timeout`"
+    ],
+    "expansion_target": null
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "primary_span_count": 4,
+  "module_owner_count": 8,
+  "distinct_failing_owners": 6,
+  "compiler_reported_errors": 18427,
+  "full_exit": 101,
+  "full_seconds": 419.513,
+  "module_timed_bodies": 153,
+  "ledger_records": 639,
+  "ledger_by_category": {
+    "LIB": 588,
+    "GEN": 6,
+    "CTX": 11,
+    "FMT": 11,
+    "OSTD": 23
+  },
+  "ledger_by_tier": {
+    "1": 28,
+    "3": 573,
+    "2": 38
+  },
+  "inherited_ledger_records_not_reaudited": 517,
+  "starting_instances": 152,
+  "starting_status": {
+    "no_final_diagnostic_for_starting_obligation": 146,
+    "remaining_or_replaced": 6
+  },
+  "techniques": {
+    "Declared lock/guardian context": 10,
+    "Clock context plus bounded GCD fix": 5,
+    "FMT family and explicit equivalent Debug implementations": 30,
+    "Widen fair time-slice arithmetic (fix proposal)": 1,
+    "Open: lifecycle or capacity obligation": 6,
+    "Carry checked Task/Thread pairs in queues": 4,
+    "Source-cited library/OSTD contract": 24,
+    "Proved nonzero atomic weight domain": 1,
+    "Length-indexed bitvec contracts and bitmap recovery fix": 15,
+    "Proved atomic priority range": 1,
+    "Equivalent explicit comparison/loop/refined combinator": 8,
+    "CPU-count refinements and explicit bounded traversal": 19,
+    "Bounded scalar load-average arithmetic": 5,
+    "Declared singleton/registration context": 4,
+    "Narrow atomic API and prove stable admissible values": 18,
+    "Expose lock guard; invoke callback in its effect scope": 1
+  },
+  "flux_runs": 34,
+  "normal_runs": 2,
+  "flux_seconds": 790.523,
+  "normal_seconds": 27.948,
+  "full_runs": 1,
+  "target_bytes": 1766875905,
+  "target_du": "1.7G"
+}

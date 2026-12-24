@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:6096 ~ alloc[95af]::collections::linked_list::{impl#31}::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:6097 ~ alloc[95af]::collections::linked_list::{impl#31}::A),
+            index: 1,
+            name: "A",
+        },
+    ],
+    has_self: false,
+}

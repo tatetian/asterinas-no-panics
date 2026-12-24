@@ -1,0 +1,186 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:472:1: 472:36>::fmt` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:472:1: 472:36>::fmt(_1: &sched::sched_class::SchedAttr, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _4: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _5: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _6: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _7: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _8: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _9: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _10: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _11: &mut core::fmt::DebugStruct<'_, '_>;
+    let mut _12: core::fmt::DebugStruct<'_, '_>;
+    let mut _13: &mut core::fmt::Formatter<'_>;
+    let mut _14: &str;
+    let _15: &str;
+    let mut _16: &str;
+    let _17: &str;
+    let mut _18: &dyn core::fmt::Debug;
+    let mut _19: &sched::sched_class::policy::SchedPolicyState;
+    let _20: &sched::sched_class::policy::SchedPolicyState;
+    let mut _21: &str;
+    let _22: &str;
+    let mut _23: &dyn core::fmt::Debug;
+    let mut _24: &ostd::task::AtomicCpuId;
+    let _25: &ostd::task::AtomicCpuId;
+    let mut _26: &str;
+    let _27: &str;
+    let mut _28: &dyn core::fmt::Debug;
+    let mut _29: &sched::sched_class::real_time::RealTimeAttr;
+    let _30: &sched::sched_class::real_time::RealTimeAttr;
+    let mut _31: &str;
+    let _32: &str;
+    let mut _33: &dyn core::fmt::Debug;
+    let mut _34: &sched::sched_class::fair::FairAttr;
+    let _35: &sched::sched_class::fair::FairAttr;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &mut (*_2);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = const "SchedAttr";
+        _14 = &(*_15);
+        _12 = core::fmt::Formatter::<'_>::debug_struct(move _13, move _14) -> [return: bb1, unwind: bb7];
+    }
+
+    bb1: {
+        _11 = &mut _12;
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = const "policy";
+        _16 = &(*_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = &((*_1).0: sched::sched_class::policy::SchedPolicyState);
+        _19 = &(*_20);
+        _18 = move _19 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_19);
+        _10 = core::fmt::DebugStruct::<'_, '_>::field(move _11, move _16, move _18) -> [return: bb2, unwind: bb7];
+    }
+
+    bb2: {
+        _9 = &mut (*_10);
+        StorageDead(_18);
+        StorageDead(_16);
+        StorageDead(_11);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = const "last_cpu";
+        _21 = &(*_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = &((*_1).1: ostd::task::AtomicCpuId);
+        _24 = &(*_25);
+        _23 = move _24 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_24);
+        _8 = core::fmt::DebugStruct::<'_, '_>::field(move _9, move _21, move _23) -> [return: bb3, unwind: bb7];
+    }
+
+    bb3: {
+        _7 = &mut (*_8);
+        StorageDead(_23);
+        StorageDead(_21);
+        StorageDead(_9);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = const "real_time";
+        _26 = &(*_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = &((*_1).2: sched::sched_class::real_time::RealTimeAttr);
+        _29 = &(*_30);
+        _28 = move _29 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_29);
+        _6 = core::fmt::DebugStruct::<'_, '_>::field(move _7, move _26, move _28) -> [return: bb4, unwind: bb7];
+    }
+
+    bb4: {
+        _5 = &mut (*_6);
+        StorageDead(_28);
+        StorageDead(_26);
+        StorageDead(_7);
+        StorageLive(_31);
+        StorageLive(_32);
+        _32 = const "fair";
+        _31 = &(*_32);
+        StorageLive(_33);
+        StorageLive(_34);
+        StorageLive(_35);
+        _35 = &((*_1).3: sched::sched_class::fair::FairAttr);
+        _34 = &(*_35);
+        _33 = move _34 as &dyn core::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageDead(_34);
+        _4 = core::fmt::DebugStruct::<'_, '_>::field(move _5, move _31, move _33) -> [return: bb5, unwind: bb7];
+    }
+
+    bb5: {
+        _3 = &mut (*_4);
+        StorageDead(_33);
+        StorageDead(_31);
+        StorageDead(_5);
+        _0 = core::fmt::DebugStruct::<'_, '_>::finish(move _3) -> [return: bb6, unwind: bb7];
+    }
+
+    bb6: {
+        StorageDead(_35);
+        StorageDead(_32);
+        StorageDead(_30);
+        StorageDead(_27);
+        StorageDead(_25);
+        StorageDead(_22);
+        StorageDead(_20);
+        StorageDead(_17);
+        StorageDead(_15);
+        StorageDead(_12);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb7 (cleanup): {
+        resume;
+    }
+}
+
+alloc53578 (size: 4, align: 1) {
+    66 61 69 72                                     │ fair
+}
+
+alloc53577 (size: 9, align: 1) {
+    72 65 61 6c 5f 74 69 6d 65                      │ real_time
+}
+
+alloc53576 (size: 8, align: 1) {
+    6c 61 73 74 5f 63 70 75                         │ last_cpu
+}
+
+alloc53575 (size: 9, align: 1) {
+    53 63 68 65 64 41 74 74 72                      │ SchedAttr
+}
+
+alloc53536 (size: 6, align: 1) {
+    70 6f 6c 69 63 79                               │ policy
+}

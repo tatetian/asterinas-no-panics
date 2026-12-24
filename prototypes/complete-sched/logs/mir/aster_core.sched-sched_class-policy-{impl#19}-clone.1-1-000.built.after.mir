@@ -1,0 +1,11 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:36:10: 36:15>::clone` after built
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:36:10: 36:15>::clone(_1: &sched::sched_class::policy::LinuxSchedPolicy) -> sched::sched_class::policy::LinuxSchedPolicy {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::LinuxSchedPolicy;
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}

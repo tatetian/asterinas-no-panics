@@ -1,0 +1,13 @@
+[package]
+name = "p8-iterator-control"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[lib]
+path = "lib.rs"
+[dependencies]
+flux-core = { path = "../../specs/flux-core" }
+[package.metadata.flux]
+enabled = true
+no-panic = true
+check-overflow = "lazy"

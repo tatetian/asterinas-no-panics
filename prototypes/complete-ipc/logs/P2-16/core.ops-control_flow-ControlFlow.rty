@@ -1,0 +1,8 @@
+Transparent(
+    EarlyBinder(
+        [
+            (C) => ControlFlow { true },
+            (B) => ControlFlow { false },
+        ],
+    ),
+)

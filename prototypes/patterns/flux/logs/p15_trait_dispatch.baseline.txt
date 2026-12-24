@@ -1,0 +1,35 @@
+error[E0999]: call to core[223e]::cmp::impls::{impl#59}::min may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:29:25
+   |
+29 |             let count = writer.len().min(self.0.len() - offset);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:30:52
+   |
+30 |             writer[..count].copy_from_slice(&self.0[offset..offset + count]);
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::slice::{impl#0}::copy_from_slice may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:30:13
+   |
+30 |             writer[..count].copy_from_slice(&self.0[offset..offset + count]);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::slice::{impl#0}::fill may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:36:13
+   |
+36 |             writer.fill(0);
+   |             ^^^^^^^^^^^^^^
+
+error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs:1739:17
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs:47:13
+   |
+47 |             Arc::new(Data(data.to_vec()))
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: unsupported unsize cast from `Arc<{ Data | * }>` to `std::sync::Arc<dyn Inode + '?6, std::alloc::Global>`
+
+error: aborting due to 5 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

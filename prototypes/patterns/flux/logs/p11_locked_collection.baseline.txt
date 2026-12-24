@@ -1,0 +1,69 @@
+error[E0999]: call to std[2523]::sync::poison::mutex::{impl#7}::lock may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:18:9
+   |
+18 |         self.0.lock().unwrap_or_else(|poison| poison.into_inner())
+   |         ^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::result::{impl#0}::unwrap_or_else may panic: MightPanic(UnresolvedCall(DefId(2:4806 ~ core[223e]::ops::function::FnOnce::call_once)))
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:18:9
+   |
+18 |         self.0.lock().unwrap_or_else(|poison| poison.into_inner())
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:35:15
+   |
+35 |         timers[id] = Some(Arc::new(value));
+   |               ^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:35:15
+   |
+35 |         timers[id] = Some(Arc::new(value));
+   |               ^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#4}::resize may panic: MightPanic(UnresolvedCall(DefId(3:9787 ~ alloc[2c3a]::vec::spec_extend_with::SpecExtendWith::spec_extend_with)))
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:33:13
+   |
+33 |             timers.resize(id + 1, None);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:35:27
+   |
+35 |         timers[id] = Some(Arc::new(value));
+   |                           ^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:43:15
+   |
+43 |         timers[id].clone()
+   |               ^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:43:15
+   |
+43 |         timers[id].clone()
+   |               ^^^^
+
+error[E0999]: call to core[223e]::option::{impl#6}::clone may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:43:9
+   |
+43 |         timers[id].clone()
+   |         ^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:46:22
+   |
+46 |         let timers = Arc::new(Mutex::new(Vec::new()));
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 10 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,19 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_case --cfg bad_only --cfg bad_unchecked_map /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs
+verification results:: 0 verified, 1 errors
+error: precondition not satisfied
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p16_iterator_closure.rs:108:9
+    |
+108 | /         indices
+109 | |             .iter()
+110 | |             .map(
+111 | |                 #[cfg_attr(verus_keep_ghost, verus_spec(r: u64 => requires *i < table.len()))]
+112 | |                 |i: &usize| table[*i],
+113 | |             )
+    | |_____________^
+    |
+   --> std_specs/iter.rs:356:12
+    |
+    = note: failed precondition
+
+error: aborting due to 1 previous error
+

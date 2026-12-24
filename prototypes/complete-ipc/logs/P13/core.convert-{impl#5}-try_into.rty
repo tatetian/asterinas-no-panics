@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:4113 ~ core[c3cc]::convert::{impl#5}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:4113 ~ core[c3cc]::convert::{impl#5}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(T[@s]) -> {out. Result<{v. U[v] | <(U) as TryFrom<T>>::from_val(s, v) }, <U as TryFrom<T>>::Error>[out] | <(U) as TryFrom<T>>::succeeds(s, out) },
+)

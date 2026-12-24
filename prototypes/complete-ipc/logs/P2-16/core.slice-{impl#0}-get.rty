@@ -1,0 +1,29 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:16034 ~ core[c3cc]::slice::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:16071 ~ core[c3cc]::slice::{impl#0}::get::I),
+                index: 1,
+                name: "I",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:16034 ~ core[c3cc]::slice::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80642 ~ core[c3cc]::slice::{impl#0}::get::'_)) } [T][@n], I[@idx]) -> Option<&DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(1:80642 ~ core[c3cc]::slice::{impl#0}::get::'_)) } <I as SliceIndex<[T]>>::Output>[Option { <(I) as SliceIndex<[T]>>::in_bounds(idx, n) }],
+)

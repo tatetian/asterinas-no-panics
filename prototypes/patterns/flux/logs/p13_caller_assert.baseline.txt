@@ -1,0 +1,15 @@
+error[E0999]: call to core[223e]::panicking::panic may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs:25:9
+   |
+25 |         assert!(index >= NUM_SPECIAL_ENTRIES);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::iter::traits::iterator::Iterator::collect may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs:32:37
+   |
+32 |         let mut children = Children(entries.iter().copied().map(Some).collect());
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:14:10: 14:15>::clone` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<aster_util::ranged_integer::RangedU8<1, 99>>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/policy.rs:19:9: 19:34, inferred_ty: core::clone::AssertParamIsClone<aster_util::ranged_integer::RangedU8<1, 99>>
+| 1: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<sched::sched_class::real_time::RealTimePolicy>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/policy.rs:20:9: 20:34, inferred_ty: core::clone::AssertParamIsClone<sched::sched_class::real_time::RealTimePolicy>
+| 2: user_ty: Canonical { value: Ty(core::clone::AssertParamIsClone<sched::nice::Nice>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/policy.rs:22:10: 22:14, inferred_ty: core::clone::AssertParamIsClone<sched::nice::Nice>
+|
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:14:10: 14:15>::clone(_1: &sched::sched_class::policy::SchedPolicy) -> sched::sched_class::policy::SchedPolicy {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicy;
+    scope 1 {
+        scope 2 {
+            scope 3 {
+            }
+        }
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}

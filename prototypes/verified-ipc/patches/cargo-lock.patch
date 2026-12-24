@@ -1,0 +1,77 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -190,6 +190,8 @@
+  "smallvec",
+  "sparse-id-alloc",
+  "spin",
++ "stoic-core-specs",
++ "stoic-ostd-specs",
+  "takeable",
+  "tdx-guest",
+  "time",
+@@ -859,6 +861,37 @@
+ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
++
++[[package]]
++name = "flux-alloc"
++version = "0.1.0"
++dependencies = [
++ "flux-attrs",
++ "flux-core",
++]
++
++[[package]]
++name = "flux-attrs"
++version = "0.1.0"
++dependencies = [
++ "flux-attrs-impl",
++]
++
++[[package]]
++name = "flux-attrs-impl"
++version = "0.1.0"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.10",
++]
++
++[[package]]
++name = "flux-core"
++version = "0.1.0"
++dependencies = [
++ "flux-attrs",
++]
+ 
+ [[package]]
+ name = "fnv"
+@@ -1827,6 +1860,26 @@
+ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
+ 
+ [[package]]
++name = "stoic-core-specs"
++version = "0.1.0"
++dependencies = [
++ "flux-alloc",
++ "flux-attrs",
++ "flux-core",
++]
++
++[[package]]
++name = "stoic-ostd-specs"
++version = "0.1.0"
++dependencies = [
++ "aster-util",
++ "flux-alloc",
++ "flux-attrs",
++ "flux-core",
++ "ostd",
++]
++
++[[package]]
+ name = "strsim"
+ version = "0.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"

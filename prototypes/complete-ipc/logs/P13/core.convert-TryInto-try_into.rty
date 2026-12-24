@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:4086 ~ core[c3cc]::convert::TryInto),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: true,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:4086 ~ core[c3cc]::convert::TryInto),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Self[@s]) -> {out. Result<{v. T[v] | <(Self) as TryInto<T>>::into_val(s, v) }, <Self as TryInto<T>>::Error>[out] | <(Self) as TryInto<T>>::succeeds(s, out) },
+)

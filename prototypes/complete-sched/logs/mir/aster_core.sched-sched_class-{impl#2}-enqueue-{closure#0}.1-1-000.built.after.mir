@@ -1,0 +1,143 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::enqueue::{closure#0}` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::enqueue::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/mod.rs:246:27: 246:56}, _2: &((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)) -> bool {
+    debug thread => (*(_1.0: &alloc::sync::Arc<thread::Thread>));
+    let mut _0: bool;
+    let _3: &alloc::sync::Arc<thread::Thread>;
+    let mut _4: core::cmp::Ordering;
+    let mut _5: &sched::sched_class::policy::SchedPolicy;
+    let _6: sched::sched_class::policy::SchedPolicy;
+    let mut _7: &sched::sched_class::SchedAttr;
+    let _8: &sched::sched_class::SchedAttr;
+    let mut _9: &thread::Thread;
+    let _10: &thread::Thread;
+    let mut _11: &alloc::sync::Arc<thread::Thread>;
+    let mut _12: &sched::sched_class::policy::SchedPolicy;
+    let _13: &sched::sched_class::policy::SchedPolicy;
+    let _14: sched::sched_class::policy::SchedPolicy;
+    let mut _15: &sched::sched_class::SchedAttr;
+    let _16: &sched::sched_class::SchedAttr;
+    let mut _17: &thread::Thread;
+    let _18: &thread::Thread;
+    let mut _19: &alloc::sync::Arc<thread::Thread>;
+    let mut _20: i8;
+    scope 1 {
+        debug rq_current_thread => _3;
+        scope 2 {
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &(((*_2).0: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)).1: alloc::sync::Arc<thread::Thread>);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &(*(_1.0: &alloc::sync::Arc<thread::Thread>));
+        _10 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _11) -> [return: bb2, unwind: bb15];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+
+    bb2: {
+        _9 = &(*_10);
+        StorageDead(_11);
+        _8 = thread::Thread::sched_attr(move _9) -> [return: bb3, unwind: bb15];
+    }
+
+    bb3: {
+        _7 = &(*_8);
+        StorageDead(_9);
+        _6 = sched::sched_class::SchedAttr::policy(move _7) -> [return: bb4, unwind: bb15];
+    }
+
+    bb4: {
+        _5 = &_6;
+        StorageDead(_7);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = &(*_3);
+        _18 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _19) -> [return: bb5, unwind: bb15];
+    }
+
+    bb5: {
+        _17 = &(*_18);
+        StorageDead(_19);
+        _16 = thread::Thread::sched_attr(move _17) -> [return: bb6, unwind: bb15];
+    }
+
+    bb6: {
+        _15 = &(*_16);
+        StorageDead(_17);
+        _14 = sched::sched_class::SchedAttr::policy(move _15) -> [return: bb7, unwind: bb15];
+    }
+
+    bb7: {
+        StorageDead(_15);
+        _13 = &_14;
+        _12 = &(*_13);
+        _4 = <sched::sched_class::policy::SchedPolicy as core::cmp::Ord>::cmp(move _5, move _12) -> [return: bb8, unwind: bb15];
+    }
+
+    bb8: {
+        StorageDead(_12);
+        StorageDead(_5);
+        PlaceMention(_4);
+        _20 = discriminant(_4);
+        switchInt(move _20) -> [255: bb10, otherwise: bb9];
+    }
+
+    bb9: {
+        _0 = const false;
+        goto -> bb14;
+    }
+
+    bb10: {
+        falseEdge -> [real: bb13, imaginary: bb9];
+    }
+
+    bb11: {
+        goto -> bb9;
+    }
+
+    bb12: {
+        FakeRead(ForMatchedPlace(None), _4);
+        unreachable;
+    }
+
+    bb13: {
+        _0 = const true;
+        goto -> bb14;
+    }
+
+    bb14: {
+        StorageDead(_18);
+        StorageDead(_16);
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb15 (cleanup): {
+        resume;
+    }
+}

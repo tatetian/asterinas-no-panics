@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:41632 ~ core[c3cc]::convert::num::{impl#181}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:41632 ~ core[c3cc]::convert::num::{impl#181}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(u128[@x]) -> Result<{b0. i8[b0] | b0 == x }, <i8 as TryFrom<u128>>::Error>[Result { x <= core::num::<impl i8>::MAX }],
+)

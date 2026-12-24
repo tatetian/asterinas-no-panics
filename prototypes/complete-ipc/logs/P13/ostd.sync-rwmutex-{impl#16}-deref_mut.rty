@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(7:6243 ~ ostd[379f]::sync::rwmutex::{impl#16}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(7:6243 ~ ostd[379f]::sync::rwmutex::{impl#16}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(7:19701 ~ ostd[379f]::sync::rwmutex::{impl#16}::deref_mut::'_)) } mut RwMutexWriteGuard<'_, T>) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(7:19701 ~ ostd[379f]::sync::rwmutex::{impl#16}::deref_mut::'_)) } mut <RwMutexWriteGuard<'_, T> as Deref>::Target,
+)

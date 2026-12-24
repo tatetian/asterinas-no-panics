@@ -1,0 +1,2229 @@
+{
+  "p01_guarded_index.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.089,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p01_guarded_index.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.169,
+      "sites": [
+        41,
+        52
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p01_guarded_index.rs"
+      ]
+    },
+    "bad": {
+      "off_by_one": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.089,
+        "sites": [
+          41
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_off_by_one",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p01_guarded_index.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "wrapped_guard": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.092,
+        "sites": [
+          52
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_wrapped_guard",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p01_guarded_index.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p02_newtype_index.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.182,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.244,
+      "sites": [
+        61,
+        70
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs"
+      ]
+    },
+    "bad": {
+      "wrong_base": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.094,
+        "sites": [
+          61
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_wrong_base",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "weakened_constructor": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.094,
+        "sites": [
+          70
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_weakened_constructor",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p03_loop_index.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.232,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 3,
+      "kind": "rejected",
+      "seconds": 0.304,
+      "sites": [
+        88,
+        89,
+        98
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs"
+      ]
+    },
+    "bad": {
+      "inclusive_loop": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.112,
+        "sites": [
+          88,
+          89
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_inclusive_loop",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs"
+        ],
+        "direct_diagnostics": 2,
+        "rejection_scope": "entry-body"
+      },
+      "wrong_radix": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.077,
+        "sites": [
+          98
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_wrong_radix",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p03_loop_index.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p04_nonzero_divisor.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.121,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.175,
+      "sites": [
+        52,
+        58,
+        90
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs"
+      ]
+    },
+    "bad": {
+      "unvalidated_group": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.083,
+        "sites": [
+          52
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_unvalidated_group",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "unvalidated_size": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.095,
+        "sites": [
+          58,
+          90
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_unvalidated_size",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p05_lifecycle_option.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.072,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 5,
+      "kind": "rejected",
+      "seconds": 0.171,
+      "sites": [
+        21,
+        25,
+        25,
+        25,
+        28
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs"
+      ]
+    },
+    "bad": {
+      "use_after_teardown": {
+        "exit": 1,
+        "errors": 5,
+        "kind": "rejected",
+        "seconds": 0.165,
+        "sites": [
+          21,
+          25,
+          25,
+          25,
+          28
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_use_after_teardown",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs"
+        ],
+        "direct_diagnostics": 0,
+        "rejection_scope": "dependency"
+      },
+      "teardown_while_borrowed": {
+        "exit": 1,
+        "errors": 5,
+        "kind": "rejected",
+        "seconds": 0.164,
+        "sites": [
+          21,
+          25,
+          25,
+          25,
+          28
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_teardown_while_borrowed",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p05_lifecycle_option.rs"
+        ],
+        "direct_diagnostics": 0,
+        "rejection_scope": "dependency"
+      }
+    }
+  },
+  "p06_dynamic_type.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.105,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.157,
+      "sites": [
+        77,
+        87
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs"
+      ]
+    },
+    "bad": {
+      "wrong_constructor": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.105,
+        "sites": [
+          77
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_wrong_constructor",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "replaced_payload": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.097,
+        "sites": [
+          87
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_replaced_payload",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p06_dynamic_type.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p07_weak_upgrade.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.081,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 11,
+      "kind": "rejected",
+      "seconds": 0.215,
+      "sites": [
+        23,
+        22,
+        28,
+        28,
+        36,
+        36,
+        88,
+        88,
+        87,
+        90,
+        100
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs"
+      ]
+    },
+    "bad": {
+      "during_construction": {
+        "exit": 1,
+        "errors": 10,
+        "kind": "rejected",
+        "seconds": 0.194,
+        "sites": [
+          23,
+          22,
+          28,
+          28,
+          36,
+          36,
+          88,
+          88,
+          87,
+          90
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_during_construction",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs"
+        ],
+        "direct_diagnostics": 4,
+        "rejection_scope": "entry-body"
+      },
+      "orphan": {
+        "exit": 1,
+        "errors": 7,
+        "kind": "rejected",
+        "seconds": 0.186,
+        "sites": [
+          23,
+          22,
+          28,
+          28,
+          36,
+          36,
+          100
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_orphan",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p08_init_once.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.078,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 5,
+      "kind": "rejected",
+      "seconds": 0.135,
+      "sites": [
+        55,
+        55,
+        61,
+        61,
+        63
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs"
+      ]
+    },
+    "bad": {
+      "before_boot": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.093,
+        "sites": [
+          55,
+          55
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_before_boot",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs"
+        ],
+        "direct_diagnostics": 2,
+        "rejection_scope": "entry-body"
+      },
+      "early_callback": {
+        "exit": 1,
+        "errors": 3,
+        "kind": "rejected",
+        "seconds": 0.098,
+        "sites": [
+          63,
+          61,
+          61
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_early_callback",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p09_task_context.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.059,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 14,
+      "kind": "rejected",
+      "seconds": 0.275,
+      "sites": [
+        21,
+        21,
+        21,
+        30,
+        30,
+        34,
+        34,
+        36,
+        70,
+        70,
+        72,
+        78,
+        78,
+        77
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs"
+      ]
+    },
+    "bad": {
+      "no_task": {
+        "exit": 1,
+        "errors": 11,
+        "kind": "rejected",
+        "seconds": 0.237,
+        "sites": [
+          21,
+          21,
+          21,
+          30,
+          30,
+          34,
+          34,
+          36,
+          70,
+          70,
+          72
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_no_task",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      },
+      "kernel_task": {
+        "exit": 1,
+        "errors": 11,
+        "kind": "rejected",
+        "seconds": 0.226,
+        "sites": [
+          21,
+          21,
+          21,
+          30,
+          30,
+          34,
+          34,
+          36,
+          78,
+          78,
+          77
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_kernel_task",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p09_task_context.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p10_refcell_borrow.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.12,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 6,
+      "kind": "rejected",
+      "seconds": 0.18,
+      "sites": [
+        57,
+        58,
+        55,
+        70,
+        68,
+        65
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs"
+      ]
+    },
+    "bad": {
+      "overlapping": {
+        "exit": 1,
+        "errors": 3,
+        "kind": "rejected",
+        "seconds": 0.091,
+        "sites": [
+          57,
+          58,
+          55
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_overlapping",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      },
+      "reentrant": {
+        "exit": 1,
+        "errors": 3,
+        "kind": "rejected",
+        "seconds": 0.107,
+        "sites": [
+          70,
+          68,
+          65
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_reentrant",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p10_refcell_borrow.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p11_locked_collection.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.159,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 9,
+      "kind": "rejected",
+      "seconds": 0.313,
+      "sites": [
+        89,
+        90,
+        90,
+        99,
+        95,
+        95,
+        100,
+        101,
+        101
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs"
+      ]
+    },
+    "bad": {
+      "short_resize": {
+        "exit": 1,
+        "errors": 3,
+        "kind": "rejected",
+        "seconds": 0.136,
+        "sites": [
+          89,
+          90,
+          90
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_short_resize",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      },
+      "split_check": {
+        "exit": 1,
+        "errors": 6,
+        "kind": "rejected",
+        "seconds": 0.211,
+        "sites": [
+          95,
+          95,
+          101,
+          100,
+          101,
+          99
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_split_check",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs"
+        ],
+        "direct_diagnostics": 6,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p12_ostd_contract.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.238,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 8,
+      "kind": "rejected",
+      "seconds": 0.394,
+      "sites": [
+        23,
+        23,
+        23,
+        33,
+        32,
+        121,
+        130,
+        15
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs"
+      ]
+    },
+    "bad": {
+      "no_split": {
+        "exit": 1,
+        "errors": 7,
+        "kind": "rejected",
+        "seconds": 0.2,
+        "sites": [
+          23,
+          23,
+          23,
+          33,
+          32,
+          121,
+          15
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_no_split",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "empty_reader": {
+        "exit": 1,
+        "errors": 7,
+        "kind": "rejected",
+        "seconds": 0.179,
+        "sites": [
+          23,
+          23,
+          23,
+          33,
+          32,
+          130,
+          15
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_empty_reader",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p12_ostd_contract.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p13_caller_assert.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.107,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 6,
+      "kind": "rejected",
+      "seconds": 0.157,
+      "sites": [
+        46,
+        46,
+        47,
+        56,
+        56,
+        57
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs"
+      ]
+    },
+    "bad": {
+      "missing_check": {
+        "exit": 1,
+        "errors": 3,
+        "kind": "rejected",
+        "seconds": 0.098,
+        "sites": [
+          46,
+          46,
+          47
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_missing_check",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      },
+      "partial_check": {
+        "exit": 1,
+        "errors": 3,
+        "kind": "rejected",
+        "seconds": 0.107,
+        "sites": [
+          57,
+          56,
+          56
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_partial_check",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p13_caller_assert.rs"
+        ],
+        "direct_diagnostics": 3,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p14_range_unreachable.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.169,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 3,
+      "kind": "rejected",
+      "seconds": 0.247,
+      "sites": [
+        21,
+        77,
+        88
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs"
+      ]
+    },
+    "bad": {
+      "extra_console": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.12,
+        "sites": [
+          21,
+          77
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_extra_console",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "extra_bit": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.116,
+        "sites": [
+          21,
+          88
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_extra_bit",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p14_range_unreachable.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p15_trait_dispatch.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.162,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.192,
+      "sites": [
+        85,
+        85
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs"
+      ]
+    },
+    "bad": {
+      "wrong_impl": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.096,
+        "sites": [
+          85,
+          85
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_wrong_impl",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs"
+        ],
+        "direct_diagnostics": 0,
+        "rejection_scope": "dependency"
+      },
+      "empty_output": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.085,
+        "sites": [
+          85,
+          85
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_empty_output",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p15_trait_dispatch.rs"
+        ],
+        "direct_diagnostics": 0,
+        "rejection_scope": "dependency"
+      }
+    }
+  },
+  "p16_iterator_closure.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.212,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p16_iterator_closure.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 4,
+      "kind": "rejected",
+      "seconds": 0.258,
+      "sites": [
+        86,
+        86,
+        91,
+        91
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p16_iterator_closure.rs"
+      ]
+    },
+    "bad": {
+      "missing_terminator": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.107,
+        "sites": [
+          86,
+          86
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_missing_terminator",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p16_iterator_closure.rs"
+        ],
+        "direct_diagnostics": 2,
+        "rejection_scope": "entry-body"
+      },
+      "unchecked_map": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.102,
+        "sites": [
+          91,
+          91
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_unchecked_map",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p16_iterator_closure.rs"
+        ],
+        "direct_diagnostics": 2,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p17_conversions.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.171,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.204,
+      "sites": [
+        45,
+        50
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs"
+      ]
+    },
+    "bad": {
+      "wrong_length": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.104,
+        "sites": [
+          45
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_wrong_length",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "unchecked_narrow": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.095,
+        "sites": [
+          50
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_unchecked_narrow",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p18_time_arithmetic.rs": {
+    "good": {
+      "exit": 0,
+      "errors": 0,
+      "kind": "accepted",
+      "seconds": 0.16,
+      "sites": [],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 2,
+      "kind": "rejected",
+      "seconds": 0.21,
+      "sites": [
+        62,
+        128,
+        67,
+        113
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs"
+      ]
+    },
+    "bad": {
+      "backwards": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.132,
+        "sites": [
+          62,
+          128
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_backwards",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "normalization_overflow": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.103,
+        "sites": [
+          67,
+          113
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_normalization_overflow",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p18_time_arithmetic.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p19_strings_formatting.rs": {
+    "good": {
+      "exit": 1,
+      "errors": 5,
+      "kind": "rejected",
+      "seconds": 0.138,
+      "sites": [
+        26,
+        37,
+        38,
+        37,
+        36
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 9,
+      "kind": "rejected",
+      "seconds": 0.237,
+      "sites": [
+        26,
+        37,
+        38,
+        37,
+        36,
+        54,
+        62,
+        112,
+        67,
+        67
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs"
+      ]
+    },
+    "bad": {
+      "failing_display": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.108,
+        "sites": [
+          54
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_failing_display",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "byte_prefix": {
+        "exit": 1,
+        "errors": 1,
+        "kind": "rejected",
+        "seconds": 0.088,
+        "sites": [
+          62,
+          112
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_byte_prefix",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs"
+        ],
+        "direct_diagnostics": 1,
+        "rejection_scope": "entry-body"
+      },
+      "unchecked_utf8": {
+        "exit": 1,
+        "errors": 2,
+        "kind": "rejected",
+        "seconds": 0.076,
+        "sites": [
+          67,
+          67
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_unchecked_utf8",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs"
+        ],
+        "direct_diagnostics": 2,
+        "rejection_scope": "entry-body"
+      }
+    }
+  },
+  "p20_sleep_in_atomic.rs": {
+    "good": {
+      "exit": 1,
+      "errors": 7,
+      "kind": "rejected",
+      "seconds": 0.22,
+      "sites": [
+        17,
+        18,
+        17,
+        25,
+        31,
+        41,
+        48
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "--cfg",
+        "flux_good",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs"
+      ]
+    },
+    "combined": {
+      "exit": 1,
+      "errors": 7,
+      "kind": "rejected",
+      "seconds": 0.186,
+      "sites": [
+        17,
+        18,
+        17,
+        25,
+        31,
+        41,
+        48
+      ],
+      "command": [
+        "flux",
+        "--edition",
+        "2021",
+        "--crate-type=lib",
+        "-Fno-panic",
+        "-Fcheck-overflow=lazy",
+        "--out-dir",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+        "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs"
+      ]
+    },
+    "bad": {
+      "outer_still_held": {
+        "exit": 1,
+        "errors": 7,
+        "kind": "rejected",
+        "seconds": 0.164,
+        "sites": [
+          17,
+          18,
+          17,
+          25,
+          31,
+          41,
+          48
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_outer_still_held",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs"
+        ],
+        "direct_diagnostics": 0,
+        "rejection_scope": "dependency"
+      },
+      "irq_disabled": {
+        "exit": 1,
+        "errors": 7,
+        "kind": "rejected",
+        "seconds": 0.16,
+        "sites": [
+          17,
+          18,
+          17,
+          25,
+          31,
+          41,
+          48
+        ],
+        "command": [
+          "flux",
+          "--edition",
+          "2021",
+          "--crate-type=lib",
+          "-Fno-panic",
+          "-Fcheck-overflow=lazy",
+          "--out-dir",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work",
+          "--cfg",
+          "flux_bad",
+          "--cfg",
+          "flux_one_bad",
+          "--cfg",
+          "flux_bad_irq_disabled",
+          "/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p20_sleep_in_atomic.rs"
+        ],
+        "direct_diagnostics": 0,
+        "rejection_scope": "dependency"
+      }
+    }
+  }
+}

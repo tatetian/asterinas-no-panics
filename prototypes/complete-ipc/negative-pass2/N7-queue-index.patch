@@ -1,0 +1,11 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -77,7 +77,7 @@
+         let mut i = 0;
+         while i < sops.len() {
+             let op = &sops[i];
+-            if op.sem_num as usize >= num_sems {
++            if op.sem_num as usize > num_sems {
+                 return Err(errno!(EFBIG, "the semaphore number is out of bounds"));
+             }
+             if IpcFlags::from_bits_truncate(op.sem_flags as u32).contains(IpcFlags::SEM_UNDO) {

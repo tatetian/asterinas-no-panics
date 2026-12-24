@@ -1,0 +1,15 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:9761 ~ core[c3cc]::iter::adapters::skip::{impl#1}::I),
+            index: 0,
+            name: "I",
+        },
+    ],
+    has_self: false,
+}

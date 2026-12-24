@@ -1,0 +1,5740 @@
+[
+  {
+    "uid": 0,
+    "path": "device::entropy::device::EntropyCache",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/entropy/device.rs",
+      "start_line": 191,
+      "start_col": 1,
+      "end_line": 191,
+      "end_col": 20
+    },
+    "deps": []
+  },
+  {
+    "uid": 1,
+    "path": "device::network::device::PollStatistics",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/device.rs",
+      "start_line": 46,
+      "start_col": 1,
+      "end_line": 46,
+      "end_col": 22
+    },
+    "deps": []
+  },
+  {
+    "uid": 2,
+    "path": "device::socket::packet::TxPacket",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/packet.rs",
+      "start_line": 17,
+      "start_col": 1,
+      "end_line": 17,
+      "end_col": 20
+    },
+    "deps": []
+  },
+  {
+    "uid": 3,
+    "path": "device::socket::packet::RxPacketBuilder",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/packet.rs",
+      "start_line": 99,
+      "start_col": 1,
+      "end_line": 99,
+      "end_col": 34
+    },
+    "deps": []
+  },
+  {
+    "uid": 4,
+    "path": "device::socket::packet::HeaderLayer",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/packet.rs",
+      "start_line": 111,
+      "start_col": 1,
+      "end_line": 111,
+      "end_col": 17
+    },
+    "deps": []
+  },
+  {
+    "uid": 5,
+    "path": "device::socket::packet::PayloadLayer",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/packet.rs",
+      "start_line": 112,
+      "start_col": 1,
+      "end_line": 112,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 6,
+    "path": "id_alloc::SyncIdAlloc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/id_alloc.rs",
+      "start_line": 18,
+      "start_col": 1,
+      "end_line": 18,
+      "end_col": 30
+    },
+    "deps": []
+  },
+  {
+    "uid": 7,
+    "path": "transport::mmio::multiplex::MultiplexIrq",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/multiplex.rs",
+      "start_line": 18,
+      "start_col": 1,
+      "end_line": 18,
+      "end_col": 31
+    },
+    "deps": []
+  },
+  {
+    "uid": 8,
+    "path": "transport::pci::device::VirtioPciNotify",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/device.rs",
+      "start_line": 32,
+      "start_col": 1,
+      "end_line": 32,
+      "end_col": 23
+    },
+    "deps": []
+  },
+  {
+    "uid": 9,
+    "path": "transport::pci::driver::VirtioPciDriver",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/driver.rs",
+      "start_line": 22,
+      "start_col": 1,
+      "end_line": 22,
+      "end_col": 34
+    },
+    "deps": []
+  },
+  {
+    "uid": 10,
+    "path": "transport::pci::msix::VirtioMsixManager",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/msix.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 36
+    },
+    "deps": []
+  },
+  {
+    "uid": 11,
+    "path": "device::block::device::SubmittedRequest",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 490,
+      "start_col": 1,
+      "end_line": 490,
+      "end_col": 24
+    },
+    "deps": []
+  },
+  {
+    "uid": 12,
+    "path": "device::block::device::BlockReq",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 504,
+      "start_col": 1,
+      "end_line": 504,
+      "end_col": 16
+    },
+    "deps": []
+  },
+  {
+    "uid": 13,
+    "path": "device::block::device::_::_::_::ẕtype_",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 14,
+    "path": "device::block::device::_::_::_::ẕreserved",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 15,
+    "path": "device::block::device::_::_::_::ẕsector",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 16,
+    "path": "device::block::device::_::_::__Zerocopy_Field_type_",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 17,
+    "path": "device::block::device::_::_::__Zerocopy_Field_reserved",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 18,
+    "path": "device::block::device::_::_::__Zerocopy_Field_sector",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 19,
+    "path": "device::block::device::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 503,
+      "start_col": 1,
+      "end_line": 503,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 20,
+    "path": "device::block::device::BlockResp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 515,
+      "start_col": 1,
+      "end_line": 515,
+      "end_col": 17
+    },
+    "deps": []
+  },
+  {
+    "uid": 21,
+    "path": "device::block::device::_::_::_::ẕstatus",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 514,
+      "start_col": 1,
+      "end_line": 514,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 22,
+    "path": "device::block::device::_::_::__Zerocopy_Field_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 514,
+      "start_col": 1,
+      "end_line": 514,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 23,
+    "path": "device::block::device::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 514,
+      "start_col": 1,
+      "end_line": 514,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 24,
+    "path": "device::block::BlockFeatures",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 25,
+    "path": "device::block::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 26,
+    "path": "device::block::ReqType",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 47,
+      "start_col": 1,
+      "end_line": 47,
+      "end_col": 13
+    },
+    "deps": []
+  },
+  {
+    "uid": 27,
+    "path": "device::block::RespStatus",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 58,
+      "start_col": 1,
+      "end_line": 58,
+      "end_col": 16
+    },
+    "deps": []
+  },
+  {
+    "uid": 28,
+    "path": "device::block::_::_::_::ẕcapacity",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 29,
+    "path": "device::block::_::_::_::ẕ__pad1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 30,
+    "path": "device::block::_::_::_::ẕsize_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 31,
+    "path": "device::block::_::_::_::ẕ__pad2",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 32,
+    "path": "device::block::_::_::_::ẕseg_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 33,
+    "path": "device::block::_::_::_::ẕ__pad3",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 34,
+    "path": "device::block::_::_::_::ẕgeometry",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 35,
+    "path": "device::block::_::_::_::ẕ__pad4",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 36,
+    "path": "device::block::_::_::_::ẕblk_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 37,
+    "path": "device::block::_::_::_::ẕ__pad5",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 38,
+    "path": "device::block::_::_::_::ẕtopology",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 39,
+    "path": "device::block::_::_::_::ẕ__pad6",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 40,
+    "path": "device::block::_::_::_::ẕwriteback",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 41,
+    "path": "device::block::_::_::_::ẕ__pad7",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 42,
+    "path": "device::block::_::_::_::ẕunused0",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 43,
+    "path": "device::block::_::_::_::ẕ__pad8",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 44,
+    "path": "device::block::_::_::_::ẕnum_queues",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 45,
+    "path": "device::block::_::_::_::ẕ__pad9",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 46,
+    "path": "device::block::_::_::_::ẕmax_discard_sectors",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 47,
+    "path": "device::block::_::_::_::ẕ__pad10",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 48,
+    "path": "device::block::_::_::_::ẕmax_discard_seg",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 49,
+    "path": "device::block::_::_::_::ẕ__pad11",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 50,
+    "path": "device::block::_::_::_::ẕdiscard_sector_alignment",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 51,
+    "path": "device::block::_::_::_::ẕ__pad12",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 52,
+    "path": "device::block::_::_::_::ẕmax_write_zeroes_sectors",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 53,
+    "path": "device::block::_::_::_::ẕ__pad13",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 54,
+    "path": "device::block::_::_::_::ẕmax_write_zeroes_seg",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 55,
+    "path": "device::block::_::_::_::ẕ__pad14",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 56,
+    "path": "device::block::_::_::_::ẕwrite_zeros_may_unmap",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 57,
+    "path": "device::block::_::_::_::ẕ__pad15",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 58,
+    "path": "device::block::_::_::_::ẕunused1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 59,
+    "path": "device::block::_::_::_::ẕ__pad16",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 60,
+    "path": "device::block::_::_::__Zerocopy_Field_capacity",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 61,
+    "path": "device::block::_::_::__Zerocopy_Field___pad1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 62,
+    "path": "device::block::_::_::__Zerocopy_Field_size_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 63,
+    "path": "device::block::_::_::__Zerocopy_Field___pad2",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 64,
+    "path": "device::block::_::_::__Zerocopy_Field_seg_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 65,
+    "path": "device::block::_::_::__Zerocopy_Field___pad3",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 66,
+    "path": "device::block::_::_::__Zerocopy_Field_geometry",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 67,
+    "path": "device::block::_::_::__Zerocopy_Field___pad4",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 68,
+    "path": "device::block::_::_::__Zerocopy_Field_blk_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 69,
+    "path": "device::block::_::_::__Zerocopy_Field___pad5",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 70,
+    "path": "device::block::_::_::__Zerocopy_Field_topology",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 71,
+    "path": "device::block::_::_::__Zerocopy_Field___pad6",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 72,
+    "path": "device::block::_::_::__Zerocopy_Field_writeback",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 73,
+    "path": "device::block::_::_::__Zerocopy_Field___pad7",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 74,
+    "path": "device::block::_::_::__Zerocopy_Field_unused0",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 75,
+    "path": "device::block::_::_::__Zerocopy_Field___pad8",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 76,
+    "path": "device::block::_::_::__Zerocopy_Field_num_queues",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 77,
+    "path": "device::block::_::_::__Zerocopy_Field___pad9",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 78,
+    "path": "device::block::_::_::__Zerocopy_Field_max_discard_sectors",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 79,
+    "path": "device::block::_::_::__Zerocopy_Field___pad10",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 80,
+    "path": "device::block::_::_::__Zerocopy_Field_max_discard_seg",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 81,
+    "path": "device::block::_::_::__Zerocopy_Field___pad11",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 82,
+    "path": "device::block::_::_::__Zerocopy_Field_discard_sector_alignment",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 83,
+    "path": "device::block::_::_::__Zerocopy_Field___pad12",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 84,
+    "path": "device::block::_::_::__Zerocopy_Field_max_write_zeroes_sectors",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 85,
+    "path": "device::block::_::_::__Zerocopy_Field___pad13",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 86,
+    "path": "device::block::_::_::__Zerocopy_Field_max_write_zeroes_seg",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 87,
+    "path": "device::block::_::_::__Zerocopy_Field___pad14",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 88,
+    "path": "device::block::_::_::__Zerocopy_Field_write_zeros_may_unmap",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 89,
+    "path": "device::block::_::_::__Zerocopy_Field___pad15",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 90,
+    "path": "device::block::_::_::__Zerocopy_Field_unused1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 91,
+    "path": "device::block::_::_::__Zerocopy_Field___pad16",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 92,
+    "path": "device::block::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 93,
+    "path": "device::block::VirtioBlockGeometry",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 109,
+      "start_col": 1,
+      "end_line": 109,
+      "end_col": 27
+    },
+    "deps": []
+  },
+  {
+    "uid": 94,
+    "path": "device::block::_::_::_::ẕcylinders",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 95,
+    "path": "device::block::_::_::_::ẕheads",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 96,
+    "path": "device::block::_::_::_::ẕsectors",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 97,
+    "path": "device::block::_::_::__Zerocopy_Field_cylinders",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 98,
+    "path": "device::block::_::_::__Zerocopy_Field_heads",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 99,
+    "path": "device::block::_::_::__Zerocopy_Field_sectors",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 100,
+    "path": "device::block::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 108,
+      "start_col": 1,
+      "end_line": 108,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 101,
+    "path": "device::block::VirtioBlockTopology",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 117,
+      "start_col": 1,
+      "end_line": 117,
+      "end_col": 27
+    },
+    "deps": []
+  },
+  {
+    "uid": 102,
+    "path": "device::block::_::_::_::ẕphysical_block_exp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 103,
+    "path": "device::block::_::_::_::ẕalignment_offset",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 104,
+    "path": "device::block::_::_::_::ẕmin_io_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 105,
+    "path": "device::block::_::_::_::ẕopt_io_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 106,
+    "path": "device::block::_::_::__Zerocopy_Field_physical_block_exp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 107,
+    "path": "device::block::_::_::__Zerocopy_Field_alignment_offset",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 108,
+    "path": "device::block::_::_::__Zerocopy_Field_min_io_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 109,
+    "path": "device::block::_::_::__Zerocopy_Field_opt_io_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 110,
+    "path": "device::block::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 116,
+      "start_col": 1,
+      "end_line": 116,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 111,
+    "path": "device::console::config::ConsoleFeatures",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 112,
+    "path": "device::console::config::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 113,
+    "path": "device::console::config::VirtioConsoleConfig",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 26,
+      "start_col": 1,
+      "end_line": 26,
+      "end_col": 38
+    },
+    "deps": []
+  },
+  {
+    "uid": 114,
+    "path": "device::console::config::_::_::_::ẕcols",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 115,
+    "path": "device::console::config::_::_::_::ẕrows",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 116,
+    "path": "device::console::config::_::_::_::ẕmax_nr_ports",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 117,
+    "path": "device::console::config::_::_::_::ẕemerg_wr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 118,
+    "path": "device::console::config::_::_::__Zerocopy_Field_cols",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 119,
+    "path": "device::console::config::_::_::__Zerocopy_Field_rows",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 120,
+    "path": "device::console::config::_::_::__Zerocopy_Field_max_nr_ports",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 121,
+    "path": "device::console::config::_::_::__Zerocopy_Field_emerg_wr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 122,
+    "path": "device::console::config::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/config.rs",
+      "start_line": 25,
+      "start_col": 1,
+      "end_line": 25,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 123,
+    "path": "device::filesystem::config::FileSystemFeatures",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 124,
+    "path": "device::filesystem::config::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 125,
+    "path": "device::filesystem::config::VirtioFsConfig",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/config.rs",
+      "start_line": 31,
+      "start_col": 1,
+      "end_line": 31,
+      "end_col": 33
+    },
+    "deps": []
+  },
+  {
+    "uid": 126,
+    "path": "device::filesystem::config::_::_::_::ẕtag",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/config.rs",
+      "start_line": 30,
+      "start_col": 1,
+      "end_line": 30,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 127,
+    "path": "device::filesystem::config::_::_::_::ẕnum_request_queues",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/config.rs",
+      "start_line": 30,
+      "start_col": 1,
+      "end_line": 30,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 128,
+    "path": "device::filesystem::config::_::_::__Zerocopy_Field_tag",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/config.rs",
+      "start_line": 30,
+      "start_col": 1,
+      "end_line": 30,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 129,
+    "path": "device::filesystem::config::_::_::__Zerocopy_Field_num_request_queues",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/config.rs",
+      "start_line": 30,
+      "start_col": 1,
+      "end_line": 30,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 130,
+    "path": "device::filesystem::config::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/config.rs",
+      "start_line": 30,
+      "start_col": 1,
+      "end_line": 30,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 131,
+    "path": "device::filesystem::device::session::AttrVersion",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/session.rs",
+      "start_line": 355,
+      "start_col": 1,
+      "end_line": 355,
+      "end_col": 23
+    },
+    "deps": []
+  },
+  {
+    "uid": 132,
+    "path": "device::filesystem::pool::VirtiofsDmaPool",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/pool.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 51
+    },
+    "deps": []
+  },
+  {
+    "uid": 133,
+    "path": "device::filesystem::pool::FuseRequestBuf",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/pool.rs",
+      "start_line": 134,
+      "start_col": 1,
+      "end_line": 134,
+      "end_col": 26
+    },
+    "deps": []
+  },
+  {
+    "uid": 134,
+    "path": "device::filesystem::pool::FuseReplyBuf",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/pool.rs",
+      "start_line": 170,
+      "start_col": 1,
+      "end_line": 170,
+      "end_col": 24
+    },
+    "deps": []
+  },
+  {
+    "uid": 135,
+    "path": "device::input::device::InputProp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 136,
+    "path": "device::input::device::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 137,
+    "path": "device::input::device::EventTable",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/device.rs",
+      "start_line": 515,
+      "start_col": 1,
+      "end_line": 515,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 138,
+    "path": "device::input::InputConfigSelect",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 41,
+      "start_col": 1,
+      "end_line": 41,
+      "end_col": 23
+    },
+    "deps": []
+  },
+  {
+    "uid": 139,
+    "path": "device::input::VirtioInputConfig",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 71,
+      "start_col": 1,
+      "end_line": 71,
+      "end_col": 25
+    },
+    "deps": []
+  },
+  {
+    "uid": 140,
+    "path": "device::input::_::_::_::ẕselect",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 141,
+    "path": "device::input::_::_::_::ẕsubsel",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 142,
+    "path": "device::input::_::_::_::ẕsize",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 143,
+    "path": "device::input::_::_::_::ẕ_reversed",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 144,
+    "path": "device::input::_::_::_::ẕdata",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 145,
+    "path": "device::input::_::_::__Zerocopy_Field_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 146,
+    "path": "device::input::_::_::__Zerocopy_Field_subsel",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 147,
+    "path": "device::input::_::_::__Zerocopy_Field_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 148,
+    "path": "device::input::_::_::__Zerocopy_Field__reversed",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 149,
+    "path": "device::input::_::_::__Zerocopy_Field_data",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 150,
+    "path": "device::input::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 70,
+      "start_col": 1,
+      "end_line": 70,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 151,
+    "path": "device::input::AbsInfo",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 93,
+      "start_col": 1,
+      "end_line": 93,
+      "end_col": 15
+    },
+    "deps": []
+  },
+  {
+    "uid": 152,
+    "path": "device::input::_::_::_::ẕmin",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 153,
+    "path": "device::input::_::_::_::ẕmax",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 154,
+    "path": "device::input::_::_::_::ẕfuzz",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 155,
+    "path": "device::input::_::_::_::ẕflat",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 156,
+    "path": "device::input::_::_::_::ẕres",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 157,
+    "path": "device::input::_::_::__Zerocopy_Field_min",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 158,
+    "path": "device::input::_::_::__Zerocopy_Field_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 159,
+    "path": "device::input::_::_::__Zerocopy_Field_fuzz",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 160,
+    "path": "device::input::_::_::__Zerocopy_Field_flat",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 161,
+    "path": "device::input::_::_::__Zerocopy_Field_res",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 162,
+    "path": "device::input::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 92,
+      "start_col": 1,
+      "end_line": 92,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 163,
+    "path": "device::input::VirtioInputEvent",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 105,
+      "start_col": 1,
+      "end_line": 105,
+      "end_col": 24
+    },
+    "deps": []
+  },
+  {
+    "uid": 164,
+    "path": "device::input::_::_::_::ẕevent_type",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 165,
+    "path": "device::input::_::_::_::ẕcode",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 166,
+    "path": "device::input::_::_::_::ẕvalue",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 167,
+    "path": "device::input::_::_::__Zerocopy_Field_event_type",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 168,
+    "path": "device::input::_::_::__Zerocopy_Field_code",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 169,
+    "path": "device::input::_::_::__Zerocopy_Field_value",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 170,
+    "path": "device::input::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/mod.rs",
+      "start_line": 104,
+      "start_col": 1,
+      "end_line": 104,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 171,
+    "path": "device::network::config::NetworkFeatures",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 172,
+    "path": "device::network::config::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 173,
+    "path": "device::network::config::Status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 61,
+      "start_col": 1,
+      "end_line": 61,
+      "end_col": 25
+    },
+    "deps": []
+  },
+  {
+    "uid": 174,
+    "path": "device::network::config::_::_::_::ẕ0",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 60,
+      "start_col": 1,
+      "end_line": 60,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 175,
+    "path": "device::network::config::_::_::_::ẕmac",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 176,
+    "path": "device::network::config::_::_::_::ẕstatus",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 177,
+    "path": "device::network::config::_::_::_::ẕmax_virtqueue_pairs",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 178,
+    "path": "device::network::config::_::_::_::ẕmtu",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 179,
+    "path": "device::network::config::_::_::_::ẕspeed",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 180,
+    "path": "device::network::config::_::_::_::ẕduplex",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 181,
+    "path": "device::network::config::_::_::_::ẕrss_max_key_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 182,
+    "path": "device::network::config::_::_::_::ẕrss_max_indirection_table_length",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 183,
+    "path": "device::network::config::_::_::_::ẕsupported_hash_types",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 184,
+    "path": "device::network::config::_::_::__Zerocopy_Field_mac",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 185,
+    "path": "device::network::config::_::_::__Zerocopy_Field_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 186,
+    "path": "device::network::config::_::_::__Zerocopy_Field_max_virtqueue_pairs",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 187,
+    "path": "device::network::config::_::_::__Zerocopy_Field_mtu",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 188,
+    "path": "device::network::config::_::_::__Zerocopy_Field_speed",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 189,
+    "path": "device::network::config::_::_::__Zerocopy_Field_duplex",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 190,
+    "path": "device::network::config::_::_::__Zerocopy_Field_rss_max_key_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 191,
+    "path": "device::network::config::_::_::__Zerocopy_Field_rss_max_indirection_table_length",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 192,
+    "path": "device::network::config::_::_::__Zerocopy_Field_supported_hash_types",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 193,
+    "path": "device::network::config::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 75,
+      "start_col": 1,
+      "end_line": 75,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 194,
+    "path": "device::network::header::VirtioNetHdr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 9,
+      "start_col": 1,
+      "end_line": 9,
+      "end_col": 31
+    },
+    "deps": []
+  },
+  {
+    "uid": 195,
+    "path": "device::network::header::_::_::_::ẕflags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 196,
+    "path": "device::network::header::_::_::_::ẕgso_type",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 197,
+    "path": "device::network::header::_::_::_::ẕhdr_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 198,
+    "path": "device::network::header::_::_::_::ẕgso_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 199,
+    "path": "device::network::header::_::_::_::ẕcsum_start",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 200,
+    "path": "device::network::header::_::_::_::ẕcsum_offset",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 201,
+    "path": "device::network::header::_::_::_::ẕnum_buffers",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 202,
+    "path": "device::network::header::_::_::__Zerocopy_Field_flags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 203,
+    "path": "device::network::header::_::_::__Zerocopy_Field_gso_type",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 204,
+    "path": "device::network::header::_::_::__Zerocopy_Field_hdr_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 205,
+    "path": "device::network::header::_::_::__Zerocopy_Field_gso_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 206,
+    "path": "device::network::header::_::_::__Zerocopy_Field_csum_start",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 207,
+    "path": "device::network::header::_::_::__Zerocopy_Field_csum_offset",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 208,
+    "path": "device::network::header::_::_::__Zerocopy_Field_num_buffers",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 209,
+    "path": "device::network::header::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 8,
+      "start_col": 1,
+      "end_line": 8,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 210,
+    "path": "device::network::header::Flags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 211,
+    "path": "device::network::header::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 212,
+    "path": "device::network::header::GsoType",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/header.rs",
+      "start_line": 35,
+      "start_col": 1,
+      "end_line": 35,
+      "end_col": 24
+    },
+    "deps": []
+  },
+  {
+    "uid": 213,
+    "path": "device::socket::config::VirtioVsockConfig",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/config.rs",
+      "start_line": 12,
+      "start_col": 1,
+      "end_line": 12,
+      "end_col": 36
+    },
+    "deps": []
+  },
+  {
+    "uid": 214,
+    "path": "device::socket::config::_::_::_::ẕguest_cid_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/config.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 215,
+    "path": "device::socket::config::_::_::_::ẕguest_cid_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/config.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 216,
+    "path": "device::socket::config::_::_::__Zerocopy_Field_guest_cid_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/config.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 217,
+    "path": "device::socket::config::_::_::__Zerocopy_Field_guest_cid_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/config.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 218,
+    "path": "device::socket::config::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/config.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 219,
+    "path": "device::socket::config::VsockFeatures",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 220,
+    "path": "device::socket::config::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 221,
+    "path": "device::socket::header::VirtioVsockType",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 25
+    },
+    "deps": []
+  },
+  {
+    "uid": 222,
+    "path": "device::socket::header::VirtioVsockOp",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 19,
+      "start_col": 1,
+      "end_line": 19,
+      "end_col": 23
+    },
+    "deps": []
+  },
+  {
+    "uid": 223,
+    "path": "device::socket::header::VirtioVsockShutdownFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 224,
+    "path": "device::socket::header::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 225,
+    "path": "device::socket::header::VirtioVsockHdr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 50,
+      "start_col": 1,
+      "end_line": 50,
+      "end_col": 26
+    },
+    "deps": []
+  },
+  {
+    "uid": 226,
+    "path": "device::socket::header::_::_::_::ẕsrc_cid",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 227,
+    "path": "device::socket::header::_::_::_::ẕdst_cid",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 228,
+    "path": "device::socket::header::_::_::_::ẕsrc_port",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 229,
+    "path": "device::socket::header::_::_::_::ẕdst_port",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 230,
+    "path": "device::socket::header::_::_::_::ẕlen",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 231,
+    "path": "device::socket::header::_::_::_::ẕtype_",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 232,
+    "path": "device::socket::header::_::_::_::ẕop",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 233,
+    "path": "device::socket::header::_::_::_::ẕflags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 234,
+    "path": "device::socket::header::_::_::_::ẕbuf_alloc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 235,
+    "path": "device::socket::header::_::_::_::ẕfwd_cnt",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 236,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_src_cid",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 237,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_dst_cid",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 238,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_src_port",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 239,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_dst_port",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 240,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 241,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_type_",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 242,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_op",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 243,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_flags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 244,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_buf_alloc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 245,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_fwd_cnt",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 246,
+    "path": "device::socket::header::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 49,
+      "start_col": 1,
+      "end_line": 49,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 247,
+    "path": "device::socket::header::VirtioVsockEventId",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 113,
+      "start_col": 1,
+      "end_line": 113,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 248,
+    "path": "device::socket::header::VirtioVsockEvent",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 121,
+      "start_col": 1,
+      "end_line": 121,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 249,
+    "path": "device::socket::header::_::_::_::ẕid",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 120,
+      "start_col": 1,
+      "end_line": 120,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 250,
+    "path": "device::socket::header::_::_::__Zerocopy_Field_id",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 120,
+      "start_col": 1,
+      "end_line": 120,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 251,
+    "path": "device::socket::header::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/header.rs",
+      "start_line": 120,
+      "start_col": 1,
+      "end_line": 120,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 252,
+    "path": "device::VirtioDeviceType",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/mod.rs",
+      "start_line": 17,
+      "start_col": 1,
+      "end_line": 17,
+      "end_col": 33
+    },
+    "deps": []
+  },
+  {
+    "uid": 253,
+    "path": "queue::AddBufsError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 72,
+      "start_col": 1,
+      "end_line": 72,
+      "end_col": 29
+    },
+    "deps": []
+  },
+  {
+    "uid": 254,
+    "path": "queue::PopUsedError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 79,
+      "start_col": 1,
+      "end_line": 79,
+      "end_col": 29
+    },
+    "deps": []
+  },
+  {
+    "uid": 255,
+    "path": "queue::_::_::_::ẕaddr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 256,
+    "path": "queue::_::_::_::ẕlen",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 257,
+    "path": "queue::_::_::_::ẕflags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 258,
+    "path": "queue::_::_::_::ẕnext",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 259,
+    "path": "queue::_::_::__Zerocopy_Field_addr",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 260,
+    "path": "queue::_::_::__Zerocopy_Field_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 261,
+    "path": "queue::_::_::__Zerocopy_Field_flags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 262,
+    "path": "queue::_::_::__Zerocopy_Field_next",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 263,
+    "path": "queue::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 546,
+      "start_col": 1,
+      "end_line": 546,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 264,
+    "path": "queue::DescFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 577,
+      "start_col": 1,
+      "end_line": 577,
+      "end_col": 17
+    },
+    "deps": []
+  },
+  {
+    "uid": 265,
+    "path": "queue::_::_::_::ẕ0",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 576,
+      "start_col": 1,
+      "end_line": 576,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 266,
+    "path": "queue::_::_::_::ẕflags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 267,
+    "path": "queue::_::_::_::ẕidx",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 268,
+    "path": "queue::_::_::_::ẕring",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 269,
+    "path": "queue::_::_::_::ẕused_event",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 270,
+    "path": "queue::_::_::__Zerocopy_Field_flags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 271,
+    "path": "queue::_::_::__Zerocopy_Field_idx",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 272,
+    "path": "queue::_::_::__Zerocopy_Field_ring",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 273,
+    "path": "queue::_::_::__Zerocopy_Field_used_event",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 274,
+    "path": "queue::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 597,
+      "start_col": 1,
+      "end_line": 597,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 275,
+    "path": "queue::_::_::_::ẕflags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 276,
+    "path": "queue::_::_::_::ẕ__pad1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 277,
+    "path": "queue::_::_::_::ẕidx",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 278,
+    "path": "queue::_::_::_::ẕ__pad2",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 279,
+    "path": "queue::_::_::_::ẕring",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 280,
+    "path": "queue::_::_::_::ẕ__pad3",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 281,
+    "path": "queue::_::_::_::ẕavail_event",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 282,
+    "path": "queue::_::_::_::ẕ__pad4",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 283,
+    "path": "queue::_::_::__Zerocopy_Field_flags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 284,
+    "path": "queue::_::_::__Zerocopy_Field___pad1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 285,
+    "path": "queue::_::_::__Zerocopy_Field_idx",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 286,
+    "path": "queue::_::_::__Zerocopy_Field___pad2",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 287,
+    "path": "queue::_::_::__Zerocopy_Field_ring",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 288,
+    "path": "queue::_::_::__Zerocopy_Field___pad3",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 289,
+    "path": "queue::_::_::__Zerocopy_Field_avail_event",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 290,
+    "path": "queue::_::_::__Zerocopy_Field___pad4",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 291,
+    "path": "queue::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 610,
+      "start_col": 1,
+      "end_line": 610,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 292,
+    "path": "queue::UsedElem",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 621,
+      "start_col": 1,
+      "end_line": 621,
+      "end_col": 27
+    },
+    "deps": []
+  },
+  {
+    "uid": 293,
+    "path": "queue::_::_::_::ẕid",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 620,
+      "start_col": 1,
+      "end_line": 620,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 294,
+    "path": "queue::_::_::_::ẕlen",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 620,
+      "start_col": 1,
+      "end_line": 620,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 295,
+    "path": "queue::_::_::__Zerocopy_Field_id",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 620,
+      "start_col": 1,
+      "end_line": 620,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 296,
+    "path": "queue::_::_::__Zerocopy_Field_len",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 620,
+      "start_col": 1,
+      "end_line": 620,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 297,
+    "path": "queue::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 620,
+      "start_col": 1,
+      "end_line": 620,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 298,
+    "path": "queue::AvailFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 629,
+      "start_col": 1,
+      "end_line": 629,
+      "end_col": 18
+    },
+    "deps": []
+  },
+  {
+    "uid": 299,
+    "path": "queue::_::_::_::ẕ0",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 628,
+      "start_col": 1,
+      "end_line": 628,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 300,
+    "path": "transport::mmio::bus::arch::MmioRegisterError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/bus/arch/x86.rs",
+      "start_line": 129,
+      "start_col": 1,
+      "end_line": 129,
+      "end_col": 23
+    },
+    "deps": []
+  },
+  {
+    "uid": 301,
+    "path": "transport::mmio::bus::common_device::MmioCommonDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/bus/common_device.rs",
+      "start_line": 19,
+      "start_col": 1,
+      "end_line": 19,
+      "end_col": 37
+    },
+    "deps": []
+  },
+  {
+    "uid": 302,
+    "path": "transport::mmio::bus::MmioValidateError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/bus/mod.rs",
+      "start_line": 63,
+      "start_col": 1,
+      "end_line": 63,
+      "end_col": 23
+    },
+    "deps": []
+  },
+  {
+    "uid": 303,
+    "path": "transport::mmio::device::VirtioMmioDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/device.rs",
+      "start_line": 31,
+      "start_col": 1,
+      "end_line": 31,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 304,
+    "path": "transport::mmio::layout::VirtioMmioLayout",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 7,
+      "start_col": 1,
+      "end_line": 7,
+      "end_col": 35
+    },
+    "deps": []
+  },
+  {
+    "uid": 305,
+    "path": "transport::mmio::layout::_::_::_::ẕmagic_value",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 306,
+    "path": "transport::mmio::layout::_::_::_::ẕversion",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 307,
+    "path": "transport::mmio::layout::_::_::_::ẕdevice_id",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 308,
+    "path": "transport::mmio::layout::_::_::_::ẕvendor_id",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 309,
+    "path": "transport::mmio::layout::_::_::_::ẕdevice_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 310,
+    "path": "transport::mmio::layout::_::_::_::ẕdevice_features_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 311,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 312,
+    "path": "transport::mmio::layout::_::_::_::ẕdriver_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 313,
+    "path": "transport::mmio::layout::_::_::_::ẕdriver_features_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 314,
+    "path": "transport::mmio::layout::_::_::_::ẕlegacy_guest_page_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 315,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r2",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 316,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_sel",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 317,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_num_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 318,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_num",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 319,
+    "path": "transport::mmio::layout::_::_::_::ẕlegacy_queue_align",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 320,
+    "path": "transport::mmio::layout::_::_::_::ẕlegacy_queue_pfn",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 321,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_ready",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 322,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r3",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 323,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_notify",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 324,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r4",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 325,
+    "path": "transport::mmio::layout::_::_::_::ẕinterrupt_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 326,
+    "path": "transport::mmio::layout::_::_::_::ẕinterrupt_ack",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 327,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r5",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 328,
+    "path": "transport::mmio::layout::_::_::_::ẕstatus",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 329,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r6",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 330,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_desc_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 331,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_desc_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 332,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r7",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 333,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_driver_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 334,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_driver_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 335,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r8",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 336,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_device_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 337,
+    "path": "transport::mmio::layout::_::_::_::ẕqueue_device_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 338,
+    "path": "transport::mmio::layout::_::_::_::ẕ__r9",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 339,
+    "path": "transport::mmio::layout::_::_::_::ẕconfig_generation",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 340,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_magic_value",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 341,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_version",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 342,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_device_id",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 343,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_vendor_id",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 344,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_device_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 345,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_device_features_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 346,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r1",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 347,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_driver_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 348,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_driver_features_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 349,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_legacy_guest_page_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 350,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r2",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 351,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_sel",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 352,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_num_max",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 353,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_num",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 354,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_legacy_queue_align",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 355,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_legacy_queue_pfn",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 356,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_ready",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 357,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r3",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 358,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_notify",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 359,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r4",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 360,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_interrupt_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 361,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_interrupt_ack",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 362,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r5",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 363,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 364,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r6",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 365,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_desc_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 366,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_desc_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 367,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r7",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 368,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_driver_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 369,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_driver_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 370,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r8",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 371,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_device_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 372,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_queue_device_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 373,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field___r9",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 374,
+    "path": "transport::mmio::layout::_::_::__Zerocopy_Field_config_generation",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 375,
+    "path": "transport::mmio::layout::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/layout.rs",
+      "start_line": 6,
+      "start_col": 1,
+      "end_line": 6,
+      "end_col": 28
+    },
+    "deps": []
+  },
+  {
+    "uid": 376,
+    "path": "transport::pci::capability::VirtioPciCpabilityType",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/capability.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 39
+    },
+    "deps": []
+  },
+  {
+    "uid": 377,
+    "path": "transport::pci::common_cfg::_::_::_::ẕdevice_feature_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 378,
+    "path": "transport::pci::common_cfg::_::_::_::ẕdevice_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 379,
+    "path": "transport::pci::common_cfg::_::_::_::ẕdriver_feature_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 380,
+    "path": "transport::pci::common_cfg::_::_::_::ẕdriver_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 381,
+    "path": "transport::pci::common_cfg::_::_::_::ẕconfig_msix_vector",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 382,
+    "path": "transport::pci::common_cfg::_::_::_::ẕnum_queues",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 383,
+    "path": "transport::pci::common_cfg::_::_::_::ẕdevice_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 384,
+    "path": "transport::pci::common_cfg::_::_::_::ẕconfig_generation",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 385,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 386,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 387,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_msix_vector",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 388,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_enable",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 389,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_notify_off",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 390,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_desc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 391,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_driver",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 392,
+    "path": "transport::pci::common_cfg::_::_::_::ẕqueue_device",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 393,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_device_feature_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 394,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_device_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 395,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_driver_feature_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 396,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_driver_features",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 397,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_config_msix_vector",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 398,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_num_queues",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 399,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_device_status",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 400,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_config_generation",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 401,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_select",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 402,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_size",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 403,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_msix_vector",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 404,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_enable",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 405,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_notify_off",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 406,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_desc",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 407,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_driver",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 408,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_queue_device",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 409,
+    "path": "transport::pci::common_cfg::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 10,
+      "start_col": 1,
+      "end_line": 10,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 410,
+    "path": "transport::pci::common_cfg::VirtioPciCfgU64",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 45,
+      "start_col": 1,
+      "end_line": 45,
+      "end_col": 34
+    },
+    "deps": []
+  },
+  {
+    "uid": 411,
+    "path": "transport::pci::common_cfg::_::_::_::ẕlow",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 44,
+      "start_col": 1,
+      "end_line": 44,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 412,
+    "path": "transport::pci::common_cfg::_::_::_::ẕhigh",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 44,
+      "start_col": 1,
+      "end_line": 44,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 413,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_low",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 44,
+      "start_col": 1,
+      "end_line": 44,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 414,
+    "path": "transport::pci::common_cfg::_::_::__Zerocopy_Field_high",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 44,
+      "start_col": 1,
+      "end_line": 44,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 415,
+    "path": "transport::pci::common_cfg::_::_::__ZerocopyKnownLayoutMaybeUninit",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 44,
+      "start_col": 1,
+      "end_line": 44,
+      "end_col": 44
+    },
+    "deps": []
+  },
+  {
+    "uid": 416,
+    "path": "transport::ConfigManager",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mod.rs",
+      "start_line": 106,
+      "start_col": 1,
+      "end_line": 106,
+      "end_col": 40
+    },
+    "deps": []
+  },
+  {
+    "uid": 417,
+    "path": "transport::VirtioTransportError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mod.rs",
+      "start_line": 214,
+      "start_col": 1,
+      "end_line": 214,
+      "end_col": 30
+    },
+    "deps": []
+  },
+  {
+    "uid": 418,
+    "path": "transport::DeviceStatus",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 419,
+    "path": "transport::_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 420,
+    "path": "transport::DeviceTransport",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mod.rs",
+      "start_line": 260,
+      "start_col": 1,
+      "end_line": 260,
+      "end_col": 34
+    },
+    "deps": []
+  },
+  {
+    "uid": 421,
+    "path": "Feature",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/public.rs",
+      "start_line": 17,
+      "start_col": 9,
+      "end_line": 17,
+      "end_col": 100
+    },
+    "deps": []
+  },
+  {
+    "uid": 422,
+    "path": "_::InternalBitFlags",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/flux-vendor/bitflags/src/internal.rs",
+      "start_line": 20,
+      "start_col": 9,
+      "end_line": 20,
+      "end_col": 43
+    },
+    "deps": []
+  },
+  {
+    "uid": 423,
+    "path": "transport::mmio::bus::common_device::VirtioMmioVersion",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/bus/common_device.rs",
+      "start_line": 64,
+      "start_col": 1,
+      "end_line": 64,
+      "end_col": 36
+    },
+    "deps": []
+  },
+  {
+    "uid": 424,
+    "path": "device::socket::queue::PendingTx",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/queue.rs",
+      "start_line": 115,
+      "start_col": 1,
+      "end_line": 115,
+      "end_col": 17
+    },
+    "deps": [
+      2
+    ]
+  },
+  {
+    "uid": 425,
+    "path": "device::socket::packet::RxPacket",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/packet.rs",
+      "start_line": 73,
+      "start_col": 1,
+      "end_line": 73,
+      "end_col": 20
+    },
+    "deps": [
+      4
+    ]
+  },
+  {
+    "uid": 426,
+    "path": "device::socket::packet::TxPacketBuilder",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/packet.rs",
+      "start_line": 38,
+      "start_col": 1,
+      "end_line": 38,
+      "end_col": 27
+    },
+    "deps": [
+      5
+    ]
+  },
+  {
+    "uid": 427,
+    "path": "device::block::__VirtioBlockConfig__",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": [
+      93,
+      101
+    ]
+  },
+  {
+    "uid": 428,
+    "path": "device::block::VirtioBlockConfig",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/mod.rs",
+      "start_line": 69,
+      "start_col": 1,
+      "end_line": 69,
+      "end_col": 18
+    },
+    "deps": [
+      93,
+      101
+    ]
+  },
+  {
+    "uid": 429,
+    "path": "device::filesystem::device::waiter::ReplyBufs",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/waiter.rs",
+      "start_line": 20,
+      "start_col": 1,
+      "end_line": 20,
+      "end_col": 28
+    },
+    "deps": [
+      134
+    ]
+  },
+  {
+    "uid": 430,
+    "path": "device::filesystem::pool::FuseDataBuf",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/pool.rs",
+      "start_line": 125,
+      "start_col": 1,
+      "end_line": 125,
+      "end_col": 28
+    },
+    "deps": [
+      133,
+      134
+    ]
+  },
+  {
+    "uid": 431,
+    "path": "device::network::config::VirtioNetConfig",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/config.rs",
+      "start_line": 76,
+      "start_col": 1,
+      "end_line": 76,
+      "end_col": 34
+    },
+    "deps": [
+      173
+    ]
+  },
+  {
+    "uid": 432,
+    "path": "transport::pci::legacy::VirtioPciLegacyTransport",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/legacy.rs",
+      "start_line": 66,
+      "start_col": 1,
+      "end_line": 66,
+      "end_col": 43
+    },
+    "deps": [
+      10,
+      252
+    ]
+  },
+  {
+    "uid": 433,
+    "path": "queue::Descriptor",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 547,
+      "start_col": 1,
+      "end_line": 547,
+      "end_col": 29
+    },
+    "deps": [
+      264
+    ]
+  },
+  {
+    "uid": 434,
+    "path": "queue::__UsedRing__",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": [
+      292
+    ]
+  },
+  {
+    "uid": 435,
+    "path": "queue::UsedRing",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 608,
+      "start_col": 1,
+      "end_line": 608,
+      "end_col": 18
+    },
+    "deps": [
+      292
+    ]
+  },
+  {
+    "uid": 436,
+    "path": "queue::AvailRing",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 598,
+      "start_col": 1,
+      "end_line": 598,
+      "end_col": 28
+    },
+    "deps": [
+      298
+    ]
+  },
+  {
+    "uid": 437,
+    "path": "transport::mmio::bus::bus::MmioBus",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/bus/bus.rs",
+      "start_line": 36,
+      "start_col": 1,
+      "end_line": 36,
+      "end_col": 28
+    },
+    "deps": [
+      301
+    ]
+  },
+  {
+    "uid": 438,
+    "path": "transport::mmio::device::VirtioMmioTransport",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/device.rs",
+      "start_line": 36,
+      "start_col": 1,
+      "end_line": 36,
+      "end_col": 38
+    },
+    "deps": [
+      7,
+      252,
+      301,
+      303,
+      304
+    ]
+  },
+  {
+    "uid": 439,
+    "path": "transport::pci::capability::VirtioPciCapabilityData",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/capability.rs",
+      "start_line": 20,
+      "start_col": 1,
+      "end_line": 20,
+      "end_col": 42
+    },
+    "deps": [
+      376
+    ]
+  },
+  {
+    "uid": 440,
+    "path": "transport::pci::common_cfg::VirtioPciCommonCfg",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/common_cfg.rs",
+      "start_line": 11,
+      "start_col": 1,
+      "end_line": 11,
+      "end_col": 37
+    },
+    "deps": [
+      410
+    ]
+  },
+  {
+    "uid": 441,
+    "path": "device::VirtioDeviceError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/mod.rs",
+      "start_line": 45,
+      "start_col": 1,
+      "end_line": 45,
+      "end_col": 27
+    },
+    "deps": [
+      417
+    ]
+  },
+  {
+    "uid": 442,
+    "path": "queue::CreationError",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 64,
+      "start_col": 1,
+      "end_line": 64,
+      "end_col": 30
+    },
+    "deps": [
+      417
+    ]
+  },
+  {
+    "uid": 443,
+    "path": "device::filesystem::device::waiter::FuseWaiter",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/waiter.rs",
+      "start_line": 79,
+      "start_col": 1,
+      "end_line": 79,
+      "end_col": 22
+    },
+    "deps": [
+      429
+    ]
+  },
+  {
+    "uid": 444,
+    "path": "queue::DescriptorSlot",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 84,
+      "start_col": 1,
+      "end_line": 84,
+      "end_col": 22
+    },
+    "deps": [
+      433
+    ]
+  },
+  {
+    "uid": 445,
+    "path": "transport::mmio::driver::VirtioMmioDriver",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/mmio/driver.rs",
+      "start_line": 16,
+      "start_col": 1,
+      "end_line": 16,
+      "end_col": 35
+    },
+    "deps": [
+      438
+    ]
+  },
+  {
+    "uid": 446,
+    "path": "transport::pci::device::VirtioPciModernTransport",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/transport/pci/device.rs",
+      "start_line": 38,
+      "start_col": 1,
+      "end_line": 38,
+      "end_col": 43
+    },
+    "deps": [
+      8,
+      10,
+      252,
+      439,
+      440
+    ]
+  },
+  {
+    "uid": 447,
+    "path": "device::filesystem::device::request::FuseRequest",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/request.rs",
+      "start_line": 27,
+      "start_col": 1,
+      "end_line": 27,
+      "end_col": 30
+    },
+    "deps": [
+      443,
+      133
+    ]
+  },
+  {
+    "uid": 448,
+    "path": "queue::VirtQueue",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/queue.rs",
+      "start_line": 30,
+      "start_col": 1,
+      "end_line": 30,
+      "end_col": 28
+    },
+    "deps": [
+      444,
+      436,
+      435,
+      416
+    ]
+  },
+  {
+    "uid": 449,
+    "path": "device::filesystem::device::queue::CompletedFuseRequest",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/queue.rs",
+      "start_line": 47,
+      "start_col": 1,
+      "end_line": 47,
+      "end_col": 28
+    },
+    "deps": [
+      447
+    ]
+  },
+  {
+    "uid": 450,
+    "path": "device::console::device::ConsoleDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/console/device.rs",
+      "start_line": 22,
+      "start_col": 1,
+      "end_line": 22,
+      "end_col": 25
+    },
+    "deps": [
+      113,
+      448,
+      416,
+      420
+    ]
+  },
+  {
+    "uid": 451,
+    "path": "device::entropy::device::EntropyDeviceInner",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/entropy/device.rs",
+      "start_line": 153,
+      "start_col": 1,
+      "end_line": 153,
+      "end_col": 26
+    },
+    "deps": [
+      448
+    ]
+  },
+  {
+    "uid": 452,
+    "path": "device::input::device::InputDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/input/device.rs",
+      "start_line": 64,
+      "start_col": 1,
+      "end_line": 64,
+      "end_col": 23
+    },
+    "deps": [
+      137,
+      139,
+      448,
+      420
+    ]
+  },
+  {
+    "uid": 453,
+    "path": "device::network::device::NetworkDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/network/device.rs",
+      "start_line": 28,
+      "start_col": 1,
+      "end_line": 28,
+      "end_col": 25
+    },
+    "deps": [
+      1,
+      431,
+      194,
+      448,
+      416,
+      420
+    ]
+  },
+  {
+    "uid": 454,
+    "path": "device::socket::queue::TxQueue",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/queue.rs",
+      "start_line": 40,
+      "start_col": 1,
+      "end_line": 40,
+      "end_col": 19
+    },
+    "deps": [
+      2,
+      424,
+      448
+    ]
+  },
+  {
+    "uid": 455,
+    "path": "device::socket::queue::RxQueue",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/queue.rs",
+      "start_line": 147,
+      "start_col": 1,
+      "end_line": 147,
+      "end_col": 19
+    },
+    "deps": [
+      3,
+      448
+    ]
+  },
+  {
+    "uid": 456,
+    "path": "device::socket::queue::EventQueue",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/queue.rs",
+      "start_line": 213,
+      "start_col": 1,
+      "end_line": 213,
+      "end_col": 29
+    },
+    "deps": [
+      448
+    ]
+  },
+  {
+    "uid": 457,
+    "path": "device::block::device::DeviceInner",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 145,
+      "start_col": 1,
+      "end_line": 145,
+      "end_col": 19
+    },
+    "deps": [
+      6,
+      11,
+      24,
+      428,
+      448,
+      416,
+      420
+    ]
+  },
+  {
+    "uid": 458,
+    "path": "device::filesystem::device::queue::FsRequestQueueInner",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/queue.rs",
+      "start_line": 41,
+      "start_col": 1,
+      "end_line": 41,
+      "end_col": 27
+    },
+    "deps": [
+      449,
+      447,
+      448
+    ]
+  },
+  {
+    "uid": 459,
+    "path": "device::entropy::device::EntropyDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/entropy/device.rs",
+      "start_line": 46,
+      "start_col": 1,
+      "end_line": 46,
+      "end_col": 25
+    },
+    "deps": [
+      451,
+      0,
+      420
+    ]
+  },
+  {
+    "uid": 460,
+    "path": "device::socket::queue::TxPendingGuard",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/queue.rs",
+      "start_line": 131,
+      "start_col": 1,
+      "end_line": 131,
+      "end_col": 30
+    },
+    "deps": [
+      2,
+      454
+    ]
+  },
+  {
+    "uid": 461,
+    "path": "device::socket::device::SocketDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/device.rs",
+      "start_line": 31,
+      "start_col": 1,
+      "end_line": 31,
+      "end_col": 24
+    },
+    "deps": [
+      454,
+      455,
+      456,
+      213,
+      416,
+      420
+    ]
+  },
+  {
+    "uid": 462,
+    "path": "device::block::device::BlockDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/block/device.rs",
+      "start_line": 40,
+      "start_col": 1,
+      "end_line": 40,
+      "end_col": 23
+    },
+    "deps": [
+      457
+    ]
+  },
+  {
+    "uid": 463,
+    "path": "device::filesystem::device::queue::FsRequestQueue",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/queue.rs",
+      "start_line": 35,
+      "start_col": 1,
+      "end_line": 35,
+      "end_col": 33
+    },
+    "deps": [
+      458
+    ]
+  },
+  {
+    "uid": 464,
+    "path": "device::socket::Component",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/socket/mod.rs",
+      "start_line": 39,
+      "start_col": 1,
+      "end_line": 39,
+      "end_col": 17
+    },
+    "deps": [
+      461
+    ]
+  },
+  {
+    "uid": 465,
+    "path": "device::filesystem::device::FileSystemDevice",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/mod.rs",
+      "start_line": 67,
+      "start_col": 1,
+      "end_line": 67,
+      "end_col": 28
+    },
+    "deps": [
+      463,
+      132,
+      420
+    ]
+  },
+  {
+    "uid": 466,
+    "path": "device::filesystem::device::session::FuseSession",
+    "span": {
+      "file": "/root/no-panic-tools/aster-exp/kernel/core/comps/virtio/src/device/filesystem/device/session.rs",
+      "start_line": 38,
+      "start_col": 1,
+      "end_line": 38,
+      "end_col": 23
+    },
+    "deps": [
+      465
+    ]
+  }
+]

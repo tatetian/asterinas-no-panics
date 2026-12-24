@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(59:1099 ~ aster_util[41d3]::ranged_integer::{impl#60}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(59:1099 ~ aster_util[41d3]::ranged_integer::{impl#60}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(RangedU32<MIN, MAX>[@v]) -> u32[v.0],
+)

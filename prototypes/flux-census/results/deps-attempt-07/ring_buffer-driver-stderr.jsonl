@@ -1,0 +1,67 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/ring-buffer/1e30372cd8e7fed2/out/ring_buffer-1e30372cd8e7fed2.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:44 ~ ring_buffer[6aaf]::{impl#0}::new) kernel/libs/ring-buffer/src/lib.rs:91:5: 91:40 (#0)
+FLUX checking: DefId(0:45 ~ ring_buffer[6aaf]::{impl#0}::split) kernel/libs/ring-buffer/src/lib.rs:119:5: 119:57 (#0)
+FLUX checking: DefId(0:46 ~ ring_buffer[6aaf]::{impl#0}::capacity) kernel/libs/ring-buffer/src/lib.rs:132:5: 132:36 (#0)
+FLUX checking: DefId(0:47 ~ ring_buffer[6aaf]::{impl#0}::segment) kernel/libs/ring-buffer/src/lib.rs:139:5: 139:42 (#0)
+FLUX checking: DefId(0:48 ~ ring_buffer[6aaf]::{impl#0}::is_empty) kernel/libs/ring-buffer/src/lib.rs:144:5: 144:35 (#0)
+FLUX checking: DefId(0:49 ~ ring_buffer[6aaf]::{impl#0}::is_full) kernel/libs/ring-buffer/src/lib.rs:149:5: 149:34 (#0)
+FLUX checking: DefId(0:50 ~ ring_buffer[6aaf]::{impl#0}::len) kernel/libs/ring-buffer/src/lib.rs:154:5: 154:31 (#0)
+FLUX checking: DefId(0:51 ~ ring_buffer[6aaf]::{impl#0}::free_len) kernel/libs/ring-buffer/src/lib.rs:163:5: 163:36 (#0)
+FLUX checking: DefId(0:52 ~ ring_buffer[6aaf]::{impl#0}::head) kernel/libs/ring-buffer/src/lib.rs:171:5: 171:42 (#0)
+FLUX checking: DefId(0:53 ~ ring_buffer[6aaf]::{impl#0}::tail) kernel/libs/ring-buffer/src/lib.rs:179:5: 179:42 (#0)
+FLUX checking: DefId(0:54 ~ ring_buffer[6aaf]::{impl#0}::advance_tail) kernel/libs/ring-buffer/src/lib.rs:187:5: 187:77 (#0)
+FLUX checking: DefId(0:55 ~ ring_buffer[6aaf]::{impl#0}::advance_head) kernel/libs/ring-buffer/src/lib.rs:196:5: 196:77 (#0)
+FLUX checking: DefId(0:56 ~ ring_buffer[6aaf]::{impl#0}::reset_head) kernel/libs/ring-buffer/src/lib.rs:204:5: 204:36 (#0)
+FLUX checking: DefId(0:57 ~ ring_buffer[6aaf]::{impl#0}::clear) kernel/libs/ring-buffer/src/lib.rs:213:5: 213:28 (#0)
+FLUX checking: DefId(0:59 ~ ring_buffer[6aaf]::{impl#1}::commit_read) kernel/libs/ring-buffer/src/lib.rs:229:5: 229:46 (#0)
+FLUX checking: DefId(0:62 ~ ring_buffer[6aaf]::{impl#2}::push) kernel/libs/ring-buffer/src/lib.rs:243:5: 243:50 (#0)
+FLUX checking: DefId(0:63 ~ ring_buffer[6aaf]::{impl#2}::push_slice) kernel/libs/ring-buffer/src/lib.rs:256:5: 256:60 (#0)
+FLUX checking: DefId(0:64 ~ ring_buffer[6aaf]::{impl#2}::pop) kernel/libs/ring-buffer/src/lib.rs:267:5: 267:39 (#0)
+FLUX checking: DefId(0:65 ~ ring_buffer[6aaf]::{impl#2}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:280:5: 280:63 (#0)
+FLUX checking: DefId(0:70 ~ ring_buffer[6aaf]::{impl#3}::push) kernel/libs/ring-buffer/src/lib.rs:295:5: 295:50 (#0)
+FLUX checking: DefId(0:71 ~ ring_buffer[6aaf]::{impl#3}::push_slice) kernel/libs/ring-buffer/src/lib.rs:318:5: 318:60 (#0)
+FLUX checking: DefId(0:75 ~ ring_buffer[6aaf]::{impl#4}::commit_write) kernel/libs/ring-buffer/src/lib.rs:368:5: 368:43 (#0)
+FLUX checking: DefId(0:80 ~ ring_buffer[6aaf]::{impl#5}::pop) kernel/libs/ring-buffer/src/lib.rs:384:5: 384:39 (#0)
+FLUX checking: DefId(0:81 ~ ring_buffer[6aaf]::{impl#5}::pop_slice) kernel/libs/ring-buffer/src/lib.rs:407:5: 407:63 (#0)
+FLUX checking: DefId(0:82 ~ ring_buffer[6aaf]::{impl#5}::skip) kernel/libs/ring-buffer/src/lib.rs:439:5: 439:41 (#0)
+FLUX checking: DefId(0:83 ~ ring_buffer[6aaf]::{impl#5}::clear) kernel/libs/ring-buffer/src/lib.rs:451:5: 451:28 (#0)
+FLUX checking: DefId(0:87 ~ ring_buffer[6aaf]::{impl#6}::ring_buffer) kernel/libs/ring-buffer/src/lib.rs:470:5: 470:48 (#0)
+FLUX checking: DefId(0:88 ~ ring_buffer[6aaf]::{impl#6}::commit_read) kernel/libs/ring-buffer/src/lib.rs:483:5: 483:46 (#0)
+FLUX checking: DefId(0:92 ~ ring_buffer[6aaf]::{impl#7}::capacity) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:93 ~ ring_buffer[6aaf]::{impl#7}::is_empty) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:94 ~ ring_buffer[6aaf]::{impl#7}::is_full) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:95 ~ ring_buffer[6aaf]::{impl#7}::len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:96 ~ ring_buffer[6aaf]::{impl#7}::free_len) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:97 ~ ring_buffer[6aaf]::{impl#7}::head) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:98 ~ ring_buffer[6aaf]::{impl#7}::tail) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:99 ~ ring_buffer[6aaf]::{impl#7}::segment) kernel/libs/ring-buffer/src/lib.rs:346:1: 346:37 (#26)
+FLUX checking: DefId(0:103 ~ ring_buffer[6aaf]::{impl#8}::capacity) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:104 ~ ring_buffer[6aaf]::{impl#8}::is_empty) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:105 ~ ring_buffer[6aaf]::{impl#8}::is_full) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:106 ~ ring_buffer[6aaf]::{impl#8}::len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:107 ~ ring_buffer[6aaf]::{impl#8}::free_len) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:108 ~ ring_buffer[6aaf]::{impl#8}::head) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:109 ~ ring_buffer[6aaf]::{impl#8}::tail) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+FLUX checking: DefId(0:110 ~ ring_buffer[6aaf]::{impl#8}::segment) kernel/libs/ring-buffer/src/lib.rs:456:1: 456:37 (#37)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  98.02ms
+Functions checked:                                        44
+Min:                                                315.50µs
+Max:                                                 26.43ms
+Mean:                                                 2.10ms
+Std. Dev.:                                            4.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• RingBuffer::<T>::new                               26.43ms
+• Consumer::<T, R>::pop_slice                        11.43ms
+• Producer::<T, R>::push_slice                       10.88ms
+• Producer::<T, R>::push                              5.04ms
+• Consumer::<T, R>::pop                               4.47ms
+────────────────────────────────────────────────────────────
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/ring-buffer/1e30372cd8e7fed2/out/libring_buffer-1e30372cd8e7fed2.rmeta","emit":"metadata"}
+{"$message_type":"diagnostic","message":"feature `custom_inner_attributes` is declared but not used","code":{"code":"unused_features","explanation":null},"level":"warning","spans":[{"file_name":"<crate attribute>","byte_start":26,"byte_end":49,"line_start":1,"line_end":1,"column_start":27,"column_end":50,"is_primary":true,"text":[{"text":"#![feature(register_tool, custom_inner_attributes)]","highlight_start":27,"highlight_end":50}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"`#[warn(unused_features)]` (part of `#[warn(unused)]`) on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"<crate attribute>:1:27: \u001b[1m\u001b[33mwarning\u001b[0m: feature `custom_inner_attributes` is declared but not used\n"}
+{"$message_type":"diagnostic","message":"1 warning emitted","code":null,"level":"warning","spans":[],"children":[],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: 1 warning emitted\n"}
+[1msummary.[0m 44 functions processed: 44 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 174.01ms[0m

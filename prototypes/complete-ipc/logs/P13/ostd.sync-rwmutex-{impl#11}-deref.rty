@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(7:6224 ~ ostd[379f]::sync::rwmutex::{impl#11}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(7:6224 ~ ostd[379f]::sync::rwmutex::{impl#11}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(7:19691 ~ ostd[379f]::sync::rwmutex::{impl#11}::deref::'_)) } RwMutexReadGuard<'_, T>) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(7:19691 ~ ostd[379f]::sync::rwmutex::{impl#11}::deref::'_)) } T,
+)

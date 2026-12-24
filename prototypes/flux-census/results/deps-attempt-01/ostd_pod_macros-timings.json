@@ -1,0 +1,1 @@
+{"total":387,"functions":[{"def_path":"pod_union::expand_pod_union","time_ms":353},{"def_path":"pod_derive::push_zerocopy_derive","time_ms":19},{"def_path":"pod_derive::expand_derive","time_ms":7},{"def_path":"pod_union::insert_if_absent","time_ms":1},{"def_path":"pod_union","time_ms":0},{"def_path":"_::_DECLS","time_ms":0},{"def_path":"derive","time_ms":0}],"queries":[]}

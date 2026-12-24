@@ -1,0 +1,187 @@
+[
+  {
+    "label": "logs/00-seed.log.gz",
+    "seconds": 65.847,
+    "exit": 101
+  },
+  {
+    "label": "logs/01-specs.log",
+    "seconds": 4.208,
+    "exit": 101
+  },
+  {
+    "label": "logs/02-specs.log",
+    "seconds": 0.487,
+    "exit": 101
+  },
+  {
+    "label": "logs/03-specs.log",
+    "seconds": 0.409,
+    "exit": 101
+  },
+  {
+    "label": "logs/04-specs.log.gz",
+    "seconds": 22.059,
+    "exit": 101
+  },
+  {
+    "label": "logs/05-specs.log",
+    "seconds": 0.826,
+    "exit": 101
+  },
+  {
+    "label": "logs/06-specs.log.gz",
+    "seconds": 23.085,
+    "exit": 101
+  },
+  {
+    "label": "logs/07-effects.log",
+    "seconds": 0.431,
+    "exit": 101
+  },
+  {
+    "label": "logs/08-effects.log",
+    "seconds": 0.439,
+    "exit": 101
+  },
+  {
+    "label": "logs/09-effects.log",
+    "seconds": 0.632,
+    "exit": 101
+  },
+  {
+    "label": "logs/10-effects.log.gz",
+    "seconds": 24.276,
+    "exit": 101
+  },
+  {
+    "label": "logs/11-unexclude.log.gz",
+    "seconds": 23.079,
+    "exit": 101
+  },
+  {
+    "label": "logs/12-workaround.log.gz",
+    "seconds": 23.786,
+    "exit": 101
+  },
+  {
+    "label": "logs/13-atomic-state.log",
+    "seconds": 0.483,
+    "exit": 101
+  },
+  {
+    "label": "logs/14-atomic-state.log.gz",
+    "seconds": 26.183,
+    "exit": 101
+  },
+  {
+    "label": "logs/15-atomic-state.log",
+    "seconds": 0.562,
+    "exit": 101
+  },
+  {
+    "label": "logs/16-safe-accessors.log.gz",
+    "seconds": 31.36,
+    "exit": 101
+  },
+  {
+    "label": "logs/17-cpu-model.log.gz",
+    "seconds": 34.743,
+    "exit": 101
+  },
+  {
+    "label": "logs/18-module.log.gz",
+    "seconds": 28.011,
+    "exit": 101
+  },
+  {
+    "label": "logs/19-cpu-loop.log",
+    "seconds": 0.041,
+    "exit": 255
+  },
+  {
+    "label": "logs/20-cpu-loop.log.gz",
+    "seconds": 36.077,
+    "exit": 101
+  },
+  {
+    "label": "logs/21-helper.log.gz",
+    "seconds": 24.518,
+    "exit": 101
+  },
+  {
+    "label": "logs/closure-coverage.log.gz",
+    "seconds": 24.221,
+    "exit": 101
+  },
+  {
+    "label": "logs/final-full.log.gz",
+    "seconds": 452.134,
+    "exit": 101
+  },
+  {
+    "label": "logs/first-final-full.log.gz",
+    "seconds": 628.504,
+    "exit": 101
+  },
+  {
+    "label": "logs/helper-coverage.log.gz",
+    "seconds": 23.724,
+    "exit": 101
+  },
+  {
+    "label": "logs/ordinary.log",
+    "seconds": 45.92,
+    "exit": 0
+  },
+  {
+    "label": "logs/ordinary2.log",
+    "seconds": 11.593,
+    "exit": 0
+  },
+  {
+    "label": "logs/vacuity-negative.log.gz",
+    "seconds": 50.312,
+    "exit": 101
+  },
+  {
+    "label": "logs/vacuity-positive.log.gz",
+    "seconds": 43.186,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S1-nice-offset.log.gz",
+    "seconds": 46.726,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S2-active-index.log.gz",
+    "seconds": 46.662,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S3-inactive-index.log.gz",
+    "seconds": 50.665,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S4-nice-constructor.log.gz",
+    "seconds": 43.748,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S5-wrong-divisor.log.gz",
+    "seconds": 60.842,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S6-empty-idle.log.gz",
+    "seconds": 40.878,
+    "exit": 101
+  },
+  {
+    "label": "seeded-bugs/S7-atomic-order.log.gz",
+    "seconds": 46.133,
+    "exit": 101
+  }
+]

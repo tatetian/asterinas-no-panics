@@ -1,0 +1,39 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::set_policy` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::set_policy(_1: &sched::sched_class::SchedAttr, _2: sched::sched_class::policy::SchedPolicy) -> () {
+    debug self => _1;
+    debug policy => _2;
+    let mut _0: ();
+    let _3: ();
+    let mut _4: &sched::sched_class::policy::SchedPolicyState;
+    let mut _5: sched::sched_class::policy::SchedPolicy;
+    let mut _6: {closure@kernel/core/src/sched/sched_class/mod.rs:187:33: 187:41};
+    let mut _7: &sched::sched_class::SchedAttr;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: sched::sched_class::policy::SchedPolicyState);
+        StorageLive(_5);
+        _5 = copy _2;
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &(*_1);
+        _6 = {closure@kernel/core/src/sched/sched_class/mod.rs:187:33: 187:41} { self: move _7 };
+        StorageDead(_7);
+        _3 = sched::sched_class::policy::SchedPolicyState::set::<{closure@kernel/core/src/sched/sched_class/mod.rs:187:33: 187:41}>(move _4, move _5, move _6) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        _0 = const ();
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

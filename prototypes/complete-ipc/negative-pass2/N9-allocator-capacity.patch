@@ -1,0 +1,11 @@
+--- a/kernel/core/src/ipc/ipc_ids.rs
++++ b/kernel/core/src/ipc/ipc_ids.rs
+@@ -133,7 +133,7 @@
+     where
+         F: FnOnce(IpcId) -> Result<T>,
+     {
+-        if id.get() > self.max_id.get() {
++        if false {
+             return Err(errno!(EINVAL, "the ID exceeds this table's capacity"));
+         }
+ 

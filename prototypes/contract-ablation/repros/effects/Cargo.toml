@@ -1,0 +1,19 @@
+[package]
+name = "p8-effect-probe"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[dependencies]
+stoic-ostd-specs = { path = "../../specs/stoic-ostd-specs" }
+ostd = { path = "/root/no-panic-tools/aster-exp4/ostd" }
+align_ext = { path = "/root/no-panic-tools/aster-exp4/ostd/libs/align_ext" }
+stoic-core-specs = { path = "../../specs/stoic-core-specs" }
+[package.metadata.flux]
+enabled = true
+no-panic = true
+check-overflow = "lazy"
+[features]
+bad = []
+
+[lib]
+path = "lib.rs"

@@ -1,0 +1,32 @@
+$ python3 /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/run.py
+{'name': 'probe_add', 'code': 1, 'time': 2.021, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_add_release', 'code': 1, 'time': 1.642, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_arc', 'code': 0, 'time': 1.846, 'summary': 'verification results:: 1 verified, 0 errors'}
+{'name': 'probe_assert', 'code': 1, 'time': 1.561, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_atomic', 'code': 0, 'time': 1.762, 'summary': 'verification results:: 1 verified, 0 errors'}
+{'name': 'probe_atomic_bad_order', 'code': 1, 'time': 1.821, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_atomic_value', 'code': 1, 'time': 1.491, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_div', 'code': 1, 'time': 1.224, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_drop', 'code': 0, 'time': 0.997, 'summary': 'verification results:: 1 verified, 0 errors'}
+{'name': 'probe_drop_no_cheating', 'code': 0, 'time': 1.042, 'summary': 'verification results:: 1 verified, 0 errors'}
+{'name': 'probe_drop_strict', 'code': 1, 'time': 0.823, 'summary': 'error: this may drop a `Explosive`, whose `Drop` impl is not verified, in a `no_unwind` function; the impl may unwind or open invariants (verify the `Drop` impl, or move the value out)'}
+{'name': 'probe_good_slice_strict', 'code': 1, 'time': 1.003, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_good_unwrap_strict', 'code': 1, 'time': 0.877, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_ignored', 'code': 0, 'time': 0.868, 'summary': 'verification results:: 0 verified, 0 errors'}
+{'name': 'probe_index', 'code': 1, 'time': 0.892, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_mod', 'code': 1, 'time': 0.904, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_module', 'code': 1, 'time': 0.948, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_mul', 'code': 1, 'time': 0.948, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_once', 'code': 1, 'time': 0.758, 'summary': 'error: `std::sync::once_lock::OnceLock` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)'}
+{'name': 'probe_panic', 'code': 1, 'time': 0.964, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_signed_div', 'code': 1, 'time': 1.019, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_signed_mod', 'code': 1, 'time': 0.961, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_sub', 'code': 1, 'time': 0.854, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_trusted', 'code': 0, 'time': 0.915, 'summary': 'verification results:: 1 verified, 0 errors'}
+{'name': 'probe_trusted_strict', 'code': 1, 'time': 0.946, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_unreachable', 'code': 1, 'time': 0.936, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_unspecified', 'code': 1, 'time': 0.737, 'summary': 'error: cannot use function `semantics::external` which is ignored because it is either declared outside the verus! macro or it is marked as `external`'}
+{'name': 'probe_unwrap', 'code': 1, 'time': 0.857, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_wrapped_guard', 'code': 1, 'time': 0.904, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_wrapped_guard_release', 'code': 1, 'time': 0.943, 'summary': 'verification results:: 0 verified, 1 errors'}
+{'name': 'probe_wrapping', 'code': 0, 'time': 0.983, 'summary': 'verification results:: 1 verified, 0 errors'}

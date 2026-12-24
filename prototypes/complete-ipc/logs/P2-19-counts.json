@@ -1,0 +1,11 @@
+{
+  "primary": 0,
+  "owned": 0,
+  "extra": 0,
+  "compiler_error_records": 17,
+  "checked_target_bodies": 395,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {},
+  "by_message": {}
+}

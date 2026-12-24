@@ -1,0 +1,143 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 3fe7ba1..3bb00f6 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -163,6 +163,8 @@ dependencies = [
+  "const_format",
+  "cpio-decoder",
+  "device-id",
++ "flux-alloc",
++ "flux-core",
+  "getset",
+  "hashbrown 0.14.5",
+  "id-alloc",
+@@ -190,6 +192,8 @@ dependencies = [
+  "smallvec",
+  "sparse-id-alloc",
+  "spin",
++ "stoic-core-specs",
++ "stoic-ostd-specs",
+  "takeable",
+  "tdx-guest",
+  "time",
+@@ -860,6 +864,37 @@ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+ 
++[[package]]
++name = "flux-alloc"
++version = "0.1.0"
++dependencies = [
++ "flux-attrs",
++ "flux-core",
++]
++
++[[package]]
++name = "flux-attrs"
++version = "0.1.0"
++dependencies = [
++ "flux-attrs-impl",
++]
++
++[[package]]
++name = "flux-attrs-impl"
++version = "0.1.0"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.10",
++]
++
++[[package]]
++name = "flux-core"
++version = "0.1.0"
++dependencies = [
++ "flux-attrs",
++]
++
+ [[package]]
+ name = "fnv"
+ version = "1.0.7"
+@@ -1826,6 +1861,27 @@ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
+ 
++[[package]]
++name = "stoic-core-specs"
++version = "0.1.0"
++dependencies = [
++ "align_ext",
++ "flux-alloc",
++ "flux-attrs",
++ "flux-core",
++]
++
++[[package]]
++name = "stoic-ostd-specs"
++version = "0.1.0"
++dependencies = [
++ "bitflags 2.13.0",
++ "flux-alloc",
++ "flux-attrs",
++ "flux-core",
++ "ostd",
++]
++
+ [[package]]
+ name = "strsim"
+ version = "0.10.0"
+diff --git a/kernel/core/Cargo.toml b/kernel/core/Cargo.toml
+index 3cab9af..3cc136c 100644
+--- a/kernel/core/Cargo.toml
++++ b/kernel/core/Cargo.toml
+@@ -76,6 +76,7 @@ riscv.workspace = true
+ loongArch64.workspace = true
+ 
+ [features]
++flux-specs = ["dep:flux-core", "dep:flux-alloc", "dep:stoic-core-specs", "dep:stoic-ostd-specs"]
+ default = ["cvm_guest"]
+ coverage = ["ostd/coverage"]
+ cvm_guest = ["dep:tdx-guest", "ostd/cvm_guest", "aster-virtio/cvm_guest"]
+@@ -90,3 +91,21 @@ workspace = true
+ enabled = true
+ no-panic = true
+ check-overflow = "lazy"
++
++[dependencies.flux-core]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/contract-ablation/specs/flux-core"
++optional = true
++
++[dependencies.flux-alloc]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/contract-ablation/specs/flux-alloc"
++optional = true
++
++
++
++[dependencies.stoic-core-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/contract-ablation/specs/stoic-core-specs"
++optional = true
++
++[dependencies.stoic-ostd-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/contract-ablation/specs/stoic-ostd-specs"
++optional = true
+diff --git a/kernel/core/src/lib.rs b/kernel/core/src/lib.rs
+index 5830775..8c8ff7f 100644
+--- a/kernel/core/src/lib.rs
++++ b/kernel/core/src/lib.rs
+@@ -20,6 +20,16 @@
+ #![feature(unique_rc_arc)]
+ #![cfg_attr(not(flux), feature(custom_inner_attributes))]
+ 
++#[cfg(flux)]
++extern crate flux_core;
++#[cfg(flux)]
++extern crate flux_alloc;
++
++#[cfg(flux)]
++extern crate stoic_core_specs;
++#[cfg(flux)]
++extern crate stoic_ostd_specs;
++
+ extern crate alloc;
+ extern crate lru;
+ #[macro_use]

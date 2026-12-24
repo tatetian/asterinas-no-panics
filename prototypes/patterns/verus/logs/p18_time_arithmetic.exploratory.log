@@ -1,0 +1,35 @@
+error: `core::time::impl&%0::from_secs` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p18_time_arithmetic.rs:24:20
+   |
+24 |         let boot = Duration::from_secs(boot_secs as u64);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [std::time::Duration::from_secs] (_0: u64) -> std::time::Duration;
+
+error: `core::time::impl&%0::new` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p18_time_arithmetic.rs:25:23
+   |
+25 |         let elapsed = Duration::new(elapsed_secs as u64, nanos);
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [std::time::Duration::new] (_0: u64, _1: u32) -> std::time::Duration;
+
+error: `core::time::impl&%0::checked_sub` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p18_time_arithmetic.rs:47:14
+   |
+47 |         Some(deadline.checked_sub(now).unwrap())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [std::time::Duration::checked_sub] (_0: std::time::Duration, _1: std::time::Duration) -> std::option::Option<std::time::Duration>;
+
+error: `core::time::impl&%0::ZERO` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p18_time_arithmetic.rs:56:25
+   |
+56 |         remaining(time, Duration::ZERO)
+   |                         ^^^^^^^^^^^^^^
+
+error: aborting due to 4 previous errors
+

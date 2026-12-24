@@ -1,0 +1,182 @@
+{
+  "p01_guarded_index.rs": {
+    "annotation_lines": 0,
+    "main_annotations": 0,
+    "shared_annotations": 0,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0,
+    "trusted_good_bodies": 0
+  },
+  "p02_newtype_index.rs": {
+    "annotation_lines": 3,
+    "main_annotations": 3,
+    "shared_annotations": 0,
+    "rust_added": 1,
+    "rust_removed": 1,
+    "rust_changed": 2,
+    "trusted_good_bodies": 0
+  },
+  "p03_loop_index.rs": {
+    "annotation_lines": 4,
+    "main_annotations": 4,
+    "shared_annotations": 0,
+    "rust_added": 24,
+    "rust_removed": 9,
+    "rust_changed": 33,
+    "trusted_good_bodies": 0
+  },
+  "p04_nonzero_divisor.rs": {
+    "annotation_lines": 8,
+    "main_annotations": 8,
+    "shared_annotations": 0,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0,
+    "trusted_good_bodies": 0
+  },
+  "p05_lifecycle_option.rs": {
+    "annotation_lines": 2,
+    "main_annotations": 2,
+    "shared_annotations": 0,
+    "rust_added": 25,
+    "rust_removed": 12,
+    "rust_changed": 37,
+    "trusted_good_bodies": 1
+  },
+  "p06_dynamic_type.rs": {
+    "annotation_lines": 20,
+    "main_annotations": 5,
+    "shared_annotations": 15,
+    "rust_added": 22,
+    "rust_removed": 11,
+    "rust_changed": 33,
+    "trusted_good_bodies": 0
+  },
+  "p07_weak_upgrade.rs": {
+    "annotation_lines": 17,
+    "main_annotations": 2,
+    "shared_annotations": 15,
+    "rust_added": 27,
+    "rust_removed": 14,
+    "rust_changed": 41,
+    "trusted_good_bodies": 1
+  },
+  "p08_init_once.rs": {
+    "annotation_lines": 4,
+    "main_annotations": 4,
+    "shared_annotations": 0,
+    "rust_added": 10,
+    "rust_removed": 8,
+    "rust_changed": 18,
+    "trusted_good_bodies": 2
+  },
+  "p09_task_context.rs": {
+    "annotation_lines": 0,
+    "main_annotations": 0,
+    "shared_annotations": 0,
+    "rust_added": 22,
+    "rust_removed": 19,
+    "rust_changed": 41,
+    "trusted_good_bodies": 0
+  },
+  "p10_refcell_borrow.rs": {
+    "annotation_lines": 18,
+    "main_annotations": 3,
+    "shared_annotations": 15,
+    "rust_added": 12,
+    "rust_removed": 9,
+    "rust_changed": 21,
+    "trusted_good_bodies": 1
+  },
+  "p11_locked_collection.rs": {
+    "annotation_lines": 22,
+    "main_annotations": 7,
+    "shared_annotations": 15,
+    "rust_added": 16,
+    "rust_removed": 7,
+    "rust_changed": 23,
+    "trusted_good_bodies": 3
+  },
+  "p12_ostd_contract.rs": {
+    "annotation_lines": 5,
+    "main_annotations": 5,
+    "shared_annotations": 0,
+    "rust_added": 47,
+    "rust_removed": 15,
+    "rust_changed": 62,
+    "trusted_good_bodies": 0
+  },
+  "p13_caller_assert.rs": {
+    "annotation_lines": 2,
+    "main_annotations": 2,
+    "shared_annotations": 0,
+    "rust_added": 3,
+    "rust_removed": 4,
+    "rust_changed": 7,
+    "trusted_good_bodies": 0
+  },
+  "p14_range_unreachable.rs": {
+    "annotation_lines": 2,
+    "main_annotations": 2,
+    "shared_annotations": 0,
+    "rust_added": 20,
+    "rust_removed": 5,
+    "rust_changed": 25,
+    "trusted_good_bodies": 0
+  },
+  "p15_trait_dispatch.rs": {
+    "annotation_lines": 3,
+    "main_annotations": 3,
+    "shared_annotations": 0,
+    "rust_added": 28,
+    "rust_removed": 10,
+    "rust_changed": 38,
+    "trusted_good_bodies": 1
+  },
+  "p16_iterator_closure.rs": {
+    "annotation_lines": 7,
+    "main_annotations": 7,
+    "shared_annotations": 0,
+    "rust_added": 31,
+    "rust_removed": 12,
+    "rust_changed": 43,
+    "trusted_good_bodies": 2
+  },
+  "p17_conversions.rs": {
+    "annotation_lines": 12,
+    "main_annotations": 12,
+    "shared_annotations": 0,
+    "rust_added": 4,
+    "rust_removed": 2,
+    "rust_changed": 6,
+    "trusted_good_bodies": 0
+  },
+  "p18_time_arithmetic.rs": {
+    "annotation_lines": 35,
+    "main_annotations": 35,
+    "shared_annotations": 0,
+    "rust_added": 1,
+    "rust_removed": 1,
+    "rust_changed": 2,
+    "trusted_good_bodies": 0
+  },
+  "p19_strings_formatting.rs": {
+    "annotation_lines": 17,
+    "main_annotations": 17,
+    "shared_annotations": 0,
+    "rust_added": 4,
+    "rust_removed": 0,
+    "rust_changed": 4,
+    "trusted_good_bodies": null
+  },
+  "p20_sleep_in_atomic.rs": {
+    "annotation_lines": 0,
+    "main_annotations": 0,
+    "shared_annotations": 0,
+    "rust_added": 0,
+    "rust_removed": 0,
+    "rust_changed": 0,
+    "trusted_good_bodies": null
+  }
+}

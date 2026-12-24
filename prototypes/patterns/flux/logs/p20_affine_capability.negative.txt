@@ -1,0 +1,14 @@
+error[E0499]: cannot borrow `ctx` as mutable more than once at a time
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p20_affine_capability.rs:33:5
+   |
+32 |     let outer = ctx.lock();
+   |                 --- first mutable borrow occurs here
+33 |     ctx.wait();
+   |     ^^^ second mutable borrow occurs here
+34 |     drop(outer);
+   |          ----- first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+Error: process exited unsuccessfully: exit status: 1

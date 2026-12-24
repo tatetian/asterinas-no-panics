@@ -1,0 +1,420 @@
+// MIR for `thread::work_queue::simple_scheduler::<impl at kernel/core/src/thread/work_queue/simple_scheduler.rs:23:1: 23:41>::schedule` after built
+
+fn thread::work_queue::simple_scheduler::<impl at kernel/core/src/thread/work_queue/simple_scheduler.rs:23:1: 23:41>::schedule(_1: &thread::work_queue::simple_scheduler::SimpleScheduler) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let _2: alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _3: core::option::Option<alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>>;
+    let mut _4: &alloc::sync::Weak<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _5: impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_;
+    let mut _6: impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_;
+    let mut _7: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let _8: &ostd::util::id_set::IdSet<ostd::cpu::CpuId>;
+    let mut _9: &thread::work_queue::worker_pool::WorkerPool;
+    let _10: &thread::work_queue::worker_pool::WorkerPool;
+    let mut _11: &alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _13: ();
+    let _14: ();
+    let mut _15: core::option::Option<ostd::cpu::CpuId>;
+    let mut _16: &mut impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_;
+    let mut _17: &mut impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_;
+    let mut _18: isize;
+    let mut _19: !;
+    let mut _21: bool;
+    let mut _22: &thread::work_queue::worker_pool::WorkerPool;
+    let _23: &thread::work_queue::worker_pool::WorkerPool;
+    let mut _24: &alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _25: ostd::cpu::CpuId;
+    let mut _26: bool;
+    let mut _27: &thread::work_queue::worker_pool::WorkerPool;
+    let _28: &thread::work_queue::worker_pool::WorkerPool;
+    let mut _29: &alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _30: ostd::cpu::CpuId;
+    let mut _31: bool;
+    let mut _32: &thread::work_queue::worker_pool::WorkerPool;
+    let _33: &thread::work_queue::worker_pool::WorkerPool;
+    let mut _34: &alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _35: ostd::cpu::CpuId;
+    let mut _36: bool;
+    let mut _37: u16;
+    let mut _38: &thread::work_queue::worker_pool::WorkerPool;
+    let _39: &thread::work_queue::worker_pool::WorkerPool;
+    let mut _40: &alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _41: ostd::cpu::CpuId;
+    let _42: ();
+    let mut _43: &thread::work_queue::worker_pool::WorkerPool;
+    let _44: &thread::work_queue::worker_pool::WorkerPool;
+    let mut _45: &alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>;
+    let mut _46: ostd::cpu::CpuId;
+    scope 1 {
+        debug worker_pool => _2;
+        let mut _12: impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_;
+        scope 2 {
+            debug iter => _12;
+            let _20: ostd::cpu::CpuId;
+            scope 3 {
+                debug cpu_id => _20;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: alloc::sync::Weak<thread::work_queue::worker_pool::WorkerPool>);
+        _3 = alloc::sync::Weak::<thread::work_queue::worker_pool::WorkerPool>::upgrade(move _4) -> [return: bb1, unwind: bb56];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _2 = core::option::Option::<alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool>>::unwrap(move _3) -> [return: bb2, unwind: bb55];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &_2;
+        _10 = <alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool> as core::ops::Deref>::deref(move _11) -> [return: bb3, unwind: bb54];
+    }
+
+    bb3: {
+        _9 = &(*_10);
+        StorageDead(_11);
+        _8 = thread::work_queue::worker_pool::WorkerPool::cpu_set(move _9) -> [return: bb4, unwind: bb54];
+    }
+
+    bb4: {
+        _7 = &(*_8);
+        StorageDead(_9);
+        _6 = ostd::util::id_set::IdSet::<ostd::cpu::CpuId>::iter(move _7) -> [return: bb5, unwind: bb54];
+    }
+
+    bb5: {
+        StorageDead(_7);
+        _5 = <impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_ as core::iter::IntoIterator>::into_iter(move _6) -> [return: bb6, unwind: bb53];
+    }
+
+    bb6: {
+        StorageDead(_6);
+        PlaceMention(_5);
+        StorageLive(_12);
+        _12 = move _5;
+        goto -> bb8;
+    }
+
+    bb7: {
+        FakeRead(ForMatchedPlace(None), _5);
+        unreachable;
+    }
+
+    bb8: {
+        falseUnwind -> [real: bb9, unwind: bb51];
+    }
+
+    bb9: {
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = &mut _12;
+        _16 = &mut (*_17);
+        _15 = <impl core::iter::Iterator<Item = ostd::cpu::CpuId> + '_ as core::iter::Iterator>::next(move _16) -> [return: bb10, unwind: bb51];
+    }
+
+    bb10: {
+        StorageDead(_16);
+        PlaceMention(_15);
+        _18 = discriminant(_15);
+        switchInt(move _18) -> [0: bb12, 1: bb14, otherwise: bb11];
+    }
+
+    bb11: {
+        FakeRead(ForMatchedPlace(None), _15);
+        unreachable;
+    }
+
+    bb12: {
+        falseEdge -> [real: bb16, imaginary: bb14];
+    }
+
+    bb13: {
+        goto -> bb11;
+    }
+
+    bb14: {
+        StorageLive(_20);
+        _20 = copy ((_15 as Some).0: ostd::cpu::CpuId);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = &_2;
+        _23 = <alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool> as core::ops::Deref>::deref(move _24) -> [return: bb19, unwind: bb51];
+    }
+
+    bb15: {
+        goto -> bb11;
+    }
+
+    bb16: {
+        _0 = const ();
+        goto -> bb46;
+    }
+
+    bb17: {
+        unreachable;
+    }
+
+    bb18: {
+        goto -> bb45;
+    }
+
+    bb19: {
+        _22 = &(*_23);
+        StorageDead(_24);
+        StorageLive(_25);
+        _25 = copy _20;
+        _21 = thread::work_queue::worker_pool::WorkerPool::has_pending_work_items(move _22, move _25) -> [return: bb20, unwind: bb51];
+    }
+
+    bb20: {
+        switchInt(move _21) -> [0: bb22, otherwise: bb21];
+    }
+
+    bb21: {
+        StorageDead(_25);
+        StorageDead(_23);
+        StorageDead(_22);
+        StorageLive(_26);
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        _29 = &_2;
+        _28 = <alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool> as core::ops::Deref>::deref(move _29) -> [return: bb23, unwind: bb51];
+    }
+
+    bb22: {
+        goto -> bb42;
+    }
+
+    bb23: {
+        _27 = &(*_28);
+        StorageDead(_29);
+        StorageLive(_30);
+        _30 = copy _20;
+        _26 = thread::work_queue::worker_pool::WorkerPool::wake_worker(move _27, move _30) -> [return: bb24, unwind: bb51];
+    }
+
+    bb24: {
+        switchInt(move _26) -> [0: bb26, otherwise: bb25];
+    }
+
+    bb25: {
+        StorageDead(_30);
+        StorageDead(_27);
+        goto -> bb41;
+    }
+
+    bb26: {
+        goto -> bb27;
+    }
+
+    bb27: {
+        StorageDead(_30);
+        StorageDead(_27);
+        StorageDead(_28);
+        StorageLive(_31);
+        StorageLive(_32);
+        StorageLive(_33);
+        StorageLive(_34);
+        _34 = &_2;
+        _33 = <alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool> as core::ops::Deref>::deref(move _34) -> [return: bb28, unwind: bb51];
+    }
+
+    bb28: {
+        _32 = &(*_33);
+        StorageDead(_34);
+        StorageLive(_35);
+        _35 = copy _20;
+        _31 = thread::work_queue::worker_pool::WorkerPool::heartbeat(move _32, move _35) -> [return: bb29, unwind: bb51];
+    }
+
+    bb29: {
+        switchInt(move _31) -> [0: bb31, otherwise: bb30];
+    }
+
+    bb30: {
+        StorageDead(_35);
+        StorageDead(_32);
+        goto -> bb40;
+    }
+
+    bb31: {
+        goto -> bb32;
+    }
+
+    bb32: {
+        StorageDead(_35);
+        StorageDead(_32);
+        StorageDead(_33);
+        StorageLive(_36);
+        StorageLive(_37);
+        StorageLive(_38);
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = &_2;
+        _39 = <alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool> as core::ops::Deref>::deref(move _40) -> [return: bb33, unwind: bb51];
+    }
+
+    bb33: {
+        _38 = &(*_39);
+        StorageDead(_40);
+        StorageLive(_41);
+        _41 = copy _20;
+        _37 = thread::work_queue::worker_pool::WorkerPool::num_workers(move _38, move _41) -> [return: bb34, unwind: bb51];
+    }
+
+    bb34: {
+        StorageDead(_41);
+        StorageDead(_38);
+        _36 = Lt(move _37, const thread::work_queue::simple_scheduler::WORKER_LIMIT);
+        switchInt(move _36) -> [0: bb36, otherwise: bb35];
+    }
+
+    bb35: {
+        StorageDead(_39);
+        StorageDead(_37);
+        StorageLive(_42);
+        StorageLive(_43);
+        StorageLive(_44);
+        StorageLive(_45);
+        _45 = &_2;
+        _44 = <alloc::sync::Arc<thread::work_queue::worker_pool::WorkerPool> as core::ops::Deref>::deref(move _45) -> [return: bb37, unwind: bb51];
+    }
+
+    bb36: {
+        goto -> bb39;
+    }
+
+    bb37: {
+        _43 = &(*_44);
+        StorageDead(_45);
+        StorageLive(_46);
+        _46 = copy _20;
+        _42 = thread::work_queue::worker_pool::WorkerPool::add_worker(move _43, move _46) -> [return: bb38, unwind: bb51];
+    }
+
+    bb38: {
+        StorageDead(_46);
+        StorageDead(_43);
+        StorageDead(_44);
+        StorageDead(_42);
+        _14 = const ();
+        goto -> bb44;
+    }
+
+    bb39: {
+        StorageDead(_39);
+        StorageDead(_37);
+        goto -> bb43;
+    }
+
+    bb40: {
+        StorageDead(_33);
+        goto -> bb43;
+    }
+
+    bb41: {
+        StorageDead(_28);
+        goto -> bb43;
+    }
+
+    bb42: {
+        StorageDead(_25);
+        StorageDead(_23);
+        StorageDead(_22);
+        goto -> bb43;
+    }
+
+    bb43: {
+        _14 = const ();
+        goto -> bb44;
+    }
+
+    bb44: {
+        StorageDead(_36);
+        StorageDead(_31);
+        StorageDead(_26);
+        StorageDead(_21);
+        StorageDead(_20);
+        goto -> bb45;
+    }
+
+    bb45: {
+        StorageDead(_17);
+        StorageDead(_15);
+        StorageDead(_14);
+        _13 = const ();
+        goto -> bb8;
+    }
+
+    bb46: {
+        StorageDead(_17);
+        StorageDead(_15);
+        StorageDead(_14);
+        drop(_12) -> [return: bb47, unwind: bb52];
+    }
+
+    bb47: {
+        StorageDead(_12);
+        goto -> bb48;
+    }
+
+    bb48: {
+        drop(_5) -> [return: bb49, unwind: bb54];
+    }
+
+    bb49: {
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_5);
+        drop(_2) -> [return: bb50, unwind: bb56];
+    }
+
+    bb50: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb51 (cleanup): {
+        drop(_12) -> [return: bb52, unwind terminate(cleanup)];
+    }
+
+    bb52 (cleanup): {
+        drop(_5) -> [return: bb54, unwind terminate(cleanup)];
+    }
+
+    bb53 (cleanup): {
+        drop(_6) -> [return: bb54, unwind terminate(cleanup)];
+    }
+
+    bb54 (cleanup): {
+        drop(_2) -> [return: bb56, unwind terminate(cleanup)];
+    }
+
+    bb55 (cleanup): {
+        drop(_3) -> [return: bb56, unwind terminate(cleanup)];
+    }
+
+    bb56 (cleanup): {
+        resume;
+    }
+}

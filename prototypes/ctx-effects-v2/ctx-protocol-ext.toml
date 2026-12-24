@@ -1,0 +1,23 @@
+# EXTENDED VARIANT (11 more interface patterns, added after reviewing iteration 2).
+# Proposed interface bounds, checked at implementations; not trusted proofs.
+[methods]
+non_sleeping_no_init = ["core::fmt::*", "core::any::Any::*", "core::hash::Hasher::*", "core::clone::Clone::*", "core::cmp::PartialEq::*", "core::cmp::Eq::*", "core::cmp::PartialOrd::*", "core::cmp::Ord::*", "core::hash::Hash::*", "core::ops::deref::Deref::*", "core::ops::deref::DerefMut::*", "core::iter::traits::iterator::Iterator::*", "core::default::Default::*", "core::convert::From::*", "core::convert::Into::*", "ostd::task::scheduler::Scheduler::*", "ostd::log::logger::Log::*", "aster_core::time::core::Clock::*", "ostd::mm::frame::allocator::GlobalFrameAllocator::*", "aster_core::events::observer::Observer::*", "ostd::arch::kernel::apic::Apic::*", "aster_bigtcp::iface::iface::internal::IfaceInternal::*", "aster_core::net::socket::util::options::SocketOption::as_any*", "*::SocketOption::as_any*", "*::MultiWrite::sum_lens", "*::MultiRead::sum_lens"]
+kernel_default = "may-sleep; needs-boot-facts"
+library_default = "may-sleep; needs-boot-facts"
+# Regexes match rustc display paths. Registration transfers facts at this site.
+[registration]
+ap = ['register_ap_entry$']
+task = ['(?:ThreadOptions|TaskOptions).*::new$', 'submit_work_func$', '(?:WorkItem|WorkQueue).*::new$']
+irq = ['register_callback$', 'register_handler$', 'on_active$', 'inject_(?:pre|post)_schedule_handler$']
+timer = ['Timer.*::(?:new|new_with_callback|create_timer)$', 'register_callback_on_cpu$']
+softirq = ['SoftIrqLine.*::enable$', 'register_bottom_half_handler$']
+rcu = ['RcuMonitor.*::after_grace_period$']
+[atomic]
+entry_classes = ["irq", "timer", "softirq"]
+trait_methods = ['ostd::task::scheduler::Scheduler::.*', 'ostd::task::scheduler::LocalRunQueue::.*', '.*::TimerFn::call$']
+synchronous_callbacks = ['ostd::mm::page_table::boot_pt::with_borrow$', 'ostd::irq::level::enter$', '.*::(?:mut_local_rq_with|local_rq_with)$']
+[lifecycle]
+# Boot ordering and per-step lower bounds are recovered by iteration 1.
+boot_model = "../ctx-effects/results/boot.json.gz"
+syscall = ['.*::syscall::handle_syscall$', '.*::syscall::syscall_handler$', '.*::syscall::dispatch$']
+user_completed = ["ostd::init", "aster_core::process::process::init_proc::create_init_process", "aster_core::init::init", "aster_core::init::init_on_each_cpu", "aster_core::init::init_in_first_kthread", "aster_core::init::on_first_process_startup"]

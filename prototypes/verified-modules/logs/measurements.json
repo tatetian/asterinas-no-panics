@@ -1,0 +1,722 @@
+{
+  "targets": {
+    "A": {
+      "source_files": [
+        "kernel/libs/cpio-decoder/src/lib.rs",
+        "kernel/libs/cpio-decoder/src/error.rs"
+      ],
+      "physical_lines": 421,
+      "production_physical_lines": 421,
+      "flux_kernel_attributes": 1
+    },
+    "B": {
+      "source_files": [
+        "kernel/core/src/process/signal/sig_num.rs",
+        "kernel/core/src/process/signal/sig_mask.rs",
+        "kernel/core/src/process/signal/sig_disposition.rs"
+      ],
+      "physical_lines": 441,
+      "production_physical_lines": 441,
+      "flux_kernel_attributes": 7
+    },
+    "C": {
+      "source_files": [
+        "kernel/libs/ring-buffer/src/lib.rs"
+      ],
+      "physical_lines": 494,
+      "production_physical_lines": 494,
+      "flux_kernel_attributes": 0
+    },
+    "D": {
+      "source_files": [
+        "kernel/libs/jhash/src/lib.rs"
+      ],
+      "physical_lines": 339,
+      "production_physical_lines": 255,
+      "flux_kernel_attributes": 1
+    }
+  },
+  "runs": {
+    "A-negative-1": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "refinement": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.396,
+      "exit": [
+        "101"
+      ]
+    },
+    "A-negative-2": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "refinement": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.403,
+      "exit": [
+        "101"
+      ]
+    },
+    "A-negative-3": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "refinement": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.393,
+      "exit": [
+        "101"
+      ]
+    },
+    "A-negative-baseline-1": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 0.399,
+      "exit": [
+        "0"
+      ]
+    },
+    "A-normal": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 14.242,
+      "exit": [
+        "0"
+      ]
+    },
+    "A00-baseline": {
+      "diagnostic_lines": 72,
+      "kinds": {
+        "panic_effect/Transitive": 49,
+        "panic_effect/UnresolvedCall": 9,
+        "panic_effect/NotInCallGraph": 7,
+        "panic_effect/NoMIRAvailable": 7
+      },
+      "compiler_error_total": 72,
+      "crashes": 1,
+      "seconds": 14.475,
+      "exit": [
+        "101"
+      ]
+    },
+    "A01-spec-port": {
+      "diagnostic_lines": 88,
+      "kinds": {
+        "panic_effect/Transitive": 35,
+        "panic_effect/UnresolvedCall": 7,
+        "panic_effect/NotInCallGraph": 7,
+        "panic_effect/NoMIRAvailable": 7,
+        "refinement": 32
+      },
+      "compiler_error_total": 88,
+      "crashes": 1,
+      "seconds": 4.063,
+      "exit": [
+        "101"
+      ]
+    },
+    "A02-contracts": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": 2,
+      "crashes": 0,
+      "seconds": 0.917,
+      "exit": [
+        "101"
+      ]
+    },
+    "A03-contracts": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.358,
+      "exit": [
+        "101"
+      ]
+    },
+    "A04-contracts": {
+      "diagnostic_lines": 86,
+      "kinds": {
+        "panic_effect/Transitive": 33,
+        "panic_effect/UnresolvedCall": 7,
+        "panic_effect/NotInCallGraph": 7,
+        "refinement": 32,
+        "panic_effect/NoMIRAvailable": 7
+      },
+      "compiler_error_total": 86,
+      "crashes": 1,
+      "seconds": 0.965,
+      "exit": [
+        "101"
+      ]
+    },
+    "A05-final": {
+      "diagnostic_lines": 82,
+      "kinds": {
+        "panic_effect/Transitive": 33,
+        "panic_effect/UnresolvedCall": 7,
+        "panic_effect/NotInCallGraph": 7,
+        "refinement": 32,
+        "panic_effect/NoMIRAvailable": 3
+      },
+      "compiler_error_total": 82,
+      "crashes": 1,
+      "seconds": 0.804,
+      "exit": [
+        "101"
+      ]
+    },
+    "A06-final": {
+      "diagnostic_lines": 86,
+      "kinds": {
+        "panic_effect/Transitive": 33,
+        "panic_effect/UnresolvedCall": 7,
+        "panic_effect/NotInCallGraph": 7,
+        "refinement": 32,
+        "panic_effect/NoMIRAvailable": 7
+      },
+      "compiler_error_total": 86,
+      "crashes": 1,
+      "seconds": 0.831,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-negative-1": {
+      "diagnostic_lines": 5,
+      "kinds": {
+        "refinement": 2,
+        "panic_effect/Transitive": 3
+      },
+      "compiler_error_total": 6,
+      "crashes": 0,
+      "seconds": 19.897,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-negative-2": {
+      "diagnostic_lines": 5,
+      "kinds": {
+        "refinement": 2,
+        "panic_effect/Transitive": 3
+      },
+      "compiler_error_total": 6,
+      "crashes": 1,
+      "seconds": 17.895,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-negative-3": {
+      "diagnostic_lines": 5,
+      "kinds": {
+        "refinement": 2,
+        "panic_effect/Transitive": 3
+      },
+      "compiler_error_total": 6,
+      "crashes": 0,
+      "seconds": 18.897,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-negative-baseline-1": {
+      "diagnostic_lines": 4,
+      "kinds": {
+        "refinement": 1,
+        "panic_effect/Transitive": 3
+      },
+      "compiler_error_total": 5,
+      "crashes": 0,
+      "seconds": 23.949,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-negative-baseline-2": {
+      "diagnostic_lines": 4,
+      "kinds": {
+        "refinement": 1,
+        "panic_effect/Transitive": 3
+      },
+      "compiler_error_total": 5,
+      "crashes": 1,
+      "seconds": 18.198,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-negative-baseline-3": {
+      "diagnostic_lines": 4,
+      "kinds": {
+        "refinement": 1,
+        "panic_effect/Transitive": 3
+      },
+      "compiler_error_total": 5,
+      "crashes": 0,
+      "seconds": 20.167,
+      "exit": [
+        "101"
+      ]
+    },
+    "B-normal": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 37.14,
+      "exit": [
+        "0"
+      ]
+    },
+    "B00-baseline": {
+      "diagnostic_lines": 82,
+      "kinds": {
+        "panic_effect/Transitive": 33,
+        "panic_effect/UnresolvedCall": 7,
+        "panic_effect/NotInCallGraph": 7,
+        "refinement": 32,
+        "panic_effect/NoMIRAvailable": 3
+      },
+      "compiler_error_total": 82,
+      "crashes": 1,
+      "seconds": 17.325,
+      "exit": [
+        "101"
+      ]
+    },
+    "B01-baseline": {
+      "diagnostic_lines": 41,
+      "kinds": {
+        "bounds": 4,
+        "panic_effect/Transitive": 10,
+        "panic_effect/NotInCallGraph": 13,
+        "panic_effect/NoMIRAvailable": 13,
+        "panic_effect/UnresolvedCall": 1
+      },
+      "compiler_error_total": 41,
+      "crashes": 1,
+      "seconds": 21.52,
+      "exit": [
+        "101"
+      ]
+    },
+    "B02-invariants": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "other": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.481,
+      "exit": [
+        "101"
+      ]
+    },
+    "B03-atomic-alias": {
+      "diagnostic_lines": 2,
+      "kinds": {
+        "other": 2
+      },
+      "compiler_error_total": 2,
+      "crashes": 0,
+      "seconds": 0.442,
+      "exit": [
+        "101"
+      ]
+    },
+    "B04-filter": {
+      "diagnostic_lines": 1401,
+      "kinds": {
+        "refinement": 4,
+        "panic_effect/Transitive": 187,
+        "panic_effect/NotInCallGraph": 197,
+        "panic_effect/NoMIRAvailable": 832,
+        "panic_effect/UnresolvedCall": 89,
+        "bounds": 92
+      },
+      "compiler_error_total": 1797,
+      "crashes": 89,
+      "seconds": 63.589,
+      "exit": [
+        "101"
+      ]
+    },
+    "B05-local-macros": {
+      "diagnostic_lines": 29,
+      "kinds": {
+        "refinement": 3,
+        "panic_effect/Transitive": 8,
+        "panic_effect/NotInCallGraph": 13,
+        "panic_effect/NoMIRAvailable": 3,
+        "panic_effect/UnresolvedCall": 2
+      },
+      "compiler_error_total": 38,
+      "crashes": 0,
+      "seconds": 27.63,
+      "exit": [
+        "101"
+      ]
+    },
+    "B06-final": {
+      "diagnostic_lines": 29,
+      "kinds": {
+        "refinement": 3,
+        "panic_effect/Transitive": 8,
+        "panic_effect/NotInCallGraph": 13,
+        "panic_effect/NoMIRAvailable": 3,
+        "panic_effect/UnresolvedCall": 2
+      },
+      "compiler_error_total": 38,
+      "crashes": 0,
+      "seconds": 26.092,
+      "exit": [
+        "101"
+      ]
+    },
+    "B07-final": {
+      "diagnostic_lines": 29,
+      "kinds": {
+        "refinement": 3,
+        "panic_effect/Transitive": 8,
+        "panic_effect/NotInCallGraph": 13,
+        "panic_effect/NoMIRAvailable": 3,
+        "panic_effect/UnresolvedCall": 2
+      },
+      "compiler_error_total": 38,
+      "crashes": 0,
+      "seconds": 26.285,
+      "exit": [
+        "101"
+      ]
+    },
+    "B08-final": {
+      "diagnostic_lines": 29,
+      "kinds": {
+        "refinement": 3,
+        "panic_effect/Transitive": 8,
+        "panic_effect/NotInCallGraph": 13,
+        "panic_effect/NoMIRAvailable": 3,
+        "panic_effect/UnresolvedCall": 2
+      },
+      "compiler_error_total": 38,
+      "crashes": 0,
+      "seconds": 22.4,
+      "exit": [
+        "101"
+      ]
+    },
+    "C-negative-1": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "panic_effect/NoMIRAvailable": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.428,
+      "exit": [
+        "101"
+      ]
+    },
+    "C-negative-2": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "refinement": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 0.429,
+      "exit": [
+        "101"
+      ]
+    },
+    "C-negative-3": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "refinement": 1
+      },
+      "compiler_error_total": 2,
+      "crashes": 0,
+      "seconds": 0.426,
+      "exit": [
+        "101"
+      ]
+    },
+    "C-negative-baseline-1": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 0.503,
+      "exit": [
+        "0"
+      ]
+    },
+    "C-normal": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 5.579,
+      "exit": [
+        "0"
+      ]
+    },
+    "C-proposal-normal": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 0.269,
+      "exit": [
+        "0"
+      ]
+    },
+    "C00-baseline": {
+      "diagnostic_lines": 84,
+      "kinds": {
+        "panic_effect/NoMIRAvailable": 20,
+        "panic_effect/Transitive": 20,
+        "panic_effect/UnresolvedCall": 5,
+        "panic_effect/NotInCallGraph": 39
+      },
+      "compiler_error_total": 98,
+      "crashes": 0,
+      "seconds": 6.76,
+      "exit": [
+        "101"
+      ]
+    },
+    "C01-contracts": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": 2,
+      "crashes": 0,
+      "seconds": 0.466,
+      "exit": [
+        "101"
+      ]
+    },
+    "C02-contracts": {
+      "diagnostic_lines": 4,
+      "kinds": {
+        "other": 4
+      },
+      "compiler_error_total": 4,
+      "crashes": 0,
+      "seconds": 0.362,
+      "exit": [
+        "101"
+      ]
+    },
+    "C03-contracts": {
+      "diagnostic_lines": 7,
+      "kinds": {
+        "refinement": 2,
+        "panic_effect/NoMIRAvailable": 3,
+        "panic_effect/Transitive": 1,
+        "panic_effect/UnresolvedCall": 1
+      },
+      "compiler_error_total": 7,
+      "crashes": 1,
+      "seconds": 0.664,
+      "exit": [
+        "101"
+      ]
+    },
+    "C04-final": {
+      "diagnostic_lines": 14,
+      "kinds": {
+        "refinement": 2,
+        "panic_effect/NoMIRAvailable": 4,
+        "panic_effect/Transitive": 1,
+        "panic_effect/UnresolvedCall": 1,
+        "panic_effect/NotInCallGraph": 6
+      },
+      "compiler_error_total": 30,
+      "crashes": 5,
+      "seconds": 16.252,
+      "exit": [
+        "101"
+      ]
+    },
+    "C05-final": {
+      "diagnostic_lines": 14,
+      "kinds": {
+        "refinement": 2,
+        "panic_effect/NoMIRAvailable": 4,
+        "panic_effect/Transitive": 1,
+        "panic_effect/UnresolvedCall": 1,
+        "panic_effect/NotInCallGraph": 6
+      },
+      "compiler_error_total": 30,
+      "crashes": 5,
+      "seconds": 1.113,
+      "exit": [
+        "101"
+      ]
+    },
+    "D-negative-1-runtime": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": null,
+      "exit": [
+        "0"
+      ]
+    },
+    "D-negative-1": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "bounds": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 1.154,
+      "exit": [
+        "101"
+      ]
+    },
+    "D-negative-2-runtime": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": null,
+      "exit": [
+        "0"
+      ]
+    },
+    "D-negative-2": {
+      "diagnostic_lines": 24,
+      "kinds": {
+        "bounds": 24
+      },
+      "compiler_error_total": 24,
+      "crashes": 0,
+      "seconds": 1.135,
+      "exit": [
+        "101"
+      ]
+    },
+    "D-negative-3-runtime": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": null,
+      "exit": [
+        "0"
+      ]
+    },
+    "D-negative-3": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "bounds": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 1.146,
+      "exit": [
+        "101"
+      ]
+    },
+    "D-negative-baseline-1": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 1.202,
+      "exit": [
+        "0"
+      ]
+    },
+    "D-normal": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 3.433,
+      "exit": [
+        "0"
+      ]
+    },
+    "D00-baseline": {
+      "diagnostic_lines": 43,
+      "kinds": {
+        "bounds": 30,
+        "panic_effect/Transitive": 13
+      },
+      "compiler_error_total": 43,
+      "crashes": 0,
+      "seconds": 0.743,
+      "exit": [
+        "101"
+      ]
+    },
+    "D01-qualifier": {
+      "diagnostic_lines": 1,
+      "kinds": {
+        "other": 1
+      },
+      "compiler_error_total": 1,
+      "crashes": 0,
+      "seconds": 4.113,
+      "exit": [
+        "101"
+      ]
+    },
+    "D02-contract": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 1.247,
+      "exit": [
+        "0"
+      ]
+    },
+    "D03-final": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 18.759,
+      "exit": [
+        "0"
+      ]
+    },
+    "D04-final": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 1.074,
+      "exit": [
+        "0"
+      ]
+    },
+    "negative-infrastructure": {
+      "diagnostic_lines": 0,
+      "kinds": {},
+      "compiler_error_total": null,
+      "crashes": 0,
+      "seconds": 0.048,
+      "exit": [
+        "255"
+      ]
+    }
+  }
+}

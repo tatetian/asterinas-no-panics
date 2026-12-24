@@ -1,0 +1,11 @@
+Transparent(
+    EarlyBinder(
+        [
+            () => Ordering::0 {  },
+            () => Ordering::1 {  },
+            () => Ordering::2 {  },
+            () => Ordering::3 {  },
+            () => Ordering::4 {  },
+        ],
+    ),
+)

@@ -1,0 +1,23 @@
+{
+  "label": "V4",
+  "mode": "filtered",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-23",
+    "flux",
+    "check",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "flags": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/V4 ",
+  "config": "[package.aster-core]\nfluxflags = [\"-Finclude=def:ipc::semaphore::system_v::sem_set::SemaphoreSet::new\"]\n",
+  "exit_code": 101,
+  "wall_seconds": 19.326907529961318,
+  "max_rss_kib": 1889936,
+  "disk_free_bytes": 16100884480,
+  "target_bytes": 1689913612
+}

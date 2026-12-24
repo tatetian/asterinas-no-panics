@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(16:119 ~ bitflags[9a35]::traits::{impl#0}),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

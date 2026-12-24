@@ -1,0 +1,31 @@
+{
+  "scheduler_diagnostics": 152,
+  "by_file": {
+    "kernel/core/src/sched/sched_class/policy.rs": 28,
+    "kernel/core/src/sched/sched_class/time.rs": 5,
+    "kernel/core/src/sched/sched_class/fair.rs": 11,
+    "kernel/core/src/sched/sched_class/idle.rs": 3,
+    "kernel/core/src/sched/sched_class/real_time.rs": 38,
+    "kernel/core/src/sched/sched_class/stop.rs": 3,
+    "kernel/core/src/sched/sched_class/mod.rs": 39,
+    "kernel/core/src/sched/stats/loadavg.rs": 7,
+    "kernel/core/src/sched/stats/scheduler_stats.rs": 4,
+    "kernel/core/src/sched/nice.rs": 14
+  },
+  "timed_scheduler_bodies": 157,
+  "whole_crate_timed_bodies": 21219,
+  "elapsed_seconds": 452.134,
+  "exit": 101,
+  "ledger_status": {
+    "no_final_diagnostic_at_mapped_site": 63,
+    "remaining_or_replaced": 191,
+    "relocated_precondition": 3
+  },
+  "mapped_absence_classes": {
+    "J3": 62,
+    "J4": 1
+  },
+  "compiler_errors": [
+    "19852"
+  ]
+}

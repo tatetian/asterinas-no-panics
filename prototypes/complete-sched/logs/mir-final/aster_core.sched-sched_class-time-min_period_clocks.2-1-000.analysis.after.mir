@@ -1,0 +1,21 @@
+// MIR for `sched::sched_class::time::min_period_clocks` after analysis
+
+fn sched::sched_class::time::min_period_clocks() -> u64 {
+    let mut _0: u64;
+    let mut _1: (u64, u64);
+
+    bb0: {
+        StorageLive(_1);
+        _1 = sched::sched_class::time::consts() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _0 = copy (_1.1: u64);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "unresolved": 174,
+  "declared OSTD contract": 1,
+  "declared GEN contract": 9,
+  "proved queue index/set-length relation": 3,
+  "declared FMT contract": 15,
+  "declared LIB contract": 7,
+  "indexed cursor/library result contract": 3,
+  "explicit loop and pattern matching": 6,
+  "declared CTX contract": 7,
+  "length-controlled loop": 2
+}

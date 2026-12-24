@@ -1,0 +1,11 @@
+--- a/kernel/core/src/sched/sched_class/fair.rs
++++ b/kernel/core/src/sched/sched_class/fair.rs
+@@ -65,7 +65,7 @@
+         ret
+     };
+ 
+-    NICE_TO_WEIGHT[(nice.value().get() + 20) as usize]
++    NICE_TO_WEIGHT[(nice.value().get() + 21) as usize]
+ }
+ 
+ /// The scheduling entity for the FAIR scheduling class.

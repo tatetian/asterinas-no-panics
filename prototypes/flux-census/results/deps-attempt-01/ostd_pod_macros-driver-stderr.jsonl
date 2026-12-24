@@ -1,0 +1,42 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/flux/build/ostd-pod-macros/09c12a6698e46f65/out/ostd_pod_macros-09c12a6698e46f65.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:7 ~ ostd_pod_macros[958a]::pod_derive::push_zerocopy_derive) ostd/libs/ostd-pod/macros/src/pod_derive.rs:6:1: 10:2 (#0)
+FLUX checking: DefId(0:14 ~ ostd_pod_macros[958a]::pod_derive::expand_derive) ostd/libs/ostd-pod/macros/src/pod_derive.rs:24:1: 24:83 (#0)
+FLUX checking: DefId(0:34 ~ ostd_pod_macros[958a]::pod_union::split_attrs) ostd/libs/ostd-pod/macros/src/pod_union.rs:14:1: 14:69 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-infer/src/projections.rs:402:13: impossible case reached","code":null,"level":"error: internal compiler error","spans":[{"file_name":"ostd/libs/ostd-pod/macros/src/pod_union.rs","byte_start":665,"byte_end":732,"line_start":20,"line_end":21,"column_start":55,"column_end":63,"is_primary":true,"text":[{"text":"            let parsed: Punctuated<Path, Token![,]> = attr","highlight_start":55,"highlight_end":59},{"text":"                .parse_args_with(Punctuated::parse_terminated)","highlight_start":1,"highlight_end":63}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"ostd/libs/ostd-pod/macros/src/pod_union.rs:20:55: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-infer/src/projections.rs:402:13: impossible case reached\n"}
+
+thread 'rustc' (99) panicked at crates/flux-infer/src/projections.rs:402:13:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:34 ~ ostd_pod_macros[958a]::pod_union::split_attrs), span: ostd/libs/ostd-pod/macros/src/pod_union.rs:14:1: 14:69 (#0)]
+
+FLUX checking: DefId(0:35 ~ ostd_pod_macros[958a]::pod_union::has_repr_c) ostd/libs/ostd-pod/macros/src/pod_union.rs:33:1: 33:43 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-infer/src/projections.rs:402:13: impossible case reached","code":null,"level":"error: internal compiler error","spans":[{"file_name":"ostd/libs/ostd-pod/macros/src/pod_union.rs","byte_start":1189,"byte_end":1263,"line_start":37,"line_end":37,"column_start":26,"column_end":100,"is_primary":true,"text":[{"text":"            let result = attr.parse_args_with(Punctuated::<syn::Meta, Token![,]>::parse_terminated);","highlight_start":26,"highlight_end":100}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"ostd/libs/ostd-pod/macros/src/pod_union.rs:37:26: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-infer/src/projections.rs:402:13: impossible case reached\n"}
+
+thread 'rustc' (99) panicked at crates/flux-infer/src/projections.rs:402:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:35 ~ ostd_pod_macros[958a]::pod_union::has_repr_c), span: ostd/libs/ostd-pod/macros/src/pod_union.rs:33:1: 33:43 (#0)]
+
+FLUX checking: DefId(0:38 ~ ostd_pod_macros[958a]::pod_union::insert_if_absent) ostd/libs/ostd-pod/macros/src/pod_union.rs:53:1: 53:59 (#0)
+FLUX checking: DefId(0:40 ~ ostd_pod_macros[958a]::pod_union::expand_pod_union) ostd/libs/ostd-pod/macros/src/pod_union.rs:63:1: 63:67 (#0)
+FLUX checking: DefId(0:45 ~ ostd_pod_macros[958a]::derive) ostd/libs/ostd-pod/macros/src/lib.rs:12:1: 12:69 (#0)
+FLUX checking: DefId(0:46 ~ ostd_pod_macros[958a]::pod_union) ostd/libs/ostd-pod/macros/src/lib.rs:89:1: 89:71 (#0)
+FLUX checking: DefId(0:70 ~ ostd_pod_macros[958a]::_::_DECLS) no-location (#1235)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 387.68ms
+Functions checked:                                         7
+Min:                                                186.67µs
+Max:                                                353.42ms
+Mean:                                                54.79ms
+Std. Dev.:                                          122.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• pod_union::expand_pod_union                       353.42ms
+• pod_derive::push_zerocopy_derive                   19.42ms
+• pod_derive::expand_derive                           7.51ms
+• pod_union::insert_if_absent                         1.93ms
+• pod_union                                         612.74µs
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 2 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 2 previous errors\n"}

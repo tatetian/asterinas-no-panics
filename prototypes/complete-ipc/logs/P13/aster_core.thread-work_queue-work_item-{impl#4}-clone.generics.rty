@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(0:81808 ~ aster_core[8694]::thread::work_queue::work_item::{impl#4}),
+    ),
+    parent_count: 0,
+    own_params: [],
+    has_self: false,
+}

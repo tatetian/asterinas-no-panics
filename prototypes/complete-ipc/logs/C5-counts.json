@@ -1,0 +1,15 @@
+{
+  "primary": 1,
+  "owned": 1,
+  "extra": 0,
+  "compiler_error_records": 16,
+  "checked_target_bodies": 395,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {
+    "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 1
+  },
+  "by_message": {
+    "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)": 1
+  }
+}

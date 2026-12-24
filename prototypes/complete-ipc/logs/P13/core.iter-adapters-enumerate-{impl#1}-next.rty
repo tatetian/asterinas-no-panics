@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:8378 ~ core[c3cc]::iter::adapters::enumerate::{impl#1}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:8378 ~ core[c3cc]::iter::adapters::enumerate::{impl#1}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:76813 ~ core[c3cc]::iter::adapters::enumerate::{impl#1}::next::'_)) } strg Enumerate<I>[@curr_s]) -> Option<(usize[curr_s.0], <I as Iterator>::Item)>[Option { !<(I) as Iterator>::done(curr_s.1) }] ensures self: Enumerate<I>[#next_s] && curr_s.0 + 1 == next_s.0 && <(I) as Iterator>::step(curr_s.1, next_s.1) && if <(I) as Iterator>::done(curr_s.1) { <(I) as Iterator>::size(curr_s.1) == 0 } else { <(I) as Iterator>::size(curr_s.1) > 0 && <(I) as Iterator>::size(next_s.1) == <(I) as Iterator>::size(curr_s.1) - 1 },
+)

@@ -1,0 +1,72 @@
+MODE: normal
+MANIFEST_INCLUDE: normal
+COMMAND: ['cargo', '+nightly-2026-11-16', 'check', '-Zbuild-std=core,alloc,compiler_builtins', '-Zbuild-std-features=compiler-builtins-mem', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ enabled = true
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ enabled = true
+14 + [lints]
+   |
+warning: `stoic-sched-specs` (manifest) generated 1 warning
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+warning: `flux-core` (lib) generated 17 warnings
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:7:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:10:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:13:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:16:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:19:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/flux-alloc/src/lib.rs:24:11: warning: unexpected `cfg` condition name: `flux`
+warning: `flux-alloc` (lib) generated 9 warnings
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:2:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:4:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:6:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:8:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:10:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:13:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:15:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs/src/lib.rs:18:7: warning: unexpected `cfg` condition name: `flux`
+warning: `stoic-sched-specs` (lib) generated 8 warnings
+    Checking aster-core v0.1.0 (/root/no-panic-tools/aster-exp5/kernel/core)
+warning: unused dependency `stoic-sched-specs`
+ --> kernel/core/Cargo.toml:9:1
+  |
+9 | stoic-sched-specs = { path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/specs/stoic-sched-specs" }
+  | ^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `stoic-sched-specs`
+warning: `aster-core` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.56s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+
+EXIT: 0
+ELAPSED_SECONDS: 11.593

@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "source": "/root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/results/mir-01",
+  "baseline_total": 7956,
+  "mir_total": 2826,
+  "removed": 5130,
+  "baseline_clean": 14091,
+  "mir_clean": 14937,
+  "note": "Reused completed unfiltered experiment, same 21,231 checked bodies. Audit frozen at this snapshot; prior report classified 7,862 total versus updated 7,956, without changing diagnostics."
+}

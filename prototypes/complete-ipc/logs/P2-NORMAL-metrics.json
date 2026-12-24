@@ -1,0 +1,24 @@
+{
+  "label": "P2-NORMAL",
+  "mode": "normal",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-16",
+    "check",
+    "-Zbuild-std=core,alloc,compiler_builtins",
+    "-Zbuild-std-features=compiler-builtins-mem",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "flags": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P2-NORMAL ",
+  "config": "",
+  "exit_code": 0,
+  "wall_seconds": 19.418895817827433,
+  "max_rss_kib": 1464764,
+  "disk_free_bytes": 14859878400,
+  "target_bytes": 1944066265
+}

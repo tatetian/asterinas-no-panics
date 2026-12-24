@@ -1,0 +1,1335 @@
+[
+  {
+    "id": "ostd::sync::Mutex::lock",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[assume_parametric(T)]\nfn lock(&self) -> MutexGuard<'_, T>;",
+    "evidence": "ostd/src/sync/mutex.rs:39; acquisition waits through WaitQueue on contention; wait.rs:168 requires a current task.",
+    "condition_not_modelled": "Sleeping is permitted (not in atomic mode except the documented bootstrap fast path); on contention a current task and initialized scheduler exist and scheduler callbacks do not panic.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::RwMutex::read",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn read(&self) -> RwMutexReadGuard<'_, T>;",
+    "evidence": "ostd/src/sync/rwmutex.rs:133; acquisition waits through WaitQueue on contention; wait.rs:168 requires a current task.",
+    "condition_not_modelled": "Sleeping is permitted (not in atomic mode except the documented bootstrap fast path); on contention a current task and initialized scheduler exist and scheduler callbacks do not panic.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::RwMutex::write",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write(&self) -> RwMutexWriteGuard<'_, T>;",
+    "evidence": "ostd/src/sync/rwmutex.rs:151; acquisition waits through WaitQueue on contention; wait.rs:168 requires a current task.",
+    "condition_not_modelled": "Sleeping is permitted (not in atomic mode except the documented bootstrap fast path); on contention a current task and initialized scheduler exist and scheduler callbacks do not panic.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::SpinLock::new",
+    "category": "OSTD",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn new(val: T) -> SpinLock<T, G>;",
+    "evidence": "ostd/src/sync/spin.rs:48; initializes AtomicBool and UnsafeCell without invoking G.",
+    "condition_not_modelled": null,
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[refined_by(len: int)]\n#[invariant(0 <= len)]",
+    "evidence": "library/alloc/src/collections/linked_list.rs:51; The private len field counts nodes and all safe methods preserve a nonnegative length.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[refined_by(present: bool)]",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1453; The index denotes whether private current is Some, independently of the current node contents.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::new",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn() -> LinkedList<T>[0])]\nfn new() -> LinkedList<T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:488; Initializes empty head/tail and zero length.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::append",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn append(&mut self, other: &mut LinkedList<T>);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:522; Relinks disjoint owned nonzero-sized nodes without callbacks; total node count cannot overflow addressable memory.",
+    "condition_not_modelled": null,
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::is_empty",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&LinkedList<T, A>[@n]) -> bool[n == 0])]\nfn is_empty(&self) -> bool;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:693; Tests the list head against None, equivalent to zero length.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::front",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&LinkedList<T, A>[@n]) -> Option<&T>[n > 0])]\nfn front(&self) -> Option<&T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:807; Returns the head node element, retaining its type, or None for an empty list.",
+    "condition_not_modelled": null,
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::cursor_front_mut",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn cursor_front_mut(&mut self) -> CursorMut<'_, T, A>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:650; Constructs a cursor from the head and a mutable list borrow without callbacks.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::iter",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&LinkedList<T, A>) -> Iter<T>)]\nfn iter(&self) -> Iter<'_, T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:601; Copies head, tail, and length into a read-only iterator.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::iter_mut",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut LinkedList<T, A>) -> IterMut<T>)]\nfn iter_mut(&mut self) -> IterMut<'_, T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:630; Copies head, tail, and length into an exclusive iterator.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::clear",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[sig(fn(self: &mut LinkedList<T, A>) ensures self: LinkedList<T, A>[0])]\nfn clear(&mut self);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:748; On normal return take() replaces the list by an empty list; no panic effect is asserted.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut::current",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut CursorMut<T, A>[@b]) -> Option<&mut T>[b])]\nfn current<'b>(&'b mut self) -> Option<&'b mut T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1670; Maps current to its element without moving the cursor; does not alter presence.",
+    "condition_not_modelled": null,
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut::move_next",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(self: &mut CursorMut<T, A>) ensures self: CursorMut<T, A>)]\nfn move_next(&mut self);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1624; Moves to the next node or ghost; the post-state presence is deliberately unconstrained.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::Iter::next",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut Iter<T>) -> Option<&T>)]\nfn next(&mut self) -> Option<&'a T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1269; Returns the next stored element or None, without callback or allocation.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IterMut::next",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut IterMut<T>) -> Option<&mut T>)]\nfn next(&mut self) -> Option<&'a mut T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1344; Returns the next stored element or None, without callback or allocation.",
+    "condition_not_modelled": null,
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::push_back",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn push_back(&mut self, elt: T);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:984; Allocates one fixed-size node and links it; it does not call element code.",
+    "condition_not_modelled": "A::allocate does not panic; allocation succeeds (abundant memory). Module uses Global.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut::remove_current_as_list",
+    "category": "GEN",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(self: &mut CursorMut<T, A>[@b]) -> Option<LinkedList<T, A>[1]>[b] ensures self: CursorMut<T, A>)]\nfn remove_current_as_list(&mut self) -> Option<LinkedList<T, A>> where A: AllocatorClone;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1887; Returns None exactly at the ghost; otherwise unlinks one node into a new list of length one.",
+    "condition_not_modelled": "A::clone does not panic. Module uses Global; no element clone, drop, or allocation occurs.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IntoIter::next",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn next(&mut self) -> Option<T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:2156; Calls pop_front, moving the element out and deallocating the node.",
+    "condition_not_modelled": "A::deallocate does not panic. Module uses Global.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::vec::Vec::into_boxed_slice",
+    "category": "GEN",
+    "tier": 3,
+    "contract": "#[no_panic]\n#[spec(fn(Vec<T, A>[@n]) -> alloc::boxed::Box<[T][n], A>)]\nfn into_boxed_slice(self) -> alloc::boxed::Box<[T], A>;",
+    "evidence": "library/alloc/src/vec/mod.rs:1651; shrinks storage then uses the original len for the boxed slice.",
+    "condition_not_modelled": "A shrink/deallocation does not panic; module uses Global. No element Drop is invoked.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::vec::Vec::with_capacity",
+    "category": "LIB",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[sig(fn(cap: usize) -> Vec<T>[0] requires cap * T::size_of() <= 9223372036854775807)]\nfn with_capacity(capacity: usize) -> Vec<T>;",
+    "evidence": "library/alloc/src/vec/mod.rs:534; with_capacity_in constructs a zero-length vector and allocates capacity elements; the size precondition rules out capacity overflow.",
+    "condition_not_modelled": "Allocation succeeds (abundant memory); allocation failure is outside this experiment.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::Iter",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[extern_spec(alloc::collections::linked_list)]\nstruct Iter<'a, T: 'a>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:74; the iterator stores or owns nodes of its element type; no additional index invariant is assumed.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IterMut",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[extern_spec(alloc::collections::linked_list)]\nstruct IterMut<'a, T: 'a>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:111; the iterator stores or owns nodes of its element type; no additional index invariant is assumed.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IntoIter",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[extern_spec(alloc::collections::linked_list)]\nstruct IntoIter<T, A: Allocator = Global>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:142; the iterator stores or owns nodes of its element type; no additional index invariant is assumed.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::vec::Vec::push",
+    "category": "GEN",
+    "tier": 3,
+    "contract": "#[no_panic]\n#[spec(fn(self: &mut Vec<T, A>[@n], T) requires n < 18446744073709551615 && (2 * n + 1) * T::size_of() <= 9223372036854775807 ensures self: Vec<T, A>[n+1])]\nfn push(v: &mut Vec<T, A>, value: T);",
+    "evidence": "library/alloc/src/vec/mod.rs:965 and library/alloc/src/raw_vec/mod.rs:524; if full, grow_amortized allocates at most max(2*n,n+1,min_non_zero_cap) elements before incrementing length.",
+    "condition_not_modelled": "A allocation/growth does not panic and allocation succeeds; module uses Global. The size and length overflow preconditions are checked, not assumed.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::iter::IntoIterator::into_iter<I: Iterator>",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(I)]\n#[no_panic]\n#[spec(fn(self: I[@s]) -> I[s])]\nfn into_iter(self) -> I;",
+    "evidence": "library/core/src/iter/traits/collect.rs:322; the blanket implementation returns self without calling Iterator methods, so all nested element refinements are retained.",
+    "condition_not_modelled": null,
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::sync::Arc::clone",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[assume_parametric(T)]\nfn clone(&self) -> Arc<T, A>;",
+    "evidence": "library/alloc/src/rcs/arc.rs:2514; increments the reference count and clones A; it does not clone T.",
+    "condition_not_modelled": "A::clone does not panic; module uses Global. Reference-count overflow aborts immediately; this no-panic contract is not an availability guarantee.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct<'b>(&'b mut self, name: &str) -> DebugStruct<'b, 'a>;",
+    "evidence": "library/core/src/fmt/mod.rs:2557; delegates to builders::debug_struct_new, which immediately writes the name.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::write_str",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write_str(&mut self, data: &str) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2166; delegates to the writer.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::write_fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write_fmt(&mut self, fmt: Arguments<'_>) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2237; delegates to the writer and argument formatting.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::DebugStruct::field",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn field<'c>(&'c mut self, name: &str, value: &dyn Debug) -> &'c mut DebugStruct<'a, 'b>;",
+    "evidence": "library/core/src/fmt/builders.rs:156; formatting calls and writer results are propagated through the builder.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::DebugStruct::finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn finish(&mut self) -> Result;",
+    "evidence": "library/core/src/fmt/builders.rs:295; formatting calls and writer results are propagated through the builder.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::log::__write_log_record",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn __write_log_record(record: &ostd::log::Record<'_>);",
+    "evidence": "ostd/src/log/logger.rs:35; dispatches to the injected Log::log backend or the early console sink.",
+    "condition_not_modelled": "The injected logger or early-console sink and all argument formatters neither panic nor invent errors, including their context-sensitive callbacks.",
+    "used_by": 6,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct_field1_finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct_field1_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2566; delegates to debug_struct_fields_finish at 2637, which unwraps the struct name and one field name per value.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies either a tuple name without spaces or a space-separated struct name followed by at least 1 field names; this string-content relation is not modelled by Flux.",
+    "used_by": 0
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct_field2_finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct_field2_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2576; delegates to debug_struct_fields_finish at 2637, which unwraps the struct name and one field name per value.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies either a tuple name without spaces or a space-separated struct name followed by at least 2 field names; this string-content relation is not modelled by Flux.",
+    "used_by": 0
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct_field3_finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct_field3_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug, value3: &dyn Debug) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2590; delegates to debug_struct_fields_finish at 2637, which unwraps the struct name and one field name per value.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies either a tuple name without spaces or a space-separated struct name followed by at least 3 field names; this string-content relation is not modelled by Flux.",
+    "used_by": 0
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct_field4_finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct_field4_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug, value3: &dyn Debug, value4: &dyn Debug) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2605; delegates to debug_struct_fields_finish at 2637, which unwraps the struct name and one field name per value.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies either a tuple name without spaces or a space-separated struct name followed by at least 4 field names; this string-content relation is not modelled by Flux.",
+    "used_by": 0
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct_field5_finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct_field5_finish<'b>(&'b mut self, names: &str, value1: &dyn Debug, value2: &dyn Debug, value3: &dyn Debug, value4: &dyn Debug, value5: &dyn Debug) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2621; delegates to debug_struct_fields_finish at 2637, which unwraps the struct name and one field name per value.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies either a tuple name without spaces or a space-separated struct name followed by at least 5 field names; this string-content relation is not modelled by Flux.",
+    "used_by": 0
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct_fields_finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct_fields_finish<'b>(&'b mut self, names: &str, values: &[&dyn Debug]) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2637; the derive helper unwraps name parsing/slicing and delegates field and sink formatting.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies either a tuple name without spaces or a space-separated struct name followed by at least values.len() field names; Flux does not model the number of space-delimited names.",
+    "used_by": 0
+  },
+  {
+    "id": "core::fmt::Formatter::debug_c_like_enum_write_str",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_c_like_enum_write_str<'b>(&'b mut self, names: &str, start_index: usize) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2662; the derive helper unwraps name parsing/slicing and delegates field and sink formatting.",
+    "condition_not_modelled": "Sink and field fmt implementations do not panic or invent errors. derive(Debug) supplies a start_index within names at a UTF-8 boundary and a suffix from which split_str_by_space yields a name; Flux does not model UTF-8 boundaries or this string-content relation.",
+    "used_by": 0
+  },
+  {
+    "id": "bitflags::iter::Iter::__private_const_new",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn __private_const_new(flags: &'static [Flag<B>], source: B, remaining: B) -> Iter<B>;",
+    "evidence": "flux-vendor/bitflags/src/iter.rs:30; initializes fields without calling B methods.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "bitflags::iter::IterNames::__private_const_new",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn __private_const_new(flags: &'static [Flag<B>], source: B, remaining: B) -> IterNames<B>;",
+    "evidence": "flux-vendor/bitflags/src/iter.rs:91; initializes fields without calling B methods.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "bitflags::Flag::value",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn value(&self) -> &B;",
+    "evidence": "flux-vendor/bitflags/src/traits.rs:42; returns a reference to the stored value.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "bitflags::parser::to_writer",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn to_writer<B: Flags>(flags: &B, writer: impl core::fmt::Write) -> Result<(), core::fmt::Error> where B::Bits: WriteHex;",
+    "evidence": "flux-vendor/bitflags/src/parser.rs:42; parses/writes via checked string operations and propagates errors; only trait callbacks remain.",
+    "condition_not_modelled": "Writer and WriteHex formatting do not panic or invent errors; B Flags and Bits methods used by iter_names and comparison do not panic. The kernel-generated Flags methods remain checked.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "bitflags::parser::from_str",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn from_str<B: Flags>(input: &str) -> Result<B, ParseError> where B::Bits: ParseHex;",
+    "evidence": "flux-vendor/bitflags/src/parser.rs:101; parses/writes via checked string operations and propagates errors; only trait callbacks remain.",
+    "condition_not_modelled": "The Flags and Bits methods, including ParseHex, do not panic. Kernel-generated Flags bodies remain checked; primitive ParseHex uses fallible radix parsing.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "bitflags::__ipc_extend",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn __ipc_extend<B: bitflags::Flags, T: IntoIterator<Item = B>>(flags: &mut B, iterator: T);",
+    "evidence": "flux-vendor/bitflags/src/lib.rs:1121 (locate __ipc_extend); the helper only calls IntoIterator::into_iter, Iterator::next and Flags::insert, with no arithmetic or indexing.",
+    "condition_not_modelled": "T::into_iter, T::IntoIter::next and B::insert (and their drops) do not panic. This effect bound is declared because Flux does not model iterator trait effects; generated kernel B methods are still checked.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u16 as core::fmt::Binary>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u16 as core::fmt::Octal>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u16 as core::fmt::LowerHex>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u16 as core::fmt::UpperHex>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u16 as core::hash::Hash>::hash",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn hash<H: Hasher>(&self, state: &mut H);",
+    "evidence": "library/core/src/hash/mod.rs:810; delegates directly to the matching Hasher::write_uN method.",
+    "condition_not_modelled": "H::write_u16 does not panic; this generic hasher effect is not represented by Flux.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u32 as core::fmt::Binary>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u32 as core::fmt::Octal>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u32 as core::fmt::LowerHex>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u32 as core::fmt::UpperHex>::fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result;",
+    "evidence": "library/core/src/fmt/num.rs:10; fixed radix and maximum-digit buffer bound the digit loop; pad_integral delegates to the sink.",
+    "condition_not_modelled": "Formatting sink does not panic or invent errors.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<u32 as core::hash::Hash>::hash",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn hash<H: Hasher>(&self, state: &mut H);",
+    "evidence": "library/core/src/hash/mod.rs:810; delegates directly to the matching Hasher::write_uN method.",
+    "condition_not_modelled": "H::write_u32 does not panic; this generic hasher effect is not represented by Flux.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "<str as core::cmp::PartialEq>::eq",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn eq(&self, other: &str) -> bool;",
+    "evidence": "library/core/src/str/traits.rs:31; compares byte slices, no user callback or unchecked index.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "id_alloc::IdAlloc",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[refined_by(capacity: int, floor: int, fresh: bool)]\n#[invariant(0 <= floor && floor <= capacity && capacity <= 2147483648)]",
+    "evidence": "ostd/libs/id-alloc/src/lib.rs:12; capacity is bitset length; all IDs below floor are allocated; fresh means all bits clear. The model intentionally limits capacity to 2^31 bits, safely below bitvec addressing limits.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "id_alloc::IdAlloc::with_capacity",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[no_panic]\n  #[sig(fn(n: usize{n <= 2147483648}) -> IdAlloc[n, 0, true])]\n  fn with_capacity(n: usize) -> IdAlloc;",
+    "evidence": "ostd/libs/id-alloc/src/lib.rs:20; initializes every bit false and first_available_id to zero.",
+    "condition_not_modelled": "Allocation succeeds; accepted capacity is at most 2^31 bits.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "id_alloc::IdAlloc::alloc",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[no_panic]\n  #[sig(fn(&mut IdAlloc[@s]) -> Option<usize{v: s.floor <= v && v < s.capacity}> requires !s.fresh)]\n  fn alloc(&mut self) -> Option<usize>;",
+    "evidence": "ostd/libs/id-alloc/src/lib.rs:33; returns first_available_id only below len, sets that bit, and finds the next free bit.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "id_alloc::IdAlloc::alloc_specific",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[no_panic]\n  #[sig(fn(a: &mut IdAlloc[@s], id: usize{id < s.capacity}) -> Option<usize[id]>{o: s.fresh => o.is_some} ensures a: IdAlloc[s.capacity, if s.fresh && id == 0 { 1 } else { s.floor }, false])]\n  fn alloc_specific(&mut self, id: usize) -> Option<usize>;",
+    "evidence": "ostd/libs/id-alloc/src/lib.rs:139; checks the selected bit and sets it; on a fresh allocator the bounded ID is free; reserving zero establishes floor one.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "id_alloc::IdAlloc::free",
+    "category": "INV",
+    "tier": 3,
+    "contract": "#[no_panic]\n  #[sig(fn(&mut IdAlloc[@s], usize{v: s.floor <= v && v < s.capacity}) requires !s.fresh)]\n  fn free(&mut self, id: usize);",
+    "evidence": "ostd/libs/id-alloc/src/lib.rs:119; indexes the bitmap and debug_asserts that the ID is allocated before clearing it.",
+    "condition_not_modelled": "The supplied id is currently allocated in this allocator. The bitmap/map membership relation is not expressed by the floor/capacity model; it is assumed once here for all three IPC release sites. Bounds and the reserved-zero floor are still checked.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::SpinLock<T, PreemptDisabled>::lock",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[assume_parametric(T)]\nfn lock(&self) -> SpinLockGuard<'_, T, PreemptDisabled>;",
+    "evidence": "ostd/src/sync/spin.rs:72; creates a PreemptDisabled guardian then spins with valid Acquire/Relaxed atomics; guard.rs:41 and task/preempt/cpu_local.rs:46 increment the CPU-local nesting counter.",
+    "condition_not_modelled": "CPU-local preemption state is initialized and the nesting counter has space; guardian drop has a matching increment. Does not assume an arbitrary SpinGuardian implementation is total.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::BTreeMap::get",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n  #[assume_parametric(K, V)]\n  fn get<Q: ?Sized>(&self, key: &Q) -> Option<&V> where K: Borrow<Q> + Ord, Q: Ord;",
+    "evidence": "library/alloc/src/collections/btree/map.rs:731; searches the valid tree and returns/replaces/inserts entries, with comparison and allocator callbacks.",
+    "condition_not_modelled": "K::borrow and Q::cmp do not panic. IPC keys are RangedU32 backed by u32; their ordering implementation is in the aster-util library.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::BTreeMap::insert",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n  #[assume_parametric(K, V)]\n  fn insert(&mut self, key: K, value: V) -> Option<V> where K: Ord;",
+    "evidence": "library/alloc/src/collections/btree/map.rs:1059; searches the valid tree and returns/replaces/inserts entries, with comparison and allocator callbacks.",
+    "condition_not_modelled": "K::cmp, allocator clone/allocation, and key Drop do not panic; allocation succeeds. IPC keys are RangedU32 backed by u32; their ordering implementation is in the aster-util library.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::BTreeMap::entry",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n  #[assume_parametric(K, V)]\n  fn entry(&mut self, key: K) -> Entry<'_, K, V, A> where K: Ord;",
+    "evidence": "library/alloc/src/collections/btree/map.rs:1515; searches the valid tree and returns/replaces/inserts entries, with comparison and allocator callbacks.",
+    "condition_not_modelled": "K::cmp, allocator Clone, and key Drop do not panic. IPC keys are RangedU32 backed by u32; their ordering implementation is in the aster-util library.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::btree_map::OccupiedEntry::get",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[no_panic]\n#[assume_parametric(K, V)]\nfn get(&self) -> &V;",
+    "evidence": "library/alloc/src/collections/btree/map/entry.rs:547; reads the live occupied node value.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::btree_map::OccupiedEntry::remove",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[assume_parametric(K, V)]\nfn remove(self) -> V;",
+    "evidence": "library/alloc/src/collections/btree/map/entry.rs:651; removes an existing node and rebalances; the occupied handle ensures nonempty tree and positive length.",
+    "condition_not_modelled": "Allocator clone/deallocation and key Drop do not panic.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::result::FromResidual::from_residual",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[spec(fn(Result<core::convert::Infallible, E>) -> Result<T, F>[false])]\nfn from_residual(residual: Result<core::convert::Infallible, E>) -> Result<T, F>;",
+    "evidence": "library/core/src/result.rs:2055; matches the uninhabited residual and returns Err(From::from(e)).",
+    "condition_not_modelled": "F::from(E) does not panic. Kernel error-conversion implementations remain bodies in the unfiltered check; their effect is an explicit bound here.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::intrinsics::discriminant_value",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn discriminant_value<T>(v: &T) -> <T as DiscriminantKind>::Discriminant;",
+    "evidence": "library/core/src/intrinsics/mod.rs:2316; safe rustc intrinsic marked rustc_nounwind, returns the tag or zero without callbacks.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::cmp::PartialEq<&B> for &A::eq",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn eq(&self, other: &&B) -> bool;",
+    "evidence": "library/core/src/cmp.rs:2431; forwards to A::eq after dereferencing both arguments.",
+    "condition_not_modelled": "A::eq(B) does not panic; module use is str byte comparison.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::convert::Into<U> for T::into",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn into(self) -> U;",
+    "evidence": "library/core/src/convert/mod.rs:778; forwards directly to U::from(self).",
+    "condition_not_modelled": "U::from(T) does not panic; this is a generic conversion effect bound, not a kernel implementation exclusion.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::retain",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[assume_parametric(T)]\n    #[no_panic_if(F::no_panic())]\n    #[sig(fn(&mut LinkedList<T, A>, F) where F: FnMut(&mut T) -> bool)]\n    fn retain<F>(&mut self, f: F) where F: FnMut(&mut T) -> bool;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1188; current() returning Some establishes remove_current().unwrap() is safe; each iteration invokes F and may drop a removed node.",
+    "condition_not_modelled": "T::drop and allocator deallocation do not panic; F::no_panic is a checked effect bound.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::Waiter::new_pair",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn new_pair() -> (Waiter, Arc<Waker>);",
+    "evidence": "ostd/src/sync/wait.rs:168; allocates the waker and unwraps Task::current().",
+    "condition_not_modelled": "A current task exists; allocation succeeds.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::Waker::wake_up",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn wake_up(&self) -> bool;",
+    "evidence": "ostd/src/sync/wait.rs:249 and ostd/src/task/scheduler/mod.rs:489; valid atomic swap then scheduler enqueue and preemption notification.",
+    "condition_not_modelled": "Scheduler singleton and CPU-local state are initialized; scheduler callbacks and wake notification do not panic.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "spin::Once::call_once",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic_if(F::no_panic())]\n#[sig(fn(&Self, F) -> &T where F: FnOnce() -> T)]\nfn call_once<F: FnOnce() -> T>(&self, f: F) -> &T;",
+    "evidence": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spin-0.9.9/src/once.rs:173,233; calls the initializer once, panics on prior poison, and invokes RelaxStrategy while waiting.",
+    "condition_not_modelled": "Once is not poisoned by an earlier initializer; R::relax does not panic (IPC uses Spin). The current initializer effect F::no_panic is checked.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::mm::VmIo::read_val",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn read_val<T: Pod>(&self, offset: usize) -> Result<T>;",
+    "evidence": "ostd/src/mm/io/mod.rs:93; default method builds an exactly size_of::<T>() byte buffer and delegates to fallible byte I/O; no caller length precondition exists. VmReader::read_val (:431/:517) and VmWriter::write_val (:690/:795) reject short buffers with Err.",
+    "condition_not_modelled": "Self::read/read_bytes and Pod zero-initialization/byte projection do not panic. Kernel CurrentUserSpace read/write validate the address and create a reader/writer for exactly the buffer length (kernel/core/src/context.rs:224); no successful I/O is assumed.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::mm::VmIo::write_val",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write_val<T: Pod>(&self, offset: usize, value: &T) -> Result<()>;",
+    "evidence": "ostd/src/mm/io/mod.rs:155; default method builds an exactly size_of::<T>() byte buffer and delegates to fallible byte I/O; no caller length precondition exists. VmReader::read_val (:431/:517) and VmWriter::write_val (:690/:795) reject short buffers with Err.",
+    "condition_not_modelled": "Self::write/write_bytes and Pod byte projection do not panic. Kernel CurrentUserSpace read/write validate the address and create a reader/writer for exactly the buffer length (kernel/core/src/context.rs:224); no successful I/O is assumed.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(FromBytes)::<SemBuf < > as :: zerocopy :: HasField < \u1e95sem_num, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_num) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(FromBytes)::<SemBuf < > as :: zerocopy :: HasField < \u1e95sem_op, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_op) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(FromBytes)::<SemBuf < > as :: zerocopy :: HasField < \u1e95sem_flags, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_flags) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(KnownLayout)::<SemBuf < > as :: zerocopy :: KnownLayout>::raw_from_ptr_len",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(KnownLayout)::<SemBuf < > as :: zerocopy :: KnownLayout>::pointer_to_metadata",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(KnownLayout)::<__ZerocopyKnownLayoutMaybeUninit as :: zerocopy :: KnownLayout>::raw_from_ptr_len",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::SemBuf::derive(KnownLayout)::<__ZerocopyKnownLayoutMaybeUninit as :: zerocopy :: KnownLayout>::pointer_to_metadata",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemBuf; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95key, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (key) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad1, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad1) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95uid, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (uid) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad2, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad2) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95gid, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (gid) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad3, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad3) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95cuid, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (cuid) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad4, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad4) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95cgid, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (cgid) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad5, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad5) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95mode, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (mode) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad6, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad6) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95_pad1, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_pad1) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad7, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad7) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95seq, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (seq) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad8, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad8) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95_pad2, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_pad2) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad9, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad9) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95_unused1, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_unused1) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad10, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad10) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95_unused2, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_unused2) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(FromBytes)::<IpcPerm < > as :: zerocopy :: HasField < \u1e95__pad11, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad11) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(KnownLayout)::<IpcPerm < > as :: zerocopy :: KnownLayout>::raw_from_ptr_len",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(KnownLayout)::<IpcPerm < > as :: zerocopy :: KnownLayout>::pointer_to_metadata",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(KnownLayout)::<__ZerocopyKnownLayoutMaybeUninit as :: zerocopy :: KnownLayout>::raw_from_ptr_len",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::IpcPerm::derive(KnownLayout)::<__ZerocopyKnownLayoutMaybeUninit as :: zerocopy :: KnownLayout>::pointer_to_metadata",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for IpcPerm; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95sem_perm, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_perm) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad1, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad1) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95sem_otime, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_otime) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad2, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad2) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95_unused1, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_unused1) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad3, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad3) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95sem_ctime, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_ctime) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad4, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad4) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95_unused2, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_unused2) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad5, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad5) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95sem_nsems, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (sem_nsems) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad6, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad6) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95_unused3, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_unused3) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad7, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad7) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95_unused4, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (_unused4) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(FromBytes)::<SemidDs < > as :: zerocopy :: HasField < \u1e95__pad8, { :: zerocopy :: STRUCT_VARIANT_ID }, { :: zerocopy :: ident_id! (__pad8) } >>::project",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/try_from_bytes.rs:509; FromBytes emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(KnownLayout)::<SemidDs < > as :: zerocopy :: KnownLayout>::raw_from_ptr_len",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(KnownLayout)::<SemidDs < > as :: zerocopy :: KnownLayout>::pointer_to_metadata",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(KnownLayout)::<__ZerocopyKnownLayoutMaybeUninit as :: zerocopy :: KnownLayout>::raw_from_ptr_len",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem_set::SemidDs::derive(KnownLayout)::<__ZerocopyKnownLayoutMaybeUninit as :: zerocopy :: KnownLayout>::pointer_to_metadata",
+    "category": "DERIVE",
+    "tier": 1,
+    "contract": "#[cfg_attr(flux, flux::trusted)]",
+    "evidence": "flux-vendor/zerocopy-derive/src/derive/known_layout.rs:72; KnownLayout emits this pointer projection/layout body for SemidDs; its unsafe pointer correctness belongs to the zerocopy macro provider TCB.",
+    "condition_not_modelled": "Excluded generated body, not verified by Flux; raw-pointer projections are unsupported without allow_raw_deref. No hand-written code is covered.",
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ipc::semaphore::system_v::sem::AtomicStatus::decode_stored",
+    "category": "INV",
+    "tier": 2,
+    "contract": "#[cfg_attr(flux, flux::trusted)]\nfn decode_stored(value: u16) -> Status;",
+    "evidence": "kernel/libs/atomic-integer-wrapper/src/lib.rs:157 (locate decode_stored); load decodes the private atomic populated only by new/store from valid Status values.",
+    "condition_not_modelled": "The decoded integer was loaded from this AtomicStatus and is an Into<u16> encoding of a valid Status. The atomic retained-value round trip is not represented in Flux; only the conversion helper is excluded.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  }
+]

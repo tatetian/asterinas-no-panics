@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(7:5692 ~ ostd[0e74]::sync::mutex::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(7:5692 ~ ostd[0e74]::sync::mutex::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(T) -> Mutex<T>,
+)

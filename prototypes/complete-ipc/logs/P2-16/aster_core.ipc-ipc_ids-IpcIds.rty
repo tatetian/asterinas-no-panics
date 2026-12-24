@@ -1,0 +1,7 @@
+Transparent(
+    EarlyBinder(
+        [
+            for<?max> (RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>[RangedU32 { max }], RwMutex<BTreeMap<RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>, T>>, SpinLock<{b2. IdAlloc[b2] | b2 == IdAlloc { max + 1, 1, false } }>) => IpcIds { max },
+        ],
+    ),
+)

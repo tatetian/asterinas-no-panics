@@ -1,0 +1,128 @@
+COMMAND: ['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P2-04 
+CONFIG: [package.aster-core]
+fluxflags = ["-Finclude=def:ipc::", "-Finclude=def:syscall::semget::", "-Finclude=def:syscall::semop::", "-Finclude=def:syscall::semctl::"]
+
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+   |
+warning: `stoic-core-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-ostd-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ enabled = true
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ enabled = true
+15 + [lints]
+   |
+warning: `stoic-ostd-specs` (manifest) generated 1 warning
+    Checking bitflags v2.13.0 (/root/no-panic-tools/aster-exp8/flux-vendor/bitflags)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+    Checking uefi-raw v0.14.0
+    Checking x86_64 v0.15.5
+    Checking uefi-raw v0.12.0
+    Checking acpi v5.2.0
+    Checking uart_16550 v0.10.0
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp8/kernel/libs/aster-rights)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/ptr/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/ptr/non_null.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/allocator.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/mod.rs:4:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-core/src/alloc/layout.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  93.03ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 537.42ms
+warning: `flux-core` (lib) generated 27 warnings
+    Checking flux-alloc v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:7:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:10:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:13:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:16:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:19:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:24:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:30:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/lib.rs:33:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/flux-alloc/src/boxed.rs:1:13: warning: unused import: `boxed::Box`
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  10.35ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 109.16ms
+warning: `flux-alloc` (lib) generated 12 warnings (run `cargo fix --lib -p flux-alloc` to apply 1 suggestion)
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:2:43: warning: the feature `atomic_internals` is internal to the compiler or standard library
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:2:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:4:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:6:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:9:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:66:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:101:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:113:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:126:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:149:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:172:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:12:16: warning: unused import: `array::TryFromSliceError`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:175:25: warning: unused imports: `Hash` and `Hasher`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/specs/stoic-core-specs/src/lib.rs:154:10: error[E0999]: multiple extern specs for `core::fmt::Formatter<'a>::'a`: extern spec for `core::fmt::Formatter<'a>::'a` redefined here
+warning: `stoic-core-specs` (lib) generated 13 warnings
+error: could not compile `stoic-core-specs` (lib) due to 1 previous error; 13 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+
+EXIT: 101
+ELAPSED_SECONDS: 2.568

@@ -1,0 +1,21 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:100:1: 100:20>::new` after analysis
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:100:1: 100:20>::new() -> sched::sched_class::CurrentRuntime {
+    let mut _0: sched::sched_class::CurrentRuntime;
+    let mut _1: u64;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = ostd::arch::read_tsc() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _0 = sched::sched_class::CurrentRuntime { start: move _1, delta: const 0_u64, period_delta: const 0_u64 };
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

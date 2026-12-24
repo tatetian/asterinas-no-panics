@@ -1,0 +1,15 @@
+// MIR for `thread::<impl at kernel/core/src/thread/mod.rs:96:1: 96:12>::sched_attr` after built
+
+fn thread::<impl at kernel/core/src/thread/mod.rs:96:1: 96:12>::sched_attr(_1: &thread::Thread) -> &sched::sched_class::SchedAttr {
+    debug self => _1;
+    let mut _0: &sched::sched_class::SchedAttr;
+    let _2: &sched::sched_class::SchedAttr;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).4: sched::sched_class::SchedAttr);
+        _0 = &(*_2);
+        StorageDead(_2);
+        return;
+    }
+}

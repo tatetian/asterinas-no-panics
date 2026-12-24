@@ -1,0 +1,218 @@
+[
+  {
+    "message": "call to core[c3cc]::panicking::assert_failed may panic: MightPanic(Transitive)",
+    "kind": "direct-panic",
+    "callee": "core::panicking::assert_failed",
+    "function": "sched::sched_class::time::tsc_factors",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 109,
+    "column": 21,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/time.rs",
+        "line": 14,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "function": "sched::sched_class::fair::{impl#1}::fmt",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/fair.rs",
+        "line": 188,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "function": "sched::sched_class::idle::{impl#1}::fmt",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/idle.rs",
+        "line": 30,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "function": "sched::sched_class::idle::{impl#1}::fmt",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/idle.rs",
+        "line": 28,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)",
+    "kind": "direct-panic",
+    "callee": "core::panicking::panic_fmt",
+    "function": "sched::sched_class::idle::{impl#2}::enqueue",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic.rs",
+    "line": 61,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line": 293,
+        "column": 13
+      },
+      {
+        "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line": 293,
+        "column": 13
+      },
+      {
+        "file": "kernel/core/src/sched/sched_class/idle.rs",
+        "line": 39,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::intrinsics::transmute may panic: MightPanic(NoMIRAvailable)",
+    "kind": "callee-unknown",
+    "callee": "core::intrinsics::transmute",
+    "function": "sched::sched_class::real_time::{impl#5}::new",
+    "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitvec-1.1.1/src/macros.rs",
+    "line": 80,
+    "column": 12,
+    "expansion_chain": [
+      {
+        "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitvec-1.1.1/src/macros.rs",
+        "line": 83,
+        "column": 3
+      },
+      {
+        "file": "/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitvec-1.1.1/src/macros.rs",
+        "line": 153,
+        "column": 3
+      },
+      {
+        "file": "kernel/core/src/sched/sched_class/real_time.rs",
+        "line": 167,
+        "column": 22
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "function": "sched::sched_class::stop::{impl#1}::fmt",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/stop.rs",
+        "line": 29,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::fmt::{impl#13}::write_fmt may panic: MightPanic(Transitive)",
+    "kind": "callee-unknown",
+    "callee": "core::fmt::{impl#13}::write_fmt",
+    "function": "sched::sched_class::stop::{impl#1}::fmt",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 610,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "kernel/core/src/sched/sched_class/stop.rs",
+        "line": 31,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)",
+    "kind": "direct-panic",
+    "callee": "core::panicking::panic_fmt",
+    "function": "sched::sched_class::stop::{impl#2}::enqueue",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic.rs",
+    "line": 61,
+    "column": 9,
+    "expansion_chain": [
+      {
+        "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line": 293,
+        "column": 13
+      },
+      {
+        "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line": 293,
+        "column": 13
+      },
+      {
+        "file": "kernel/core/src/sched/sched_class/stop.rs",
+        "line": 40,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "kind": "direct-panic",
+    "callee": "core::panicking::panic",
+    "function": "sched::sched_class::{impl#2}::enqueue",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 293,
+    "column": 13,
+    "expansion_chain": [
+      {
+        "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line": 293,
+        "column": 13
+      },
+      {
+        "file": "kernel/core/src/sched/sched_class/mod.rs",
+        "line": 227,
+        "column": 17
+      }
+    ]
+  },
+  {
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "kind": "direct-panic",
+    "callee": "core::panicking::panic",
+    "function": "sched::sched_class::{impl#3}::select_cpu",
+    "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+    "line": 293,
+    "column": 13,
+    "expansion_chain": [
+      {
+        "file": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+        "line": 293,
+        "column": 13
+      },
+      {
+        "file": "kernel/core/src/sched/sched_class/mod.rs",
+        "line": 293,
+        "column": 9
+      }
+    ]
+  }
+]

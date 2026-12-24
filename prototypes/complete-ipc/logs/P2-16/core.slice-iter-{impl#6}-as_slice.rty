@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:15126 ~ core[c3cc]::slice::iter::{impl#6}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:15126 ~ core[c3cc]::slice::iter::{impl#6}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80214 ~ core[c3cc]::slice::iter::{impl#6}::as_slice::'_)) } Iter<'a, T>[@it]) -> &'a [T][it.1 - it.0],
+)

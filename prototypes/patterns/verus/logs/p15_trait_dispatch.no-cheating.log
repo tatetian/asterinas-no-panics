@@ -1,0 +1,2 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --no-cheating /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p15_trait_dispatch.rs
+verification results:: 5 verified, 0 errors

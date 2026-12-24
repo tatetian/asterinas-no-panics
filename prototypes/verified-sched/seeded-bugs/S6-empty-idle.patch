@@ -1,0 +1,11 @@
+--- a/kernel/core/src/sched/sched_class/idle.rs
++++ b/kernel/core/src/sched/sched_class/idle.rs
+@@ -51,7 +51,7 @@
+     }
+ 
+     fn pick_next(&mut self) -> Option<Arc<Task>> {
+-        self.entity.take()
++        Some(self.entity.take().unwrap())
+     }
+ 
+     fn update_current(&mut self, _: &CurrentRuntime, _: &SchedAttr, _flags: UpdateFlags) -> bool {

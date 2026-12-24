@@ -1,0 +1,20 @@
+--- a/idle.rs
++++ b/idle.rs
+@@ -7,7 +7,9 @@
+ /// The per-cpu run queue for the IDLE scheduling class.
+ ///
+ /// This run queue is used for the per-cpu idle entity, if any.
++#[cfg_attr(flux, flux::refined_by(occupied: bool))]
+ pub(super) struct IdleClassRq {
++    #[cfg_attr(flux, flux::field(Option<super::SchedEntity>[occupied]))]
+     entity: Option<super::SchedEntity>,
+ }
+ 
+@@ -29,6 +31,7 @@
+ }
+ 
+ impl SchedClassRq for IdleClassRq {
++    #[cfg_attr(flux, flux::sig(fn(this: &mut IdleClassRq[false], super::SchedEntity, Option<EnqueueFlags>) ensures this: IdleClassRq[true]))]
+     fn enqueue(&mut self, entity: super::SchedEntity, _: Option<EnqueueFlags>) {
+         let old = self.entity.replace(entity);
+         debug_assert!(

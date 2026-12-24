@@ -1,0 +1,11 @@
+ROOT: /root/no-panic-tools/aster-exp2-negative
+COMMAND: cargo +nightly-2026-11-23 flux check -p cpio-decoder --target x86_64-unknown-none --message-format short --only-check def:read_hex_bytes_to_u32
+FLUXFLAGS: 
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 34.62ms
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp2-negative/kernel/libs/cpio-decoder)
+kernel/libs/cpio-decoder/src/lib.rs:387:18: error[E0999]: refinement type error: a precondition cannot be proved
+error: could not compile `cpio-decoder` (lib) due to 1 previous error; 1 warning emitted
+EXIT: 101
+ELAPSED_SECONDS: 0.393

@@ -1,0 +1,18 @@
+error[E0999]: call to core[223e]::str::converts::from_utf8 may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:67:9
+   |
+67 |         std::str::from_utf8(bytes).unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:67:9
+   |
+67 |         std::str::from_utf8(bytes).unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/result.rs:91:27
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

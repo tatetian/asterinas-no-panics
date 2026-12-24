@@ -1,0 +1,38 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/ostd-test/cf2f363902a5fd76/out/ostd_test-cf2f363902a5fd76.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:8 ~ ostd_test[8a6a]::{impl#0}::fmt) ostd/libs/ostd-test/src/lib.rs:82:5: 82:69 (#0)
+FLUX checking: DefId(0:11 ~ ostd_test[8a6a]::{impl#1}::new) ostd/libs/ostd-test/src/lib.rs:133:5: 137:14 (#0)
+FLUX checking: DefId(0:12 ~ ostd_test[8a6a]::{impl#1}::info) ostd/libs/ostd-test/src/lib.rs:146:5: 146:41 (#0)
+FLUX checking: DefId(0:13 ~ ostd_test[8a6a]::{impl#1}::run) ostd/libs/ostd-test/src/lib.rs:151:5: 151:85 (#0)
+FLUX checking: DefId(0:18 ~ ostd_test[8a6a]::{impl#2}::default) ostd/libs/ostd-test/src/lib.rs:210:5: 210:25 (#0)
+FLUX checking: DefId(0:20 ~ ostd_test[8a6a]::{impl#3}::new) ostd/libs/ostd-test/src/lib.rs:219:5: 219:25 (#0)
+FLUX checking: DefId(0:23 ~ ostd_test[8a6a]::{impl#4}::next) ostd/libs/ostd-test/src/lib.rs:227:5: 227:45 (#0)
+{"$message_type":"diagnostic","message":"unsupported statement","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"ostd/libs/ostd-test/src/lib.rs","byte_start":6358,"byte_end":6384,"line_start":193,"line_end":193,"column_start":25,"column_end":51,"is_primary":true,"text":[{"text":"        let array_ptr = __ktest_array as *const () as *const KtestItem;","highlight_start":25,"highlight_end":51}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":{"span":{"file_name":"ostd/libs/ostd-test/src/lib.rs","byte_start":7368,"byte_end":7382,"line_start":228,"line_end":228,"column_start":26,"column_end":40,"is_primary":false,"text":[{"text":"        let ktest_item = ktest_array!().get(self.index)?;","highlight_start":26,"highlight_end":40}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null},"macro_decl_name":"ktest_array!","def_site_span":{"file_name":"ostd/libs/ostd-test/src/lib.rs","byte_start":6188,"byte_end":6212,"line_start":187,"line_end":187,"column_start":1,"column_end":25,"is_primary":false,"text":[{"text":"macro_rules! ktest_array {","highlight_start":1,"highlight_end":25}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}}}],"children":[{"message":"unsupported cast `FnPtrToPtr`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"ostd/libs/ostd-test/src/lib.rs:193:25: \u001b[1m\u001b[91merror[E0999]\u001b[0m: unsupported statement\n"}
+FLUX checking: DefId(0:27 ~ ostd_test[8a6a]::get_ktest_test_whitelist) ostd/libs/ostd-test/src/lib.rs:245:1: 245:69 (#0)
+FLUX checking: DefId(0:28 ~ ostd_test[8a6a]::get_ktest_crate_whitelist) ostd/libs/ostd-test/src/lib.rs:254:1: 254:70 (#0)
+FLUX checking: DefId(0:35 ~ ostd_test[8a6a]::{impl#5}::clone) ostd/libs/ostd-test/src/lib.rs:73:10: 73:15 (#4)
+FLUX checking: DefId(0:37 ~ ostd_test[8a6a]::{impl#6}::fmt) ostd/libs/ostd-test/src/lib.rs:73:17: 73:22 (#5)
+FLUX checking: DefId(0:51 ~ ostd_test[8a6a]::{impl#7}::clone) ostd/libs/ostd-test/src/lib.rs:89:10: 89:15 (#10)
+FLUX checking: DefId(0:60 ~ ostd_test[8a6a]::{impl#8}::clone) ostd/libs/ostd-test/src/lib.rs:99:10: 99:15 (#11)
+FLUX checking: DefId(0:62 ~ ostd_test[8a6a]::{impl#9}::fmt) ostd/libs/ostd-test/src/lib.rs:99:17: 99:22 (#12)
+FLUX checking: DefId(0:65 ~ ostd_test[8a6a]::{impl#11}::eq) ostd/libs/ostd-test/src/lib.rs:99:24: 99:33 (#13)
+FLUX checking: DefId(0:71 ~ ostd_test[8a6a]::{impl#12}::clone) ostd/libs/ostd-test/src/lib.rs:118:10: 118:15 (#14)
+FLUX checking: DefId(0:73 ~ ostd_test[8a6a]::{impl#13}::fmt) ostd/libs/ostd-test/src/lib.rs:118:17: 118:22 (#15)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  37.08ms
+Functions checked:                                        17
+Min:                                                 95.81µs
+Max:                                                 21.12ms
+Mean:                                                 1.96ms
+Std. Dev.:                                            5.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• <PanicInfo as core::fmt::Display>::fmt             21.12ms
+• KtestItem::run                                      5.08ms
+• <KtestItemInfo as core::cmp::PartialEq>::eq         1.08ms
+• <KtestItemInfo as core::clone::Clone>::clone      905.25µs
+• <KtestError as core::clone::Clone>::clone         890.64µs
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 1 previous error","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 1 previous error\n"}

@@ -1,0 +1,16 @@
+ROOT: /root/no-panic-tools/aster-exp2
+COMMAND: cargo +nightly-2026-11-16 check -Zbuild-std=core,alloc,compiler_builtins -p ring-buffer --target x86_64-unknown-none --message-format short
+FLUXFLAGS: 
+   Compiling syn v1.0.109
+   Compiling zerocopy v0.8.54
+   Compiling darling_core v0.13.4
+    Checking ostd-pod v0.4.0 (/root/no-panic-tools/aster-exp2/ostd/libs/ostd-pod)
+   Compiling darling_macro v0.13.4
+   Compiling darling v0.13.4
+   Compiling inherit-methods-macro v0.1.0 (https://github.com/asterinas/inherit-methods-macro?rev=98f7e3e#98f7e3eb)
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp2/ostd)
+    Checking stoic-ostd-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/ring-buffer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.54s
+EXIT: 0
+ELAPSED_SECONDS: 5.579

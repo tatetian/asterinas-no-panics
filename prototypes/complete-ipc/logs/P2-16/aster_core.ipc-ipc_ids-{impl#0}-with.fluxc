@@ -1,0 +1,80 @@
+∀ .  
+  ∀ a0: IpcIds, a1: RangedU32.  
+    (1 <= a1.0 && a1.0 <= 2147483647) =>  
+      ∀ a2: F::sort.  
+        (1 <= a0.0 && a0.0 <= 2147483647) =>  
+          (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(9:6191 ~ ostd[0e74]::sync::rwmutex::{impl#1}::read), MightPanic(NoMIRAvailable)) at 46:23: 46:42
+          $k3() ~ Call at 46:23: 46:42
+          ∀ a3: RangedU32.  
+            $k0(a3.0) ~ Call at 46:23: 46:42
+            (a3 == a3) ~ Call at 46:23: 46:42
+          ∀ a3: T::sort.  
+            $k1(a3) ~ Call at 46:23: 46:42
+            (a3 == a3) ~ Call at 46:23: 46:42
+          $k2() ~ Call at 46:23: 46:42
+          $k3() =>  
+            ∀ a3: RangedU32.  
+              $k0(a3.0) => (a3 == a3) ~ Call at 46:23: 46:42
+            ∀ a3: T::sort.  
+              $k1(a3) => (a3 == a3) ~ Call at 46:23: 46:42
+            $k2() => true
+          (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(9:6227 ~ ostd[0e74]::sync::rwmutex::{impl#11}::deref), MightPanic(NoMIRAvailable)) at 48:28: 48:44
+          $k3() =>  
+            $k7() ~ Call at 48:28: 48:44
+            ∀ a3: RangedU32.  
+              $k0(a3.0) =>  
+                $k4(a3.0) ~ Call at 48:28: 48:44
+                (a3 == a3) ~ Call at 48:28: 48:44
+            ∀ a3: T::sort.  
+              $k1(a3) =>  
+                $k5(a3) ~ Call at 48:28: 48:44
+                (a3 == a3) ~ Call at 48:28: 48:44
+            $k2() => $k6() ~ Call at 48:28: 48:44
+          $k7() =>  
+            $k3() ~ Call at 48:28: 48:44
+            ∀ a3: RangedU32.  
+              $k4(a3.0) =>  
+                $k0(a3.0) ~ Call at 48:28: 48:44
+                (a3 == a3) ~ Call at 48:28: 48:44
+            ∀ a3: T::sort.  
+              $k5(a3) =>  
+                $k1(a3) ~ Call at 48:28: 48:44
+                (a3 == a3) ~ Call at 48:28: 48:44
+            $k6() => $k2() ~ Call at 48:28: 48:44
+          $k7() =>  
+            (<(F) as FnOnce<(&'_ T,)>>::no_panic() => true) ~ NoPanic(DefId(3:3516 ~ alloc[95af]::collections::btree::map::{impl#20}::get), MightPanic(Transitive)) at 48:28: 48:44
+            ∀ a3: RangedU32.  
+              $k4(a3.0) =>  
+                $k8(a3.0) ~ Call at 48:28: 48:44
+                (a3 == a3) ~ Call at 48:28: 48:44
+            ∀ a3: T::sort.  
+              $k5(a3) =>  
+                $k9(a3) ~ Call at 48:28: 48:44
+                (a3 == a3) ~ Call at 48:28: 48:44
+            $k6() => true
+            (a1 == a1) ~ Call at 48:28: 48:44
+            ∀ a3: Option.  
+              (a3 == Option { true }) =>  
+                ∀ a4: T::sort.  
+                  $k9(a4) =>  
+                    (<(F) as FnOnce<(&'_ T,)>>::no_panic() => <({b8. F[b8] | $k10(b8) }) as FnOnce<(&'_ {b9. T[b9] | $k11(b9) },)>>::no_panic() || false) ~ NoPanic(DefId(1:4810 ~ core[c3cc]::ops::function::FnOnce::call_once), MightPanic(NotInCallGraph)) at 52:12: 52:22
+                    $k10(a2) ~ Call at 52:12: 52:22
+                    (a2 == a2) ~ Call at 52:12: 52:22
+                    $k11(a4) ~ Call at 52:12: 52:22
+                    (a4 == a4) ~ Call at 52:12: 52:22
+                    ∀ a5: R::sort.  
+                      $k12(a5) ~ Call at 52:9: 52:23
+                      (a5 == a5) ~ Call at 52:9: 52:23
+                      $k14() ~ Fold at 53:5: 53:6
+                      $k9(a4) ~ Fold at 53:5: 53:6
+                      (a4 == a4) ~ Fold at 53:5: 53:6
+                      ∀ a6: R::sort.  
+                        $k12(a6) => (a6 == a6) ~ Ret at 53:5: 53:6
+                      $k13() => true
+                      (true == true) ~ Ret at 53:5: 53:6
+              (a3 == Option { false }) =>  
+                $k16() ~ Call at 49:20: 49:40
+                ∀ a4: R::sort.  
+                  $k15(a4) => (a4 == a4) ~ Ret at 53:5: 53:6
+                $k16() => true
+                (false == false) ~ Ret at 53:5: 53:6

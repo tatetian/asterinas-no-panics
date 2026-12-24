@@ -1,0 +1,23 @@
+{
+  "label": "P2-14",
+  "mode": "filtered",
+  "command": [
+    "cargo",
+    "+nightly-2026-11-23",
+    "flux",
+    "check",
+    "-p",
+    "aster-core",
+    "--target",
+    "x86_64-unknown-none",
+    "--message-format",
+    "short"
+  ],
+  "flags": "-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-ipc/logs/P2-14 ",
+  "config": "[package.aster-core]\nfluxflags = [\"-Finclude=def:ipc::\", \"-Finclude=def:syscall::semget::\", \"-Finclude=def:syscall::semop::\", \"-Finclude=def:syscall::semctl::\"]\n",
+  "exit_code": 101,
+  "wall_seconds": 1.0531892119906843,
+  "max_rss_kib": 141692,
+  "disk_free_bytes": 15870869504,
+  "target_bytes": 1748672930
+}

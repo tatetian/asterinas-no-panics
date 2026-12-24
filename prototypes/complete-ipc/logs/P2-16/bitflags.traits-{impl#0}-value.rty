@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(16:119 ~ bitflags[9a35]::traits::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(16:119 ~ bitflags[9a35]::traits::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(16:389 ~ bitflags[9a35]::traits::{impl#0}::value::'_)) } Flag<B>) -> &DebruijnIndex(1)BoundRegion { var: 0, kind: Named(DefId(16:389 ~ bitflags[9a35]::traits::{impl#0}::value::'_)) } B,
+)

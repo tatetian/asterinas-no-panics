@@ -1,0 +1,9 @@
+error[E0999]: call to alloc[2c3a]::fmt::format may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p19_strings_formatting.rs:54:9
+   |
+54 |         format!("{}", FailingDisplay)
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

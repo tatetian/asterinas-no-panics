@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(2:6033 ~ alloc[95af]::collections::linked_list::{impl#26}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(2:6033 ~ alloc[95af]::collections::linked_list::{impl#26}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(2:12888 ~ alloc[95af]::collections::linked_list::{impl#26}::move_next::'_)) } strg CursorMut<'a, T, A>) -> () ensures self: CursorMut<'a, T, A>,
+)

@@ -1,0 +1,10 @@
+error[E0080]: evaluation panicked: static
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/static_initializer.rs:10:23
+   |
+10 | static BAD: usize = { panic!("static"); };
+   |                       ^^^^^^^^^^^^^^^^ evaluation of `BAD` failed here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0080`.
+Error: process exited unsuccessfully: exit status: 1

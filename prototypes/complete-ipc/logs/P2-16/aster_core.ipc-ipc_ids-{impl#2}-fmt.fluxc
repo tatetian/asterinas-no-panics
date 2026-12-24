@@ -1,0 +1,5 @@
+∀ .  
+  ∀ a0: loc.  
+    true ~ NoPanic(DefId(1:14010 ~ core[c3cc]::fmt::{impl#13}::write_str), MightPanic(NoMIRAvailable)) at 143:10: 143:15
+    true ~ Call at 143:10: 143:15
+    ∀ a1: Result. (a1 == a1) ~ Ret at 143:10: 143:15

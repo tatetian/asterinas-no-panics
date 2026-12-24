@@ -1,0 +1,45 @@
+error[E0999]: call to std[2523]::sync::once_lock::{impl#0}::get_or_init may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:21:9
+   |
+21 |         MAJOR.get_or_init(|| 10);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to std[2523]::sync::once_lock::{impl#0}::get may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:24:12
+   |
+24 |         ((*MAJOR.get().unwrap() as u64) << 32) | minor as u64
+   |            ^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:24:12
+   |
+24 |         ((*MAJOR.get().unwrap() as u64) << 32) | minor as u64
+   |            ^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to std[2523]::sync::once_lock::{impl#0}::get_or_init may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:32:9
+   |
+32 |         clock.get_or_init(|| seed);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:33:28
+   |
+33 |         let callback = || *clock.get().unwrap();
+   |                            ^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to std[2523]::sync::once_lock::{impl#0}::get may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p08_init_once.rs:33:28
+   |
+33 |         let callback = || *clock.get().unwrap();
+   |                            ^^^^^^^^^^^
+
+error: aborting due to 6 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

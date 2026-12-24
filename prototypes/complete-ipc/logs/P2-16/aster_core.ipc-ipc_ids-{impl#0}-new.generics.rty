@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(0:9302 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}),
+    ),
+    parent_count: 1,
+    own_params: [],
+    has_self: false,
+}

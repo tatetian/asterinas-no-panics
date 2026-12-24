@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:13592 ~ core[c3cc]::fmt::builders::{impl#4}),
+    ),
+    parent_count: 2,
+    own_params: [],
+    has_self: false,
+}

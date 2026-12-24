@@ -1,0 +1,10 @@
+--- a/nice.rs
++++ b/nice.rs
+@@ -43,6 +43,7 @@
+     }
+ 
+     pub(crate) const fn value(&self) -> &NiceValue {
++        debug_assert!(false);
+         &self.0
+     }
+ 

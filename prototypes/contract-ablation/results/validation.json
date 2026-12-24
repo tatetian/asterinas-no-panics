@@ -1,0 +1,46 @@
+{
+  "stages": [
+    {
+      "stage": "S1",
+      "covered": 21231,
+      "body_checks": 21221
+    },
+    {
+      "stage": "S2",
+      "covered": 21231,
+      "body_checks": 21221
+    },
+    {
+      "stage": "S3",
+      "covered": 21231,
+      "body_checks": 21231
+    },
+    {
+      "stage": "S4",
+      "covered": 21231,
+      "body_checks": 21231
+    },
+    {
+      "stage": "S5",
+      "covered": 21231,
+      "body_checks": 21231
+    }
+  ],
+  "unique_ledger_records": 33492,
+  "open_records": 12261,
+  "body_records": 21231,
+  "snapshot_code_files_verified": 47,
+  "changed_clone_files": [
+    "Cargo.lock",
+    "kernel/core/Cargo.toml",
+    "kernel/core/src/lib.rs"
+  ],
+  "new_trust_attributes": 0,
+  "kernel_runtime_refactored_lines": 0,
+  "patch_applies_to_seed": true,
+  "ordinary_build_exit": 0,
+  "results_bytes": 25197575,
+  "target_bytes": 1782372184,
+  "free_disk_bytes": 16290947072,
+  "ledger_sha256": "65ea57e808bb186eda0ea123ecb8f2881f202e5904787078592806420746e08f"
+}

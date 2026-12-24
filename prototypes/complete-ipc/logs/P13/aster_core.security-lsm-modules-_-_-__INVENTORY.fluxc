@@ -1,0 +1,25 @@
+∀ .  
+  true ~ NoPanic(DefId(101:23 ~ aster_cmdline[d631]::dispatch::{impl#1}::new), MightPanic(NotInCallGraph)) at 209:17: 209:71
+  true ~ Call at 209:17: 209:71
+  ∀ a0: int.  
+    true ~ Subtype(Input) at 209:17: 209:71
+    ∀ a1: Option.  
+      ∀ a2: str. (a2 == a2) ~ Subtype(Input) at 209:17: 209:71
+      (a1 == a1) ~ Subtype(Input) at 209:17: 209:71
+    (a0 == a0) ~ Subtype(Input) at 209:17: 209:71
+  true ~ Call at 209:17: 209:71
+  $k0() ~ Ret at 516:24: 516:39
+  $k1() ~ Ret at 516:24: 516:39
+  ($k0() && $k1()) =>  
+    true ~ NoPanic(DefId(1:6766 ~ core[c3cc]::cell::{impl#60}::new), MightPanic(NotInCallGraph)) at 517:23: 517:90
+    $k5(false) ~ Call at 517:23: 517:90
+    ($k3() && $k2()) => $k4() ~ Call at 517:23: 517:90
+    (false == false) ~ Call at 517:23: 517:90
+    ∀ a0: Option.  
+      $k5(a0.0) =>  
+        $k4() => true
+        (a0 == a0) ~ Call at 515:48: 520:14
+    ∀ a0: Option.  
+      $k5(a0.0) ~ Call at 515:48: 520:14
+      $k4() ~ Call at 515:48: 520:14
+      (a0 == a0) ~ Call at 515:48: 520:14

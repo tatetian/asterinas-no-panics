@@ -1,0 +1,17 @@
+[package]
+name = "stoic-ostd-specs"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[dependencies]
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+flux-core = { path = "../flux-core" }
+flux-alloc = { path = "../flux-alloc" }
+ostd = { path = "/root/no-panic-tools/aster-exp8/ostd" }
+aster-util = { path = "/root/no-panic-tools/aster-exp8/kernel/libs/aster-util" }
+bitflags = { path = "/root/no-panic-tools/aster-exp8/flux-vendor/bitflags" }
+id-alloc = { path = "/root/no-panic-tools/aster-exp8/ostd/libs/id-alloc" }
+spin = "0.9.9"
+ostd-pod = { path = "/root/no-panic-tools/aster-exp8/ostd/libs/ostd-pod" }
+[package.metadata.flux]
+enabled = true

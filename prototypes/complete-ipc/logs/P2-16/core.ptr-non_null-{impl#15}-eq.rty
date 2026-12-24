@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3307 ~ core[c3cc]::ptr::non_null::{impl#15}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3307 ~ core[c3cc]::ptr::non_null::{impl#15}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:70252 ~ core[c3cc]::ptr::non_null::{impl#15}::eq::'_)) } NonNull<T>[@m], &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:70253 ~ core[c3cc]::ptr::non_null::{impl#15}::eq::'_#1)) } NonNull<T>[@o]) -> bool[m.1 == o.1],
+)

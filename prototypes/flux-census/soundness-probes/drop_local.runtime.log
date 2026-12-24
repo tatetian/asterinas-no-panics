@@ -1,0 +1,4 @@
+
+thread 'main' (749) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/drop_local.rs:10:60:
+drop
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

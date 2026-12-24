@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:40275 ~ core[c3cc]::ptr::mut_ptr::{impl#7}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:40275 ~ core[c3cc]::ptr::mut_ptr::{impl#7}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(&DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:70278 ~ core[c3cc]::ptr::mut_ptr::{impl#7}::eq::'_)) } (*mut T)[@m], &DebruijnIndex(0)BoundRegion { var: 1, kind: Named(DefId(1:70279 ~ core[c3cc]::ptr::mut_ptr::{impl#7}::eq::'_#1)) } (*mut T)[@o]) -> bool[m.addr == o.addr],
+)

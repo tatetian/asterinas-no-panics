@@ -1,0 +1,35 @@
+// MIR for `syscall::sched_setattr::sys_sched_setattr::{closure#0}` after analysis
+
+fn syscall::sched_setattr::sys_sched_setattr::{closure#0}(_1: {closure@kernel/core/src/syscall/sched_setattr.rs:30:38: 30:44}, _2: &sched::sched_class::SchedAttr) -> core::result::Result<(), error::Error> {
+    debug attr => _2;
+    debug policy => (*(_1.0: &sched::sched_class::policy::SchedPolicy));
+    let mut _0: core::result::Result<(), error::Error>;
+    let _3: ();
+    let mut _4: &sched::sched_class::SchedAttr;
+    let mut _5: sched::sched_class::policy::SchedPolicy;
+    let mut _6: ();
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &(*_2);
+        StorageLive(_5);
+        _5 = copy (*(_1.0: &sched::sched_class::policy::SchedPolicy));
+        _3 = sched::sched_class::SchedAttr::set_policy(move _4, move _5) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_6);
+        _6 = ();
+        _0 = core::result::Result::<(), error::Error>::Ok(move _6);
+        StorageDead(_6);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

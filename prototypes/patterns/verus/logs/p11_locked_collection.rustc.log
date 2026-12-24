@@ -1,0 +1,1 @@
+$ rustc +1.100.1 --edition=2024 --test -C opt-level=3 -C overflow-checks=off /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p11_locked_collection.rs -o /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/logs/p11_locked_collection.test-bin

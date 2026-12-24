@@ -1,0 +1,4 @@
+
+thread 'main' (1336107) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p07_dyn_stricter_impl.rs:7:36:
+index out of bounds: the len is 4 but the index is 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

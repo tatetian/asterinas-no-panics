@@ -1,0 +1,10 @@
+--- a/kernel/core/src/sched/sched_class/real_time.rs
++++ b/kernel/core/src/sched/sched_class/real_time.rs
+@@ -81,6 +81,7 @@
+ 
+     #[cfg_attr(flux, flux::sig(fn(&Self, u8{p: 1 <= p && p <= 99}, RealTimePolicy)))]
+     pub(crate) fn update(&self, prio: u8, policy: RealTimePolicy) {
++        assert!(false);
+         self.prio.store(prio, Relaxed);
+         self.time_slice.store(policy.to_time_slice(), Relaxed);
+     }

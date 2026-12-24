@@ -1,0 +1,23 @@
+Generics {
+    parent: Some(
+        DefId(1:11076 ~ core[c3cc]::iter::traits::iterator::Iterator),
+    ),
+    parent_count: 1,
+    own_params: [
+        GenericParamDef {
+            kind: Lifetime,
+            def_id: DefId(1:11304 ~ core[c3cc]::iter::traits::iterator::Iterator::cloned::'a),
+            index: 1,
+            name: "'a",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:11305 ~ core[c3cc]::iter::traits::iterator::Iterator::cloned::T),
+            index: 2,
+            name: "T",
+        },
+    ],
+    has_self: true,
+}

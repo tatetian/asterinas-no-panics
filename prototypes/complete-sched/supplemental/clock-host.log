@@ -1,0 +1,2 @@
+['rustc', '+nightly-2026-11-23', '--edition=2024', '/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/supplemental/clock-host.rs', '-o', '/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/supplemental/clock-host']
+10002 positive-frequency ratio checks passed; two old GCD counterexamples reproduced; widened divisor boundary checked

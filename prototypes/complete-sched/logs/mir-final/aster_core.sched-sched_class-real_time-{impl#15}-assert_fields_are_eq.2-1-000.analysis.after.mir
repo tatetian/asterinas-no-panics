@@ -1,0 +1,16 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:21:23: 21:25>::assert_fields_are_eq` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: Ty(core::cmp::AssertParamIsEq<core::option::Option<core::num::NonZero<u32>>>), max_universe: U0, var_kinds: [] }, span: kernel/core/src/sched/sched_class/real_time.rs:25:9: 25:48, inferred_ty: core::cmp::AssertParamIsEq<core::option::Option<core::num::NonZero<u32>>>
+|
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:21:23: 21:25>::assert_fields_are_eq(_1: &sched::sched_class::real_time::RealTimePolicy) -> () {
+    debug self => _1;
+    let mut _0: ();
+    scope 1 {
+    }
+
+    bb0: {
+        _0 = const ();
+        return;
+    }
+}

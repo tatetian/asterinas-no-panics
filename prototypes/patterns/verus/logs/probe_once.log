@@ -1,0 +1,46 @@
+error: `std::sync::once_lock::OnceLock` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:88:9
+   |
+88 |     let c = std::sync::OnceLock::new();
+   |         ^   --------------------------
+89 |     c.get_or_init(|| 1);
+   |     -
+90 |     *c.get().unwrap()
+   |      -
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::reject_recursive_types(T)]
+           #[verifier::external_type_specification]
+           pub struct ExOnceLock<T>(std::sync::OnceLock<T>);
+
+error: `std::sync::once_lock::impl&%0::new` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:88:13
+   |
+88 |     let c = std::sync::OnceLock::new();
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::sync::OnceLock::<T>::new] () -> std::sync::OnceLock<T>;
+
+error: `std::sync::once_lock::impl&%0::get_or_init` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:89:5
+   |
+89 |     c.get_or_init(|| 1);
+   |     ^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T, F> [std::sync::OnceLock::<T>::get_or_init] (_0: &std::sync::OnceLock<T>, _1: F) -> &T
+           where
+           F: std::ops::FnOnce() -> T,;
+
+error: `std::sync::once_lock::impl&%0::get` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/probes/semantics.rs:90:6
+   |
+90 |     *c.get().unwrap()
+   |      ^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<T> [std::sync::OnceLock::<T>::get] (_0: &std::sync::OnceLock<T>) -> std::option::Option<&T>;
+
+error: aborting due to 4 previous errors
+

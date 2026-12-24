@@ -1,0 +1,12 @@
+// MIR for `sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:32:1: 32:34>::update_current` after analysis
+
+fn sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:32:1: 32:34>::update_current(_1: &mut sched::sched_class::stop::StopClassRq, _2: &sched::sched_class::CurrentRuntime, _3: &sched::sched_class::SchedAttr, _4: ostd::task::scheduler::UpdateFlags) -> bool {
+    debug self => _1;
+    debug _flags => _4;
+    let mut _0: bool;
+
+    bb0: {
+        _0 = const false;
+        return;
+    }
+}

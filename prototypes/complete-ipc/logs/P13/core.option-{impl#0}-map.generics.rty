@@ -1,0 +1,25 @@
+Generics {
+    parent: Some(
+        DefId(1:11876 ~ core[c3cc]::option::{impl#0}),
+    ),
+    parent_count: 1,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:11899 ~ core[c3cc]::option::{impl#0}::map::U),
+            index: 1,
+            name: "U",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:11900 ~ core[c3cc]::option::{impl#0}::map::F),
+            index: 2,
+            name: "F",
+        },
+    ],
+    has_self: false,
+}

@@ -1,0 +1,985 @@
+[
+  {
+    "name": "M1-outer-index",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 305,
+    "expected": "assertion might fail",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 306,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:306:25: error[E0999]: assertion might fail: possible out-of-bounds access"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 106,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:106:23: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 136,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:136:9: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 136,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:136:9: error[E0999]: call to core[c3cc]::fmt::builders::{impl#4}::field may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 136,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:136:9: error[E0999]: call to core[c3cc]::fmt::builders::{impl#4}::finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 190,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:190:9: error[E0999]: call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 291,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:291:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#8}::retain may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 276,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:276:48: error[E0999]: call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 219,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:219:16: error[E0999]: call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 238,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:238:22: error[E0999]: call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 244,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:244:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#8}::push_back may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 225,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:225:32: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 227,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:227:25: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 246,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:246:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#8}::push_back may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 200,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:200:5: error[E0999]: call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 239,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:239:31: error[E0999]: call to ostd[379f]::sync::wait::{impl#4}::new_pair may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 306,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:306:25: error[E0999]: assertion might fail: possible out-of-bounds access"
+      },
+      {
+        "line": 387,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:387:12: error[E0999]: call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 393,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:393:51: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 386,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:386:28: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 394,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:394:9: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 388,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:388:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 414,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:414:12: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 440,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:440:36: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 440,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:440:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 465,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:465:24: error[E0999]: assertion might fail: possible out-of-bounds access"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#6::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#6::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 31,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:31:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 31,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:31:30: error[E0999]: call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::swap may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::compare_exchange may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 60,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:60:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 60,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:60:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 60,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:60:30: error[E0999]: call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 144,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:144:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "M2-inner-index",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "site_line": 309,
+    "expected": "assertion might fail",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 310,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:310:40: error[E0999]: assertion might fail: possible out-of-bounds access"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 106,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:106:23: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 136,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:136:9: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 136,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:136:9: error[E0999]: call to core[c3cc]::fmt::builders::{impl#4}::field may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 136,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:136:9: error[E0999]: call to core[c3cc]::fmt::builders::{impl#4}::finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 190,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:190:9: error[E0999]: call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 291,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:291:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#8}::retain may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 276,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:276:48: error[E0999]: call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 219,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:219:16: error[E0999]: call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 238,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:238:22: error[E0999]: call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 244,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:244:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#8}::push_back may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 225,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:225:32: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 227,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:227:25: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 246,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:246:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#8}::push_back may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 200,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:200:5: error[E0999]: call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 239,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:239:31: error[E0999]: call to ostd[379f]::sync::wait::{impl#4}::new_pair may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 310,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:310:40: error[E0999]: assertion might fail: possible out-of-bounds access"
+      },
+      {
+        "line": 387,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:387:12: error[E0999]: call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 393,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:393:51: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 386,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:386:28: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 394,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:394:9: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 388,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:388:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 414,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:414:12: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 440,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:440:36: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 440,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:440:13: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#7}::append may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 465,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:465:24: error[E0999]: assertion might fail: possible out-of-bounds access"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#6::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#6::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:23:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 31,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:31:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_c_like_enum_write_str may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 31,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:31:30: error[E0999]: call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::swap may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::compare_exchange may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#46}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:48:1: error[E0999]: call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 60,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:60:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::write_str may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 60,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:60:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 60,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:60:30: error[E0999]: call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 144,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem.rs:144:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field2_finish may panic: MightPanic(NoMIRAvailable)"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "M3-setval-index",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 176,
+    "expected": "precondition cannot be proved",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 176,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:176:19: error[E0999]: refinement type error: a precondition cannot be proved"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 140,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:140:27: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 134,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:134:21: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 143,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:143:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 138,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:138:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 135,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:135:27: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 156,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:156:21: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 159,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:159:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 155,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:155:21: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 191,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:191:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 176,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:176:19: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 189,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:189:24: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 234,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:234:9: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 252,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:252:13: error[E0999]: call to alloc[95af]::vec::{impl#45}::push may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 250,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:250:24: error[E0999]: call to alloc[95af]::vec::{impl#0}::with_capacity may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 261,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:261:23: error[E0999]: call to alloc[95af]::vec::{impl#1}::into_boxed_slice may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 251,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:251:18: error[E0999]: call to core[c3cc]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 309,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:309:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 306,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:306:30: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 300,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:300:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 297,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:297:30: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 34,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:34:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 100,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:100:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "M4-get-index",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 209,
+    "expected": "precondition cannot be proved",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 209,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:209:19: error[E0999]: refinement type error: a precondition cannot be proved"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 140,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:140:27: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 134,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:134:21: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 143,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:143:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 138,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:138:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 135,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:135:27: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 156,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:156:21: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 159,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:159:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 155,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:155:21: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 193,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:193:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 191,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:191:24: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 234,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:234:9: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 252,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:252:13: error[E0999]: call to alloc[95af]::vec::{impl#45}::push may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 250,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:250:24: error[E0999]: call to alloc[95af]::vec::{impl#0}::with_capacity may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 261,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:261:23: error[E0999]: call to alloc[95af]::vec::{impl#1}::into_boxed_slice may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 251,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:251:18: error[E0999]: call to core[c3cc]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 309,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:309:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 306,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:306:30: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 300,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:300:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 297,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:297:30: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 34,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:34:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 100,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:100:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 209,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:209:19: error[E0999]: refinement type error: a precondition cannot be proved"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "M5-semop-id",
+    "file": "kernel/core/src/syscall/semop.rs",
+    "site_line": 59,
+    "expected": "precondition cannot be proved",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 59,
+        "text": "kernel/core/src/syscall/semop.rs:59:17: error[E0999]: refinement type error: a precondition cannot be proved"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 40,
+        "text": "kernel/core/src/syscall/semop.rs:40:13: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 40,
+        "text": "kernel/core/src/syscall/semop.rs:40:13: error[E0999]: call to ostd[379f]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/syscall/semop.rs:54:5: error[E0999]: call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 70,
+        "text": "kernel/core/src/syscall/semop.rs:70:14: error[E0999]: call to core[c3cc]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 69,
+        "text": "kernel/core/src/syscall/semop.rs:69:22: error[E0999]: call to alloc[95af]::vec::{impl#0}::with_capacity may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 71,
+        "text": "kernel/core/src/syscall/semop.rs:71:21: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 71,
+        "text": "kernel/core/src/syscall/semop.rs:71:21: error[E0999]: call to ostd[379f]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 59,
+        "text": "kernel/core/src/syscall/semop.rs:59:17: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 71,
+        "text": "kernel/core/src/syscall/semop.rs:71:9: error[E0999]: call to alloc[95af]::vec::{impl#45}::push may panic: MightPanic(Transitive)"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "M6-semctl-id",
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "site_line": 22,
+    "expected": "precondition cannot be proved",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 22,
+        "text": "kernel/core/src/syscall/semctl.rs:22:17: error[E0999]: refinement type error: a precondition cannot be proved"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 40,
+        "text": "kernel/core/src/syscall/semctl.rs:40:20: error[E0999]: call to ostd[379f]::mm::io::VmIo::write_val may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 22,
+        "text": "kernel/core/src/syscall/semctl.rs:22:17: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 40,
+        "text": "kernel/core/src/syscall/semctl.rs:40:20: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 25,
+        "text": "kernel/core/src/syscall/semctl.rs:25:5: error[E0999]: call to ostd[379f]::log::logger::__write_log_record may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 48,
+        "text": "kernel/core/src/syscall/semctl.rs:48:17: error[E0999]: call to aster_core[5adb]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 58,
+        "text": "kernel/core/src/syscall/semctl.rs:58:17: error[E0999]: call to aster_core[5adb]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 23,
+        "text": "kernel/core/src/syscall/semctl.rs:23:15: error[E0999]: call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  },
+  {
+    "name": "M7-count-upper-bound",
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "site_line": 248,
+    "expected": "refinement type error",
+    "detected_at_or_near_site": true,
+    "matching_diagnostics": [
+      {
+        "line": 260,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:260:12: error[E0999]: refinement type error: a precondition cannot be proved"
+      }
+    ],
+    "all_file_diagnostics": [
+      {
+        "line": 140,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:140:27: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 134,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:134:21: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 143,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:143:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 138,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:138:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 135,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:135:27: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 156,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:156:21: error[E0999]: call to core[c3cc]::iter::adapters::filter::{impl#3}::count may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 159,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:159:26: error[E0999]: call to core[c3cc]::result::{impl#34}::eq may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 155,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:155:21: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 193,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:193:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 191,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:191:24: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#31}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 236,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:236:9: error[E0999]: call to ostd[379f]::sync::mutex::{impl#1}::lock may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 252,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:252:24: error[E0999]: call to alloc[95af]::vec::{impl#0}::with_capacity may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 260,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:260:12: error[E0999]: refinement type error: a precondition cannot be proved"
+      },
+      {
+        "line": 253,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:253:18: error[E0999]: call to core[c3cc]::iter::range::{impl#6}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 263,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:263:23: error[E0999]: call to alloc[95af]::vec::{impl#1}::into_boxed_slice may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 254,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:254:13: error[E0999]: call to alloc[95af]::vec::{impl#45}::push may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 299,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:299:30: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 302,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:302:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 308,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:308:30: error[E0999]: call to alloc[95af]::collections::linked_list::{impl#16}::next may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 311,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:311:17: error[E0999]: call to ostd[379f]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 34,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:34:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field5_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 54,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:54:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_fields_finish may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: use of unsupported associated function"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#39::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::raw_from_ptr_len may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 75,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:75:1: error[E0999]: call to zerocopy[1b78]::_#34::{impl#0}::pointer_to_metadata may panic: MightPanic(NoMIRAvailable)"
+      },
+      {
+        "line": 100,
+        "text": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs:100:10: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field3_finish may panic: MightPanic(NoMIRAvailable)"
+      }
+    ],
+    "baseline": "F12",
+    "baseline_has_other_errors": true
+  }
+]

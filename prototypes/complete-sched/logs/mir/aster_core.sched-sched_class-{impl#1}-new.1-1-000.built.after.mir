@@ -1,0 +1,190 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::new` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:153:1: 153:15>::new(_1: sched::sched_class::policy::SchedPolicy) -> sched::sched_class::SchedAttr {
+    debug policy => _1;
+    let mut _0: sched::sched_class::SchedAttr;
+    let mut _2: sched::sched_class::policy::SchedPolicyState;
+    let mut _3: sched::sched_class::policy::SchedPolicy;
+    let mut _4: ostd::task::AtomicCpuId;
+    let mut _5: sched::sched_class::real_time::RealTimeAttr;
+    let _6: u8;
+    let _7: sched::sched_class::real_time::RealTimePolicy;
+    let mut _8: (u8, sched::sched_class::real_time::RealTimePolicy);
+    let mut _9: isize;
+    let _10: aster_util::ranged_integer::RangedU8<1, 99>;
+    let _11: sched::sched_class::real_time::RealTimePolicy;
+    let mut _12: u8;
+    let mut _13: aster_util::ranged_integer::RangedU8<1, 99>;
+    let mut _14: sched::sched_class::real_time::RealTimePolicy;
+    let mut _15: u8;
+    let mut _16: sched::sched_class::real_time::RealTimePolicy;
+    let mut _17: u8;
+    let mut _18: sched::sched_class::real_time::RealTimePolicy;
+    let mut _19: sched::sched_class::fair::FairAttr;
+    let mut _20: sched::nice::Nice;
+    let mut _21: isize;
+    let _22: sched::nice::Nice;
+    scope 1 {
+        debug prio => _6;
+        debug policy => _7;
+    }
+    scope 2 {
+        debug rt_prio => _10;
+        debug rt_policy => _11;
+    }
+    scope 3 {
+        debug nice => _22;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        _2 = sched::sched_class::policy::SchedPolicyState::new(move _3) -> [return: bb1, unwind: bb22];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageLive(_4);
+        _4 = <ostd::task::AtomicCpuId as core::default::Default>::default() -> [return: bb2, unwind: bb22];
+    }
+
+    bb2: {
+        StorageLive(_5);
+        StorageLive(_8);
+        PlaceMention(_1);
+        _9 = discriminant(_1);
+        switchInt(move _9) -> [1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageLive(_15);
+        _15 = aster_util::ranged_integer::RangedU8::<1, 99>::get(const aster_util::ranged_integer::RangedU8::<1, 99>::MAX) -> [return: bb9, unwind: bb22];
+    }
+
+    bb4: {
+        falseEdge -> [real: bb7, imaginary: bb3];
+    }
+
+    bb5: {
+        goto -> bb3;
+    }
+
+    bb6: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb7: {
+        StorageLive(_10);
+        _10 = copy ((_1 as RealTime).0: aster_util::ranged_integer::RangedU8<1, 99>);
+        StorageLive(_11);
+        _11 = copy ((_1 as RealTime).1: sched::sched_class::real_time::RealTimePolicy);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = copy _10;
+        _12 = aster_util::ranged_integer::RangedU8::<1, 99>::get(move _13) -> [return: bb8, unwind: bb22];
+    }
+
+    bb8: {
+        StorageDead(_13);
+        StorageLive(_14);
+        _14 = copy _11;
+        _8 = (move _12, move _14);
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        goto -> bb11;
+    }
+
+    bb9: {
+        StorageLive(_16);
+        _16 = <sched::sched_class::real_time::RealTimePolicy as core::default::Default>::default() -> [return: bb10, unwind: bb22];
+    }
+
+    bb10: {
+        _8 = (move _15, move _16);
+        StorageDead(_16);
+        StorageDead(_15);
+        goto -> bb11;
+    }
+
+    bb11: {
+        PlaceMention(_8);
+        StorageLive(_6);
+        _6 = copy (_8.0: u8);
+        StorageLive(_7);
+        _7 = copy (_8.1: sched::sched_class::real_time::RealTimePolicy);
+        StorageDead(_8);
+        StorageLive(_17);
+        _17 = copy _6;
+        StorageLive(_18);
+        _18 = copy _7;
+        _5 = sched::sched_class::real_time::RealTimeAttr::new(move _17, move _18) -> [return: bb13, unwind: bb22];
+    }
+
+    bb12: {
+        FakeRead(ForMatchedPlace(None), _8);
+        unreachable;
+    }
+
+    bb13: {
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_19);
+        StorageLive(_20);
+        PlaceMention(_1);
+        _21 = discriminant(_1);
+        switchInt(move _21) -> [2: bb15, otherwise: bb14];
+    }
+
+    bb14: {
+        _20 = <sched::nice::Nice as core::default::Default>::default() -> [return: bb19, unwind: bb22];
+    }
+
+    bb15: {
+        falseEdge -> [real: bb18, imaginary: bb14];
+    }
+
+    bb16: {
+        goto -> bb14;
+    }
+
+    bb17: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb18: {
+        StorageLive(_22);
+        _22 = copy ((_1 as Fair).0: sched::nice::Nice);
+        _20 = copy _22;
+        StorageDead(_22);
+        goto -> bb20;
+    }
+
+    bb19: {
+        goto -> bb20;
+    }
+
+    bb20: {
+        _19 = sched::sched_class::fair::FairAttr::new(move _20) -> [return: bb21, unwind: bb22];
+    }
+
+    bb21: {
+        StorageDead(_20);
+        _0 = sched::sched_class::SchedAttr { policy: move _2, last_cpu: move _4, real_time: move _5, fair: move _19 };
+        StorageDead(_19);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+
+    bb22 (cleanup): {
+        resume;
+    }
+}

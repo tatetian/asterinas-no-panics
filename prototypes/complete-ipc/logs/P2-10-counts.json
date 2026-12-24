@@ -1,0 +1,34 @@
+{
+  "primary": 34,
+  "owned": 36,
+  "extra": 2,
+  "compiler_error_records": 53,
+  "checked_target_bodies": 394,
+  "caught_failures": 0,
+  "caught_target_failures": [],
+  "by_primary_file": {
+    "kernel/core/src/ipc/ipc_ns.rs": 4,
+    "kernel/core/src/ipc/semaphore/system_v/sem_set.rs": 3,
+    "kernel/core/src/syscall/semctl.rs": 5,
+    "kernel/core/src/syscall/semop.rs": 4,
+    "kernel/core/src/ipc/ipc_ids.rs": 10,
+    "kernel/core/src/ipc/semaphore/system_v/sem.rs": 8
+  },
+  "by_message": {
+    "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)": 1,
+    "call to ostd[0e74]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)": 4,
+    "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)": 4,
+    "call to aster_core[82ce]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)": 2,
+    "call to ostd[0e74]::mm::io::VmIo::write_val may panic: MightPanic(NoMIRAvailable)": 1,
+    "call to ostd[0e74]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)": 2,
+    "refinement type error": 8,
+    "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)": 3,
+    "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))": 2,
+    "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)": 2,
+    "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)": 2,
+    "call to ostd[0e74]::sync::wait::{impl#4}::new_pair may panic: MightPanic(NoMIRAvailable)": 1,
+    "call to alloc[95af]::collections::linked_list::{impl#8}::retain may panic: MightPanic(Transitive)": 1,
+    "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)": 1,
+    "call to core[c3cc]::cmp::impls::{impl#9}::eq may panic: MightPanic(Transitive)": 2
+  }
+}

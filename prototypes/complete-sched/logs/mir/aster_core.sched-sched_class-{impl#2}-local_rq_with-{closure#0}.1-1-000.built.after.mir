@@ -1,0 +1,35 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::local_rq_with::{closure#0}` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:220:1: 220:34>::local_rq_with::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/mod.rs:271:28: 271:32}, _2: &sched::sched_class::PerCpuClassRqSet) -> () {
+    debug rq => _2;
+    debug f => (*(_1.0: &mut dyn for<'a> core::ops::FnMut(&'a (dyn ostd::task::scheduler::LocalRunQueue + 'a))));
+    let mut _0: ();
+    let mut _3: &mut dyn for<'a> core::ops::FnMut(&'a (dyn ostd::task::scheduler::LocalRunQueue + 'a));
+    let mut _4: (&dyn ostd::task::scheduler::LocalRunQueue,);
+    let mut _5: &dyn ostd::task::scheduler::LocalRunQueue;
+    let mut _6: &sched::sched_class::PerCpuClassRqSet;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &mut (*(_1.0: &mut dyn for<'a> core::ops::FnMut(&'a (dyn ostd::task::scheduler::LocalRunQueue + 'a))));
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &(*_2);
+        _5 = move _6 as &dyn ostd::task::scheduler::LocalRunQueue (PointerCoercion(Unsize, Implicit));
+        StorageDead(_6);
+        _4 = (move _5,);
+        _0 = <dyn for<'a> core::ops::FnMut(&'a (dyn ostd::task::scheduler::LocalRunQueue + 'a)) as core::ops::FnMut<(&dyn ostd::task::scheduler::LocalRunQueue,)>>::call_mut(move _3, move _4) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

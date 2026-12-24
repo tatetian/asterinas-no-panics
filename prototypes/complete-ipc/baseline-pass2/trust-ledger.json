@@ -1,0 +1,352 @@
+[
+  {
+    "id": "ostd::sync::Mutex::lock",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[assume_parametric(T)]\nfn lock(&self) -> MutexGuard<'_, T>;",
+    "evidence": "ostd/src/sync/mutex.rs:39; acquisition waits through WaitQueue on contention; wait.rs:168 requires a current task.",
+    "condition_not_modelled": "Sleeping is permitted (not in atomic mode except the documented bootstrap fast path); on contention a current task and initialized scheduler exist and scheduler callbacks do not panic.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::RwMutex::read",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn read(&self) -> RwMutexReadGuard<'_, T>;",
+    "evidence": "ostd/src/sync/rwmutex.rs:133; acquisition waits through WaitQueue on contention; wait.rs:168 requires a current task.",
+    "condition_not_modelled": "Sleeping is permitted (not in atomic mode except the documented bootstrap fast path); on contention a current task and initialized scheduler exist and scheduler callbacks do not panic.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::RwMutex::write",
+    "category": "CTX",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write(&self) -> RwMutexWriteGuard<'_, T>;",
+    "evidence": "ostd/src/sync/rwmutex.rs:151; acquisition waits through WaitQueue on contention; wait.rs:168 requires a current task.",
+    "condition_not_modelled": "Sleeping is permitted (not in atomic mode except the documented bootstrap fast path); on contention a current task and initialized scheduler exist and scheduler callbacks do not panic.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::sync::SpinLock::new",
+    "category": "OSTD",
+    "tier": 1,
+    "contract": "#[no_panic]\nfn new(val: T) -> SpinLock<T, G>;",
+    "evidence": "ostd/src/sync/spin.rs:48; initializes AtomicBool and UnsafeCell without invoking G.",
+    "condition_not_modelled": null,
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[refined_by(len: int)]\n#[invariant(0 <= len)]",
+    "evidence": "library/alloc/src/collections/linked_list.rs:51; The private len field counts nodes and all safe methods preserve a nonnegative length.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[refined_by(present: bool)]",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1453; The index denotes whether private current is Some, independently of the current node contents.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::new",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn() -> LinkedList<T>[0])]\nfn new() -> LinkedList<T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:488; Initializes empty head/tail and zero length.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::append",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn append(&mut self, other: &mut LinkedList<T>);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:522; Relinks disjoint owned nonzero-sized nodes without callbacks; total node count cannot overflow addressable memory.",
+    "condition_not_modelled": null,
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::is_empty",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&LinkedList<T, A>[@n]) -> bool[n == 0])]\nfn is_empty(&self) -> bool;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:693; Tests the list head against None, equivalent to zero length.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::front",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&LinkedList<T, A>[@n]) -> Option<&T>[n > 0])]\nfn front(&self) -> Option<&T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:807; Returns the head node element, retaining its type, or None for an empty list.",
+    "condition_not_modelled": null,
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::cursor_front_mut",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn cursor_front_mut(&mut self) -> CursorMut<'_, T, A>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:650; Constructs a cursor from the head and a mutable list borrow without callbacks.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::iter",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&LinkedList<T, A>) -> Iter<T>)]\nfn iter(&self) -> Iter<'_, T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:601; Copies head, tail, and length into a read-only iterator.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::iter_mut",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut LinkedList<T, A>) -> IterMut<T>)]\nfn iter_mut(&mut self) -> IterMut<'_, T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:630; Copies head, tail, and length into an exclusive iterator.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::clear",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[sig(fn(self: &mut LinkedList<T, A>) ensures self: LinkedList<T, A>[0])]\nfn clear(&mut self);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:748; On normal return take() replaces the list by an empty list; no panic effect is asserted.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut::current",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut CursorMut<T, A>[@b]) -> Option<&mut T>[b])]\nfn current<'b>(&'b mut self) -> Option<&'b mut T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1670; Maps current to its element without moving the cursor; does not alter presence.",
+    "condition_not_modelled": null,
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut::move_next",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(self: &mut CursorMut<T, A>) ensures self: CursorMut<T, A>)]\nfn move_next(&mut self);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1624; Moves to the next node or ghost; the post-state presence is deliberately unconstrained.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::Iter::next",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut Iter<T>) -> Option<&T>)]\nfn next(&mut self) -> Option<&'a T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1269; Returns the next stored element or None, without callback or allocation.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IterMut::next",
+    "category": "LIB",
+    "tier": 1,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(&mut IterMut<T>) -> Option<&mut T>)]\nfn next(&mut self) -> Option<&'a mut T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1344; Returns the next stored element or None, without callback or allocation.",
+    "condition_not_modelled": null,
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::LinkedList::push_back",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn push_back(&mut self, elt: T);",
+    "evidence": "library/alloc/src/collections/linked_list.rs:984; Allocates one fixed-size node and links it; it does not call element code.",
+    "condition_not_modelled": "A::allocate does not panic; allocation succeeds (abundant memory). Module uses Global.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::CursorMut::remove_current_as_list",
+    "category": "GEN",
+    "tier": 3,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\n#[sig(fn(self: &mut CursorMut<T, A>[@b]) -> Option<LinkedList<T, A>[1]>[b] ensures self: CursorMut<T, A>)]\nfn remove_current_as_list(&mut self) -> Option<LinkedList<T, A>> where A: AllocatorClone;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:1887; Returns None exactly at the ghost; otherwise unlinks one node into a new list of length one.",
+    "condition_not_modelled": "A::clone does not panic. Module uses Global; no element clone, drop, or allocation occurs.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IntoIter::next",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[assume_parametric(T)]\n#[no_panic]\nfn next(&mut self) -> Option<T>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:2156; Calls pop_front, moving the element out and deallocating the node.",
+    "condition_not_modelled": "A::deallocate does not panic. Module uses Global.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::vec::Vec::into_boxed_slice",
+    "category": "GEN",
+    "tier": 3,
+    "contract": "#[no_panic]\n#[spec(fn(Vec<T, A>[@n]) -> alloc::boxed::Box<[T][n], A>)]\nfn into_boxed_slice(self) -> alloc::boxed::Box<[T], A>;",
+    "evidence": "library/alloc/src/vec/mod.rs:1651; shrinks storage then uses the original len for the boxed slice.",
+    "condition_not_modelled": "A shrink/deallocation does not panic; module uses Global. No element Drop is invoked.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::vec::Vec::with_capacity",
+    "category": "LIB",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[sig(fn(cap: usize) -> Vec<T>[0] requires cap * T::size_of() <= 9223372036854775807)]\nfn with_capacity(capacity: usize) -> Vec<T>;",
+    "evidence": "library/alloc/src/vec/mod.rs:534; with_capacity_in constructs a zero-length vector and allocates capacity elements; the size precondition rules out capacity overflow.",
+    "condition_not_modelled": "Allocation succeeds (abundant memory); allocation failure is outside this experiment.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::Iter",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[extern_spec(alloc::collections::linked_list)]\nstruct Iter<'a, T: 'a>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:74; the iterator stores or owns nodes of its element type; no additional index invariant is assumed.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IterMut",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[extern_spec(alloc::collections::linked_list)]\nstruct IterMut<'a, T: 'a>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:111; the iterator stores or owns nodes of its element type; no additional index invariant is assumed.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::collections::linked_list::IntoIter",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[extern_spec(alloc::collections::linked_list)]\nstruct IntoIter<T, A: Allocator = Global>;",
+    "evidence": "library/alloc/src/collections/linked_list.rs:142; the iterator stores or owns nodes of its element type; no additional index invariant is assumed.",
+    "condition_not_modelled": null,
+    "used_by": 0,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::vec::Vec::push",
+    "category": "GEN",
+    "tier": 3,
+    "contract": "#[no_panic]\n#[spec(fn(self: &mut Vec<T, A>[@n], T) requires n < 18446744073709551615 && (2 * n + 1) * T::size_of() <= 9223372036854775807 ensures self: Vec<T, A>[n+1])]\nfn push(v: &mut Vec<T, A>, value: T);",
+    "evidence": "library/alloc/src/vec/mod.rs:965 and library/alloc/src/raw_vec/mod.rs:524; if full, grow_amortized allocates at most max(2*n,n+1,min_non_zero_cap) elements before incrementing length.",
+    "condition_not_modelled": "A allocation/growth does not panic and allocation succeeds; module uses Global. The size and length overflow preconditions are checked, not assumed.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::iter::IntoIterator::into_iter<I: Iterator>",
+    "category": "LIB",
+    "tier": 3,
+    "contract": "#[assume_parametric(I)]\n#[no_panic]\n#[spec(fn(self: I[@s]) -> I[s])]\nfn into_iter(self) -> I;",
+    "evidence": "library/core/src/iter/traits/collect.rs:322; the blanket implementation returns self without calling Iterator methods, so all nested element refinements are retained.",
+    "condition_not_modelled": null,
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "alloc::sync::Arc::clone",
+    "category": "GEN",
+    "tier": 2,
+    "contract": "#[no_panic]\n#[assume_parametric(T)]\nfn clone(&self) -> Arc<T, A>;",
+    "evidence": "library/alloc/src/rcs/arc.rs:2514; increments the reference count and clones A; it does not clone T.",
+    "condition_not_modelled": "A::clone does not panic; module uses Global. Reference-count overflow aborts immediately; this no-panic contract is not an availability guarantee.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::debug_struct",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn debug_struct<'b>(&'b mut self, name: &str) -> DebugStruct<'b, 'a>;",
+    "evidence": "library/core/src/fmt/mod.rs:2557; delegates to builders::debug_struct_new, which immediately writes the name.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::write_str",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write_str(&mut self, data: &str) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2166; delegates to the writer.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::Formatter::write_fmt",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn write_fmt(&mut self, fmt: Arguments<'_>) -> Result;",
+    "evidence": "library/core/src/fmt/mod.rs:2237; delegates to the writer and argument formatting.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 2,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::DebugStruct::field",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn field<'c>(&'c mut self, name: &str, value: &dyn Debug) -> &'c mut DebugStruct<'a, 'b>;",
+    "evidence": "library/core/src/fmt/builders.rs:156; formatting calls and writer results are propagated through the builder.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 3,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "core::fmt::DebugStruct::finish",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn finish(&mut self) -> Result;",
+    "evidence": "library/core/src/fmt/builders.rs:295; formatting calls and writer results are propagated through the builder.",
+    "condition_not_modelled": "All invoked user formatters and the sink neither panic nor invent errors.",
+    "used_by": 1,
+    "audit_status": "source-reviewed"
+  },
+  {
+    "id": "ostd::log::__write_log_record",
+    "category": "FMT",
+    "tier": 2,
+    "contract": "#[no_panic]\nfn __write_log_record(record: &ostd::log::Record<'_>);",
+    "evidence": "ostd/src/log/logger.rs:35; dispatches to the injected Log::log backend or the early console sink.",
+    "condition_not_modelled": "The injected logger or early-console sink and all argument formatters neither panic nor invent errors, including their context-sensitive callbacks.",
+    "used_by": 6,
+    "audit_status": "source-reviewed"
+  }
+]

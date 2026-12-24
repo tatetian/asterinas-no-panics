@@ -1,0 +1,7 @@
+{
+  "rejected": true,
+  "diagnostics": [
+    "kernel/core/src/sched/sched_class/real_time.rs:117:37: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+  ],
+  "qualifies_for_A7": false
+}

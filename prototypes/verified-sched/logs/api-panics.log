@@ -1,0 +1,32 @@
+COMMAND: ['rustc', '+nightly-2026-11-23', '--edition=2024', '-C', 'overflow-checks=off', '-C', 'debug-assertions=off', '--extern', 'atomic_integer_wrapper=/root/no-panic-tools/target-flux5/flux/build/atomic-integer-wrapper/a40bad45639a2223/out/libatomic_integer_wrapper-a40bad45639a2223.so', '/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/repros/api-panics.rs', '-o', '/tmp/p9-api-panics']
+COMPILE_EXIT: 0
+
+thread 'main' (35) panicked at /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4322:24:
+there is no such thing as a release load
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+CONFIRMED load Release
+
+thread 'main' (35) panicked at /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4306:24:
+there is no such thing as an acquire store
+CONFIRMED store Acquire
+
+thread 'main' (35) panicked at /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4444:29:
+there is no such thing as a release failure ordering
+CONFIRMED compare_exchange failure Release
+
+thread 'main' (35) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/repros/api-panics.rs:12:47:
+conversion callback
+CONFIRMED new arbitrary Into callback
+
+thread 'main' (35) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/repros/api-panics.rs:30:91:
+update callback
+CONFIRMED update callback
+
+thread 'main' (35) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/repros/api-panics.rs:31:107:
+try_update callback
+CONFIRMED try_update callback
+
+thread 'main' (35) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-sched/repros/api-panics.rs:16:60:
+formatting sink
+CONFIRMED Debug formatting sink
+RUNTIME_EXIT: 0

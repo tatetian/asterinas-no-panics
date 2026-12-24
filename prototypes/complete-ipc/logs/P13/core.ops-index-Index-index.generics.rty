@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:50505 ~ core[c3cc]::ops::index::Index),
+    ),
+    parent_count: 2,
+    own_params: [],
+    has_self: true,
+}

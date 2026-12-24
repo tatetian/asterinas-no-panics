@@ -1,0 +1,30 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_lock /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs
+verification results:: 3 verified, 1 errors
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs:51:5
+   |
+51 |     pub fn split_check(id: usize) -> u64 {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs:57:50
+   |
+57 |         let r = lock.acquire_read(); let value = r.borrow()[id].unwrap(); r.release_read(); value
+   |                                                  ^^^^^^^^^^^^^^
+   |
+  --> std_specs/vec.rs:55:8
+   |
+   = note: failed precondition
+
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs:57:50
+   |
+57 |         let r = lock.acquire_read(); let value = r.borrow()[id].unwrap(); r.release_read(); value
+   |                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  --> std_specs/option.rs:179:8
+   |
+   = note: failed precondition
+
+error: aborting due to 2 previous errors
+

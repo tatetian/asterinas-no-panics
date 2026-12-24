@@ -1,0 +1,11 @@
+--- a/kernel/core/src/sched/sched_class/real_time.rs
++++ b/kernel/core/src/sched/sched_class/real_time.rs
+@@ -177,7 +177,7 @@
+     }
+ 
+     fn inactive_array(&mut self) -> &mut PrioArray {
+-        &mut self.array[usize::from(!self.index)]
++        &mut self.array[usize::from(!self.index) + 1]
+     }
+ 
+     fn swap_arrays(&mut self) {

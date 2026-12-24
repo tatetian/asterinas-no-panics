@@ -1,0 +1,73 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -6,7 +6,6 @@
+     time::Duration,
+ };
+ 
+-use atomic_integer_wrapper::define_atomic_version_of_integer_like_type;
+ use ostd::sync::{Waiter, Waker};
+ 
+ use super::{
+@@ -45,9 +44,23 @@
+     }
+ }
+ 
+-define_atomic_version_of_integer_like_type!(Status, try_from = true, {
+-    struct AtomicStatus(AtomicU16);
+-});
++// Only the operations and ordering used by semaphore status publication are exposed.
++struct AtomicStatus(AtomicU16);
++
++impl AtomicStatus {
++    fn new(value: Status) -> Self {
++        Self(AtomicU16::new(value as u16))
++    }
++
++    fn load(&self) -> Status {
++        // The private atomic is initialized and stored only from Status values.
++        Status::try_from(self.0.load(Ordering::Relaxed)).unwrap()
++    }
++
++    fn store(&self, value: Status) {
++        self.0.store(value as u16, Ordering::Relaxed);
++    }
++}
+ 
+ /// A pending semaphore operation.
+ pub(super) struct PendingOp {
+@@ -89,7 +102,7 @@
+     }
+ 
+     pub(super) fn set_status(&self, status: Status) {
+-        self.status.store(status, Ordering::Relaxed);
++        self.status.store(status);
+     }
+ 
+     pub(super) fn waker(&self) -> Option<&Arc<Waker>> {
+@@ -135,7 +148,7 @@
+     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+         f.debug_struct("PendingOp")
+             .field("sops", &self.sops)
+-            .field("status", &(self.status.load(Ordering::Relaxed)))
++            .field("status", &(self.status.load()))
+             .field("pid", &self.pid)
+             .finish()
+     }
+@@ -278,7 +291,7 @@
+         }
+     };
+ 
+-    if matches!(status.load(Ordering::Relaxed), Status::Pending) {
++    if matches!(status.load(), Status::Pending) {
+         // Remove and check again to avoid race conditions
+         let _ = ipc_ns.with_sem_set(sem_id, PermissionMode::empty(), |sem_set| {
+             let mut inner = sem_set.inner();
+@@ -294,7 +307,7 @@
+         });
+     }
+ 
+-    map_status_to_result(status.load(Ordering::Relaxed), waiter_result.err())
++    map_status_to_result(status.load(), waiter_result.err())
+ }
+ 
+ /// Checks whether there are two operations that will operate on the same semaphore and the first

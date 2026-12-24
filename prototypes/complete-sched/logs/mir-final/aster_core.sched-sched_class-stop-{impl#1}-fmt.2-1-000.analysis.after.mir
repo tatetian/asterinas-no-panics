@@ -1,0 +1,219 @@
+// MIR for `sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:21:1: 21:38>::fmt` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(core::fmt::Arguments<'_>::from_str at <impl core::fmt::<{impl#7}> for core::fmt::Arguments<'_>>), max_universe: U0, var_kinds: [Region(U0), Region(U0)] }, span: /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:610:24: 610:54, inferred_ty: fn(&'static str) -> core::fmt::Arguments<'_> {core::fmt::Arguments::<'_>::from_str}
+| 1: user_ty: Canonical { value: TypeOf(core::fmt::Arguments<'_>::from_str at <impl core::fmt::<{impl#7}> for core::fmt::Arguments<'_>>), max_universe: U0, var_kinds: [Region(U0), Region(U0)] }, span: /root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:610:24: 610:54, inferred_ty: fn(&'static str) -> core::fmt::Arguments<'_> {core::fmt::Arguments::<'_>::from_str}
+|
+fn sched::sched_class::stop::<impl at kernel/core/src/sched/sched_class/stop.rs:21:1: 21:38>::fmt(_1: &sched::sched_class::stop::StopClassRq, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let _3: ();
+    let mut _4: bool;
+    let mut _5: &core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _6: ();
+    let mut _7: core::ops::ControlFlow<core::result::Result<!, core::fmt::Error>>;
+    let mut _8: core::result::Result<(), core::fmt::Error>;
+    let mut _9: &mut core::fmt::Formatter<'_>;
+    let mut _10: core::fmt::Arguments<'_>;
+    let mut _11: isize;
+    let _12: core::result::Result<!, core::fmt::Error>;
+    let mut _13: !;
+    let mut _14: core::result::Result<!, core::fmt::Error>;
+    let _15: ();
+    let _16: ();
+    let mut _17: core::ops::ControlFlow<core::result::Result<!, core::fmt::Error>>;
+    let mut _18: core::result::Result<(), core::fmt::Error>;
+    let mut _19: &mut core::fmt::Formatter<'_>;
+    let mut _20: core::fmt::Arguments<'_>;
+    let mut _21: isize;
+    let _22: core::result::Result<!, core::fmt::Error>;
+    let mut _23: !;
+    let mut _24: core::result::Result<!, core::fmt::Error>;
+    let _25: ();
+    let mut _26: ();
+    scope 1 {
+        debug residual => _12;
+    }
+    scope 2 {
+        debug val => _15;
+    }
+    scope 3 {
+        debug residual => _22;
+    }
+    scope 4 {
+        debug val => _25;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &((*_1).0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>);
+        _4 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::is_some(move _5) -> [return: bb1, unwind: bb23];
+    }
+
+    bb1: {
+        switchInt(move _4) -> [0: bb11, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &mut (*_2);
+        StorageLive(_10);
+        _10 = core::fmt::Arguments::<'_>::from_str(const "Stop: occupied") -> [return: bb3, unwind: bb23];
+    }
+
+    bb3: {
+        _8 = core::fmt::Formatter::<'_>::write_fmt(move _9, move _10) -> [return: bb4, unwind: bb23];
+    }
+
+    bb4: {
+        StorageDead(_10);
+        StorageDead(_9);
+        _7 = <core::result::Result<(), core::fmt::Error> as core::ops::Try>::branch(move _8) -> [return: bb5, unwind: bb23];
+    }
+
+    bb5: {
+        StorageDead(_8);
+        PlaceMention(_7);
+        _11 = discriminant(_7);
+        switchInt(move _11) -> [0: bb8, 1: bb7, otherwise: bb6];
+    }
+
+    bb6: {
+        FakeRead(ForMatchedPlace(None), _7);
+        unreachable;
+    }
+
+    bb7: {
+        falseEdge -> [real: bb9, imaginary: bb8];
+    }
+
+    bb8: {
+        StorageLive(_15);
+        _15 = copy ((_7 as Continue).0: ());
+        _6 = copy _15;
+        StorageDead(_15);
+        StorageDead(_7);
+        StorageDead(_6);
+        _3 = const ();
+        goto -> bb20;
+    }
+
+    bb9: {
+        StorageLive(_12);
+        _12 = copy ((_7 as Break).0: core::result::Result<!, core::fmt::Error>);
+        StorageLive(_14);
+        _14 = copy _12;
+        _0 = <core::result::Result<(), core::fmt::Error> as core::ops::FromResidual<core::result::Result<!, core::fmt::Error>>>::from_residual(move _14) -> [return: bb10, unwind: bb23];
+    }
+
+    bb10: {
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_7);
+        StorageDead(_6);
+        goto -> bb21;
+    }
+
+    bb11: {
+        StorageDead(_5);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = &mut (*_2);
+        StorageLive(_20);
+        _20 = core::fmt::Arguments::<'_>::from_str(const "Stop: empty") -> [return: bb12, unwind: bb23];
+    }
+
+    bb12: {
+        _18 = core::fmt::Formatter::<'_>::write_fmt(move _19, move _20) -> [return: bb13, unwind: bb23];
+    }
+
+    bb13: {
+        StorageDead(_20);
+        StorageDead(_19);
+        _17 = <core::result::Result<(), core::fmt::Error> as core::ops::Try>::branch(move _18) -> [return: bb14, unwind: bb23];
+    }
+
+    bb14: {
+        StorageDead(_18);
+        PlaceMention(_17);
+        _21 = discriminant(_17);
+        switchInt(move _21) -> [0: bb17, 1: bb16, otherwise: bb15];
+    }
+
+    bb15: {
+        FakeRead(ForMatchedPlace(None), _17);
+        unreachable;
+    }
+
+    bb16: {
+        falseEdge -> [real: bb18, imaginary: bb17];
+    }
+
+    bb17: {
+        StorageLive(_25);
+        _25 = copy ((_17 as Continue).0: ());
+        _16 = copy _25;
+        StorageDead(_25);
+        StorageDead(_17);
+        StorageDead(_16);
+        _3 = const ();
+        goto -> bb20;
+    }
+
+    bb18: {
+        StorageLive(_22);
+        _22 = copy ((_17 as Break).0: core::result::Result<!, core::fmt::Error>);
+        StorageLive(_24);
+        _24 = copy _22;
+        _0 = <core::result::Result<(), core::fmt::Error> as core::ops::FromResidual<core::result::Result<!, core::fmt::Error>>>::from_residual(move _24) -> [return: bb19, unwind: bb23];
+    }
+
+    bb19: {
+        StorageDead(_24);
+        StorageDead(_22);
+        StorageDead(_17);
+        StorageDead(_16);
+        goto -> bb21;
+    }
+
+    bb20: {
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_26);
+        _26 = ();
+        _0 = core::result::Result::<(), core::fmt::Error>::Ok(move _26);
+        StorageDead(_26);
+        goto -> bb22;
+    }
+
+    bb21: {
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb22;
+    }
+
+    bb22: {
+        return;
+    }
+
+    bb23 (cleanup): {
+        resume;
+    }
+}
+
+alloc53571 (size: 11, align: 1) {
+    53 74 6f 70 3a 20 65 6d 70 74 79                │ Stop: empty
+}
+
+alloc53570 (size: 14, align: 1) {
+    53 74 6f 70 3a 20 6f 63 63 75 70 69 65 64       │ Stop: occupied
+}

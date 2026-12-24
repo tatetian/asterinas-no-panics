@@ -1,0 +1,65 @@
+// MIR for `syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::raw_from_ptr_len` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<<<syscall::sched_getattr::LinuxSchedAttr as zerocopy::util::macro_util::Field<syscall::sched_getattr::_::_::__Zerocopy_Field_sched_util_max>>::Type as ostd_pod::KnownLayout>::MaybeUninit as ostd_pod::KnownLayout>::raw_from_ptr_len), max_universe: U0, var_kinds: [] }, span: kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44, inferred_ty: fn(core::ptr::NonNull<u8>, <core::mem::MaybeUninit<u32> as ostd_pod::KnownLayout>::PointerMetadata) -> core::ptr::NonNull<core::mem::MaybeUninit<u32>> {<core::mem::MaybeUninit<u32> as ostd_pod::KnownLayout>::raw_from_ptr_len}
+| 1: user_ty: Canonical { value: TypeOf(core::ptr::NonNull<^c_0>::new_unchecked at <impl core::ptr::non_null::<{impl#3}> for core::ptr::NonNull<^c_1>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }] }, span: kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44, inferred_ty: unsafe fn(*mut syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit) -> core::ptr::NonNull<syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit> {core::ptr::NonNull::<syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit>::new_unchecked}
+|
+fn syscall::sched_getattr::_::_::<impl at kernel/core/src/syscall/sched_getattr.rs:18:1: 18:44>::raw_from_ptr_len(_1: core::ptr::NonNull<u8>, _2: ()) -> core::ptr::NonNull<syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit> {
+    debug bytes => _1;
+    debug meta => _2;
+    let mut _0: core::ptr::NonNull<syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit>;
+    let _3: core::ptr::NonNull<core::mem::MaybeUninit<u32>>;
+    let mut _4: core::ptr::NonNull<u8>;
+    let mut _5: ();
+    let mut _7: *mut core::mem::MaybeUninit<u32>;
+    let mut _8: core::ptr::NonNull<core::mem::MaybeUninit<u32>>;
+    let mut _9: *mut syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit;
+    scope 1 {
+        debug trailing => _3;
+        let _6: *mut syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit;
+        scope 2 {
+            debug slf => _6;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        StorageLive(_5);
+        _5 = copy _2;
+        _3 = <core::mem::MaybeUninit<u32> as ostd_pod::KnownLayout>::raw_from_ptr_len(move _4, move _5) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        FakeRead(ForLet(None), _3);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _3;
+        _7 = core::ptr::NonNull::<core::mem::MaybeUninit<u32>>::as_ptr(move _8) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_8);
+        _6 = move _7 as *mut syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit (PtrToPtr);
+        StorageDead(_7);
+        FakeRead(ForLet(None), _6);
+        StorageLive(_9);
+        _9 = copy _6;
+        _0 = core::ptr::NonNull::<syscall::sched_getattr::_::_::__ZerocopyKnownLayoutMaybeUninit>::new_unchecked(move _9) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_3);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

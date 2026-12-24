@@ -1,0 +1,81 @@
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#49}::clone may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:23:23
+   |
+23 |                 this: this.clone(),
+   |                       ^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new_cyclic may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:22:13
+   |
+22 | /             Arc::new_cyclic(|this| Self {
+23 | |                 this: this.clone(),
+24 | |                 value,
+25 | |             })
+   | |______________^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#48}::upgrade may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:28:13
+   |
+28 |             self.this.upgrade().unwrap()
+   |             ^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:28:13
+   |
+28 |             self.this.upgrade().unwrap()
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#48}::upgrade may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:36:13
+   |
+36 |             self.owner.upgrade().unwrap()
+   |             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:36:13
+   |
+36 |             self.owner.upgrade().unwrap()
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#48}::upgrade may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:88:21
+   |
+88 |             let _ = this.upgrade().unwrap();
+   |                     ^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:88:21
+   |
+88 |             let _ = this.upgrade().unwrap();
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#16}::new_cyclic may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:87:30
+   |
+87 |           let _: Arc<Dentry> = Arc::new_cyclic(|this: &Weak<Dentry>| {
+   |  ______________________________^
+88 | |             let _ = this.upgrade().unwrap();
+89 | |             Dentry {
+90 | |                 this: this.clone(),
+...  |
+93 | |         });
+   | |__________^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#49}::clone may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p07_weak_upgrade.rs:90:23
+   |
+90 |                 this: this.clone(),
+   |                       ^^^^^^^^^^^^
+
+error: aborting due to 10 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

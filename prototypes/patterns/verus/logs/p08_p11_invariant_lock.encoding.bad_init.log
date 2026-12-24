@@ -1,0 +1,14 @@
+$ /root/no-panic-tools/verus/verus-x86-linux/verus --crate-type=lib --edition=2024 --cfg bad_init /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs
+verification results:: 3 verified, 1 errors
+error: precondition not satisfied
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/encodings/p08_p11_invariant_lock.rs:46:66
+   |
+46 |     pub fn early_publish() { let _: RwLock<Option<u64>, Ready> = RwLock::new(None::<u64>, Ghost(Ready)); }
+   |                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  --> rwlock.rs:507:12
+   |
+   = note: failed precondition
+
+error: aborting due to 1 previous error
+

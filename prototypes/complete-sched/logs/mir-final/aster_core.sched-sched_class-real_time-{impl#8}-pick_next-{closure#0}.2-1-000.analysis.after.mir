@@ -1,0 +1,44 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::pick_next::{closure#0}` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::pick_next::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/real_time.rs:226:22: 226:24}) -> core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {
+    debug self => (*(_1.0: &mut sched::sched_class::real_time::RealTimeClassRq));
+    let mut _0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let _2: ();
+    let mut _3: &mut sched::sched_class::real_time::RealTimeClassRq;
+    let mut _4: &mut sched::sched_class::real_time::PrioArray;
+    let mut _5: &mut sched::sched_class::real_time::PrioArray;
+    let mut _6: &mut sched::sched_class::real_time::RealTimeClassRq;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &mut (*(_1.0: &mut sched::sched_class::real_time::RealTimeClassRq));
+        _2 = sched::sched_class::real_time::RealTimeClassRq::swap_arrays(move _3) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &mut (*(_1.0: &mut sched::sched_class::real_time::RealTimeClassRq));
+        _5 = sched::sched_class::real_time::RealTimeClassRq::active_array(move _6) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        _4 = &mut (*_5);
+        StorageDead(_6);
+        _0 = sched::sched_class::real_time::PrioArray::pop(move _4) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_5);
+        StorageDead(_4);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

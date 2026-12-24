@@ -1,0 +1,24 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:55:1: 55:22>::default` after built
+
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:55:1: 55:22>::default() -> sched::nice::Nice {
+    let mut _0: sched::nice::Nice;
+    let mut _1: aster_util::ranged_integer::RangedI8<-20, 19>;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = aster_util::ranged_integer::RangedI8::<-20, 19>::new(const 0_i8) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _0 = sched::nice::Nice::new(move _1) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

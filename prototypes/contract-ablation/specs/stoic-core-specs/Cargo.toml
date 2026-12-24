@@ -1,0 +1,12 @@
+[package]
+name = "stoic-core-specs"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[dependencies]
+align_ext = { path = "/root/no-panic-tools/aster-exp4/ostd/libs/align_ext" }
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+flux-core = { path = "../flux-core" }
+flux-alloc = { path = "../flux-alloc" }
+[package.metadata.flux]
+enabled = true

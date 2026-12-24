@@ -1,0 +1,61 @@
+// MIR for `process::posix_thread::thread_local::<impl at kernel/core/src/process/posix_thread/thread_local.rs:268:1: 268:21>::before_schedule` after built
+
+fn process::posix_thread::thread_local::<impl at kernel/core/src/process/posix_thread/thread_local.rs:268:1: 268:21>::before_schedule(_1: &process::posix_thread::thread_local::SuppUserContext, _2: &ostd::irq::DisabledLocalIrqGuard) -> () {
+    debug self => _1;
+    debug guard => _2;
+    let mut _0: ();
+    let _3: ();
+    let mut _4: &process::posix_thread::cpu_sync::CpuSync<ostd::arch::cpu::context::FpuContext>;
+    let mut _5: &ostd::irq::DisabledLocalIrqGuard;
+    let _6: ();
+    let mut _7: &process::posix_thread::cpu_sync::CpuSync<ostd::arch::cpu::context::FsBase>;
+    let mut _8: &ostd::irq::DisabledLocalIrqGuard;
+    let _9: ();
+    let mut _10: &process::posix_thread::cpu_sync::CpuSync<ostd::arch::cpu::context::GsBase>;
+    let mut _11: &ostd::irq::DisabledLocalIrqGuard;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: process::posix_thread::cpu_sync::CpuSync<ostd::arch::cpu::context::FpuContext>);
+        StorageLive(_5);
+        _5 = &(*_2);
+        _3 = process::posix_thread::cpu_sync::CpuSync::<ostd::arch::cpu::context::FpuContext>::before_schedule(move _4, move _5) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &((*_1).1: process::posix_thread::cpu_sync::CpuSync<ostd::arch::cpu::context::FsBase>);
+        StorageLive(_8);
+        _8 = &(*_2);
+        _6 = process::posix_thread::cpu_sync::CpuSync::<ostd::arch::cpu::context::FsBase>::before_schedule(move _7, move _8) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = &((*_1).2: process::posix_thread::cpu_sync::CpuSync<ostd::arch::cpu::context::GsBase>);
+        StorageLive(_11);
+        _11 = &(*_2);
+        _9 = process::posix_thread::cpu_sync::CpuSync::<ostd::arch::cpu::context::GsBase>::before_schedule(move _10, move _11) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        _0 = const ();
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

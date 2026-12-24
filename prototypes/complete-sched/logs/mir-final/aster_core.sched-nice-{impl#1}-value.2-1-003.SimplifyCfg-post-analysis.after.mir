@@ -1,0 +1,15 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:37:1: 37:10>::value` after SimplifyCfg-post-analysis
+
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:37:1: 37:10>::value(_1: &sched::nice::Nice) -> &aster_util::ranged_integer::RangedI8<-20, 19> {
+    debug self => _1;
+    let mut _0: &aster_util::ranged_integer::RangedI8<-20, 19>;
+    let _2: &aster_util::ranged_integer::RangedI8<-20, 19>;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &((*_1).0: aster_util::ranged_integer::RangedI8<-20, 19>);
+        _0 = &(*_2);
+        StorageDead(_2);
+        return;
+    }
+}

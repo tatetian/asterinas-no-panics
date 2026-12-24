@@ -1,0 +1,148 @@
+$ python3 scripts/contracts.py baseline-final mir-01 deps-final
+classified 505 of 1423 callees
+$ python3 scripts/dependency_report.py
+Local packages 49 enabled 18 metadata contributors 11 disabled 31
+align_ext Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+aster-logger Verified without no-panic requirement; .fluxmeta exported (9 artifact(s)).
+aster-rights-proc Verification completed, but no .fluxmeta emitted (host proc-macro/link-only build); not a runtime effect-metadata contributor.
+atomic-integer-wrapper Verification completed, but no .fluxmeta emitted (host proc-macro/link-only build); not a runtime effect-metadata contributor.
+component-macro Verification completed, but no .fluxmeta emitted (host proc-macro/link-only build); not a runtime effect-metadata contributor.
+device-id Verified without no-panic requirement; .fluxmeta exported (8 artifact(s)).
+fdt-util Enabled in manifest, but no verification invocation observed in this target/feature configuration.
+id-alloc Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+int-to-c-enum Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+int-to-c-enum-derive Verification completed, but no .fluxmeta emitted (host proc-macro/link-only build); not a runtime effect-metadata contributor.
+keyable-arc Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+linux-boot-params Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+logo-ascii-art Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+ring-buffer Verified without no-panic requirement; .fluxmeta exported (10 artifact(s)).
+short-vis-path Verification completed, but no .fluxmeta emitted (host proc-macro/link-only build); not a runtime effect-metadata contributor.
+sparse-id-alloc Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+typeflags Verification completed, but no .fluxmeta emitted (host proc-macro/link-only build); not a runtime effect-metadata contributor.
+typeflags-util Verified without no-panic requirement; .fluxmeta exported (13 artifact(s)).
+$ python3 scripts/exclusion_report.py deps-final
+{'stage': 'deps-final', 'record_count': 950, 'physical_attribute_sites': 565, 'body_inventory': 22208, 'excluded_function_bodies': 979, 'excluded_static_initializers': 3, 'attribution_counts': {'same item or shared macro template': 51, 'recorded item': 885, 'nested in excluded owner': 27, 'single-static ignored module': 3, 'trusted_derive scope': 10, 'shared macro template (expanded coverage)': 6}, 'unexplained': 0}
+$ python3 census.py
+[
+  [
+    "baseline-final",
+    {
+      "bodies_checked": 21231,
+      "zero_error_bodies": 14091,
+      "functions_checked": 21073,
+      "zero_error_functions": 13933,
+      "with_error_functions": 7140,
+      "unresolved_body_kinds": 0,
+      "statics_checked": 158,
+      "source_defined_functions": 6104,
+      "generated_functions": 14969,
+      "independently_counted_checked_closures": null,
+      "functions_by_origin": {
+        "source": {
+          "checked": 6104,
+          "zero_errors": 2914,
+          "with_errors": 3190
+        },
+        "generated": {
+          "checked": 14969,
+          "zero_errors": 11019,
+          "with_errors": 3950
+        }
+      },
+      "call_graph_nodes": 0,
+      "zero_error_function_percent": 66.11778104683718
+    },
+    {
+      "assert": 193,
+      "direct-panic": 280,
+      "callee-conditional": 4168,
+      "callee-total": 7984,
+      "callee-unknown": 6706,
+      "dyn/indirect": 1302,
+      "refinement": 1,
+      "flux-internal": 842
+    }
+  ],
+  [
+    "mir-01",
+    {
+      "bodies_checked": 21231,
+      "zero_error_bodies": 14937,
+      "functions_checked": 21073,
+      "zero_error_functions": 14779,
+      "with_error_functions": 6294,
+      "unresolved_body_kinds": 0,
+      "statics_checked": 158,
+      "source_defined_functions": 6104,
+      "generated_functions": 14969,
+      "independently_counted_checked_closures": null,
+      "functions_by_origin": {
+        "source": {
+          "checked": 6104,
+          "zero_errors": 3095,
+          "with_errors": 3009
+        },
+        "generated": {
+          "checked": 14969,
+          "zero_errors": 11684,
+          "with_errors": 3285
+        }
+      },
+      "call_graph_nodes": 0,
+      "zero_error_function_percent": 70.13239690599345
+    },
+    {
+      "assert": 193,
+      "direct-panic": 280,
+      "callee-conditional": 4159,
+      "callee-total": 2854,
+      "callee-unknown": 5430,
+      "dyn/indirect": 1240,
+      "refinement": 1,
+      "flux-internal": 842
+    }
+  ],
+  [
+    "deps-final",
+    {
+      "bodies_checked": 21226,
+      "zero_error_bodies": 14937,
+      "functions_checked": 21068,
+      "zero_error_functions": 14779,
+      "with_error_functions": 6289,
+      "unresolved_body_kinds": 0,
+      "statics_checked": 158,
+      "source_defined_functions": 6099,
+      "generated_functions": 14969,
+      "independently_counted_checked_closures": null,
+      "functions_by_origin": {
+        "source": {
+          "checked": 6099,
+          "zero_errors": 3095,
+          "with_errors": 3004
+        },
+        "generated": {
+          "checked": 14969,
+          "zero_errors": 11684,
+          "with_errors": 3285
+        }
+      },
+      "call_graph_nodes": 0,
+      "zero_error_function_percent": 70.14904119992406
+    },
+    {
+      "assert": 193,
+      "direct-panic": 276,
+      "callee-conditional": 4145,
+      "callee-total": 2834,
+      "callee-unknown": 5409,
+      "dyn/indirect": 1239,
+      "refinement": 1,
+      "flux-internal": 842
+    }
+  ]
+]
+$ python3 scripts/validate_results.py
+All census totals, attribution, stage populations, cfgs, exclusions and top-150 audit records validated.
+$ python3 scripts/make_patch.py
+Patch includes vendored new files and passes reverse apply check.

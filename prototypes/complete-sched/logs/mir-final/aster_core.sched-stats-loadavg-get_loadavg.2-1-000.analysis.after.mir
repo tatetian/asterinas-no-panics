@@ -1,0 +1,53 @@
+// MIR for `sched::stats::loadavg::get_loadavg` after analysis
+
+fn sched::stats::loadavg::get_loadavg() -> [aster_util::fixed_point::FixedU32<11>; 3] {
+    let mut _0: [aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _1: &[aster_util::fixed_point::FixedU32<11>; 3];
+    let mut _2: &ostd::sync::RwLockReadGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _3: ostd::sync::RwLockReadGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let mut _4: &ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let _5: &ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = const {alloc30279: &ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>};
+        _4 = &(*_5);
+        _3 = ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::read(move _4) -> [return: bb1, unwind: bb5];
+    }
+
+    bb1: {
+        _2 = &_3;
+        StorageDead(_4);
+        _1 = <ostd::sync::RwLockReadGuard<'_, [aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> as core::ops::Deref>::deref(move _2) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        _0 = copy (*_1);
+        drop(_3) -> [return: bb3, unwind: bb5];
+    }
+
+    bb3: {
+        StorageDead(_5);
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb4 (cleanup): {
+        drop(_3) -> [return: bb5, unwind terminate(cleanup)];
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}
+
+alloc30279 (static: sched::stats::loadavg::LOAD_AVG, size: 24, align: 8) {
+    0x00 │ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 │ ................
+    0x10 │ 00 00 00 00 __ __ __ __                         │ ....░░░░
+}

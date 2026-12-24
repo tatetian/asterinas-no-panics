@@ -1,0 +1,4 @@
+
+thread 'main' (1336370) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p10_derive_default.rs:4:61:
+attempt to divide by zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

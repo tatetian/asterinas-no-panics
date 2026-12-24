@@ -1,0 +1,8 @@
+Generics {
+    parent: Some(
+        DefId(1:41827 ~ core[c3cc]::convert::num::ptr_try_from_impls::{impl#33}),
+    ),
+    parent_count: 0,
+    own_params: [],
+    has_self: false,
+}

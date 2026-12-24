@@ -1,0 +1,10 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem.rs
+@@ -475,6 +475,7 @@
+ /// Reference: <https://elixir.bootlin.com/linux/v6.0.9/source/ipc/sem.c#L719>
+ #[cfg_attr(flux, flux::sig(fn(&mut [Semaphore][@n], &mut PendingOp[n]) -> Option<Status>))]
+ fn perform_atomic_semop(sems: &mut [Semaphore], pending_op: &mut PendingOp) -> Option<Status> {
++        assert!(false);
+     match pending_op.blocker(sems) {
+         Ok(PendingBlocker::NotBlock) => (),
+         Ok(PendingBlocker::Zero(_) | PendingBlocker::Decrease(_)) => return None,

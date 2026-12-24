@@ -1,0 +1,31 @@
+{
+  "final_unfiltered_run": "P2-FULL2",
+  "first_pass_unfiltered_run_preserved": "FINAL",
+  "primary": 0,
+  "module_owned": 0,
+  "checked_target_bodies": 395,
+  "module_caught_failures": 0,
+  "whole_crate_exit_code": 101,
+  "ordinary_check_exit_code": 0,
+  "negative_controls": {
+    "seeded_detected": 9,
+    "seeded_total": 9,
+    "assert_false_detected": 5,
+    "assert_false_total": 5
+  },
+  "module_INV": 2,
+  "DERIVE_bodies": 53,
+  "inherited_exclusion_inventory_rows": 589,
+  "inherited_distinct_exclusion_records": 587,
+  "ledger_records": 1286,
+  "cost": "logs/cost-final.json",
+  "report": "REPORT.md",
+  "report_pass1": "REPORT-pass1.md",
+  "hashes": "final-inputs.sha256",
+  "patch_validation": {
+    "round3_forward_against_exp6": true,
+    "pass2_reverse_against_final": true,
+    "specs_forward_against_seed": true,
+    "specs_pass2_forward_against_snapshot": true
+  }
+}

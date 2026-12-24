@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible division with overflow
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p11_signed_div_min.rs:2:49
+  |
+2 | pub fn div(a: i32, b: i32) -> i32 { if b != 0 { a / b } else { 0 } }
+  |                                                 ^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

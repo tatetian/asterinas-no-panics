@@ -1,0 +1,31 @@
+// MIR for `syscall::sched_get_priority_max::RT_PRIORITY_RANGE` after built
+
+const syscall::sched_get_priority_max::RT_PRIORITY_RANGE: core::ops::RangeInclusive<u32> = {
+    let mut _0: core::ops::RangeInclusive<u32>;
+    let mut _1: u32;
+    let mut _2: u32;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = syscall::sched_get_priority_max::rt_to_static(const aster_util::ranged_integer::RangedU8::<1, 99>::MAX) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageLive(_2);
+        _2 = syscall::sched_get_priority_max::rt_to_static(const aster_util::ranged_integer::RangedU8::<1, 99>::MIN) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        _0 = core::ops::RangeInclusive::<u32>::new(move _1, move _2) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

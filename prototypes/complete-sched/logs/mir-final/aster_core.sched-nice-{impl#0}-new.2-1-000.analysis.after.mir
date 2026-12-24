@@ -1,0 +1,44 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:22:1: 22:16>::new` after analysis
+
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:22:1: 22:16>::new(_1: sched::nice::Nice) -> sched::nice::AtomicNice {
+    debug value => _1;
+    let mut _0: sched::nice::AtomicNice;
+    let mut _2: core::sync::atomic::Atomic<i8>;
+    let mut _3: i8;
+    let mut _4: aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _5: &aster_util::ranged_integer::RangedI8<-20, 19>;
+    let mut _6: &sched::nice::Nice;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &_1;
+        _5 = sched::nice::Nice::value(move _6) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        _4 = copy (*_5);
+        StorageDead(_6);
+        _3 = aster_util::ranged_integer::RangedI8::<-20, 19>::get(move _4) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        _2 = core::sync::atomic::Atomic::<i8>::new(move _3) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_3);
+        _0 = sched::nice::AtomicNice(move _2);
+        StorageDead(_5);
+        StorageDead(_2);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

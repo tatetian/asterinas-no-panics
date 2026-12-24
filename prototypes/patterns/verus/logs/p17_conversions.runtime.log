@@ -1,0 +1,9 @@
+$ /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/logs/p17_conversions.test-bin
+
+running 3 tests
+test tests::exact_words_and_clamps ... ok
+test tests::out_of_integer_range - should panic ... ok
+test tests::wrong_array_length - should panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

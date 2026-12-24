@@ -1,0 +1,546 @@
+[
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 26,
+    "column": 9,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::new",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 26,
+    "column": 9,
+    "message": "call to id_alloc[8257]::{impl#0}::alloc_specific may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::new",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 24,
+    "column": 32,
+    "message": "call to id_alloc[8257]::{impl#0}::with_capacity may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::new",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::new'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 55,
+    "column": 9,
+    "message": "call to spin[deee]::once::{impl#4}::call_once may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ns::IpcNamespace::get_init_singleton",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::get_init_singleton'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 202,
+    "column": 17,
+    "message": "call to ostd[0e74]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::setval",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::setval'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 321,
+    "column": 17,
+    "message": "call to ostd[0e74]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 312,
+    "column": 17,
+    "message": "call to ostd[0e74]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem_set::SemaphoreSet as core::ops::Drop>::drop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 42,
+    "column": 20,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semctl.rs",
+      "line": 42
+    }
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 60,
+    "column": 17,
+    "message": "call to aster_core[a90b]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 42,
+    "column": 20,
+    "message": "call to ostd[0e74]::mm::io::VmIo::write_val may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 50,
+    "column": 17,
+    "message": "call to aster_core[a90b]::ipc::semaphore::system_v::sem_set::{impl#1}::get may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semctl.rs",
+    "line": 25,
+    "column": 15,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semctl::sys_semctl",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semctl::sys_semctl'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semctl.rs",
+      "line": 25
+    }
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 40,
+    "column": 13,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semop::sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::sys_semtimedop'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semop.rs",
+      "line": 40
+    }
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 40,
+    "column": 13,
+    "message": "call to ostd[0e74]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semop::sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::sys_semtimedop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 74,
+    "column": 21,
+    "message": "call to ostd[0e74]::mm::io::VmIo::read_val may panic: MightPanic(NoMIRAvailable)",
+    "owner": "syscall::semop::do_sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::do_sys_semtimedop'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/syscall/semop.rs",
+    "line": 74,
+    "column": 21,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(Transitive)",
+    "owner": "syscall::semop::do_sys_semtimedop",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:syscall::semop::do_sys_semtimedop'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/syscall/semop.rs",
+      "line": 74
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 44,
+    "column": 28,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::get may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::with",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::with'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 62,
+    "column": 38,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::entry may panic: MightPanic(UnresolvedCall(DefId(1:3733 ~ core[c3cc]::clone::Clone::clone)))",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 66,
+    "column": 20,
+    "message": "call to alloc[95af]::collections::btree::map::entry::{impl#7}::get may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 69,
+    "column": 9,
+    "message": "call to ostd[0e74]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 67,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::btree::map::entry::{impl#7}::remove may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 69,
+    "column": 9,
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::remove",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::remove'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 95,
+    "column": 17,
+    "message": "call to ostd[0e74]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 23,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 92,
+    "column": 28,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 83,
+    "column": 24,
+    "message": "call to ostd[0e74]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 83,
+    "column": 24,
+    "message": "call to id_alloc[8257]::{impl#0}::alloc may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 87,
+    "column": 23,
+    "message": "refinement type error",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "this is the condition that cannot be proved",
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 95,
+    "column": 17,
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 99,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::insert may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_auto",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_auto'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 133,
+    "column": 9,
+    "message": "call to alloc[95af]::collections::btree::map::{impl#20}::insert may panic: MightPanic(Transitive)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 126,
+    "column": 28,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 129,
+    "column": 17,
+    "message": "call to id_alloc[8257]::{impl#0}::free may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 117,
+    "column": 12,
+    "message": "call to ostd[0e74]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 117,
+    "column": 12,
+    "message": "call to id_alloc[8257]::{impl#0}::alloc_specific may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ids.rs",
+    "line": 129,
+    "column": 17,
+    "message": "call to ostd[0e74]::sync::spin::{impl#2}::lock may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::ipc_ids::IpcIds::<T>::insert_at",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ids::IpcIds::<T>::insert_at'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 105,
+    "column": 9,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/ipc_ns.rs",
+      "line": 105
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 107,
+    "column": 13,
+    "message": "call to core[c3cc]::ops::function::FnOnce::call_once may panic: MightPanic(NotInCallGraph)",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/ipc_ns.rs",
+    "line": 106,
+    "column": 13,
+    "message": "call to core[c3cc]::result::{impl#28}::from_residual may panic: MightPanic(UnresolvedCall(DefId(1:4085 ~ core[c3cc]::convert::From::from)))",
+    "owner": "ipc::ipc_ns::IpcNamespace::with_sem_set",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::ipc_ns::IpcNamespace::with_sem_set'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/ipc_ns.rs",
+      "line": 106
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 33,
+    "column": 30,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::Status as core::cmp::PartialEq>::eq",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::Status as core::cmp::PartialEq>::eq'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 33
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 66,
+    "column": 30,
+    "message": "call to core[c3cc]::intrinsics::discriminant_value may panic: MightPanic(NoMIRAvailable)",
+    "owner": "<ipc::semaphore::system_v::sem::PendingBlocker as core::cmp::PartialEq>::eq",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:<ipc::semaphore::system_v::sem::PendingBlocker as core::cmp::PartialEq>::eq'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+      "line": 66
+    }
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 255,
+    "column": 31,
+    "message": "call to ostd[0e74]::sync::wait::{impl#4}::new_pair may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 243,
+    "column": 25,
+    "message": "call to ostd[0e74]::sync::wait::{impl#6}::wake_up may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 307,
+    "column": 13,
+    "message": "call to alloc[95af]::collections::linked_list::{impl#8}::retain may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 292,
+    "column": 48,
+    "message": "call to core[c3cc]::convert::{impl#3}::into may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 235,
+    "column": 16,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::sem_op",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::sem_op'`"
+    ],
+    "expansion_target": null
+  },
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem.rs",
+    "line": 405,
+    "column": 12,
+    "message": "call to core[c3cc]::cmp::PartialEq::ne may panic: MightPanic(Transitive)",
+    "owner": "ipc::semaphore::system_v::sem::update_pending_alter",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem::update_pending_alter'`"
+    ],
+    "expansion_target": null
+  }
+]

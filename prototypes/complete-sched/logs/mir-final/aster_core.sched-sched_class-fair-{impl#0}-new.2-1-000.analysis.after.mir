@@ -1,0 +1,67 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:106:1: 106:14>::new` after analysis
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(<core::sync::atomic::Atomic<u64> as core::convert::From<^c_0>>::from), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }] }, span: kernel/core/src/sched/sched_class/fair.rs:110:21: 110:36, inferred_ty: fn(u64) -> core::sync::atomic::Atomic<u64> {<core::sync::atomic::Atomic<u64> as core::convert::From<u64>>::from}
+| 1: user_ty: Canonical { value: TypeOf(ostd::sync::SpinLock<^c_0, ^c_1>::new at <impl ostd::sync::spin::<{impl#0}> for ostd::sync::SpinLock<^c_2, ^c_3>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }, Ty { ui: U0, sub_root: 3 }] }, span: kernel/core/src/sched/sched_class/fair.rs:111:29: 111:42, inferred_ty: fn(sched::sched_class::fair::FairWeight) -> ostd::sync::SpinLock<sched::sched_class::fair::FairWeight> {ostd::sync::SpinLock::<sched::sched_class::fair::FairWeight>::new}
+|
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:106:1: 106:14>::new(_1: sched::nice::Nice) -> sched::sched_class::fair::FairAttr {
+    debug nice => _1;
+    let mut _0: sched::sched_class::fair::FairAttr;
+    let _2: u64;
+    let mut _3: sched::nice::Nice;
+    let mut _4: core::sync::atomic::Atomic<u64>;
+    let mut _5: u64;
+    let mut _6: ostd::sync::SpinLock<sched::sched_class::fair::FairWeight>;
+    let mut _7: sched::sched_class::fair::FairWeight;
+    let mut _8: u64;
+    let mut _9: core::sync::atomic::Atomic<u64>;
+    scope 1 {
+        debug weight => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        _2 = sched::sched_class::fair::nice_to_weight(move _3) -> [return: bb1, unwind: bb5];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _2;
+        _4 = <core::sync::atomic::Atomic<u64> as core::convert::From<u64>>::from(move _5) -> [return: bb2, unwind: bb5];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _2;
+        _7 = sched::sched_class::fair::FairWeight(move _8);
+        StorageDead(_8);
+        _6 = ostd::sync::SpinLock::<sched::sched_class::fair::FairWeight>::new(move _7) -> [return: bb3, unwind: bb5];
+    }
+
+    bb3: {
+        StorageDead(_7);
+        StorageLive(_9);
+        _9 = core::sync::atomic::Atomic::<u64>::new(const 0_u64) -> [return: bb4, unwind: bb5];
+    }
+
+    bb4: {
+        _0 = sched::sched_class::fair::FairAttr { weight: move _4, pending_weight: move _6, vruntime: move _9 };
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}

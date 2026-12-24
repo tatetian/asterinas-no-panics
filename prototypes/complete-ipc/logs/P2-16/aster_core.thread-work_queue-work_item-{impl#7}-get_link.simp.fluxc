@@ -1,0 +1,8 @@
+∀ .  
+  ∀ a0: ptr.  
+    (a0.base >= 0 && a0.addr >= 0 && a0.addr <= 18446744073709551615 && a0.addr + a0.size <= 18446744073709551615) =>  
+      false ~ NoPanic(DefId(1:3377 ~ core[c3cc]::ptr::const_ptr::{impl#0}::add), MightPanic(Transitive)) at 216:27: 216:87
+      (48 * 1 == 0 || in_bounds(a0) && 48 * 1 <= a0.size) ~ Call at 216:27: 216:87
+      ((addr_aligned(a0.addr, 1) => addr_aligned(a0.addr + 48 * 1, 1)) && a0.addr + 48 * 1 >= 0 && a0.addr + 48 * 1 <= 18446744073709551615 && a0.addr + 48 * 1 + a0.size - 48 * 1 <= 18446744073709551615) =>  
+        false ~ NoPanic(DefId(1:3218 ~ core[c3cc]::ptr::non_null::{impl#3}::new_unchecked), MightPanic(Transitive)) at 217:17: 217:65
+        (a0.addr + 48 * 1 != 0) ~ Call at 217:17: 217:65

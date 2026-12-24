@@ -1,0 +1,11 @@
+{
+  "unique_ledger_records": 35,
+  "ledger_required_fields_present": true,
+  "final_flags_verified": true,
+  "final_package_filter_empty": true,
+  "mutations_restored": true,
+  "changed_source_hashes_match": true,
+  "previous_module_hashes_match": true,
+  "round3_patch_applies_to_start": true,
+  "target_bytes": 1692091730
+}

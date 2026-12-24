@@ -1,0 +1,37 @@
+{
+ "candidates": 1981,
+ "sampled": 246,
+ "real": 165,
+ "class": {
+  "J5-shared": 11,
+  "J1-local": 19,
+  "J4-type": 21,
+  "J7-structure": 36,
+  "J3-callee": 17,
+  "J9-none": 7,
+  "J6-context": 35,
+  "J2-caller": 18,
+  "J8-environment": 1
+ },
+ "phase": {
+  "runtime": 150,
+  "boot": 15
+ },
+ "can_panic": {
+  "no": 159,
+  "maybe": 4,
+  "yes": 2
+ },
+ "kind_candidates": {
+  "unwrap": 805,
+  "panic": 19,
+  "expect": 108,
+  "index": 792,
+  "refcell": 29,
+  "div_rem": 123,
+  "unreachable": 34,
+  "slice_api": 32,
+  "assert": 35,
+  "todo": 4
+ }
+}

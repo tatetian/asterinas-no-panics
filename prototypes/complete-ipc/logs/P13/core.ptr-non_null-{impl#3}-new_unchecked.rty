@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3216 ~ core[c3cc]::ptr::non_null::{impl#3}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3216 ~ core[c3cc]::ptr::non_null::{impl#3}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*mut T)[@p]) -> NonNull<T>[NonNull { p.base, p.addr, p.size }] requires p.addr != 0,
+)

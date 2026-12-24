@@ -1,0 +1,15 @@
+error[E0999]: assertion might fail: possible division by zero
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs:32:17
+   |
+32 |                 block / self.blocks_per_group as u64,
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::num::{impl#8}::ilog2 may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p04_nonzero_divisor.rs:34:17
+   |
+34 |                 self.block_size.ilog2(),
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

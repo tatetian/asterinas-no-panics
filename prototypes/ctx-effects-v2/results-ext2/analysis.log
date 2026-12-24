@@ -1,0 +1,235 @@
+variant join
+ targets 3.2
+ must 10.9 13
+ incoming 12.5
+ requirements 18.8
+{
+  "instances": 165135,
+  "edges": 410027,
+  "sleep_sites": 48,
+  "sleep_unique_source_sites": 44,
+  "sleep_by_crate": {
+    "aster_core": 38,
+    "others": 7,
+    "ostd": 3
+  },
+  "atomic_entry_violations": 1,
+  "bound_violations": 0,
+  "bound_instances": 0,
+  "once_warnings_removed": 16,
+  "once_suppressed_sites": 91,
+  "readers": 204,
+  "original_readers": 180,
+  "original_discharged": 90,
+  "original_core_discharged": 38,
+  "original_unreachable": 19,
+  "vtable_fallback_sites": 131,
+  "unresolved_sites": 195,
+  "boot_unproved_obligations": 170,
+  "entry_unproved_obligations": 501,
+  "must_rounds": 13,
+  "seconds": 30.351962546352297
+}
+variant declared
+ targets 2.8
+ must 9.8 13
+ incoming 11.1
+ requirements 14.0
+{
+  "instances": 165135,
+  "edges": 327213,
+  "sleep_sites": 133,
+  "sleep_unique_source_sites": 125,
+  "sleep_by_crate": {
+    "aster_core": 79,
+    "others": 48,
+    "ostd": 6
+  },
+  "atomic_entry_violations": 6,
+  "bound_violations": 855,
+  "bound_instances": 1845,
+  "once_warnings_removed": 1,
+  "once_suppressed_sites": 93,
+  "readers": 204,
+  "original_readers": 180,
+  "original_discharged": 94,
+  "original_core_discharged": 42,
+  "original_unreachable": 19,
+  "vtable_fallback_sites": 0,
+  "unresolved_sites": 149,
+  "boot_unproved_obligations": 611,
+  "entry_unproved_obligations": 1949,
+  "must_rounds": 13,
+  "seconds": 25.430834263097495
+}
+variant direct-only
+ targets 3.1
+ must 11.5 13
+ incoming 13.2
+ requirements 18.2
+{
+  "instances": 165135,
+  "edges": 326079,
+  "sleep_sites": 32,
+  "sleep_unique_source_sites": 28,
+  "sleep_by_crate": {
+    "aster_core": 28,
+    "others": 4
+  },
+  "atomic_entry_violations": 1,
+  "bound_violations": 0,
+  "bound_instances": 0,
+  "once_warnings_removed": 16,
+  "once_suppressed_sites": 91,
+  "readers": 204,
+  "original_readers": 180,
+  "original_discharged": 85,
+  "original_core_discharged": 33,
+  "original_unreachable": 49,
+  "vtable_fallback_sites": 0,
+  "unresolved_sites": 149,
+  "boot_unproved_obligations": 52,
+  "entry_unproved_obligations": 256,
+  "must_rounds": 13,
+  "seconds": 30.422150913160294
+}
+{
+  "join": {
+    "instances": 165135,
+    "edges": 410027,
+    "sleep_sites": 48,
+    "sleep_unique_source_sites": 44,
+    "sleep_by_crate": {
+      "aster_core": 38,
+      "others": 7,
+      "ostd": 3
+    },
+    "atomic_entry_violations": 1,
+    "bound_violations": 0,
+    "bound_instances": 0,
+    "once_warnings_removed": 16,
+    "once_suppressed_sites": 91,
+    "readers": 204,
+    "original_readers": 180,
+    "original_discharged": 90,
+    "original_core_discharged": 38,
+    "original_unreachable": 19,
+    "vtable_fallback_sites": 131,
+    "unresolved_sites": 195,
+    "boot_unproved_obligations": 170,
+    "entry_unproved_obligations": 501,
+    "must_rounds": 13,
+    "seconds": 30.351962546352297
+  },
+  "declared": {
+    "instances": 165135,
+    "edges": 327213,
+    "sleep_sites": 133,
+    "sleep_unique_source_sites": 125,
+    "sleep_by_crate": {
+      "aster_core": 79,
+      "others": 48,
+      "ostd": 6
+    },
+    "atomic_entry_violations": 6,
+    "bound_violations": 855,
+    "bound_instances": 1845,
+    "once_warnings_removed": 1,
+    "once_suppressed_sites": 93,
+    "readers": 204,
+    "original_readers": 180,
+    "original_discharged": 94,
+    "original_core_discharged": 42,
+    "original_unreachable": 19,
+    "vtable_fallback_sites": 0,
+    "unresolved_sites": 149,
+    "boot_unproved_obligations": 611,
+    "entry_unproved_obligations": 1949,
+    "must_rounds": 13,
+    "seconds": 25.430834263097495
+  },
+  "direct-only": {
+    "instances": 165135,
+    "edges": 326079,
+    "sleep_sites": 32,
+    "sleep_unique_source_sites": 28,
+    "sleep_by_crate": {
+      "aster_core": 28,
+      "others": 4
+    },
+    "atomic_entry_violations": 1,
+    "bound_violations": 0,
+    "bound_instances": 0,
+    "once_warnings_removed": 16,
+    "once_suppressed_sites": 91,
+    "readers": 204,
+    "original_readers": 180,
+    "original_discharged": 85,
+    "original_core_discharged": 33,
+    "original_unreachable": 49,
+    "vtable_fallback_sites": 0,
+    "unresolved_sites": 149,
+    "boot_unproved_obligations": 52,
+    "entry_unproved_obligations": 256,
+    "must_rounds": 13,
+    "seconds": 30.422150913160294
+  },
+  "graph": {
+    "crates": 45,
+    "instances": 165135,
+    "duplicate_instances_merged": 0,
+    "calls": 359701,
+    "drops": 27766,
+    "dyn_std_library": 434,
+    "dyn_kernel": 1426,
+    "dyn_fn": 51,
+    "fn_pointer": 98,
+    "trait_unresolved": 0,
+    "generic_calls_resolved": 180351,
+    "closure_calls": 7792,
+    "guard_sites": 12996,
+    "guard_unique_source_sites": 8403,
+    "vtables": 8359,
+    "unhandled_unsizes": 1997,
+    "external_targets": 2948,
+    "assembly_bodies": 144,
+    "assembly_sites": 174,
+    "guard_escape_candidates": 8,
+    "unassociated_once": 459,
+    "v1_generic_sites": 1596,
+    "v1_generic_sites_represented": 793,
+    "v1_generic_sites_now_all_exact": 744,
+    "v1_fn_trait_sites_now_all_exact": 124,
+    "unresolved_single_target_sites": 1958,
+    "external_call_incidences": 3283,
+    "fn_pointer_without_recovered_target": 87,
+    "once_parameter_helper_sites": 6,
+    "guard_calls": 10819,
+    "guard_drops": 2177,
+    "guard_sites_by_crate": {
+      "others": 3282,
+      "ostd": 3892,
+      "aster_core": 5822
+    },
+    "fn_pointer_without_instance_target": 98,
+    "deferred_callback_entries": 145,
+    "atomic_trait_and_sync_entries": 55,
+    "boundaries_by_reason": {
+      "no-mir": 179,
+      "intrinsic": 2537
+    },
+    "assembly_unique_source_sites": 75,
+    "dynamic_drop_sites": 1887
+  },
+  "annotation": {
+    "bytes": 2681,
+    "lines": 23,
+    "method_patterns": 31,
+    "registration_patterns": 13,
+    "atomic_trait_patterns": 3,
+    "atomic_callback_patterns": 3,
+    "lifecycle_completed_entries": 6,
+    "syscall_patterns": 3
+  },
+  "analysis_seconds": 103.57338542863727
+}

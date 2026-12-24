@@ -1,0 +1,9 @@
+error[E0999]: call to external[2adb]::Action::act may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/dyn_external.rs:10:40
+   |
+10 | pub fn bad(x: &dyn external::Action) { x.act(); }
+   |                                        ^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

@@ -1,0 +1,8 @@
+Transparent(
+    EarlyBinder(
+        [
+            (T) => Result { true },
+            (E) => Result { false },
+        ],
+    ),
+)

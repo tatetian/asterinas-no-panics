@@ -1,0 +1,13 @@
+[package]
+name = "flux-alloc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs", version = "0.1.0" }
+flux-core = { path = "../flux-core", version = "0.1.0" }
+
+[workspace]
+
+[package.metadata.flux]
+enabled = true

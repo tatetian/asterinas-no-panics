@@ -1,0 +1,173 @@
+// MIR for `process::posix_thread::cpu_sync::<impl at kernel/core/src/process/posix_thread/cpu_sync.rs:105:1: 105:28>::before_schedule` after built
+
+fn process::posix_thread::cpu_sync::<impl at kernel/core/src/process/posix_thread/cpu_sync.rs:105:1: 105:28>::before_schedule(_1: &process::posix_thread::cpu_sync::CpuSync<R>, _2: &ostd::irq::DisabledLocalIrqGuard) -> () {
+    debug self => _1;
+    debug guard => _2;
+    let mut _0: ();
+    let _3: process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let mut _4: &core::cell::Cell<process::posix_thread::cpu_sync::CanonicalValueLocation>;
+    let _5: ();
+    let mut _6: bool;
+    let mut _7: &process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let mut _8: &process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let _9: process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let _10: ();
+    let mut _11: &mut R;
+    let mut _12: &mut R;
+    let mut _13: &mut core::cell::RefMut<'_, R>;
+    let mut _14: core::cell::RefMut<'_, R>;
+    let mut _15: &core::cell::RefCell<R>;
+    let mut _16: &ostd::irq::DisabledLocalIrqGuard;
+    let mut _17: bool;
+    let mut _18: &process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let mut _19: &process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let _20: process::posix_thread::cpu_sync::CanonicalValueLocation;
+    let _21: ();
+    let mut _22: &core::cell::Cell<process::posix_thread::cpu_sync::CanonicalValueLocation>;
+    let mut _23: process::posix_thread::cpu_sync::CanonicalValueLocation;
+    scope 1 {
+        debug loc => _3;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: core::cell::Cell<process::posix_thread::cpu_sync::CanonicalValueLocation>);
+        _3 = core::cell::Cell::<process::posix_thread::cpu_sync::CanonicalValueLocation>::get(move _4) -> [return: bb1, unwind: bb18];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        FakeRead(ForLet(None), _3);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &_3;
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = process::posix_thread::cpu_sync::CanonicalValueLocation::OnCpu;
+        _8 = &_9;
+        _6 = <process::posix_thread::cpu_sync::CanonicalValueLocation as core::cmp::PartialEq>::eq(move _7, move _8) -> [return: bb2, unwind: bb18];
+    }
+
+    bb2: {
+        switchInt(move _6) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = &((*_1).1: core::cell::RefCell<R>);
+        _14 = core::cell::RefCell::<R>::borrow_mut(move _15) -> [return: bb5, unwind: bb18];
+    }
+
+    bb4: {
+        goto -> bb9;
+    }
+
+    bb5: {
+        _13 = &mut _14;
+        _12 = <core::cell::RefMut<'_, R> as core::ops::DerefMut>::deref_mut(move _13) -> [return: bb6, unwind: bb17];
+    }
+
+    bb6: {
+        _11 = &mut (*_12);
+        StorageDead(_15);
+        StorageDead(_13);
+        StorageLive(_16);
+        _16 = &(*_2);
+        _10 = <R as process::posix_thread::cpu_sync::UserReg>::save_from_cpu_with_irq_disabled(move _11, move _16) -> [return: bb7, unwind: bb17];
+    }
+
+    bb7: {
+        StorageDead(_16);
+        StorageDead(_11);
+        drop(_14) -> [return: bb8, unwind: bb18];
+    }
+
+    bb8: {
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_10);
+        _5 = const ();
+        goto -> bb10;
+    }
+
+    bb9: {
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        _5 = const ();
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_17);
+        StorageLive(_18);
+        _18 = &_3;
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = process::posix_thread::cpu_sync::CanonicalValueLocation::InMemory;
+        _19 = &_20;
+        _17 = <process::posix_thread::cpu_sync::CanonicalValueLocation as core::cmp::PartialEq>::ne(move _18, move _19) -> [return: bb11, unwind: bb18];
+    }
+
+    bb11: {
+        switchInt(move _17) -> [0: bb13, otherwise: bb12];
+    }
+
+    bb12: {
+        StorageDead(_20);
+        StorageDead(_19);
+        StorageDead(_18);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = &((*_1).0: core::cell::Cell<process::posix_thread::cpu_sync::CanonicalValueLocation>);
+        StorageLive(_23);
+        _23 = process::posix_thread::cpu_sync::CanonicalValueLocation::InMemory;
+        _21 = core::cell::Cell::<process::posix_thread::cpu_sync::CanonicalValueLocation>::set(move _22, move _23) -> [return: bb14, unwind: bb18];
+    }
+
+    bb13: {
+        goto -> bb15;
+    }
+
+    bb14: {
+        StorageDead(_23);
+        StorageDead(_22);
+        StorageDead(_21);
+        _0 = const ();
+        goto -> bb16;
+    }
+
+    bb15: {
+        StorageDead(_20);
+        StorageDead(_19);
+        StorageDead(_18);
+        _0 = const ();
+        goto -> bb16;
+    }
+
+    bb16: {
+        StorageDead(_17);
+        StorageDead(_3);
+        return;
+    }
+
+    bb17 (cleanup): {
+        drop(_14) -> [return: bb18, unwind terminate(cleanup)];
+    }
+
+    bb18 (cleanup): {
+        resume;
+    }
+}

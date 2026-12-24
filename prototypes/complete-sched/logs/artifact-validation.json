@@ -1,0 +1,20 @@
+{
+  "final_primary_span_count": 0,
+  "final_scheduler_owner_count": 0,
+  "full_check_unfiltered": true,
+  "no_panic": true,
+  "check_overflow": "lazy",
+  "debug_assertions": false,
+  "opt_level": 0,
+  "normal_kernel_exit": 0,
+  "negative_controls_rejected": 15,
+  "negative_controls_restored": true,
+  "source_sha256_check_exit": 0,
+  "scheduler_ledger_records": 145,
+  "scheduler_unreviewed": 0,
+  "inventory_records": 640,
+  "inventory_unreviewed": 482,
+  "starting_diagnostics_accounted": 152,
+  "patch_checks_passed": true,
+  "target_bytes": 2545716089
+}

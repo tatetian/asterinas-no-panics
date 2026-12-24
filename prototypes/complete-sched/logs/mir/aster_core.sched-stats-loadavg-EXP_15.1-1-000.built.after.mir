@@ -1,0 +1,10 @@
+// MIR for `sched::stats::loadavg::EXP_15` after built
+
+const sched::stats::loadavg::EXP_15: u32 = {
+    let mut _0: u32;
+
+    bb0: {
+        _0 = const 2037_u32;
+        return;
+    }
+}

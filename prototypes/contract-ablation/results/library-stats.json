@@ -1,0 +1,155 @@
+[
+  {
+    "stage": "S1",
+    "source_function_schemas": 221,
+    "by_spec_crate": {
+      "flux-alloc": 19,
+      "flux-core": 202
+    },
+    "by_introduction_stage": {
+      "S1": 221
+    },
+    "effects": {
+      "no-explicit-panic-effect": 135,
+      "total-under-signature": 86
+    },
+    "extern_blocks": 117,
+    "macro_template_blocks": 8,
+    "new_schemas": 221,
+    "changed_effects_on_existing_schemas": 0,
+    "changed_effect_keys": [],
+    "note": "Physical source schemas, macro templates counted once; refined preconditions can restrict no_panic. Added effect attributes are not new signatures."
+  },
+  {
+    "stage": "S2",
+    "source_function_schemas": 246,
+    "by_spec_crate": {
+      "flux-alloc": 19,
+      "flux-core": 202,
+      "stoic-core-specs": 2,
+      "stoic-ostd-specs": 23
+    },
+    "by_introduction_stage": {
+      "S1": 221,
+      "S2": 25
+    },
+    "effects": {
+      "no-explicit-panic-effect": 117,
+      "total-under-signature": 129
+    },
+    "extern_blocks": 142,
+    "macro_template_blocks": 8,
+    "new_schemas": 25,
+    "changed_effects_on_existing_schemas": 18,
+    "changed_effect_keys": [
+      "flux-alloc/src/vec/mod.rs::impl<T> Vec<T>::new::1",
+      "flux-alloc/src/vec/mod.rs::impl<T, A: Allocator> Vec<T, A>::len::1",
+      "flux-alloc/src/vec/mod.rs::impl<T, A: Allocator> Vec<T, A>::pop::1",
+      "flux-alloc/src/vec/mod.rs::impl<T, A: Allocator> Vec<T, A>::is_empty::1",
+      "flux-alloc/src/vec/mod.rs::impl<'a, T, A: Allocator> IntoIterator for &'a Vec<T, A>::into_iter::1",
+      "flux-alloc/src/vec/mod.rs::impl<T, A: Allocator> Deref for Vec<T, A>::deref::1",
+      "flux-alloc/src/vec/mod.rs::impl<T, A: Allocator> DerefMut for Vec<T, A>::deref_mut::1",
+      "flux-core/src/cmp.rs::impl Ord for usize::min::1",
+      "flux-core/src/cmp.rs::impl Ord for usize::max::1",
+      "flux-core/src/option.rs::impl<T> core::ops::Try for Option<T>::branch::1",
+      "flux-core/src/option.rs::impl<T> core::ops::FromResidual<Option<core::convert::Infallible>> for Option<T>::from_residual::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::is_some::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::is_none::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::as_ref::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::as_mut::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::as_slice::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::as_mut_slice::1",
+      "flux-core/src/result.rs::impl<T, E> core::ops::Try for Result<T, E>::branch::1"
+    ],
+    "note": "Physical source schemas, macro templates counted once; refined preconditions can restrict no_panic. Added effect attributes are not new signatures."
+  },
+  {
+    "stage": "S3",
+    "source_function_schemas": 239,
+    "by_spec_crate": {
+      "flux-alloc": 19,
+      "flux-core": 195,
+      "stoic-core-specs": 2,
+      "stoic-ostd-specs": 23
+    },
+    "by_introduction_stage": {
+      "S1": 214,
+      "S2": 25
+    },
+    "effects": {
+      "no-explicit-panic-effect": 110,
+      "total-under-signature": 129
+    },
+    "extern_blocks": 126,
+    "macro_template_blocks": 8,
+    "new_schemas": 0,
+    "changed_effects_on_existing_schemas": 0,
+    "changed_effect_keys": [],
+    "note": "Physical source schemas, macro templates counted once; refined preconditions can restrict no_panic. Added effect attributes are not new signatures."
+  },
+  {
+    "stage": "S4",
+    "source_function_schemas": 244,
+    "by_spec_crate": {
+      "flux-alloc": 19,
+      "flux-core": 198,
+      "stoic-core-specs": 4,
+      "stoic-ostd-specs": 23
+    },
+    "by_introduction_stage": {
+      "S1": 214,
+      "S4": 5,
+      "S2": 25
+    },
+    "effects": {
+      "no-explicit-panic-effect": 102,
+      "total-under-signature": 131,
+      "conditional": 11
+    },
+    "extern_blocks": 131,
+    "macro_template_blocks": 8,
+    "new_schemas": 5,
+    "changed_effects_on_existing_schemas": 8,
+    "changed_effect_keys": [
+      "flux-core/src/clone.rs::trait Clone: Sized::clone::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::unwrap_or_else::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::ok_or_else::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::and_then::1",
+      "flux-core/src/option.rs::impl<T> Option<T>::map::1",
+      "flux-core/src/result.rs::impl<T, E, F: From<E>> core::ops::FromResidual<Result<core::convert::Infallible, E>> for Result<T, F>::from_residual::1",
+      "flux-core/src/result.rs::impl<T, E> Result<T, E>::map::1",
+      "flux-core/src/result.rs::impl<T, E> Result<T, E>::map_err::1"
+    ],
+    "note": "Physical source schemas, macro templates counted once; refined preconditions can restrict no_panic. Added effect attributes are not new signatures."
+  },
+  {
+    "stage": "S5",
+    "source_function_schemas": 291,
+    "by_spec_crate": {
+      "flux-alloc": 19,
+      "flux-core": 198,
+      "stoic-core-specs": 43,
+      "stoic-ostd-specs": 31
+    },
+    "by_introduction_stage": {
+      "S1": 214,
+      "S4": 5,
+      "S5": 47,
+      "S2": 25
+    },
+    "effects": {
+      "no-explicit-panic-effect": 100,
+      "total-under-signature": 148,
+      "conditional": 43
+    },
+    "extern_blocks": 159,
+    "macro_template_blocks": 8,
+    "new_schemas": 47,
+    "changed_effects_on_existing_schemas": 2,
+    "changed_effect_keys": [
+      "flux-alloc/src/vec/mod.rs::impl<T, I: SliceIndex<[T]>, A: Allocator> Index<I> for Vec<T, A>::index::1",
+      "flux-alloc/src/vec/mod.rs::impl<T, I: SliceIndex<[T]>, A: Allocator> IndexMut<I> for Vec<T, A>::index_mut::1"
+    ],
+    "note": "Physical source schemas, macro templates counted once; refined preconditions can restrict no_panic. Added effect attributes are not new signatures."
+  }
+]

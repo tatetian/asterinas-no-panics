@@ -1,0 +1,11 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::len` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::len(_1: &sched::sched_class::real_time::RealTimeClassRq) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+
+    bb0: {
+        _0 = copy ((*_1).3: usize);
+        return;
+    }
+}

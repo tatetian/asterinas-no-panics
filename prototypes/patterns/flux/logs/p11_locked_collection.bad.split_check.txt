@@ -1,0 +1,42 @@
+error[E0999]: call to alloc[2c3a]::boxed::box_assume_init_into_vec_unsafe may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:95:42
+   |
+95 |         let timers = Arc::new(Mutex::new(vec![1]));
+   |                                          ^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::boxed::{impl#9}::new_uninit may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:95:42
+   |
+95 |         let timers = Arc::new(Mutex::new(vec![1]));
+   |                                          ^^^^^^^
+
+error[E0999]: refinement type error
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:101:34
+    |
+101 |         let value = timers.lock()[id];
+    |                                  ^^^^ a precondition cannot be proved
+    |
+note: this is the condition that cannot be proved
+   --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#1}::clear may panic: MightPanic(Transitive)
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:100:9
+    |
+100 |         alias.lock().clear(); // A deterministic intervening critical section.
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#16}::index may panic: MightPanic(Transitive)
+   --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:101:34
+    |
+101 |         let value = timers.lock()[id];
+    |                                  ^^^^
+
+error[E0999]: call to alloc[2c3a]::rcs::arc::{impl#32}::clone may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p11_locked_collection.rs:99:21
+   |
+99 |         let alias = timers.clone();
+   |                     ^^^^^^^^^^^^^^
+
+error: aborting due to 6 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

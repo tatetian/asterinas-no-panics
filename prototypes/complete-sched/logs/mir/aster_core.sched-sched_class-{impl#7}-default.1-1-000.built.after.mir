@@ -1,0 +1,17 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:466:1: 466:32>::default` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:466:1: 466:32>::default() -> sched::sched_class::ClassScheduler {
+    let mut _0: sched::sched_class::ClassScheduler;
+
+    bb0: {
+        _0 = sched::sched_class::ClassScheduler::new() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

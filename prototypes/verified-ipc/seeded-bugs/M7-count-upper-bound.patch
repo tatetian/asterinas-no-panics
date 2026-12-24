@@ -1,0 +1,11 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem_set.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem_set.rs
+@@ -245,7 +245,7 @@
+         if num_sems == 0 {
+             return Err(errno!(EINVAL, "the number of semaphores is zero"));
+         }
+-        if num_sems > SEMMSL {
++        if false {
+             return Err(errno!(EINVAL, "the number of semaphores exceeds SEMMSL"));
+         }
+ 

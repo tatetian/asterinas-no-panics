@@ -1,0 +1,13 @@
+--- a/kernel/core/src/ipc/semaphore/system_v/sem_set.rs
++++ b/kernel/core/src/ipc/semaphore/system_v/sem_set.rs
+@@ -215,9 +215,7 @@
+     #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
+     pub(crate) fn get<T, F: FnOnce(&Semaphore) -> T>(&self, sem_num: usize, func: F) -> Result<T> {
+         let inner = self.inner();
+-        let Some(sem) = inner.sems.get(sem_num) else {
+-            return Err(errno!(EINVAL, "the semaphore number is out of bounds"));
+-        };
++        let sem = inner.sems.get(sem_num).unwrap();
+ 
+         let result = func(sem);
+         Ok(result)

@@ -1,0 +1,39 @@
+error: `core::fmt::impl&%12::write_fmt` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:30:13
+   |
+30 |             write!(f, "{}/task/{}", self.pid, self.tid)
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification<'a> [std::fmt::Formatter::<'a>::write_fmt] (_0: &mut std::fmt::Formatter<'a>, _1: std::fmt::Arguments<'_>) -> std::result::Result<(), std::fmt::Error>;
+
+error: `core::str::error::Utf8Error` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:43:20
+   |
+43 |         let text = std::str::from_utf8(path.as_bytes()).unwrap();
+   |                    ------------------------------------^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           #[verifier::external_type_specification]
+           pub struct ExUtf8Error(std::str::Utf8Error);
+
+error: `core::str::converts::from_utf8` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:43:20
+   |
+43 |         let text = std::str::from_utf8(path.as_bytes()).unwrap();
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [std::str::from_utf8] (_0: &[u8]) -> std::result::Result<&str, std::str::Utf8Error>;
+
+error: `alloc::string::impl&%0::as_bytes` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`) (note: the vstd library provides some specification for the Rust std library, but it is currently limited)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/p19_strings_formatting.rs:43:40
+   |
+43 |         let text = std::str::from_utf8(path.as_bytes()).unwrap();
+   |                                        ^^^^^^^^^^^^^^^
+   |
+   = help: the following declaration may resolve this error:
+           pub assume_specification [std::string::String::as_bytes] (_0: &std::string::String) -> &[u8];
+
+error: aborting due to 4 previous errors
+

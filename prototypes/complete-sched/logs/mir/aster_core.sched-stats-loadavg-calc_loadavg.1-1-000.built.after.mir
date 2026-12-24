@@ -1,0 +1,58 @@
+// MIR for `sched::stats::loadavg::calc_loadavg` after built
+
+fn sched::stats::loadavg::calc_loadavg(_1: aster_util::fixed_point::FixedU32<11>, _2: u32, _3: aster_util::fixed_point::FixedU32<11>) -> aster_util::fixed_point::FixedU32<11> {
+    debug old_load => _1;
+    debug exp => _2;
+    debug new_load => _3;
+    let mut _0: aster_util::fixed_point::FixedU32<11>;
+    let mut _4: u32;
+    let mut _5: u32;
+    let mut _6: aster_util::fixed_point::FixedU32<11>;
+    let mut _7: u32;
+    let mut _8: u32;
+    let mut _9: aster_util::fixed_point::FixedU32<11>;
+    let mut _10: u32;
+    let mut _11: u32;
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _1;
+        StorageLive(_7);
+        _7 = copy _2;
+        _5 = sched::stats::loadavg::scale_load(move _6, move _7) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy _3;
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = copy _2;
+        _10 = Sub(const 2048_u32, move _11);
+        StorageDead(_11);
+        _8 = sched::stats::loadavg::scale_load(move _9, move _10) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_10);
+        StorageDead(_9);
+        _4 = Add(move _5, move _8);
+        StorageDead(_8);
+        StorageDead(_5);
+        _0 = aster_util::fixed_point::FixedU32::<11>::from_raw(move _4) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_4);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(59:1111 ~ aster_util[41d3]::ranged_integer::{impl#62}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(59:1111 ~ aster_util[41d3]::ranged_integer::{impl#62}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(u32[@v]) -> Result<{b0. RangedU32<MIN, MAX>[b0] | b0 == RangedU32 { v } }, <RangedU32<MIN, MAX> as TryFrom<u32>>::Error>[Result { MIN <= v && v <= MAX }],
+)

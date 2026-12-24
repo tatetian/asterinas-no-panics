@@ -1,0 +1,53 @@
+// MIR for `sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:190:1: 190:27>::cmp` after analysis
+
+fn sched::sched_class::fair::<impl at kernel/core/src/sched/sched_class/fair.rs:190:1: 190:27>::cmp(_1: &sched::sched_class::fair::FairQueueItem, _2: &sched::sched_class::fair::FairQueueItem) -> core::cmp::Ordering {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: core::cmp::Ordering;
+    let mut _3: &u64;
+    let _4: u64;
+    let mut _5: &sched::sched_class::fair::FairQueueItem;
+    let mut _6: &u64;
+    let _7: &u64;
+    let _8: u64;
+    let mut _9: &sched::sched_class::fair::FairQueueItem;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &(*_1);
+        _4 = sched::sched_class::fair::FairQueueItem::key(move _5) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        _3 = &_4;
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(*_2);
+        _8 = sched::sched_class::fair::FairQueueItem::key(move _9) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_9);
+        _7 = &_8;
+        _6 = &(*_7);
+        _0 = <u64 as core::cmp::Ord>::cmp(move _3, move _6) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

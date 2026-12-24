@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:13140 ~ core[c3cc]::result::{impl#28}),
+        ),
+        parent_count: 3,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:13140 ~ core[c3cc]::result::{impl#28}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(Result<!, E>) -> Result<T, F>[Result { false }],
+)

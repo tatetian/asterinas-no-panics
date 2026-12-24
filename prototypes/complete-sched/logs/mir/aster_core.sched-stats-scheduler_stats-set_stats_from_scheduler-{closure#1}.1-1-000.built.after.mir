@@ -1,0 +1,25 @@
+// MIR for `sched::stats::scheduler_stats::set_stats_from_scheduler::{closure#1}` after built
+
+fn sched::stats::scheduler_stats::set_stats_from_scheduler::{closure#1}(_1: &{closure@kernel/core/src/sched/stats/scheduler_stats.rs:20:37: 20:39}) -> () {
+    let mut _0: ();
+    let _2: ();
+    let mut _3: {closure@kernel/core/src/sched/stats/scheduler_stats.rs:21:33: 21:35};
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = {closure@kernel/core/src/sched/stats/scheduler_stats.rs:21:33: 21:35};
+        _2 = sched::stats::loadavg::update_loadavg::<{closure@kernel/core/src/sched/stats/scheduler_stats.rs:21:33: 21:35}>(move _3) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageDead(_2);
+        _0 = const ();
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,20 @@
+// MIR for `sched::sched_class::time::tsc_factors::FACTORS` after built
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(spin::once::Once<^c_0, ^c_1>::new at <impl spin::once::<{impl#5}> for spin::once::Once<^c_2>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }, Ty { ui: U0, sub_root: 2 }] }, span: kernel/core/src/sched/sched_class/time.rs:11:40: 11:49, inferred_ty: fn() -> spin::once::Once<(u64, u64)> {spin::once::Once::<(u64, u64)>::new}
+|
+static sched::sched_class::time::tsc_factors::FACTORS: spin::once::Once<(u64, u64)> = {
+    let mut _0: spin::once::Once<(u64, u64)>;
+
+    bb0: {
+        _0 = spin::once::Once::<(u64, u64)>::new() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

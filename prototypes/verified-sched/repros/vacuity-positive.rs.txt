@@ -1,0 +1,9 @@
+
+#[cfg(flux)]
+fn p9_vacuity_positive() -> (NiceValue, super::sched_class::RealTimePriority) {
+    let n = NiceValue::new(0);
+    let p = super::sched_class::RealTimePriority::new(1);
+    assert!(n.get() == 0);
+    assert!(p.get() == 1);
+    (n, p)
+}

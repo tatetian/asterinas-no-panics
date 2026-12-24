@@ -1,0 +1,66 @@
+{
+  "label": "p2-mut-weakened-field",
+  "file": "nice.rs",
+  "expected_rejection": true,
+  "rejected": true,
+  "diagnostics": [
+    {
+      "owner": "sched::nice::AtomicNice::new",
+      "primary": true,
+      "owned": true,
+      "message": "refinement type error",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/nice.rs",
+          "byte_start": 679,
+          "byte_end": 719,
+          "line_start": 24,
+          "line_end": 24,
+          "column_start": 9,
+          "column_end": 49,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "        Self(AtomicI8::new(value.value().get()))",
+              "highlight_start": 9,
+              "highlight_end": 49
+            }
+          ],
+          "label": "a precondition cannot be proved",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    },
+    {
+      "owner": "sched::nice::AtomicNice::load",
+      "primary": true,
+      "owned": true,
+      "message": "refinement type error",
+      "spans": [
+        {
+          "file_name": "kernel/core/src/sched/nice.rs",
+          "byte_start": 775,
+          "byte_end": 850,
+          "line_start": 28,
+          "line_end": 28,
+          "column_start": 9,
+          "column_end": 84,
+          "is_primary": true,
+          "text": [
+            {
+              "text": "        Nice::try_from(self.0.load(core::sync::atomic::Ordering::Relaxed)).unwrap()",
+              "highlight_start": 9,
+              "highlight_end": 84
+            }
+          ],
+          "label": "a precondition cannot be proved",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "expansion": null
+        }
+      ]
+    }
+  ]
+}

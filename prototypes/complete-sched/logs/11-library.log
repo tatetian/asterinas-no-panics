@@ -1,0 +1,290 @@
+MODE: sched
+MANIFEST_INCLUDE: glob:**/sched/**
+COMMAND: ['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+   |
+warning: `stoic-sched-specs` (manifest) generated 1 warning
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `ostd` (lib) generated 32 warnings
+    Checking dma-pool v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/libs/dma-pool)
+    Checking aster-device v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/core/comps/device)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/ptr/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/ptr/non_null.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/alloc/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/alloc/allocator.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/alloc/mod.rs:4:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-core/src/alloc/layout.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  58.66ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 357.64ms
+warning: `flux-core` (lib) generated 27 warnings
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:7:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:10:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:13:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:16:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:19:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/lib.rs:24:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/flux-alloc/src/boxed.rs:1:13: warning: unused import: `boxed::Box`
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   4.23ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 51.51ms
+kernel/core/comps/input/src/input_dev.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/input/src/input_dev.rs:78:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/cmdline/src/lib.rs:52:12: warning: the feature `int_from_ascii` has been stable since 1.102.0-nightly and no longer requires an attribute to enable
+warning: `flux-alloc` (lib) generated 10 warnings (run `cargo fix --lib -p flux-alloc` to apply 1 suggestion)
+warning: `aster-input` (lib) generated 4 warnings
+warning: `aster-cmdline` (lib) generated 1 warning
+kernel/libs/aster-fuse/src/attr.rs:10:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:12:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:32:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:34:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:124:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:126:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:128:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:130:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:132:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:134:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/attr.rs:136:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/dirent.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:13:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/header.rs:80:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:25:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/create.rs:27:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/forget.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/fsync.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:21:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/getattr.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:28:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:30:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:77:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:79:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:81:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:85:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/init.rs:87:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/link.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/lseek.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:24:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/read.rs:26:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/release.rs:23:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/rename.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/setattr.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:14:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:15:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:16:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:17:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:18:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:20:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:22:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/statfs.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-fuse/src/ops/write.rs:45:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `aster-fuse` (lib) generated 72 warnings
+    Checking stoic-sched-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:2:43: warning: the feature `atomic_internals` is internal to the compiler or standard library
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:2:61: warning: the feature `core_intrinsics` is internal to the compiler or standard library
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:2:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:5:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:7:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:9:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:11:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:14:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:16:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:19:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:22:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:25:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:27:7: warning: unexpected `cfg` condition name: `flux`
+    Checking aster-bigtcp v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/libs/aster-bigtcp)
+    Checking aster-block v0.1.0 (/root/no-panic-tools/aster-exp7/kernel/core/comps/block)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/lib.rs:3:27: warning: the feature `allocator_api` has been partially stabilized since 1.100.0 and is succeeded by the feature `allocator_ext`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/ostd.rs:152:1: error[E0999]: multiple extern specs for `ostd::task::AtomicCpuId`: extern spec for `ostd::task::AtomicCpuId` redefined here
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/extra.rs:32:5: error[E0999]: `no_panic_if` attribute requires a `sig` annotation on the same item
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/extra.rs:36:1: error[E0999]: `no_panic_if` attribute requires a `sig` annotation on the same item
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/extra.rs:44:5: error[E0999]: `no_panic_if` attribute requires a `sig` annotation on the same item
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/bits.rs:25:1: error[E0999]: invalid impl extern spec: items in this extern spec are not defined in the same extern impl block
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/complete-sched/specs/stoic-sched-specs/src/bits.rs:36:28: error[E0999]: syntax error: unexpected token, expected one of `_`, `(`, `{`, `&`, `*`, `[`, `impl`, `fn`, `unsafe`, `extern`, `identifier`, or `<`
+warning: `stoic-sched-specs` (lib) generated 15 warnings
+error: could not compile `stoic-sched-specs` (lib) due to 6 previous errors; 15 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+kernel/core/comps/block/src/partition.rs:46:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:47:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:48:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:49:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:50:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:65:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:66:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:67:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:68:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:108:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:109:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:110:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:112:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:113:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:114:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:115:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:116:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:117:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:119:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:120:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:121:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:138:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:141:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:142:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:143:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/core/comps/block/src/partition.rs:145:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:68:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:69:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:70:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:71:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:72:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:73:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:74:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:75:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/arp.rs:76:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ether.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/icmp.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:164:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:165:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:166:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:167:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:168:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:169:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:170:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:259:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:260:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:261:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/ip.rs:262:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:258:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:259:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:260:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:261:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:262:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/tcp.rs:264:5: warning: identifier contains an uncommon character: 'ẕ'
+kernel/libs/aster-bigtcp/src/iface/wire/utils.rs:141:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `aster-block` (lib) generated 29 warnings
+warning: `aster-bigtcp` (lib) generated 34 warnings
+
+EXIT: 101
+ELAPSED_SECONDS: 1.070

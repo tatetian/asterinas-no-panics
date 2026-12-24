@@ -1,0 +1,26 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:15459 ~ core[c3cc]::slice::iter::{impl#62}),
+        ),
+        parent_count: 2,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:15459 ~ core[c3cc]::slice::iter::{impl#62}),
+            ),
+            parent_count: 0,
+            own_params: [
+                RefineParam {
+                    sort: loc,
+                    name: "self",
+                    mode: EVar,
+                },
+            ],
+        },
+    ),
+    fn(self: &DebruijnIndex(0)BoundRegion { var: 0, kind: Named(DefId(1:80440 ~ core[c3cc]::slice::iter::{impl#62}::next::'_)) } strg Windows<'a, T>[@curr_s]) -> Option<&'a [T][curr_s.1]>[Option { curr_s.0 >= curr_s.1 }] ensures self: {next_s. Windows<'a, T>[next_s] | next_s.0 == if curr_s.0 >= curr_s.1 { curr_s.0 - 1 } else { curr_s.0 } && next_s.1 == curr_s.1 },
+)

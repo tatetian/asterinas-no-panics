@@ -1,0 +1,29 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:3445 ~ core[c3cc]::ptr::mut_ptr::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:3449 ~ core[c3cc]::ptr::mut_ptr::{impl#0}::cast::U),
+                index: 1,
+                name: "U",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:3445 ~ core[c3cc]::ptr::mut_ptr::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*mut T)[@p]) -> (*mut U)[ptr { base: p.base, addr: p.addr, size: p.size }],
+)

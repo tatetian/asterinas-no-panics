@@ -1,0 +1,34 @@
+// MIR for `syscall::sched_get_priority_max::sched_priority_range` after SimplifyCfg-post-analysis
+
+fn syscall::sched_get_priority_max::sched_priority_range(_1: sched::sched_class::policy::LinuxSchedPolicy) -> core::ops::RangeInclusive<u32> {
+    debug policy => _1;
+    let mut _0: core::ops::RangeInclusive<u32>;
+    let mut _2: u32;
+
+    bb0: {
+        PlaceMention(_1);
+        _2 = discriminant(_1);
+        switchInt(move _2) -> [0: bb2, 1: bb3, 2: bb3, 3: bb2, 4: bb2, 5: bb2, 6: bb2, 7: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        _0 = core::ops::RangeInclusive::<u32>::new(const 0_u32, const 0_u32) -> [return: bb4, unwind: bb5];
+    }
+
+    bb3: {
+        _0 = const syscall::sched_get_priority_max::RT_PRIORITY_RANGE;
+        goto -> bb4;
+    }
+
+    bb4: {
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}

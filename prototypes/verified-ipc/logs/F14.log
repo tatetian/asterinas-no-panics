@@ -1,0 +1,188 @@
+COMMAND: ['cargo', '+nightly-2026-11-23', 'flux', 'check', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/logs/F14
+CONFIG: [package.aster-core]
+fluxflags = ["-Finclude=def:ipc::", "-Finclude=def:syscall::semget::", "-Finclude=def:syscall::semop::", "-Finclude=def:syscall::semctl::"]
+
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ enabled = true
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ enabled = true
+14 + [lints]
+   |
+warning: `stoic-ostd-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+   |
+warning: `stoic-core-specs` (manifest) generated 1 warning
+    Checking bitflags v2.13.0 (/root/no-panic-tools/aster-exp6/flux-vendor/bitflags)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core)
+kernel/libs/cpio-decoder/src/lib.rs:75:10: warning: identifier contains an uncommon character: 'ඞ'
+warning: `cpio-decoder` (lib) generated 1 warning
+    Checking x86_64 v0.15.5
+    Checking uefi-raw v0.14.0
+    Checking uefi-raw v0.12.0
+    Checking uart_16550 v0.10.0
+    Checking acpi v5.2.0
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/aster-rights)
+kernel/libs/aster-rights/src/lib.rs:7:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:244:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/capsule.rs:31:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:169:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:186:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:283:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/acpi-5.2.0/src/spcr.rs:197:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:10:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/capsule.rs:31:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:64:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/firmware_storage.rs:40:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:478:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/ata.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/control.rs:82:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/firmware_storage.rs:40:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/ata.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:616:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:110:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console/serial.rs:6:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console/serial.rs:6:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/debug.rs:165:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/console.rs:9:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/console.rs:9:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:127:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:824:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:151:1: error: expected expression, found `$`: expected expression
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:381:5: error: expected expression, found `$`: expected expression
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/ptr/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/model_specific.rs:176:1: error: expected expression, found `$`: expected expression
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/ptr/non_null.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/alloc/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/alloc/allocator.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/alloc/mod.rs:4:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/alloc/layout.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:381:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/device_path/device_path_gen.rs:397:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/mxcsr.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:93:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/device_path/device_path_gen.rs:397:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/file_system.rs:118:1: error: expected expression, found `$`: expected expression
+error: could not compile `aster-rights` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:872:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/rflags.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:93:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uart_16550-0.10.0/src/spec.rs:970:5: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/file_system.rs:118:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/xcontrol.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:9:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/gdt.rs:291:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/firmware_volume.rs:66:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:77:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/idt.rs:1163:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:90:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:72:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:101:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/iommu.rs:99:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_management.rs:113:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/structures/paging/page_table.rs:136:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:178:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/pxe.rs:296:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:86:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/network/snp.rs:104:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/nvme.rs:8:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:9:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/firmware_volume.rs:66:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/shell.rs:35:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:22:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:30:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:46:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:40:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/tcg/v2.rs:113:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/font.rs:78:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:10:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:20:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/hii/image.rs:27:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:63:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/host_controller.rs:80:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:72:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/iommu.rs:99:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/protocol/usb/mod.rs:30:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:178:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/pxe.rs:296:1: error: expected expression, found `$`: expected expression
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 124.92ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:86:1: error: expected expression, found `$`: expected expression
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:248:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/network/snp.rs:104:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/nvme.rs:8:1: error: expected expression, found `$`: expected expression
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 669.53ms
+error: could not compile `acpi` (lib) due to 6 previous errors
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/shell.rs:35:1: error: expected expression, found `$`: expected expression
+warning: `flux-core` (lib) generated 27 warnings
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/boot.rs:293:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:30:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:46:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/tcg/v2.rs:113:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/table/runtime.rs:123:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.12.0/src/time.rs:129:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:20:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:63:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/host_controller.rs:80:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/protocol/usb/mod.rs:30:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:248:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/boot.rs:293:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/table/runtime.rs:123:1: error: expected expression, found `$`: expected expression
+/root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/uefi-raw-0.14.0/src/time.rs:129:1: error: expected expression, found `$`: expected expression
+error: could not compile `uart_16550` (lib) due to 14 previous errors
+error: could not compile `x86_64` (lib) due to 28 previous errors
+error: could not compile `uefi-raw` (lib) due to 62 previous errors
+error: could not compile `uefi-raw` (lib) due to 82 previous errors
+
+EXIT: 101
+ELAPSED_SECONDS: 4.036

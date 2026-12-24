@@ -1,0 +1,78 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:109:1: 109:45>::fmt` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:109:1: 109:45>::fmt(_1: &sched::sched_class::real_time::PrioQueueDebug<'_>, _2: &mut core::fmt::Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: core::result::Result<(), core::fmt::Error>;
+    let mut _3: &mut core::fmt::DebugList<'_, '_>;
+    let mut _4: &mut core::fmt::DebugList<'_, '_>;
+    let mut _5: &mut core::fmt::DebugList<'_, '_>;
+    let mut _6: core::fmt::DebugList<'_, '_>;
+    let mut _7: &mut core::fmt::Formatter<'_>;
+    let mut _8: core::iter::Map<core::iter::Flatten<core::slice::Iter<'_, alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>>>, {closure@kernel/core/src/sched/sched_class/real_time.rs:117:26: 117:34}>;
+    let mut _9: core::iter::Flatten<core::slice::Iter<'_, alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>>>;
+    let mut _10: core::slice::Iter<'_, alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>>;
+    let mut _11: &[alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>];
+    let mut _12: &[alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100];
+    let mut _13: {closure@kernel/core/src/sched/sched_class/real_time.rs:117:26: 117:34};
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &mut (*_2);
+        _6 = core::fmt::Formatter::<'_>::debug_list(move _7) -> [return: bb1, unwind: bb7];
+    }
+
+    bb1: {
+        _5 = &mut _6;
+        StorageDead(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = &((*((*_1).0: &sched::sched_class::real_time::PrioArray)).1: [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>; 100]);
+        _11 = move _12 as &[alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_12);
+        _10 = core::slice::<impl [alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>]>::iter(move _11) -> [return: bb2, unwind: bb7];
+    }
+
+    bb2: {
+        StorageDead(_11);
+        _9 = <core::slice::Iter<'_, alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>> as core::iter::Iterator>::flatten(move _10) -> [return: bb3, unwind: bb7];
+    }
+
+    bb3: {
+        StorageDead(_10);
+        StorageLive(_13);
+        _13 = {closure@kernel/core/src/sched/sched_class/real_time.rs:117:26: 117:34};
+        _8 = <core::iter::Flatten<core::slice::Iter<'_, alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>>> as core::iter::Iterator>::map::<&sched::sched_class::SchedAttr, {closure@kernel/core/src/sched/sched_class/real_time.rs:117:26: 117:34}>(move _9, move _13) -> [return: bb4, unwind: bb7];
+    }
+
+    bb4: {
+        StorageDead(_13);
+        StorageDead(_9);
+        _4 = core::fmt::DebugList::<'_, '_>::entries::<&sched::sched_class::SchedAttr, core::iter::Map<core::iter::Flatten<core::slice::Iter<'_, alloc::collections::VecDeque<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>>>, {closure@kernel/core/src/sched/sched_class/real_time.rs:117:26: 117:34}>>(move _5, move _8) -> [return: bb5, unwind: bb7];
+    }
+
+    bb5: {
+        _3 = &mut (*_4);
+        StorageDead(_8);
+        StorageDead(_5);
+        _0 = core::fmt::DebugList::<'_, '_>::finish(move _3) -> [return: bb6, unwind: bb7];
+    }
+
+    bb6: {
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb7 (cleanup): {
+        resume;
+    }
+}

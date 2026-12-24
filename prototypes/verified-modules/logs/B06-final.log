@@ -1,0 +1,46 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p aster-core --target x86_64-unknown-none --message-format short
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 380.39ms
+summary. 1 functions processed: 0 checked; 1 trusted; 0 ignored. 0 constraints solved. Finished in 54.56ms
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs)
+    Checking stoic-ostd-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs)
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 34.62ms
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 34.30ms
+    Checking jhash v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/jhash)
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/cpio-decoder)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/ring-buffer)
+    Checking aster-bigtcp v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/aster-bigtcp)
+    Checking aster-network v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/network)
+    Checking aster-virtio v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core/comps/virtio)
+    Checking aster-core v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/core)
+kernel/core/src/process/signal/sig_disposition.rs:40:14: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/process/signal/sig_disposition.rs:60:26: error[E0999]: call to core[c3cc]::array::{impl#14}::into_iter may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_disposition.rs:60:26: error[E0999]: call to core[c3cc]::slice::iter::{impl#178}::next may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_mask.rs:60:31: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:67:22: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:76:31: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:83:22: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:93:31: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:101:22: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:110:32: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:117:23: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:132:9: error[E0999]: call to core[c3cc]::fmt::num::{impl#40}::fmt may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/process/signal/sig_mask.rs:161:21: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:166:21: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:195:38: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:31:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::convert::Into::into may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#62}::swap may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#62}::compare_exchange may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#62}::update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::ops::function::FnMut::call_mut may panic: MightPanic(NotInCallGraph)
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::option::{impl#0}::map may panic: MightPanic(Transitive)
+kernel/core/src/process/signal/sig_mask.rs:179:1: error[E0999]: call to core[c3cc]::sync::atomic::{impl#62}::try_update may panic: MightPanic(UnresolvedCall(DefId(1:4806 ~ core[c3cc]::ops::function::FnMut::call_mut)))
+kernel/core/src/process/signal/sig_num.rs:10:23: error[E0999]: call to core[c3cc]::fmt::{impl#13}::debug_struct_field1_finish may panic: MightPanic(NoMIRAvailable)
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::sub may panic: MightPanic(Transitive)
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::const_ptr::{impl#0}::add may panic: MightPanic(Transitive)
+kernel/core/src/thread/work_queue/work_item.rs:20:1: error[E0999]: call to core[c3cc]::ptr::non_null::{impl#3}::new_unchecked may panic: MightPanic(Transitive)
+error: could not compile `aster-core` (lib) due to 38 previous errors; 582 warnings emitted
+EXIT: 101
+ELAPSED_SECONDS: 26.092

@@ -1,0 +1,11 @@
+--- a/nice.rs
++++ b/nice.rs
+@@ -30,7 +30,7 @@
+ 
+     pub(crate) fn store(&self, value: Nice) {
+         self.0
+-            .store(value.value().get(), core::sync::atomic::Ordering::Relaxed);
++            .store(20, core::sync::atomic::Ordering::Relaxed);
+     }
+ }
+ 

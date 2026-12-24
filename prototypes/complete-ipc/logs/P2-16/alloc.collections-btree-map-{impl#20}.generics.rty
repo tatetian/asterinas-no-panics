@@ -1,0 +1,31 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:3513 ~ alloc[95af]::collections::btree::map::{impl#20}::K),
+            index: 0,
+            name: "K",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:3514 ~ alloc[95af]::collections::btree::map::{impl#20}::V),
+            index: 1,
+            name: "V",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(2:3515 ~ alloc[95af]::collections::btree::map::{impl#20}::A),
+            index: 2,
+            name: "A",
+        },
+    ],
+    has_self: false,
+}

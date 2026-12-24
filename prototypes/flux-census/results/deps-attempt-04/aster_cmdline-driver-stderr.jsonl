@@ -1,0 +1,148 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/aster-cmdline/4352d810ee90558d/out/aster_cmdline-4352d810ee90558d.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+{"$message_type":"diagnostic","message":"the feature `int_from_ascii` has been stable since 1.102.0-nightly and no longer requires an attribute to enable","code":{"code":"stable_features","explanation":null},"level":"warning","spans":[{"file_name":"kernel/core/comps/cmdline/src/lib.rs","byte_start":2433,"byte_end":2447,"line_start":52,"line_end":52,"column_start":12,"column_end":26,"is_primary":true,"text":[{"text":"#![feature(int_from_ascii)]","highlight_start":12,"highlight_end":26}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"`#[warn(stable_features)]` on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/lib.rs:52:12: \u001b[1m\u001b[33mwarning\u001b[0m: the feature `int_from_ascii` has been stable since 1.102.0-nightly and no longer requires an attribute to enable\n"}
+FLUX checking: DefId(0:20 ~ aster_cmdline[898f]::dispatch::{impl#0}::argv) kernel/core/comps/cmdline/src/dispatch.rs:30:5: 30:37 (#0)
+FLUX checking: DefId(0:21 ~ aster_cmdline[898f]::dispatch::{impl#0}::envp) kernel/core/comps/cmdline/src/dispatch.rs:35:5: 35:37 (#0)
+FLUX checking: DefId(0:23 ~ aster_cmdline[898f]::dispatch::{impl#1}::new) kernel/core/comps/cmdline/src/dispatch.rs:50:5: 54:21 (#0)
+FLUX checking: DefId(0:24 ~ aster_cmdline[898f]::dispatch::{impl#1}::contains_hyphen) kernel/core/comps/cmdline/src/dispatch.rs:65:5: 65:54 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/dispatch.rs","byte_start":1659,"byte_end":1667,"line_start":69,"line_end":69,"column_start":16,"column_end":24,"is_primary":true,"text":[{"text":"            if bytes[i] == b'-' {","highlight_start":16,"highlight_end":24}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:dispatch::KernelParam::contains_hyphen'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/dispatch.rs:69:16: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:25 ~ aster_cmdline[898f]::dispatch::INIT_PROC_ARGS) kernel/core/comps/cmdline/src/dispatch.rs:80:1: 80:46 (#0)
+FLUX checking: DefId(0:26 ~ aster_cmdline[898f]::dispatch::split_arg) kernel/core/comps/cmdline/src/dispatch.rs:91:1: 91:56 (#0)
+FLUX checking: DefId(0:29 ~ aster_cmdline[898f]::dispatch::dispatch_params) kernel/core/comps/cmdline/src/dispatch.rs:103:1: 103:50 (#0)
+{"$message_type":"diagnostic","message":"refinement type error","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/dispatch.rs","byte_start":3848,"byte_end":4041,"line_start":144,"line_end":149,"column_start":13,"column_end":19,"is_primary":true,"text":[{"text":"            grouped","highlight_start":13,"highlight_end":20},{"text":"                .entry(normalized)","highlight_start":1,"highlight_end":35},{"text":"                .and_modify(|occurrences| {","highlight_start":1,"highlight_end":44},{"text":"                    occurrences.0.push(value);","highlight_start":1,"highlight_end":47},{"text":"                    occurrences.1 = pos;","highlight_start":1,"highlight_end":41},{"text":"                })","highlight_start":1,"highlight_end":19}],"label":"a precondition cannot be proved","suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:dispatch::dispatch_params'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/dispatch.rs:144:13: \u001b[1m\u001b[91merror[E0999]\u001b[0m: refinement type error: a precondition cannot be proved\n"}
+FLUX checking: DefId(0:42 ~ aster_cmdline[898f]::early::is_early_param) kernel/core/comps/cmdline/src/early.rs:27:1: 27:48 (#0)
+FLUX checking: DefId(0:43 ~ aster_cmdline[898f]::early::strip_linux_double_quotes) kernel/core/comps/cmdline/src/early.rs:98:1: 98:84 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/early.rs","byte_start":3886,"byte_end":3898,"line_start":99,"line_end":99,"column_start":50,"column_end":62,"is_primary":true,"text":[{"text":"    let (new_start, new_end) = if start < end && bytes[start] == b'\"' {","highlight_start":50,"highlight_end":62}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:early::strip_linux_double_quotes'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/early.rs:99:50: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/early.rs","byte_start":3974,"byte_end":3988,"line_start":101,"line_end":101,"column_start":31,"column_end":45,"is_primary":true,"text":[{"text":"        if new_start < end && bytes[end - 1] == b'\"' {","highlight_start":31,"highlight_end":45}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:early::strip_linux_double_quotes'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/early.rs:101:31: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:44 ~ aster_cmdline[898f]::early::parse_loglevel_at) kernel/core/comps/cmdline/src/early.rs:116:1: 116:64 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/early.rs","byte_start":4559,"byte_end":4567,"line_start":123,"line_end":123,"column_start":8,"column_end":16,"is_primary":true,"text":[{"text":"    if bytes[0].is_ascii_digit() {","highlight_start":8,"highlight_end":16}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:early::parse_loglevel_at'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/early.rs:123:8: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:45 ~ aster_cmdline[898f]::early::parse_loglevel_name_at) kernel/core/comps/cmdline/src/early.rs:136:1: 136:69 (#0)
+FLUX checking: DefId(0:62 ~ aster_cmdline[898f]::parse::{impl#0}::store_param) kernel/core/comps/cmdline/src/parse.rs:24:5: 24:36 (#0)
+FLUX checking: DefId(0:66 ~ aster_cmdline[898f]::parse::{impl#1}::store_param) kernel/core/comps/cmdline/src/parse.rs:31:5: 31:37 (#0)
+FLUX checking: DefId(0:69 ~ aster_cmdline[898f]::parse::{impl#2}::store_param) kernel/core/comps/cmdline/src/parse.rs:38:5: 38:38 (#0)
+FLUX checking: DefId(0:72 ~ aster_cmdline[898f]::parse::{impl#3}::store_param) kernel/core/comps/cmdline/src/parse.rs:45:5: 45:39 (#0)
+FLUX checking: DefId(0:81 ~ aster_cmdline[898f]::parse::{impl#4}::parse_param) kernel/core/comps/cmdline/src/parse.rs:84:5: 84:60 (#0)
+FLUX checking: DefId(0:85 ~ aster_cmdline[898f]::parse::{impl#5}::parse_all) kernel/core/comps/cmdline/src/parse.rs:91:5: 91:62 (#0)
+FLUX checking: DefId(0:88 ~ aster_cmdline[898f]::parse::{impl#6}::parse_flag) kernel/core/comps/cmdline/src/parse.rs:99:5: 99:67 (#0)
+FLUX checking: DefId(0:89 ~ aster_cmdline[898f]::parse::setup_kv_param) kernel/core/comps/cmdline/src/parse.rs:109:1: 111:31 (#0)
+FLUX checking: DefId(0:91 ~ aster_cmdline[898f]::parse::setup_repeatable_kv_param) kernel/core/comps/cmdline/src/parse.rs:126:1: 131:41 (#0)
+FLUX checking: DefId(0:94 ~ aster_cmdline[898f]::parse::setup_flag_param) kernel/core/comps/cmdline/src/parse.rs:145:1: 147:25 (#0)
+FLUX checking: DefId(0:105 ~ aster_cmdline[898f]::types::{impl#0}::segments) kernel/core/comps/cmdline/src/types.rs:38:5: 38:48 (#0)
+FLUX checking: DefId(0:106 ~ aster_cmdline[898f]::types::{impl#0}::contains) kernel/core/comps/cmdline/src/types.rs:42:5: 42:45 (#0)
+FLUX checking: DefId(0:108 ~ aster_cmdline[898f]::types::{impl#0}::expand_bounded) kernel/core/comps/cmdline/src/types.rs:49:5: 49:63 (#0)
+FLUX checking: DefId(0:111 ~ aster_cmdline[898f]::types::{impl#1}::start) kernel/core/comps/cmdline/src/types.rs:95:5: 95:31 (#0)
+FLUX checking: DefId(0:112 ~ aster_cmdline[898f]::types::{impl#1}::end) kernel/core/comps/cmdline/src/types.rs:100:5: 100:29 (#0)
+FLUX checking: DefId(0:113 ~ aster_cmdline[898f]::types::{impl#1}::stride) kernel/core/comps/cmdline/src/types.rs:105:5: 105:39 (#0)
+FLUX checking: DefId(0:114 ~ aster_cmdline[898f]::types::{impl#1}::group) kernel/core/comps/cmdline/src/types.rs:110:5: 110:46 (#0)
+FLUX checking: DefId(0:115 ~ aster_cmdline[898f]::types::segment_contains) kernel/core/comps/cmdline/src/types.rs:115:1: 115:60 (#0)
+FLUX checking: DefId(0:117 ~ aster_cmdline[898f]::types::{impl#2}::parse_param) kernel/core/comps/cmdline/src/types.rs:130:5: 130:60 (#0)
+FLUX checking: DefId(0:118 ~ aster_cmdline[898f]::types::parse_cpu_segment) kernel/core/comps/cmdline/src/types.rs:147:1: 147:68 (#0)
+FLUX checking: DefId(0:119 ~ aster_cmdline[898f]::types::parse_u32) kernel/core/comps/cmdline/src/types.rs:204:1: 204:49 (#0)
+FLUX checking: DefId(0:122 ~ aster_cmdline[898f]::types::{impl#3}::base) kernel/core/comps/cmdline/src/types.rs:226:5: 226:32 (#0)
+FLUX checking: DefId(0:123 ~ aster_cmdline[898f]::types::{impl#3}::size) kernel/core/comps/cmdline/src/types.rs:231:5: 231:39 (#0)
+FLUX checking: DefId(0:124 ~ aster_cmdline[898f]::types::{impl#3}::irq) kernel/core/comps/cmdline/src/types.rs:236:5: 236:36 (#0)
+FLUX checking: DefId(0:125 ~ aster_cmdline[898f]::types::{impl#3}::id) kernel/core/comps/cmdline/src/types.rs:241:5: 241:36 (#0)
+FLUX checking: DefId(0:127 ~ aster_cmdline[898f]::types::{impl#4}::parse_param) kernel/core/comps/cmdline/src/types.rs:247:5: 247:60 (#0)
+FLUX checking: DefId(0:128 ~ aster_cmdline[898f]::types::parse_mmio_device) kernel/core/comps/cmdline/src/types.rs:252:1: 252:56 (#0)
+FLUX checking: DefId(0:129 ~ aster_cmdline[898f]::types::parse_size) kernel/core/comps/cmdline/src/types.rs:276:1: 276:44 (#0)
+FLUX checking: DefId(0:130 ~ aster_cmdline[898f]::types::parse_usize_with_hex_prefix) kernel/core/comps/cmdline/src/types.rs:288:1: 288:61 (#0)
+FLUX checking: DefId(0:132 ~ aster_cmdline[898f]::types::parse_u32_with_hex_prefix) kernel/core/comps/cmdline/src/types.rs:303:1: 303:57 (#0)
+FLUX checking: DefId(0:135 ~ aster_cmdline[898f]::types::{impl#5}::parse_param) kernel/core/comps/cmdline/src/types.rs:332:5: 332:60 (#0)
+FLUX checking: DefId(0:140 ~ aster_cmdline[898f]::unimplemented::setup_unimplemented) kernel/core/comps/cmdline/src/unimplemented.rs:37:1: 37:69 (#0)
+FLUX checking: DefId(0:156 ~ aster_cmdline[898f]::dispatch::{impl#2}::fmt) kernel/core/comps/cmdline/src/dispatch.rs:22:10: 22:15 (#21)
+FLUX checking: DefId(0:159 ~ aster_cmdline[898f]::dispatch::{impl#4}::eq) kernel/core/comps/cmdline/src/dispatch.rs:22:17: 22:26 (#22)
+FLUX checking: DefId(0:165 ~ aster_cmdline[898f]::dispatch::{impl#5}::fmt) kernel/core/comps/cmdline/src/dispatch.rs:41:10: 41:15 (#23)
+FLUX checking: DefId(0:167 ~ aster_cmdline[898f]::dispatch::{impl#6}::registry) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:419:13: 419:55 (#29)
+FLUX checking: DefId(0:168 ~ aster_cmdline[898f]::dispatch::{impl#6}::registry::REGISTRY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:420:17: 420:50 (#29)
+FLUX checking: DefId(0:169 ~ aster_cmdline[898f]::dispatch::init) kernel/core/comps/cmdline/src/dispatch.rs:83:1: 83:44 (#0)
+FLUX checking: DefId(0:172 ~ aster_cmdline[898f]::dispatch::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#35)
+FLUX checking: DefId(0:173 ~ aster_cmdline[898f]::dispatch::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#35)
+FLUX checking: DefId(0:174 ~ aster_cmdline[898f]::dispatch::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#35)
+FLUX checking: DefId(0:176 ~ aster_cmdline[898f]::early::__early_cmdline_parser) kernel/core/comps/cmdline/src/early.rs:46:1: 46:30 (#47)
+FLUX checking: DefId(0:177 ~ aster_cmdline[898f]::early::early_cmdline_parser) kernel/core/comps/cmdline/src/early.rs:47:1: 47:61 (#0)
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/early.rs","byte_start":2406,"byte_end":2418,"line_start":55,"line_end":55,"column_start":38,"column_end":50,"is_primary":true,"text":[{"text":"        while index < bytes.len() && bytes[index].is_ascii_whitespace() {","highlight_start":38,"highlight_end":50}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:early::early_cmdline_parser'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/early.rs:55:38: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+{"$message_type":"diagnostic","message":"assertion might fail: possible out-of-bounds access","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/cmdline/src/early.rs","byte_start":2756,"byte_end":2768,"line_start":66,"line_end":66,"column_start":24,"column_end":36,"is_primary":true,"text":[{"text":"            let byte = bytes[index];","highlight_start":24,"highlight_end":36}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to rerun: `cargo flux check -p aster-cmdline --only-check='def:early::early_cmdline_parser'`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/cmdline/src/early.rs:66:24: \u001b[1m\u001b[91merror[E0999]\u001b[0m: assertion might fail: possible out-of-bounds access\n"}
+FLUX checking: DefId(0:183 ~ aster_cmdline[898f]::parse::{impl#8}::clone) kernel/core/comps/cmdline/src/parse.rs:51:10: 51:15 (#52)
+FLUX checking: DefId(0:186 ~ aster_cmdline[898f]::parse::{impl#10}::fmt) kernel/core/comps/cmdline/src/parse.rs:51:23: 51:28 (#54)
+FLUX checking: DefId(0:190 ~ aster_cmdline[898f]::parse::{impl#13}::eq) kernel/core/comps/cmdline/src/parse.rs:51:34: 51:43 (#56)
+FLUX checking: DefId(0:199 ~ aster_cmdline[898f]::types::{impl#6}::clone) kernel/core/comps/cmdline/src/types.rs:21:10: 21:15 (#97)
+FLUX checking: DefId(0:201 ~ aster_cmdline[898f]::types::{impl#7}::fmt) kernel/core/comps/cmdline/src/types.rs:21:17: 21:22 (#98)
+FLUX checking: DefId(0:203 ~ aster_cmdline[898f]::types::{impl#8}::assert_fields_are_eq) kernel/core/comps/cmdline/src/types.rs:21:24: 21:26 (#99)
+FLUX checking: DefId(0:206 ~ aster_cmdline[898f]::types::{impl#10}::eq) kernel/core/comps/cmdline/src/types.rs:21:28: 21:37 (#100)
+FLUX checking: DefId(0:213 ~ aster_cmdline[898f]::types::{impl#11}::clone) kernel/core/comps/cmdline/src/types.rs:26:10: 26:15 (#101)
+FLUX checking: DefId(0:215 ~ aster_cmdline[898f]::types::{impl#12}::fmt) kernel/core/comps/cmdline/src/types.rs:26:17: 26:22 (#102)
+FLUX checking: DefId(0:217 ~ aster_cmdline[898f]::types::{impl#13}::assert_fields_are_eq) kernel/core/comps/cmdline/src/types.rs:26:24: 26:26 (#103)
+FLUX checking: DefId(0:220 ~ aster_cmdline[898f]::types::{impl#15}::eq) kernel/core/comps/cmdline/src/types.rs:26:28: 26:37 (#104)
+FLUX checking: DefId(0:228 ~ aster_cmdline[898f]::types::{impl#17}::clone) kernel/core/comps/cmdline/src/types.rs:216:10: 216:15 (#105)
+FLUX checking: DefId(0:231 ~ aster_cmdline[898f]::types::{impl#19}::fmt) kernel/core/comps/cmdline/src/types.rs:216:23: 216:28 (#107)
+FLUX checking: DefId(0:233 ~ aster_cmdline[898f]::types::{impl#20}::assert_fields_are_eq) kernel/core/comps/cmdline/src/types.rs:216:30: 216:32 (#108)
+FLUX checking: DefId(0:236 ~ aster_cmdline[898f]::types::{impl#22}::eq) kernel/core/comps/cmdline/src/types.rs:216:34: 216:43 (#109)
+FLUX checking: DefId(0:242 ~ aster_cmdline[898f]::types::{impl#24}::clone) kernel/core/comps/cmdline/src/types.rs:328:10: 328:15 (#110)
+FLUX checking: DefId(0:245 ~ aster_cmdline[898f]::types::{impl#26}::fmt) kernel/core/comps/cmdline/src/types.rs:328:23: 328:28 (#112)
+FLUX checking: DefId(0:247 ~ aster_cmdline[898f]::types::{impl#27}::assert_fields_are_eq) kernel/core/comps/cmdline/src/types.rs:328:30: 328:32 (#113)
+FLUX checking: DefId(0:249 ~ aster_cmdline[898f]::types::{impl#28}::cmp) kernel/core/comps/cmdline/src/types.rs:328:34: 328:37 (#114)
+FLUX checking: DefId(0:252 ~ aster_cmdline[898f]::types::{impl#30}::eq) kernel/core/comps/cmdline/src/types.rs:328:39: 328:48 (#115)
+FLUX checking: DefId(0:254 ~ aster_cmdline[898f]::types::{impl#31}::partial_cmp) kernel/core/comps/cmdline/src/types.rs:328:50: 328:60 (#116)
+FLUX checking: DefId(0:257 ~ aster_cmdline[898f]::unimplemented::_::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:259 ~ aster_cmdline[898f]::unimplemented::_#1::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:261 ~ aster_cmdline[898f]::unimplemented::_#2::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:263 ~ aster_cmdline[898f]::unimplemented::_#3::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:265 ~ aster_cmdline[898f]::unimplemented::_#4::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:267 ~ aster_cmdline[898f]::unimplemented::_#5::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:269 ~ aster_cmdline[898f]::unimplemented::_#6::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:271 ~ aster_cmdline[898f]::unimplemented::_#7::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:273 ~ aster_cmdline[898f]::unimplemented::_#8::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:275 ~ aster_cmdline[898f]::unimplemented::_#9::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:277 ~ aster_cmdline[898f]::unimplemented::_#10::__kparam_setup) kernel/core/comps/cmdline/src/unimplemented.rs:25:17: 25:64 (#125)
+FLUX checking: DefId(0:279 ~ aster_cmdline[898f]::unimplemented::_::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#128)
+FLUX checking: DefId(0:280 ~ aster_cmdline[898f]::unimplemented::_::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#128)
+FLUX checking: DefId(0:281 ~ aster_cmdline[898f]::unimplemented::_::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#128)
+FLUX checking: DefId(0:283 ~ aster_cmdline[898f]::unimplemented::_#1::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#131)
+FLUX checking: DefId(0:284 ~ aster_cmdline[898f]::unimplemented::_#1::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#131)
+FLUX checking: DefId(0:285 ~ aster_cmdline[898f]::unimplemented::_#1::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#131)
+FLUX checking: DefId(0:287 ~ aster_cmdline[898f]::unimplemented::_#2::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#134)
+FLUX checking: DefId(0:288 ~ aster_cmdline[898f]::unimplemented::_#2::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#134)
+FLUX checking: DefId(0:289 ~ aster_cmdline[898f]::unimplemented::_#2::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#134)
+FLUX checking: DefId(0:291 ~ aster_cmdline[898f]::unimplemented::_#3::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#137)
+FLUX checking: DefId(0:292 ~ aster_cmdline[898f]::unimplemented::_#3::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#137)
+FLUX checking: DefId(0:293 ~ aster_cmdline[898f]::unimplemented::_#3::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#137)
+FLUX checking: DefId(0:295 ~ aster_cmdline[898f]::unimplemented::_#4::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#140)
+FLUX checking: DefId(0:296 ~ aster_cmdline[898f]::unimplemented::_#4::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#140)
+FLUX checking: DefId(0:297 ~ aster_cmdline[898f]::unimplemented::_#4::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#140)
+FLUX checking: DefId(0:299 ~ aster_cmdline[898f]::unimplemented::_#5::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#143)
+FLUX checking: DefId(0:300 ~ aster_cmdline[898f]::unimplemented::_#5::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#143)
+FLUX checking: DefId(0:301 ~ aster_cmdline[898f]::unimplemented::_#5::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#143)
+FLUX checking: DefId(0:303 ~ aster_cmdline[898f]::unimplemented::_#6::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#146)
+FLUX checking: DefId(0:304 ~ aster_cmdline[898f]::unimplemented::_#6::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#146)
+FLUX checking: DefId(0:305 ~ aster_cmdline[898f]::unimplemented::_#6::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#146)
+FLUX checking: DefId(0:307 ~ aster_cmdline[898f]::unimplemented::_#7::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#149)
+FLUX checking: DefId(0:308 ~ aster_cmdline[898f]::unimplemented::_#7::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#149)
+FLUX checking: DefId(0:309 ~ aster_cmdline[898f]::unimplemented::_#7::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#149)
+FLUX checking: DefId(0:311 ~ aster_cmdline[898f]::unimplemented::_#8::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#152)
+FLUX checking: DefId(0:312 ~ aster_cmdline[898f]::unimplemented::_#8::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#152)
+FLUX checking: DefId(0:313 ~ aster_cmdline[898f]::unimplemented::_#8::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#152)
+FLUX checking: DefId(0:315 ~ aster_cmdline[898f]::unimplemented::_#9::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#155)
+FLUX checking: DefId(0:316 ~ aster_cmdline[898f]::unimplemented::_#9::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#155)
+FLUX checking: DefId(0:317 ~ aster_cmdline[898f]::unimplemented::_#9::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#155)
+FLUX checking: DefId(0:319 ~ aster_cmdline[898f]::unimplemented::_#10::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#158)
+FLUX checking: DefId(0:320 ~ aster_cmdline[898f]::unimplemented::_#10::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#158)
+FLUX checking: DefId(0:321 ~ aster_cmdline[898f]::unimplemented::_#10::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#158)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                    1.78s
+Functions checked:                                       119
+Min:                                                 62.53µs
+Max:                                                   1.22s
+Mean:                                                14.90ms
+Std. Dev.:                                          114.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• early::early_cmdline_parser                          1.22s
+• dispatch::dispatch_params                         299.63ms
+• dispatch::InitprocArgs::argv                       55.71ms
+• dispatch::KernelParam::contains_hyphen             26.86ms
+• early::strip_linux_double_quotes                   24.24ms
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 7 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 7 previous errors\n"}
+{"$message_type":"diagnostic","message":"1 warning emitted","code":null,"level":"warning","spans":[],"children":[],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: 1 warning emitted\n"}

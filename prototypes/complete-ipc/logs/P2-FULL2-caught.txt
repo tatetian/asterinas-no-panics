@@ -1,0 +1,3 @@
+note: bug caught [def_id: DefId(0:751 ~ aster_core[27a5]::device::misc::hwrng::{impl#3}::read_at), span: kernel/core/src/device/misc/hwrng.rs:82:5: 87:23 (#0)]
+note: bug caught [def_id: DefId(0:4308 ~ aster_core[27a5]::fs::fs_impls::exfat::inode::{impl#3}::copy_dentry_position_from), span: kernel/core/src/fs/fs_impls/exfat/inode.rs:1271:5: 1271:64 (#0)]
+note: bug caught [def_id: DefId(0:8749 ~ aster_core[27a5]::fs::vfs::path::mount::{impl#0}::clone_mount_tree_deferred), span: kernel/core/src/fs/vfs/path/mount.rs:326:5: 334:27 (#0)]

@@ -1,0 +1,21 @@
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:45:33
+   |
+45 |         Some(u32::from_ne_bytes(bytes[..3].try_into().unwrap()))
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/result.rs:91:27
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p17_conversions.rs:50:9
+   |
+50 |         i8::try_from(priority).unwrap()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/result.rs:91:27
+
+error: aborting due to 2 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

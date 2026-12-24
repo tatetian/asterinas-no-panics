@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/flux-census/soundness-probes/operator_index.rs:10:40
+   |
+10 | pub fn bad(v: &[u8], n: usize) -> u8 { v[n] }
+   |                                        ^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

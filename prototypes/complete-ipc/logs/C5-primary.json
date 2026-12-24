@@ -1,0 +1,16 @@
+[
+  {
+    "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+    "line": 175,
+    "column": 9,
+    "message": "call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+    "owner": "ipc::semaphore::system_v::sem_set::SemaphoreSet::num_sems",
+    "notes": [
+      "to rerun: `cargo flux check -p aster-core --only-check='def:ipc::semaphore::system_v::sem_set::SemaphoreSet::num_sems'`"
+    ],
+    "expansion_target": {
+      "file": "kernel/core/src/ipc/semaphore/system_v/sem_set.rs",
+      "line": 175
+    }
+  }
+]

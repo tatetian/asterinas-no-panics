@@ -1,0 +1,9 @@
+{
+  "extern_spec": 35,
+  "no_panic": 45,
+  "sig": 24,
+  "refined_by": 3,
+  "invariant": 3,
+  "cfg": 7,
+  "reflect": 1
+}

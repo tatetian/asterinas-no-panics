@@ -1,0 +1,81 @@
+{"$message_type":"diagnostic","message":"failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)","code":null,"level":"warning","spans":[],"children":[{"message":"the build environment is likely misconfigured","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"\u001b[1m\u001b[33mwarning\u001b[0m: failed to connect to jobserver from environment variable `CARGO_MAKEFLAGS=\"-j --jobserver-fds=3,5 --jobserver-auth=3,5\"`: cannot open file descriptor 3 from the jobserver environment variable value: Bad file descriptor (os error 9)\n"}
+{"$message_type":"artifact","artifact":"/root/no-panic-tools/target-flux/x86_64-unknown-none/flux/build/aster-network/b7ce368ee61d3831/out/aster_network-b7ce368ee61d3831.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+FLUX checking: DefId(0:22 ~ aster_network[bff6]::register_device) kernel/core/comps/network/src/lib.rs:22:1: 25:2 (#0)
+{"$message_type":"diagnostic","message":"internal flux error: crates/flux-refineck/src/checker.rs:1739:17","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/network/src/lib.rs","byte_start":780,"byte_end":786,"line_start":31,"line_end":31,"column_start":56,"column_end":62,"is_primary":true,"text":[{"text":"        .insert(name, NetworkDeviceIrqCallbackSet::new(device));","highlight_start":56,"highlight_end":62}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"unsupported unsize cast from `Arc<SpinLock<dyn AnyNetworkDevice + '?22, BottomHalfDisabled>>` to `alloc::sync::Arc<ostd::sync::SpinLock<dyn aster_bigtcp::device::AnyNetworkDevice + '?9, aster_softirq::BottomHalfDisabled>, alloc::alloc::Global>`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/network/src/lib.rs:31:56: \u001b[1m\u001b[91merror[E0999]\u001b[0m: internal flux error: crates/flux-refineck/src/checker.rs:1739:17\n"}
+FLUX checking: DefId(0:23 ~ aster_network[bff6]::get_device) kernel/core/comps/network/src/lib.rs:34:1: 34:96 (#0)
+{"$message_type":"diagnostic","message":"crates/flux-middle/src/fhir.rs:1254:13: unexpected resolution Def(TraitAlias, DefId(0:21 ~ aster_network[bff6]::NetDeviceCallback))","code":null,"level":"error: internal compiler error","spans":[{"file_name":"kernel/core/comps/network/src/lib.rs","byte_start":4383,"byte_end":4400,"line_start":135,"line_end":135,"column_start":58,"column_end":75,"is_primary":true,"text":[{"text":"type NetDeviceCallbackListRef = Arc<SpinLock<Vec<Arc<dyn NetDeviceCallback>>, BottomHalfDisabled>>;","highlight_start":58,"highlight_end":75}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[],"rendered":"kernel/core/comps/network/src/lib.rs:135:58: \u001b[1m\u001b[91merror: internal compiler error\u001b[0m: crates/flux-middle/src/fhir.rs:1254:13: unexpected resolution Def(TraitAlias, DefId(0:21 ~ aster_network[bff6]::NetDeviceCallback))\n"}
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: bug caught [def_id: DefId(0:23 ~ aster_network[bff6]::get_device), span: kernel/core/comps/network/src/lib.rs:34:1: 34:96 (#0)]
+
+FLUX checking: DefId(0:24 ~ aster_network[bff6]::register_recv_callback) kernel/core/comps/network/src/lib.rs:44:1: 44:76 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:24 ~ aster_network[bff6]::register_recv_callback), span: kernel/core/comps/network/src/lib.rs:44:1: 44:76 (#0)]
+
+FLUX checking: DefId(0:26 ~ aster_network[bff6]::register_send_callback) kernel/core/comps/network/src/lib.rs:60:1: 60:76 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:26 ~ aster_network[bff6]::register_send_callback), span: kernel/core/comps/network/src/lib.rs:60:1: 60:76 (#0)]
+
+FLUX checking: DefId(0:28 ~ aster_network[bff6]::handle_rx_softirq) kernel/core/comps/network/src/lib.rs:68:1: 68:23 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:28 ~ aster_network[bff6]::handle_rx_softirq), span: kernel/core/comps/network/src/lib.rs:68:1: 68:23 (#0)]
+
+FLUX checking: DefId(0:29 ~ aster_network[bff6]::handle_tx_softirq) kernel/core/comps/network/src/lib.rs:81:1: 81:23 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:29 ~ aster_network[bff6]::handle_tx_softirq), span: kernel/core/comps/network/src/lib.rs:81:1: 81:23 (#0)]
+
+FLUX checking: DefId(0:30 ~ aster_network[bff6]::raise_send_softirq) kernel/core/comps/network/src/lib.rs:105:1: 105:28 (#0)
+FLUX checking: DefId(0:31 ~ aster_network[bff6]::raise_receive_softirq) kernel/core/comps/network/src/lib.rs:110:1: 110:31 (#0)
+FLUX checking: DefId(0:32 ~ aster_network[bff6]::all_devices) kernel/core/comps/network/src/lib.rs:114:1: 114:56 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:32 ~ aster_network[bff6]::all_devices), span: kernel/core/comps/network/src/lib.rs:114:1: 114:56 (#0)]
+
+FLUX checking: DefId(0:34 ~ aster_network[bff6]::COMPONENT) kernel/core/comps/network/src/lib.rs:122:1: 122:34 (#0)
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:35 ~ aster_network[bff6]::NetDeviceCallbackListRef), span: kernel/core/comps/network/src/lib.rs:135:1: 135:30 (#0)]
+
+
+thread 'rustc' (3355) panicked at crates/flux-middle/src/fhir.rs:1254:13:
+Box<dyn Any>
+note: bug caught [def_id: DefId(0:39 ~ aster_network[bff6]::NetworkDeviceIrqCallbackSet), span: kernel/core/comps/network/src/lib.rs:145:1: 145:35 (#0)]
+
+FLUX checking: DefId(0:44 ~ aster_network[bff6]::{impl#0}::new) kernel/core/comps/network/src/lib.rs:152:5: 152:45 (#0)
+{"$message_type":"diagnostic","message":"internal flux error: crates/flux-refineck/src/checker.rs:1739:17","code":{"code":"E0999","explanation":null},"level":"error","spans":[{"file_name":"kernel/core/comps/network/src/lib.rs","byte_start":5050,"byte_end":5056,"line_start":154,"line_end":154,"column_start":13,"column_end":19,"is_primary":true,"text":[{"text":"            device,","highlight_start":13,"highlight_end":19}],"label":null,"suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"unsupported unsize cast from `Arc<SpinLock<dyn AnyNetworkDevice + '?11, BottomHalfDisabled>>` to `alloc::sync::Arc<ostd::sync::SpinLock<dyn aster_bigtcp::device::AnyNetworkDevice + '?2, aster_softirq::BottomHalfDisabled>, alloc::alloc::Global>`","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"kernel/core/comps/network/src/lib.rs:154:13: \u001b[1m\u001b[91merror[E0999]\u001b[0m: internal flux error: crates/flux-refineck/src/checker.rs:1739:17\n"}
+FLUX checking: DefId(0:46 ~ aster_network[bff6]::{impl#1}::init) kernel/core/comps/network/src/lib.rs:162:5: 162:50 (#0)
+FLUX checking: DefId(0:47 ~ aster_network[bff6]::init) kernel/core/comps/network/src/lib.rs:125:1: 125:44 (#0)
+FLUX checking: DefId(0:50 ~ aster_network[bff6]::_::__INVENTORY) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:515:13: 515:45 (#22)
+FLUX checking: DefId(0:51 ~ aster_network[bff6]::_::__ctor) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:523:13: 523:42 (#22)
+FLUX checking: DefId(0:52 ~ aster_network[bff6]::_::__CTOR) /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/inventory-0.3.24/src/lib.rs:565:13: 565:50 (#22)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  52.83ms
+Functions checked:                                        10
+Min:                                                 93.66µs
+Max:                                                 31.70ms
+Mean:                                                 3.85ms
+Std. Dev.:                                            9.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• register_device                                    31.70ms
+• init                                                2.88ms
+• _::__INVENTORY                                      1.23ms
+• Component::init                                   917.83µs
+• raise_send_softirq                                408.55µs
+────────────────────────────────────────────────────────────
+{"$message_type":"diagnostic","message":"aborting due to 2 previous errors","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 2 previous errors\n"}
+{"$message_type":"diagnostic","message":"aborting due to 1 previous error","code":null,"level":"error","spans":[],"children":[],"rendered":"\u001b[1m\u001b[91merror\u001b[0m: aborting due to 1 previous error\n"}

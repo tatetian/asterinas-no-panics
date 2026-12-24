@@ -1,0 +1,25 @@
+(
+    Generics {
+        parent: None,
+        parent_count: 0,
+        own_params: [
+            GenericParamDef {
+                kind: Base {
+                    has_default: false,
+                },
+                def_id: DefId(1:3553 ~ core[c3cc]::ptr::copy_nonoverlapping::T),
+                index: 0,
+                name: "T",
+            },
+        ],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: None,
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn((*const T)[@src_p], (*mut T)[@dst_p], usize[@count]) -> () requires valid(src_p, count * <(T) as Sized>::size_of()) && aligned_to(src_p, <(T) as Sized>::align_of()) && valid(dst_p, count * <(T) as Sized>::size_of()) && aligned_to(dst_p, <(T) as Sized>::align_of()) && nonoverlapping(src_p, dst_p, count * <(T) as Sized>::size_of()),
+)

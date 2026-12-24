@@ -1,0 +1,33 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:109:1: 109:45>::fmt::{closure#0}` after built
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:109:1: 109:45>::fmt::{closure#0}(_1: &mut {closure@kernel/core/src/sched/sched_class/real_time.rs:117:26: 117:34}, _2: &(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)) -> &sched::sched_class::SchedAttr {
+    debug entity => _2;
+    let mut _0: &sched::sched_class::SchedAttr;
+    let mut _3: &thread::Thread;
+    let _4: &thread::Thread;
+    let mut _5: &alloc::sync::Arc<thread::Thread>;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &((*_2).1: alloc::sync::Arc<thread::Thread>);
+        _4 = <alloc::sync::Arc<thread::Thread> as core::ops::Deref>::deref(move _5) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _3 = &(*_4);
+        StorageDead(_5);
+        _0 = thread::Thread::sched_attr(move _3) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}

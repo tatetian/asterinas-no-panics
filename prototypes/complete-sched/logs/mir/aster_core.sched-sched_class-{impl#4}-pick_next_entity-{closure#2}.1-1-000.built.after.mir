@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:364:1: 364:22>::pick_next_entity::{closure#2}` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:364:1: 364:22>::pick_next_entity::{closure#2}(_1: {closure@kernel/core/src/sched/sched_class/mod.rs:369:22: 369:24}) -> core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)> {
+    debug self__idle => (*(_1.0: &mut sched::sched_class::idle::IdleClassRq));
+    let mut _0: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _2: &mut sched::sched_class::idle::IdleClassRq;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &mut (*(_1.0: &mut sched::sched_class::idle::IdleClassRq));
+        _0 = <sched::sched_class::idle::IdleClassRq as sched::sched_class::SchedClassRq>::pick_next(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

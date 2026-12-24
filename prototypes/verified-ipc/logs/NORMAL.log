@@ -1,0 +1,278 @@
+COMMAND: ['cargo', '+nightly-2026-11-16', 'check', '-Zbuild-std=core,alloc,compiler_builtins', '-Zbuild-std-features=compiler-builtins-mem', '-p', 'aster-core', '--target', 'x86_64-unknown-none', '--message-format', 'short']
+FLUXFLAGS: -Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=20 -Flog-dir=/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/logs/NORMAL
+CONFIG: 
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ enabled = true
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ enabled = true
+14 + [lints]
+   |
+warning: `stoic-ostd-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ enabled = true
+12 + [lints]
+   |
+warning: `stoic-core-specs` (manifest) generated 1 warning
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling syn v1.0.109
+   Compiling zerocopy v0.8.54
+   Compiling autocfg v1.5.1
+   Compiling libc v0.2.186
+   Compiling getrandom v0.3.4
+   Compiling cfg-if v1.0.4
+   Compiling strsim v0.10.0
+   Compiling rustversion v1.0.23
+   Compiling radium v0.7.0
+   Compiling fnv v1.0.7
+   Compiling thiserror v2.0.18
+   Compiling ident_case v1.0.1
+   Compiling const_fn v0.4.12
+   Compiling syn v2.0.118
+   Compiling num-traits v0.2.19
+   Compiling rand_core v0.9.5
+   Compiling x86 v0.52.0
+   Compiling serde_core v1.0.228
+   Compiling either v1.16.0
+   Compiling serde v1.0.228
+   Compiling itertools v0.10.5
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling winnow v0.5.40
+   Compiling indexmap v2.14.0
+   Compiling json v0.12.4
+   Compiling memoffset v0.9.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling paste v1.0.15
+   Compiling darling_core v0.13.4
+   Compiling rand_chacha v0.9.0
+   Compiling flux-attrs-impl v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs-impl)
+   Compiling rand v0.9.5
+   Compiling syn v3.0.10
+   Compiling heapless v0.8.0
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.11
+   Compiling toml_edit v0.19.15
+   Compiling flux-attrs v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs)
+   Compiling smoltcp v0.11.0 (https://github.com/asterinas/smoltcp?tag=r_2026-08-11_1b7629c#56ab8379)
+   Compiling macro_rules_attribute-proc_macro v0.1.3
+   Compiling zerocopy-derive v0.8.54
+   Compiling ptr_meta_derive v0.3.1
+   Compiling thiserror-impl v2.0.18
+   Compiling int-to-c-enum-derive v0.2.0 (/root/no-panic-tools/aster-exp6/ostd/libs/int-to-c-enum/derive)
+   Compiling padding-struct v0.2.0 (/root/no-panic-tools/aster-exp6/ostd/libs/padding-struct)
+   Compiling ostd-pod-macros v0.4.0 (/root/no-panic-tools/aster-exp6/ostd/libs/ostd-pod/macros)
+   Compiling ostd-macros v0.19.0 (/root/no-panic-tools/aster-exp6/ostd/libs/ostd-macros)
+   Compiling darling_macro v0.13.4
+   Compiling toml v0.7.8
+   Compiling darling v0.13.4
+   Compiling typeflags v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/typeflags)
+   Compiling aster-rights-proc v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/aster-rights-proc)
+   Compiling inherit-methods-macro v0.1.0 (https://github.com/asterinas/inherit-methods-macro?rev=98f7e3e#98f7e3eb)
+   Compiling ext-trait-proc_macros v1.0.1
+   Compiling version_check v0.9.5
+   Compiling nougat-proc_macros v0.2.4
+   Compiling ahash v0.8.12
+   Compiling owo-colors v4.3.0
+   Compiling component-macro v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/comp-sys/component-macro)
+   Compiling lending-iterator-proc_macros v0.1.7
+   Compiling unicode-xid v0.2.6
+   Compiling short-vis-path v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/short-vis-path)
+   Compiling const_format_proc_macros v0.2.34
+   Compiling getset v0.1.7
+   Compiling atomic-integer-wrapper v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/atomic-integer-wrapper)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+    Checking bitflags v2.13.0 (/root/no-panic-tools/aster-exp6/flux-vendor/bitflags)
+    Checking log v0.4.33
+    Checking scopeguard v1.2.0
+    Checking bit_field v0.10.4
+    Checking bitflags v1.3.2
+    Checking uguid v2.2.1
+    Checking tap v1.0.1
+    Checking wyz v0.5.1
+    Checking volatile v0.4.6
+    Checking lock_api v0.4.14
+    Checking raw-cpuid v10.7.0
+    Checking ptr_meta v0.3.1
+    Checking funty v2.0.0
+    Checking x86_64 v0.15.5
+    Checking multiboot2-common v0.3.0
+    Checking uefi-raw v0.12.0
+    Checking uefi-raw v0.14.0
+    Checking spin v0.9.9
+    Checking bitvec v1.1.1
+    Checking lazy_static v1.5.0
+    Checking iced-x86 v1.21.0
+    Checking gimli v0.34.0
+    Checking int-to-c-enum v0.2.0 (/root/no-panic-tools/aster-exp6/ostd/libs/int-to-c-enum)
+    Checking smallvec v1.15.2
+    Checking acpi v5.2.0
+    Checking uart_16550 v0.10.0
+    Checking unwinding v0.2.11
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp6/ostd/libs/id-alloc)
+    Checking volatile v0.6.1
+    Checking ostd-test v0.19.0 (/root/no-panic-tools/aster-exp6/ostd/libs/ostd-test)
+    Checking multiboot2 v0.24.1
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp6/ostd/libs/align_ext)
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp6/ostd/libs/linux-bzimage/boot-params)
+    Checking gimli v0.28.1
+    Checking inventory v0.3.24
+    Checking typeflags-util v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/typeflags-util)
+    Checking component v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/comp-sys/component)
+    Checking intrusive-collections v0.9.7
+    Checking aster-rights v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/aster-rights)
+    Checking byteorder v1.5.0
+    Checking stable_deref_trait v1.2.1
+    Checking hash32 v0.3.1
+    Checking managed v0.8.0
+    Checking io-util v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/io-util)
+    Checking allocator-api2 v0.2.21
+    Checking takeable v0.2.2
+    Checking jhash v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/jhash)
+    Checking flux-core v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:35:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:38:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:41:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/lib.rs:44:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+    Checking macro_rules_attribute v0.1.3
+    Checking ext-trait v1.0.1
+    Checking foldhash v0.2.0
+    Checking nougat v0.2.4
+warning: `flux-core` (lib) generated 17 warnings
+    Checking flux-alloc v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:7:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:10:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:13:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:16:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:19:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:24:11: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/flux-alloc/src/lib.rs:30:7: warning: unexpected `cfg` condition name: `flux`
+    Checking once_cell v1.21.4
+    Checking extension-traits v1.0.1
+    Checking never-say-never v6.6.666
+warning: `flux-alloc` (lib) generated 10 warnings
+    Checking polonius-the-crab v0.2.1
+    Checking konst_macro_rules v0.2.19
+    Checking tdx-guest v0.5.0
+    Checking lending-iterator v0.1.7
+    Checking chrono v0.4.45
+    Checking hashbrown v0.16.1
+    Checking konst v0.2.20
+    Checking ostd-pod v0.4.0 (/root/no-panic-tools/aster-exp6/ostd/libs/ostd-pod)
+    Checking powerfmt v0.2.0
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp6/ostd)
+    Checking deranged v0.5.8
+    Checking time-core v0.1.9
+    Checking zero v0.1.3
+    Checking adler2 v2.0.1
+    Checking num-conv v0.2.2
+    Checking font8x8 v0.2.7
+    Checking miniz_oxide v0.8.9
+    Checking xmas-elf v0.10.0
+    Checking lru v0.16.4
+    Checking const_format v0.2.36
+    Checking cpio-decoder v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/cpio-decoder)
+    Checking stoic-core-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs)
+    Checking sparse-id-alloc v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/sparse-id-alloc)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/src/lib.rs:2:13: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/src/lib.rs:4:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/src/lib.rs:6:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/src/lib.rs:9:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/src/lib.rs:66:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs/src/lib.rs:101:7: warning: unexpected `cfg` condition name: `flux`
+    Checking logo-ascii-art v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/logo-ascii-art)
+warning: `stoic-core-specs` (lib) generated 6 warnings
+    Checking keyable-arc v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/keyable-arc)
+    Checking time v0.3.53
+    Checking hashbrown v0.14.5
+    Checking osdk-heap-allocator v0.19.0 (/root/no-panic-tools/aster-exp6/osdk/deps/heap-allocator)
+    Checking aster-console v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/console)
+    Checking aster-input v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/input)
+    Checking aster-fuse v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/aster-fuse)
+    Checking aster-cmdline v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/cmdline)
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/ring-buffer)
+    Checking xarray v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/xarray)
+    Checking aster-framebuffer v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/framebuffer)
+    Checking aster-util v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/aster-util)
+    Checking osdk-frame-allocator v0.19.0 (/root/no-panic-tools/aster-exp6/osdk/deps/frame-allocator)
+    Checking aster-logger v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/logger)
+    Checking aster-softirq v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/softirq)
+    Checking device-id v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/device-id)
+    Checking aster-systree v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/systree)
+    Checking stoic-ostd-specs v0.1.0 (/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs)
+    Checking aster-time v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/time)
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/src/lib.rs:3:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/src/lib.rs:5:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/src/lib.rs:8:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/src/lib.rs:64:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/src/lib.rs:83:7: warning: unexpected `cfg` condition name: `flux`
+/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs/src/lib.rs:106:7: warning: unexpected `cfg` condition name: `flux`
+warning: `stoic-ostd-specs` (lib) generated 6 warnings
+    Checking dma-pool v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/dma-pool)
+    Checking aster-device v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/device)
+    Checking aster-block v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/block)
+    Checking aster-bigtcp v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/libs/aster-bigtcp)
+    Checking aster-pci v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/pci)
+    Checking aster-nvme v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/nvme)
+    Checking aster-network v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/network)
+    Checking aster-virtio v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core/comps/virtio)
+    Checking aster-core v0.1.0 (/root/no-panic-tools/aster-exp6/kernel/core)
+warning: unused dependency `stoic-core-specs`
+ --> kernel/core/Cargo.toml:9:1
+  |
+9 | stoic-core-specs = { path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-core-specs" }
+  | ^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `stoic-core-specs`
+warning: unused dependency `stoic-ostd-specs`
+  --> kernel/core/Cargo.toml:10:1
+   |
+10 | stoic-ostd-specs = { path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ipc/specs/stoic-ostd-specs" }
+   | ^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `stoic-ostd-specs`
+warning: `aster-core` (manifest) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 20s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+
+EXIT: 0
+ELAPSED_SECONDS: 80.261

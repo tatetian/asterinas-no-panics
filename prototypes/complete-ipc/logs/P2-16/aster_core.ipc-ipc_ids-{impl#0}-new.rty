@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(0:9302 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}),
+        ),
+        parent_count: 1,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(0:9302 ~ aster_core[9fb1]::ipc::ipc_ids::{impl#0}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(RangedU32<Leaf(1), AliasConst(anon {constant#1}[...])>[@n]) -> IpcIds<T>[IpcIds { n.0 }],
+)

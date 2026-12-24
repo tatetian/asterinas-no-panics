@@ -1,0 +1,93 @@
+error[E0999]: call to alloc[2c3a]::vec::{impl#45}::push may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:29:9
+   |
+29 |         image.push(0);
+   |         ^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:27:14
+   |
+27 |         image[3] = 0x08;
+   |              ^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/slice/index.rs:48:57
+
+error[E0999]: call to alloc[2c3a]::vec::from_elem_global may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:26:25
+   |
+26 |         let mut image = vec![0u8; 10];
+   |                         ^^^^^^^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#17}::index_mut may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:27:14
+   |
+27 |         image[3] = 0x08;
+   |              ^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:30:14
+   |
+30 |         Some(strip_name(&image).len())
+   |              ^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:15:34
+   |
+15 |     #[flux::sig(fn(buf: &[u8]{n: n >= 10}) -> &[u8])]
+   |                                  ^^^^^^^
+
+error[E0999]: call to alloc[2c3a]::vec::{impl#4}::extend_from_slice may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:28:9
+   |
+28 |         image.extend_from_slice(name);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: call to core[223e]::slice::iter::{impl#171}::any may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:37:12
+   |
+37 |         if indices.iter().any(|&i| i >= table.len()) {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:40:14
+   |
+40 |         Some(gather(table, indices))
+   |              ^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:32:59
+   |
+32 |     #[flux::sig(fn(table: &[u64][@n], indices: &[usize{v: v < n}]) -> Vec<u64>)]
+   |                                                           ^^^^^
+
+error[E0999]: call to core[223e]::slice::iter::{impl#171}::position may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:18:16
+   |
+18 |         pos += buf[pos..].iter().position(|&b| b == 0).unwrap() + 1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: refinement type error
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:18:16
+   |
+18 |         pos += buf[pos..].iter().position(|&b| b == 0).unwrap() + 1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ a precondition cannot be proved
+   |
+note: this is the condition that cannot be proved
+  --> lib/flux-core/src/option.rs:46:23
+
+error[E0999]: call to core[223e]::iter::traits::iterator::Iterator::collect may panic: MightPanic(Transitive)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:34:9
+   |
+34 |         indices.iter().map(|i| table[*i]).collect()
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/experiments/p16_annotated_iterator.rs:34:32
+   |
+34 |         indices.iter().map(|i| table[*i]).collect()
+   |                                ^^^^^^^^^
+
+error: aborting due to 12 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

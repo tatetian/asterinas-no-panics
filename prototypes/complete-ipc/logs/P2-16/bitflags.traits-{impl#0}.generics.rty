@@ -1,0 +1,15 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(16:120 ~ bitflags[9a35]::traits::{impl#0}::B),
+            index: 0,
+            name: "B",
+        },
+    ],
+    has_self: false,
+}

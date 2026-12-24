@@ -1,0 +1,21 @@
+// MIR for `sched::stats::loadavg::LOAD_AVG` before SimplifyCfg-post-analysis
+
+static sched::stats::loadavg::LOAD_AVG: ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled> = {
+    let mut _0: ostd::sync::RwLock<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>;
+    let mut _1: [aster_util::fixed_point::FixedU32<11>; 3];
+
+    bb0: {
+        StorageLive(_1);
+        _1 = [const aster_util::fixed_point::FixedU32::<11>::ZERO; 3];
+        _0 = ostd::sync::RwLock::<[aster_util::fixed_point::FixedU32<11>; 3], ostd::sync::LocalIrqDisabled>::new(move _1) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

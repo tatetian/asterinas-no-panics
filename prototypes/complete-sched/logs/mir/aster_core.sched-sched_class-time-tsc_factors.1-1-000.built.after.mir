@@ -1,0 +1,38 @@
+// MIR for `sched::sched_class::time::tsc_factors` after built
+
+fn sched::sched_class::time::tsc_factors() -> (u64, u64) {
+    let mut _0: (u64, u64);
+    let mut _1: &(u64, u64);
+    let mut _2: &spin::once::Once<(u64, u64)>;
+    let _3: &spin::once::Once<(u64, u64)>;
+    let mut _4: {closure@kernel/core/src/sched/sched_class/time.rs:12:24: 12:26};
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = const {alloc30258: &spin::once::Once<(u64, u64)>};
+        _2 = &(*_3);
+        StorageLive(_4);
+        _4 = {closure@kernel/core/src/sched/sched_class/time.rs:12:24: 12:26};
+        _1 = spin::once::Once::<(u64, u64)>::call_once::<{closure@kernel/core/src/sched/sched_class/time.rs:12:24: 12:26}>(move _2, move _4) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_2);
+        _0 = copy (*_1);
+        StorageDead(_3);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}
+
+alloc30258 (static: sched::sched_class::time::tsc_factors::FACTORS, size: 24, align: 8) {
+    0x00 │ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ │ ░░░░░░░░░░░░░░░░
+    0x10 │ 00 __ __ __ __ __ __ __                         │ .░░░░░░░
+}

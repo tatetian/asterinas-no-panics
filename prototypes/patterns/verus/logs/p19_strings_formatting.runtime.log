@@ -1,0 +1,10 @@
+$ /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/verus/logs/p19_strings_formatting.test-bin
+
+running 4 tests
+test tests::formatter_error - should panic ... ok
+test tests::invalid_encoding - should panic ... ok
+test tests::valid_formatting_and_boundaries ... ok
+test tests::split_character - should panic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

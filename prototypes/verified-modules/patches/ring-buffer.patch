@@ -1,0 +1,34 @@
+diff --git a/kernel/libs/ring-buffer/Cargo.toml b/kernel/libs/ring-buffer/Cargo.toml
+index 6d3d9e918..90235ed54 100644
+--- a/kernel/libs/ring-buffer/Cargo.toml
++++ b/kernel/libs/ring-buffer/Cargo.toml
+@@ -10,3 +10,13 @@ ostd-pod.workspace = true
+ 
+ [lints]
+ workspace = true
++
++[package.metadata.flux]
++enabled = true
++no-panic = true
++check-overflow = "lazy"
++
++[dependencies.stoic-core-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-core-specs"
++[dependencies.stoic-ostd-specs]
++path = "/root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-modules/specs/stoic-ostd-specs"
+diff --git a/kernel/libs/ring-buffer/src/lib.rs b/kernel/libs/ring-buffer/src/lib.rs
+index cc7274cf6..a1c53410e 100644
+--- a/kernel/libs/ring-buffer/src/lib.rs
++++ b/kernel/libs/ring-buffer/src/lib.rs
+@@ -2,6 +2,11 @@
+ 
+ #![no_std]
+ 
++#[cfg(flux)]
++extern crate stoic_core_specs;
++#[cfg(flux)]
++extern crate stoic_ostd_specs;
++
+ extern crate alloc;
+ 
+ use alloc::sync::Arc;

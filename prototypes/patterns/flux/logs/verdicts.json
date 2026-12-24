@@ -1,0 +1,22 @@
+{
+  "p01_guarded_index.rs": "verified-as-is",
+  "p02_newtype_index.rs": "verified-refactored",
+  "p03_loop_index.rs": "verified-refactored",
+  "p04_nonzero_divisor.rs": "verified-annotated",
+  "p05_lifecycle_option.rs": "needs-trusted",
+  "p06_dynamic_type.rs": "verified-refactored",
+  "p07_weak_upgrade.rs": "needs-trusted",
+  "p08_init_once.rs": "needs-trusted",
+  "p09_task_context.rs": "verified-refactored",
+  "p10_refcell_borrow.rs": "needs-trusted",
+  "p11_locked_collection.rs": "needs-trusted",
+  "p12_ostd_contract.rs": "verified-refactored",
+  "p13_caller_assert.rs": "verified-refactored",
+  "p14_range_unreachable.rs": "verified-refactored",
+  "p15_trait_dispatch.rs": "needs-trusted",
+  "p16_iterator_closure.rs": "needs-trusted",
+  "p17_conversions.rs": "verified-refactored",
+  "p18_time_arithmetic.rs": "verified-refactored",
+  "p19_strings_formatting.rs": "not-expressible",
+  "p20_sleep_in_atomic.rs": "not-expressible"
+}

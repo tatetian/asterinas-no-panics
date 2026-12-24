@@ -1,0 +1,1059 @@
+{
+  "revision": "b995536e38d08dd850ff82ef6146aa8e63cbba47",
+  "scope": "Top 30 in deterministic inference order; source review only; no kernel panic reproduction",
+  "sites": [
+    {
+      "rank": 1,
+      "bb": 10,
+      "callee": "aster_core::fs::fs_impls::exfat::inode::{impl#6}::ino",
+      "chain": [
+        "aster_core::fs::fs_impls::exfat::inode::{impl#6}::ino",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::fs_impls::devpts::{impl#4}::readdir_at::{closure#0}::{closure#0}",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "&mut {closure@kernel/core/src/fs/fs_impls/devpts/mod.rs:223:64: 223:69}"
+        },
+        {
+          "local": 31,
+          "parameter": false,
+          "type": "&ostd::sync::RwLockReadGuard<'_, aster_util::slot_vec::SlotVec<(alloc::string::String, alloc::sync::Arc<dyn fs::vfs::fs_apis::inode::Inode>)>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "node.ino()",
+      "span": "kernel/core/src/fs/fs_impls/devpts/mod.rs:225:54: 225:64",
+      "verdict": "false positive: conservative dispatch",
+      "review": "The devpts slave table is populated with PtySlaveInode (devpts/mod.rs:91-96), whose metadata uses spin RwLock (slave.rs:29,90-95). CHA selects unrelated ExfatInode methods."
+    },
+    {
+      "rank": 2,
+      "bb": 12,
+      "callee": "aster_core::fs::fs_impls::exfat::inode::{impl#6}::type_",
+      "chain": [
+        "aster_core::fs::fs_impls::exfat::inode::{impl#6}::type_",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::fs_impls::devpts::{impl#4}::readdir_at::{closure#0}::{closure#0}",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "&mut {closure@kernel/core/src/fs/fs_impls/devpts/mod.rs:223:64: 223:69}"
+        },
+        {
+          "local": 31,
+          "parameter": false,
+          "type": "&ostd::sync::RwLockReadGuard<'_, aster_util::slot_vec::SlotVec<(alloc::string::String, alloc::sync::Arc<dyn fs::vfs::fs_apis::inode::Inode>)>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "node.type_()",
+      "span": "kernel/core/src/fs/fs_impls/devpts/mod.rs:225:66: 225:78",
+      "verdict": "false positive: conservative dispatch",
+      "review": "The devpts slave table is populated with PtySlaveInode (devpts/mod.rs:91-96), whose metadata uses spin RwLock (slave.rs:29,90-95). CHA selects unrelated ExfatInode methods."
+    },
+    {
+      "rank": 3,
+      "bb": 48,
+      "callee": "aster_core::fs::fs_impls::exfat::inode::{impl#6}::fs",
+      "chain": [
+        "aster_core::fs::fs_impls::exfat::inode::{impl#6}::fs",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::vfs::notify::inotify::{impl#1}::add_watch",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::SpinLockGuard<'_, hashbrown::HashMap<u32, fs::vfs::notify::inotify::SubscriberEntry>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "inode.fs()",
+      "span": "kernel/core/src/fs/vfs/notify/inotify.rs:187:9: 187:19",
+      "verdict": "real hazard: source-confirmed potential sleep",
+      "review": "Inotify watch_map SpinLock stays held. The inode can belong to exFAT; ExfatInode::fs and ::ino take inner RwMutex::read (exfat/inode.rs:1598,1472). Contention can reach the atomic-mode panic. No kernel execution/reproduction was performed."
+    },
+    {
+      "rank": 4,
+      "bb": 19,
+      "callee": "aster_core::fs::fs_impls::exfat::inode::{impl#6}::fs",
+      "chain": [
+        "aster_core::fs::fs_impls::exfat::inode::{impl#6}::fs",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::vfs::notify::inotify::{impl#1}::remove_watch",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 3,
+          "parameter": false,
+          "type": "ostd::sync::SpinLockGuard<'_, hashbrown::HashMap<u32, fs::vfs::notify::inotify::SubscriberEntry>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "inode.fs()",
+      "span": "kernel/core/src/fs/vfs/notify/inotify.rs:219:13: 219:23",
+      "verdict": "real hazard: source-confirmed potential sleep",
+      "review": "Inotify watch_map SpinLock stays held. The inode can belong to exFAT; ExfatInode::fs and ::ino take inner RwMutex::read (exfat/inode.rs:1598,1472). Contention can reach the atomic-mode panic. No kernel execution/reproduction was performed."
+    },
+    {
+      "rank": 5,
+      "bb": 63,
+      "callee": "aster_core::fs::fs_impls::exfat::inode::{impl#6}::fs",
+      "chain": [
+        "aster_core::fs::fs_impls::exfat::inode::{impl#6}::fs",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::vfs::notify::inotify::{impl#3}::dump_proc_fdinfo::{impl#0}::fmt",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 105,
+          "parameter": false,
+          "type": "ostd::sync::SpinLockGuard<'_, hashbrown::HashMap<u32, fs::vfs::notify::inotify::SubscriberEntry>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "inode.fs()",
+      "span": "kernel/core/src/fs/vfs/notify/inotify.rs:394:32: 394:42",
+      "verdict": "real hazard: source-confirmed potential sleep",
+      "review": "Inotify watch_map SpinLock stays held. The inode can belong to exFAT; ExfatInode::fs and ::ino take inner RwMutex::read (exfat/inode.rs:1598,1472). Contention can reach the atomic-mode panic. No kernel execution/reproduction was performed."
+    },
+    {
+      "rank": 6,
+      "bb": 68,
+      "callee": "aster_core::fs::fs_impls::exfat::inode::{impl#6}::ino",
+      "chain": [
+        "aster_core::fs::fs_impls::exfat::inode::{impl#6}::ino",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::vfs::notify::inotify::{impl#3}::dump_proc_fdinfo::{impl#0}::fmt",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 105,
+          "parameter": false,
+          "type": "ostd::sync::SpinLockGuard<'_, hashbrown::HashMap<u32, fs::vfs::notify::inotify::SubscriberEntry>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "inode.ino()",
+      "span": "kernel/core/src/fs/vfs/notify/inotify.rs:399:25: 399:36",
+      "verdict": "real hazard: source-confirmed potential sleep",
+      "review": "Inotify watch_map SpinLock stays held. The inode can belong to exFAT; ExfatInode::fs and ::ino take inner RwMutex::read (exfat/inode.rs:1598,1472). Contention can reach the atomic-mode panic. No kernel execution/reproduction was performed."
+    },
+    {
+      "rank": 7,
+      "bb": 51,
+      "callee": "aster_core::vm::page_cache::vmo::{impl#10}::decommit_pages",
+      "chain": [
+        "aster_core::vm::page_cache::vmo::{impl#10}::decommit_pages",
+        "aster_core::vm::page_cache::cache_page::{impl#5}::wait_until_finish_writing_back",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::vm::page_cache::{impl#0}::resize",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 101,
+          "parameter": false,
+          "type": "xarray::LockedXArray<'_, ostd::mm::Frame<vm::page_cache::cache_page::CachePageMeta>>"
+        }
+      ],
+      "kind": "direct",
+      "source": "backed_vmo.decommit_pages(locked_rmap, locked_pages, &decommit_range)",
+      "span": "kernel/core/src/vm/page_cache/mod.rs:286:17: 286:86",
+      "verdict": "false positive: guard consumed and released in callee",
+      "review": "decommit_pages consumes LockedXArray, passes it into remove_pages_in, which drops it on return; page waits happen afterwards (vmo/mod.rs:1165-1190,1257-1288). A context-insensitive may_sleep summary cannot express this release."
+    },
+    {
+      "rank": 8,
+      "bb": 65,
+      "callee": "aster_core::fs::fs_impls::ext2::impl_for_vfs::fs::{impl#0}::sb",
+      "chain": [
+        "aster_core::fs::fs_impls::ext2::impl_for_vfs::fs::{impl#0}::sb",
+        "aster_core::fs::fs_impls::ext2::fs::{impl#1}::super_block",
+        "ostd::sync::rwmutex::{impl#1}::read",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::fs::vfs::notify::inotify::{impl#3}::dump_proc_fdinfo::{impl#0}::fmt",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 105,
+          "parameter": false,
+          "type": "ostd::sync::SpinLockGuard<'_, hashbrown::HashMap<u32, fs::vfs::notify::inotify::SubscriberEntry>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "dyn",
+      "source": "inode.fs().sb()",
+      "span": "kernel/core/src/fs/vfs/notify/inotify.rs:394:32: 394:47",
+      "verdict": "real hazard: source-confirmed potential sleep",
+      "review": "Inotify fdinfo formatting holds watch_map SpinLock while calling FileSystem::sb. Ext2Fs::sb calls super_block(), which takes a sleeping RwMutex read lock (ext2/impl_for_vfs/fs.rs:44; ext2/fs.rs:236). Contention can reach the atomic-mode panic."
+    },
+    {
+      "rank": 9,
+      "bb": 3,
+      "callee": "aster_core::net::socket::ip::stream::{impl#1}::new_accepted",
+      "chain": [
+        "aster_core::net::socket::ip::stream::{impl#1}::new_accepted",
+        "aster_core::net::socket::new_socket_common",
+        "aster_core::fs::fs_impls::pseudofs::sockfs::{impl#0}::new_path",
+        "aster_core::fs::fs_impls::pseudofs::sockfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#1}::try_accept::{closure#0}",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::ip::stream::OptionSet, ostd::sync::PreemptDisabled>"
+        },
+        {
+          "local": 13,
+          "parameter": false,
+          "type": "&ostd::sync::RwLockReadGuard<'_, net::socket::ip::stream::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "Self::new_accepted(\n                connected_stream,\n                self.family,\n                &listener_options,\n                &self.timeouts,\n                is_nonblocking,\n            )",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:320:35: 326:14",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix is the lazy SockFs singleton initializer. fs::init -> fs_impls::init -> pseudofs::init calls sockfs::init, which initializes its singleton before runtime sockets (pseudofs/mod.rs:159-169; sockfs.rs:21-24). Later Once calls skip this initializer."
+    },
+    {
+      "rank": 10,
+      "bb": 6,
+      "callee": "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+      "chain": [
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::process::rlimit::{impl#2}::set_raw_rlimit",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 11,
+          "parameter": false,
+          "type": "ostd::sync::SpinLockGuard<'_, (), ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "UserNamespace::get_init_singleton()",
+      "span": "kernel/core/src/process/rlimit.rs:158:32: 158:67",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 11,
+      "bb": 28,
+      "callee": "aster_core::vm::page_cache::cache_page::{impl#3}::ensure_init",
+      "chain": [
+        "aster_core::vm::page_cache::cache_page::{impl#3}::ensure_init",
+        "aster_core::vm::page_cache::cache_page::{impl#3}::lock_guard",
+        "aster_core::vm::page_cache::cache_page::lock_page",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::vm::page_cache::vmo::{impl#10}::commit_on_internal",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 19,
+          "parameter": false,
+          "type": "xarray::CursorMut<'_, ostd::mm::Frame<vm::page_cache::cache_page::CachePageMeta>, xarray::mark::NoneMark>"
+        }
+      ],
+      "kind": "direct",
+      "source": "page.ensure_init(|locked_page| self.backend.read_page(page_idx, locked_page))",
+      "span": "kernel/core/src/vm/page_cache/vmo/mod.rs:1214:13: 1214:90",
+      "verdict": "false positive: stale reference-containing local",
+      "review": "commit_on_internal explicitly drops locked_pages at vmo/mod.rs:1211 before ensure_init at 1214. CursorMut retains a type-level guard reference but is never used again; maybe-initialized is longer than its NLL borrow lifetime."
+    },
+    {
+      "rank": 12,
+      "bb": 7,
+      "callee": "aster_core::net::socket::ip::stream::{impl#1}::try_accept::{closure#0}",
+      "chain": [
+        "aster_core::net::socket::ip::stream::{impl#1}::try_accept::{closure#0}",
+        "aster_core::net::socket::ip::stream::{impl#1}::new_accepted",
+        "aster_core::net::socket::new_socket_common",
+        "aster_core::fs::fs_impls::pseudofs::sockfs::{impl#0}::new_path",
+        "aster_core::fs::fs_impls::pseudofs::sockfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#1}::try_accept",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 3,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, takeable::Takeable<net::socket::ip::stream::State>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "listen_stream.try_accept().map(|connected_stream| {\n            let remote_endpoint = connected_stream.remote_endpoint();\n            let listener_options = self.options.read();\n            let accepted_socket = Self::new_accepted(\n                connected_stream,\n                self.family,\n                &listener_options,\n                &sel",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:317:24: 328:11",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix is the lazy SockFs singleton initializer. fs::init -> fs_impls::init -> pseudofs::init calls sockfs::init, which initializes its singleton before runtime sockets (pseudofs/mod.rs:159-169; sockfs.rs:21-24). Later Once calls skip this initializer."
+    },
+    {
+      "rank": 13,
+      "bb": 9,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::get_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::get_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::datagram::{impl#4}::get_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 19,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::ip::datagram::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .get_option(option, &(&*inner, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/ip/datagram/mod.rs:263:15: 265:60",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 14,
+      "bb": 4,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::set_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::set_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::datagram::{impl#4}::set_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, net::socket::ip::datagram::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .set_option(option, &(&*inner, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/ip/datagram/mod.rs:280:37: 282:60",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 15,
+      "bb": 11,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::get_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::get_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#4}::get_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 18,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, takeable::Takeable<net::socket::ip::stream::State>, ostd::sync::PreemptDisabled>"
+        },
+        {
+          "local": 20,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::ip::stream::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .get_option(option, &(state.as_ref(), &self.timeouts))",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:655:15: 657:67",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 16,
+      "bb": 5,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::set_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::set_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#4}::set_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 3,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, takeable::Takeable<net::socket::ip::stream::State>, ostd::sync::PreemptDisabled>"
+        },
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, net::socket::ip::stream::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "socket.set_option(option, &(state.as_ref(), &*tcp, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:742:13: 742:80",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 17,
+      "bb": 9,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::get_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::get_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::netlink::common::{impl#2}::get_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 19,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::netlink::common::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .get_option(option, &(&*inner, self.socket_type, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/netlink/common/mod.rs:217:15: 219:78",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 18,
+      "bb": 4,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::set_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::set_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::netlink::common::{impl#2}::set_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, net::socket::netlink::common::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .set_option(option, &(&*inner, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/netlink/common/mod.rs:234:15: 236:60",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 19,
+      "bb": 13,
+      "callee": "aster_core::net::socket::netlink::common::do_netlink_setsockopt",
+      "chain": [
+        "aster_core::net::socket::netlink::common::do_netlink_setsockopt",
+        "aster_core::net::socket::netlink::common::{impl#7}::add_groups",
+        "aster_core::net::socket::netlink::common::bound::{impl#0}::add_groups",
+        "aster_core::net::socket::netlink::table::{impl#4}::add_groups",
+        "ostd::sync::rwmutex::{impl#1}::write",
+        "ostd::sync::wait::{impl#0}::wait_until",
+        "ostd::sync::wait::{impl#4}::wait_until_or_cancelled",
+        "ostd::sync::wait::{impl#4}::wait",
+        "ostd::sync::wait::{impl#6}::do_wait",
+        "ostd::task::scheduler::park_current",
+        "ostd::task::scheduler::reschedule",
+        "ostd::task::processor::switch_to_task",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::netlink::common::{impl#2}::set_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 38,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, net::socket::netlink::common::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "do_netlink_setsockopt(option, options, &mut inner)",
+      "span": "kernel/core/src/net/socket/netlink/common/mod.rs:243:9: 243:59",
+      "verdict": "false positive: guard consumed and released in callee",
+      "review": "do_netlink_setsockopt takes ownership of options and drops it in both membership-update branches before add_groups/drop_groups (netlink/common/mod.rs:317-340)."
+    },
+    {
+      "rank": 20,
+      "bb": 14,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::get_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::get_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::unix::datagram::socket::{impl#4}::get_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 34,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::unix::datagram::socket::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .get_option(option, &(&self.local_receiver, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/unix/datagram/socket.rs:234:15: 236:73",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 21,
+      "bb": 2,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::set_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::set_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::unix::datagram::socket::{impl#4}::set_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 3,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, net::socket::unix::datagram::socket::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .set_option(option, &(&self.local_receiver, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/unix/datagram/socket.rs:251:15: 253:73",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 22,
+      "bb": 19,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::get_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::get_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::unix::stream::socket::{impl#5}::get_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 40,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::unix::stream::socket::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .get_option(option, &(state.as_ref(), self.socket_type, &self.timeouts))",
+      "span": "kernel/core/src/net/socket/unix/stream/socket.rs:434:15: 436:85",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 23,
+      "bb": 5,
+      "callee": "aster_core::net::socket::util::options::{impl#1}::set_option",
+      "chain": [
+        "aster_core::net::socket::util::options::{impl#1}::set_option",
+        "aster_core::net::socket::util::options::check_current_privileged",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::unix::stream::socket::{impl#5}::set_option",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, net::socket::unix::stream::socket::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "options\n            .socket\n            .set_option(option, &(state.as_ref(), &self.timeouts))",
+      "span": "kernel/core/src/net/socket/unix/stream/socket.rs:451:15: 453:67",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 24,
+      "bb": 17,
+      "callee": "aster_core::net::socket::ip::stream::init::{impl#0}::connect",
+      "chain": [
+        "aster_core::net::socket::ip::stream::init::{impl#0}::connect",
+        "aster_core::net::socket::ip::stream::init::bind_port",
+        "aster_core::net::socket::ip::common::resolve_bind_iface_and_config",
+        "aster_core::net::socket::util::port_privilege::check_port_privilege",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#1}::start_connect::{closure#0}",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "{closure@kernel/core/src/net/socket/ip/stream/mod.rs:230:68: 230:85}"
+        },
+        {
+          "local": 115,
+          "parameter": false,
+          "type": "&ostd::sync::RwLockReadGuard<'_, net::socket::ip::stream::OptionSet, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "init_stream.connect(\n                remote_endpoint,\n                self.family,\n                &raw_option,\n                options.socket.reuse_addr(),\n                StreamObserver::new(self.pollee.clone()),\n            )",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:259:55: 265:14",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 25,
+      "bb": 16,
+      "callee": "aster_core::net::socket::ip::stream::init::{impl#0}::bind",
+      "chain": [
+        "aster_core::net::socket::ip::stream::init::{impl#0}::bind",
+        "aster_core::net::socket::ip::stream::init::bind_port",
+        "aster_core::net::socket::ip::common::resolve_bind_iface_and_config",
+        "aster_core::net::socket::util::port_privilege::check_port_privilege",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#4}::bind",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 12,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, takeable::Takeable<net::socket::ip::stream::State>, ostd::sync::PreemptDisabled>"
+        }
+      ],
+      "kind": "direct",
+      "source": "init_stream.bind(&endpoint, self.family, can_reuse)",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:465:9: 465:60",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 26,
+      "bb": 6,
+      "callee": "aster_core::net::socket::ip::stream::{impl#1}::start_connect::{closure#0}",
+      "chain": [
+        "aster_core::net::socket::ip::stream::{impl#1}::start_connect::{closure#0}",
+        "aster_core::net::socket::ip::stream::init::{impl#0}::connect",
+        "aster_core::net::socket::ip::stream::init::bind_port",
+        "aster_core::net::socket::ip::common::resolve_bind_iface_and_config",
+        "aster_core::net::socket::util::port_privilege::check_port_privilege",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton",
+        "aster_core::process::namespace::user_ns::{impl#0}::get_init_singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#10}::new",
+        "aster_core::fs::fs_impls::pseudofs::nsfs::{impl#0}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton",
+        "aster_core::fs::fs_impls::pseudofs::{impl#1}::singleton::{closure#0}",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#0}::acquire",
+        "aster_core::fs::fs_impls::pseudofs::allocator::{impl#2}::allocate",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "conservative_dispatch_only": false,
+      "direct_witness": true,
+      "function": "aster_core::net::socket::ip::stream::{impl#1}::start_connect",
+      "graph_safe": false,
+      "guards": [
+        {
+          "local": 5,
+          "parameter": false,
+          "type": "ostd::sync::RwLockWriteGuard<'_, takeable::Takeable<net::socket::ip::stream::State>, ostd::sync::PreemptDisabled>"
+        },
+        {
+          "local": 7,
+          "parameter": false,
+          "type": "ostd::sync::RwLockReadGuard<'_, net::socket::ip::stream::OptionSet, ostd::sync::PreemptDisabled>"
+        },
+        {
+          "local": 19,
+          "parameter": false,
+          "type": "{closure@kernel/core/src/net/socket/ip/stream/mod.rs:230:68: 230:85}"
+        }
+      ],
+      "kind": "direct",
+      "source": "state.borrow_result(|mut owned_state| {\n            let mut init_stream = match owned_state {\n                State::Init(init_stream) => init_stream,\n                State::Connecting(_) if is_nonblocking => {\n                    return (\n                        owned_state,\n                        (\n                            Some(Err(errno!(EAL",
+      "span": "kernel/core/src/net/socket/ip/stream/mod.rs:230:48: 287:11",
+      "verdict": "guarded by runtime Once state",
+      "review": "The shown sleeping suffix initializes the initial UserNamespace/nsfs singleton. create_init_process initializes UserNamespace at process/init_proc.rs:63 before process.run; the reviewed calls are runtime process/socket operations. Once skips this initializer afterwards. This judgement discharges the displayed suffix, not all alternative CHA paths."
+    },
+    {
+      "rank": 27,
+      "bb": 1,
+      "callee": "aster_block::request_queue::{impl#2}::fmt",
+      "chain": [
+        "aster_block::request_queue::{impl#2}::fmt",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "direct_witness": true,
+      "function": "ostd::sync::rwlock::{impl#14}::fmt",
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "&sync::rwlock::RwLockReadGuard<'_, T, G>"
+        }
+      ],
+      "kind": "trait-generic",
+      "source": "fmt::Debug::fmt(&**self, f)",
+      "span": "ostd/src/sync/rwlock.rs:308:9: 308:36",
+      "verdict": "false positive: conservative dispatch",
+      "review": "Generic guard Debug formatting is connected to every Debug implementation, selecting BioRequestSingleQueue::fmt and its Mutex (block/src/request_queue.rs:124). No concrete kernel instantiation pairing this guard with that type is established; the warning is not proof of such a call."
+    },
+    {
+      "rank": 28,
+      "bb": 1,
+      "callee": "aster_block::request_queue::{impl#2}::fmt",
+      "chain": [
+        "aster_block::request_queue::{impl#2}::fmt",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "direct_witness": true,
+      "function": "ostd::sync::rwlock::{impl#19}::fmt",
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "&sync::rwlock::RwLockWriteGuard<'_, T, G>"
+        }
+      ],
+      "kind": "trait-generic",
+      "source": "fmt::Debug::fmt(&**self, f)",
+      "span": "ostd/src/sync/rwlock.rs:348:9: 348:36",
+      "verdict": "false positive: conservative dispatch",
+      "review": "Generic guard Debug formatting is connected to every Debug implementation, selecting BioRequestSingleQueue::fmt and its Mutex (block/src/request_queue.rs:124). No concrete kernel instantiation pairing this guard with that type is established; the warning is not proof of such a call."
+    },
+    {
+      "rank": 29,
+      "bb": 1,
+      "callee": "aster_block::request_queue::{impl#2}::fmt",
+      "chain": [
+        "aster_block::request_queue::{impl#2}::fmt",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "direct_witness": true,
+      "function": "ostd::sync::rwlock::{impl#24}::fmt",
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "&sync::rwlock::RwLockUpgradeableGuard<'_, T, G>"
+        }
+      ],
+      "kind": "trait-generic",
+      "source": "fmt::Debug::fmt(&**self, f)",
+      "span": "ostd/src/sync/rwlock.rs:422:9: 422:36",
+      "verdict": "false positive: conservative dispatch",
+      "review": "Generic guard Debug formatting is connected to every Debug implementation, selecting BioRequestSingleQueue::fmt and its Mutex (block/src/request_queue.rs:124). No concrete kernel instantiation pairing this guard with that type is established; the warning is not proof of such a call."
+    },
+    {
+      "rank": 30,
+      "bb": 1,
+      "callee": "aster_block::request_queue::{impl#2}::fmt",
+      "chain": [
+        "aster_block::request_queue::{impl#2}::fmt",
+        "ostd::sync::mutex::{impl#1}::lock",
+        "ostd::task::atomic_mode::might_sleep_or_in_bootstrap",
+        "ostd::task::atomic_mode::might_sleep"
+      ],
+      "direct_witness": true,
+      "function": "ostd::sync::spin::{impl#10}::fmt",
+      "guards": [
+        {
+          "local": 1,
+          "parameter": true,
+          "type": "&sync::spin::SpinLockGuard<'_, T, G>"
+        }
+      ],
+      "kind": "trait-generic",
+      "source": "fmt::Debug::fmt(&**self, f)",
+      "span": "ostd/src/sync/spin.rs:173:9: 173:36",
+      "verdict": "false positive: conservative dispatch",
+      "review": "Generic guard Debug formatting is connected to every Debug implementation, selecting BioRequestSingleQueue::fmt and its Mutex (block/src/request_queue.rs:124). No concrete kernel instantiation pairing this guard with that type is established; the warning is not proof of such a call."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[package]
+name = "stoic-ostd-specs"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[dependencies]
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+flux-core = { path = "../flux-core" }
+flux-alloc = { path = "../flux-alloc" }
+ostd = { path = "/root/no-panic-tools/aster-exp2/ostd" }
+[package.metadata.flux]
+enabled = true

@@ -1,0 +1,117 @@
+{
+  "changed_clone_files": [
+    "Cargo.lock",
+    "kernel/core/Cargo.toml",
+    "kernel/core/src/process/clone.rs",
+    "kernel/core/src/sched/nice.rs",
+    "kernel/core/src/syscall/set_priority.rs",
+    "kernel/core/src/syscall/get_priority.rs",
+    "kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs",
+    "kernel/core/src/sched/sched_class/time.rs",
+    "kernel/core/src/sched/sched_class/mod.rs",
+    "kernel/core/src/sched/sched_class/policy.rs",
+    "kernel/core/src/sched/sched_class/fair.rs",
+    "kernel/core/src/sched/sched_class/idle.rs",
+    "kernel/core/src/sched/sched_class/real_time.rs",
+    "kernel/core/src/sched/sched_class/stop.rs",
+    "kernel/core/src/sched/stats/loadavg.rs"
+  ],
+  "kernel_annotation_lines_added_by_kind": {
+    "field": 10,
+    "sig": 11,
+    "spec": 2
+  },
+  "executable_lines": {
+    "added": 375,
+    "removed": 199,
+    "fix_proposals_added": 35,
+    "fix_proposals_removed": 24,
+    "behavior_preserving_added": 340,
+    "behavior_preserving_removed": 175
+  },
+  "per_file": [
+    {
+      "file": "kernel/core/src/process/clone.rs",
+      "code_lines_added": 1,
+      "code_lines_removed": 1
+    },
+    {
+      "file": "kernel/core/src/sched/nice.rs",
+      "code_lines_added": 24,
+      "code_lines_removed": 4
+    },
+    {
+      "file": "kernel/core/src/syscall/set_priority.rs",
+      "code_lines_added": 2,
+      "code_lines_removed": 3
+    },
+    {
+      "file": "kernel/core/src/syscall/get_priority.rs",
+      "code_lines_added": 1,
+      "code_lines_removed": 2
+    },
+    {
+      "file": "kernel/core/src/fs/fs_impls/procfs/pid/task/stat.rs",
+      "code_lines_added": 1,
+      "code_lines_removed": 1
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/time.rs",
+      "code_lines_added": 18,
+      "code_lines_removed": 16
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/mod.rs",
+      "code_lines_added": 79,
+      "code_lines_removed": 54
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/policy.rs",
+      "code_lines_added": 98,
+      "code_lines_removed": 10
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/fair.rs",
+      "code_lines_added": 56,
+      "code_lines_removed": 53
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/idle.rs",
+      "code_lines_added": 4,
+      "code_lines_removed": 8
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/real_time.rs",
+      "code_lines_added": 77,
+      "code_lines_removed": 34
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/stop.rs",
+      "code_lines_added": 4,
+      "code_lines_removed": 8
+    },
+    {
+      "file": "kernel/core/src/sched/stats/loadavg.rs",
+      "code_lines_added": 10,
+      "code_lines_removed": 5
+    }
+  ],
+  "fix_regions": [
+    {
+      "file": "kernel/core/src/sched/sched_class/time.rs",
+      "code_lines_added": 18,
+      "code_lines_removed": 15
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/fair.rs",
+      "code_lines_added": 2,
+      "code_lines_removed": 1
+    },
+    {
+      "file": "kernel/core/src/sched/sched_class/real_time.rs",
+      "code_lines_added": 15,
+      "code_lines_removed": 8
+    }
+  ],
+  "method": "Physical changed nonblank, noncomment, nonattribute Rust lines; counts include signatures, braces and imports. This is line churn, not AST statements. Regions classify all clock-ratio implementation changes, widened fair time_slice and bitmap recovery as fix proposals."
+}

@@ -1,0 +1,3032 @@
+{
+  "align_ext::{impl#3}::align_down": {
+    "class": "callee-conditional",
+    "condition": "align is not a power of two >=2.",
+    "review": "source-family audit",
+    "source": "ostd/libs/align_ext/src/lib.rs:57"
+  },
+  "align_ext::{impl#4}::align_down": {
+    "class": "callee-conditional",
+    "condition": "align is not a power of two >=2.",
+    "review": "source-family audit",
+    "source": "ostd/libs/align_ext/src/lib.rs:57"
+  },
+  "align_ext::{impl#4}::align_up": {
+    "class": "callee-conditional",
+    "condition": "align is not a power of two >=2, or self + align - 1 overflows (checked_add.unwrap).",
+    "review": "source-family audit",
+    "source": "ostd/libs/align_ext/src/lib.rs:51"
+  },
+  "alloc::borrow::{impl#3}::into_owned": {
+    "class": "callee-unknown",
+    "condition": "Owned variant moves the value; Borrowed calls arbitrary ToOwned, which can allocate or panic.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/borrow.rs:332"
+  },
+  "alloc::boxed::box_assume_init_into_vec_unsafe": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::convert::{impl#15}::downcast": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::iter::{impl#12}::into_iter": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::thin::{impl#3}::new_unsize": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::thin::{impl#6}::deref": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::{impl#18}::leak": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::{impl#24}::clone": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::{impl#25}::clone": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::{impl#42}::call": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::{impl#9}::new": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::boxed::{impl#9}::new_uninit": {
+    "class": "callee-unknown",
+    "condition": "Allocation/allocator policy or generic conversion/Drop effects require a kernel-specific contract; not declared total from missing MIR.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/boxed.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#4}::and_modify": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#4}::or_insert": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#4}::or_insert_with": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#5}::or_default": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#6}::insert": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#7}::get": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#7}::get_mut": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#7}::insert": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::entry::{impl#7}::remove": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#100}::lower_bound": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#100}::upper_bound": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#105}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#105}::peek_next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#105}::peek_prev": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#106}::peek_next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#106}::peek_prev": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#109}::remove_next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#109}::remove_prev": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#19}::clear": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::contains_key": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::entry": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::get": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::get_mut": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::insert": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::into_values": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::remove": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#20}::retain": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#22}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#2}::clone": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#35}::into_iter": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#38}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#43}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#50}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::map::{impl#76}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::set::{impl#14}::contains": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::set::{impl#14}::get": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::set::{impl#14}::insert": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::set::{impl#14}::remove": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::set::{impl#32}::next": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::btree::set::{impl#5}::clone": {
+    "class": "callee-unknown",
+    "condition": "Key Ord/Borrow, allocator, and (for replacement/removal) Drop effects depend on the instantiation; checked source alone gives no universal no-panic contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/btree/map.rs; rust/library/alloc/src/collections/btree/set.rs; rust/library/alloc/src/collections/btree/map/entry.rs"
+  },
+  "alloc::collections::vec_deque::{impl#5}::with_capacity": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::collections::vec_deque::{impl#6}::pop_back": {
+    "class": "callee-total",
+    "condition": "Empty returns None; valid deque invariants guard pointer/index operations.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::collections::vec_deque::{impl#6}::pop_front": {
+    "class": "callee-total",
+    "condition": "Empty returns None; valid deque invariants guard pointer/index operations.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::collections::vec_deque::{impl#6}::push_back": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::collections::vec_deque::{impl#6}::push_front": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::ffi::c_str::{impl#3}::deref": {
+    "class": "callee-total",
+    "condition": "CString invariant supplies a trailing NUL; borrowing its CStr does not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/ffi/c_str.rs"
+  },
+  "alloc::ffi::c_str::{impl#41}::to_string_lossy": {
+    "class": "callee-unknown",
+    "condition": "UTF-8 validation is total; invalid UTF-8 requires allocation, whose kernel failure policy is external.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/ffi/c_str.rs; rust/library/alloc/src/string.rs"
+  },
+  "alloc::fmt::format": {
+    "class": "callee-conditional",
+    "condition": "Formatting implementation panics or returns fmt::Error (format/to_string expects successful formatting); allocation policy also applies.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/fmt.rs; rust/library/alloc/src/string.rs"
+  },
+  "alloc::rcs::arc::{impl#107}::new": {
+    "class": "callee-unknown",
+    "condition": "Allocates via Global; allocator and allocation-error handler behavior must be included in a kernel contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:438; rust/library/alloc/src/alloc.rs"
+  },
+  "alloc::rcs::arc::{impl#110}::downgrade": {
+    "class": "callee-conditional",
+    "condition": "Strong/weak count exceeds MAX_REFCOUNT; generic allocator Clone may also panic. A dead Weak upgrade returns None.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:2035; :3435"
+  },
+  "alloc::rcs::arc::{impl#16}::new": {
+    "class": "callee-unknown",
+    "condition": "Allocates via Global; allocator and allocation-error handler behavior must be included in a kernel contract.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:438; rust/library/alloc/src/alloc.rs"
+  },
+  "alloc::rcs::arc::{impl#16}::new_cyclic": {
+    "class": "callee-conditional",
+    "condition": "The data construction closure panics; allocation failure also depends on the allocator/error handler.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:468"
+  },
+  "alloc::rcs::arc::{impl#25}::downgrade": {
+    "class": "callee-conditional",
+    "condition": "Strong/weak count exceeds MAX_REFCOUNT; generic allocator Clone may also panic. A dead Weak upgrade returns None.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:2035; :3435"
+  },
+  "alloc::rcs::arc::{impl#25}::strong_count": {
+    "class": "callee-total",
+    "condition": "Pointer/count access on a valid Arc/Weak, no user callback.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs"
+  },
+  "alloc::rcs::arc::{impl#32}::clone": {
+    "class": "callee-total",
+    "condition": "Kernel uses the default Global allocator. Reference-count exhaustion aborts rather than panics; arbitrary custom allocator Clone is outside this classification.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:2514; :3588"
+  },
+  "alloc::rcs::arc::{impl#35}::deref": {
+    "class": "callee-total",
+    "condition": "Pointer/count access on a valid Arc/Weak, no user callback.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs"
+  },
+  "alloc::rcs::arc::{impl#48}::strong_count": {
+    "class": "callee-total",
+    "condition": "Pointer/count access on a valid Arc/Weak, no user callback.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs"
+  },
+  "alloc::rcs::arc::{impl#48}::upgrade": {
+    "class": "callee-conditional",
+    "condition": "Strong/weak count exceeds MAX_REFCOUNT; generic allocator Clone may also panic. A dead Weak upgrade returns None.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:2035; :3435"
+  },
+  "alloc::rcs::arc::{impl#49}::clone": {
+    "class": "callee-total",
+    "condition": "Kernel uses the default Global allocator. Reference-count exhaustion aborts rather than panics; arbitrary custom allocator Clone is outside this classification.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/rcs/arc.rs:2514; :3588"
+  },
+  "alloc::string::{impl#0}::push_str": {
+    "class": "callee-unknown",
+    "condition": "String allocation/capacity and generic source-conversion effects require instantiation-specific review.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/string.rs"
+  },
+  "alloc::string::{impl#35}::add": {
+    "class": "callee-unknown",
+    "condition": "String allocation/capacity and generic source-conversion effects require instantiation-specific review.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/string.rs"
+  },
+  "alloc::string::{impl#43}::to_string": {
+    "class": "callee-conditional",
+    "condition": "Formatting implementation panics or returns fmt::Error (format/to_string expects successful formatting); allocation policy also applies.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/fmt.rs; rust/library/alloc/src/string.rs"
+  },
+  "alloc::string::{impl#54}::from": {
+    "class": "callee-unknown",
+    "condition": "String allocation/capacity and generic source-conversion effects require instantiation-specific review.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/string.rs"
+  },
+  "alloc::vec::from_elem_global": {
+    "class": "callee-conditional",
+    "condition": "Capacity overflow or element Clone panics; allocation policy also matters.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::into_iter::{impl#6}::next": {
+    "class": "callee-total",
+    "condition": "Moves elements or creates the built-in iterator; no cloning or element callbacks in these methods.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/into_iter.rs; rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#0}::with_capacity": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::vec::{impl#16}::index": {
+    "class": "callee-conditional",
+    "condition": "Slice indexing preconditions (bounds/range validity) fail.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#17}::index_mut": {
+    "class": "callee-conditional",
+    "condition": "Slice indexing preconditions (bounds/range validity) fail.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#19}::into_iter": {
+    "class": "callee-total",
+    "condition": "Moves elements or creates the built-in iterator; no cloning or element callbacks in these methods.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/into_iter.rs; rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#1}::append": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::vec::{impl#1}::clear": {
+    "class": "callee-conditional",
+    "condition": "Removed element Drop panics, or retain predicate panics.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#1}::into_boxed_slice": {
+    "class": "callee-unknown",
+    "condition": "Shrinks/reallocates through the allocator; no unconditional allocator contract established.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#1}::retain": {
+    "class": "callee-conditional",
+    "condition": "Removed element Drop panics, or retain predicate panics.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#1}::truncate": {
+    "class": "callee-conditional",
+    "condition": "Removed element Drop panics, or retain predicate panics.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#20}::into_iter": {
+    "class": "callee-total",
+    "condition": "Moves elements or creates the built-in iterator; no cloning or element callbacks in these methods.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/into_iter.rs; rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#21}::into_iter": {
+    "class": "callee-total",
+    "condition": "Moves elements or creates the built-in iterator; no cloning or element callbacks in these methods.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/into_iter.rs; rust/library/alloc/src/vec/mod.rs"
+  },
+  "alloc::vec::{impl#45}::push": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "alloc::vec::{impl#4}::extend_from_slice": {
+    "class": "callee-conditional",
+    "condition": "Capacity exceeds isize::MAX bytes; allocation policy may panic; element cloning can panic where used.",
+    "review": "source-family audit",
+    "source": "rust/library/alloc/src/vec/mod.rs; rust/library/alloc/src/raw_vec/mod.rs; rust/library/alloc/src/collections/vec_deque/mod.rs"
+  },
+  "aster_block::id::{impl#1}::new": {
+    "class": "callee-total",
+    "condition": "Wraps a raw u64 field; no allocation, indexing, or panic.",
+    "review": "source-family audit",
+    "source": "kernel/core/comps/block/src/id.rs"
+  },
+  "aster_input::event_type_codes::{impl#1}::as_index": {
+    "class": "callee-total",
+    "condition": "Enum-to-integer index conversion.",
+    "review": "source-family audit",
+    "source": "kernel/core/comps/input/src/event_type_codes.rs"
+  },
+  "aster_logger::console::_print": {
+    "class": "callee-conditional",
+    "condition": "Device send/formatter can panic; write_fmt(...).unwrap() also panics if user formatting returns Err.",
+    "review": "source-family audit",
+    "source": "kernel/core/comps/logger/src/console.rs:15"
+  },
+  "aster_systree::attr::{impl#2}::add": {
+    "class": "callee-unknown",
+    "condition": "Invalid names and exhausted IDs are reported by build; insertion allocates, so allocation policy remains an external condition.",
+    "review": "source-family audit",
+    "source": "kernel/core/comps/systree/src/attr.rs"
+  },
+  "aster_systree::node::SysObj::id": {
+    "class": "dyn/indirect",
+    "condition": "Trait method with no body: implementation determines effect.",
+    "review": "source-family audit",
+    "source": "kernel/core/comps/systree/src/node.rs:224"
+  },
+  "aster_util::per_cpu_counter::{impl#0}::new": {
+    "class": "callee-conditional",
+    "condition": "alloc_cpu_local returns Err and unwrap panics; allocator/bootstrap invariants are required.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/per_cpu_counter.rs:22"
+  },
+  "aster_util::per_cpu_counter::{impl#0}::sum_all_cpus": {
+    "class": "callee-unknown",
+    "condition": "Uses wrapping summation, but per-CPU access requires initialized/valid CPU IDs; those invariants need a contract.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/per_cpu_counter.rs:40"
+  },
+  "aster_util::printer::{impl#0}::bytes_written": {
+    "class": "callee-total",
+    "condition": "Field initialization/read only.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/printer.rs:54; :63"
+  },
+  "aster_util::printer::{impl#0}::new_skip": {
+    "class": "callee-total",
+    "condition": "Field initialization/read only.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/printer.rs:54; :63"
+  },
+  "aster_util::printer::{impl#0}::write_fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting calls user formatters and memory I/O; errors are returned but callback panics can propagate.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/printer.rs:68"
+  },
+  "aster_util::ranged_integer::{impl#0}::get": {
+    "class": "callee-total",
+    "condition": "Field read/move or checked conversion returning Err, without panic.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:28"
+  },
+  "aster_util::ranged_integer::{impl#0}::new": {
+    "class": "callee-conditional",
+    "condition": "Value lies outside inclusive MIN..=MAX.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:18"
+  },
+  "aster_util::ranged_integer::{impl#12}::get": {
+    "class": "callee-total",
+    "condition": "Field read/move or checked conversion returning Err, without panic.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:28"
+  },
+  "aster_util::ranged_integer::{impl#12}::new": {
+    "class": "callee-conditional",
+    "condition": "Value lies outside inclusive MIN..=MAX.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:18"
+  },
+  "aster_util::ranged_integer::{impl#36}::get": {
+    "class": "callee-total",
+    "condition": "Field read/move or checked conversion returning Err, without panic.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:28"
+  },
+  "aster_util::ranged_integer::{impl#36}::new": {
+    "class": "callee-conditional",
+    "condition": "Value lies outside inclusive MIN..=MAX.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:18"
+  },
+  "aster_util::ranged_integer::{impl#38}::try_from": {
+    "class": "callee-total",
+    "condition": "Field read/move or checked conversion returning Err, without panic.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:28"
+  },
+  "aster_util::ranged_integer::{impl#60}::get": {
+    "class": "callee-total",
+    "condition": "Field read/move or checked conversion returning Err, without panic.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:28"
+  },
+  "aster_util::ranged_integer::{impl#60}::new": {
+    "class": "callee-conditional",
+    "condition": "Value lies outside inclusive MIN..=MAX.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:18"
+  },
+  "aster_util::ranged_integer::{impl#62}::try_from": {
+    "class": "callee-total",
+    "condition": "Field read/move or checked conversion returning Err, without panic.",
+    "review": "source-family audit",
+    "source": "kernel/libs/aster-util/src/ranged_integer.rs:28"
+  },
+  "bitflags::iter::{impl#1}::__private_const_new": {
+    "class": "callee-total",
+    "condition": "Initializes iterator fields; does not invoke Flags operations or iterate.",
+    "review": "source-family audit",
+    "source": "flux-vendor/bitflags/src/iter.rs:30; :88"
+  },
+  "bitflags::iter::{impl#4}::__private_const_new": {
+    "class": "callee-total",
+    "condition": "Initializes iterator fields; does not invoke Flags operations or iterate.",
+    "review": "source-family audit",
+    "source": "flux-vendor/bitflags/src/iter.rs:30; :88"
+  },
+  "bitflags::parser::from_str": {
+    "class": "callee-unknown",
+    "condition": "Parse failures return Result; generic Flags/Bits operations need an implementation-specific effect contract.",
+    "review": "source-family audit",
+    "source": "flux-vendor/bitflags/src/parser.rs"
+  },
+  "bitflags::parser::to_writer": {
+    "class": "callee-unknown",
+    "condition": "Calls generic Flags/Bits operations and a caller-supplied fmt::Write; those implementations can panic.",
+    "review": "source-family audit",
+    "source": "flux-vendor/bitflags/src/parser.rs"
+  },
+  "bitflags::traits::{impl#0}::value": {
+    "class": "callee-total",
+    "condition": "Returns a reference to the stored flag value.",
+    "review": "source-family audit",
+    "source": "flux-vendor/bitflags/src/traits.rs:42"
+  },
+  "bitvec::slice::{impl#2}::set": {
+    "class": "callee-conditional",
+    "condition": "Bit index is out of bounds; valid generic BitOrder/BitStore implementations are also required.",
+    "review": "source-family audit",
+    "source": "registry/bitvec-1.0.1/src/slice.rs:737; :753"
+  },
+  "core::any::{impl#4}::downcast_mut": {
+    "class": "callee-total",
+    "condition": "Tests the compiler-provided TypeId and returns a cast reference or None; Any has a blanket implementation, not an arbitrary user override.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/any.rs:229; :265"
+  },
+  "core::any::{impl#4}::downcast_ref": {
+    "class": "callee-total",
+    "condition": "Tests the compiler-provided TypeId and returns a cast reference or None; Any has a blanket implementation, not an arbitrary user override.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/any.rs:229; :265"
+  },
+  "core::any::{impl#5}::downcast_ref": {
+    "class": "callee-total",
+    "condition": "Tests the compiler-provided TypeId and returns a cast reference or None; Any has a blanket implementation, not an arbitrary user override.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/any.rs:229; :265"
+  },
+  "core::any::{impl#6}::downcast_ref": {
+    "class": "callee-total",
+    "condition": "Tests the compiler-provided TypeId and returns a cast reference or None; Any has a blanket implementation, not an arbitrary user override.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/any.rs:229; :265"
+  },
+  "core::array::{impl#15}::index": {
+    "class": "callee-conditional",
+    "condition": "Delegates to slice indexing: out-of-bounds index or invalid range panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/array/mod.rs:387; :401; rust/library/core/src/slice/index.rs"
+  },
+  "core::array::{impl#16}::index_mut": {
+    "class": "callee-conditional",
+    "condition": "Delegates to slice indexing: out-of-bounds index or invalid range panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/array/mod.rs:387; :401; rust/library/core/src/slice/index.rs"
+  },
+  "core::cell::{impl#31}::borrow": {
+    "class": "callee-conditional",
+    "condition": "RefCell is mutably borrowed (or borrow-counter exhaustion).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cell.rs"
+  },
+  "core::cell::{impl#31}::borrow_mut": {
+    "class": "callee-conditional",
+    "condition": "RefCell is already borrowed, shared or mutable.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cell.rs"
+  },
+  "core::clone::Clone::clone": {
+    "class": "dyn/indirect",
+    "condition": "Unresolved Clone implementation can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/clone.rs"
+  },
+  "core::cmp::PartialEq::eq": {
+    "class": "dyn/indirect",
+    "condition": "User comparison implementation can panic; requires an effect contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::PartialEq::ne": {
+    "class": "dyn/indirect",
+    "condition": "User comparison implementation can panic; requires an effect contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::PartialOrd::ge": {
+    "class": "dyn/indirect",
+    "condition": "User comparison implementation can panic; requires an effect contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::PartialOrd::gt": {
+    "class": "dyn/indirect",
+    "condition": "User comparison implementation can panic; requires an effect contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::PartialOrd::le": {
+    "class": "dyn/indirect",
+    "condition": "User comparison implementation can panic; requires an effect contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::PartialOrd::lt": {
+    "class": "dyn/indirect",
+    "condition": "User comparison implementation can panic; requires an effect contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::impls::{impl#59}::max": {
+    "class": "callee-total",
+    "condition": "Primitive integer minimum/maximum in this toolchain; comparisons and selection only.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs:2270"
+  },
+  "core::cmp::impls::{impl#59}::min": {
+    "class": "callee-total",
+    "condition": "Primitive integer minimum/maximum in this toolchain; comparisons and selection only.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs:2270"
+  },
+  "core::cmp::impls::{impl#65}::max": {
+    "class": "callee-total",
+    "condition": "Primitive integer minimum/maximum in this toolchain; comparisons and selection only.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs:2270"
+  },
+  "core::cmp::impls::{impl#65}::min": {
+    "class": "callee-total",
+    "condition": "Primitive integer minimum/maximum in this toolchain; comparisons and selection only.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs:2270"
+  },
+  "core::cmp::impls::{impl#77}::clamp": {
+    "class": "callee-unknown",
+    "condition": "Delegates to Ord; clamp additionally panics when min > max.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::cmp::impls::{impl#9}::eq": {
+    "class": "callee-total",
+    "condition": "Primitive equality implementation in this toolchain.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs:2143"
+  },
+  "core::cmp::impls::{impl#9}::ne": {
+    "class": "callee-total",
+    "condition": "Primitive equality implementation in this toolchain.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs:2143"
+  },
+  "core::cmp::min": {
+    "class": "callee-unknown",
+    "condition": "Delegates to Ord; clamp additionally panics when min > max.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/cmp.rs"
+  },
+  "core::convert::AsRef::as_ref": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::From::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::Into::into": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::num::{impl#78}::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::num::{impl#80}::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::num::{impl#81}::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::num::{impl#84}::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::num::{impl#92}::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::num::{impl#99}::from": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::{impl#3}::into": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::convert::{impl#5}::try_into": {
+    "class": "dyn/indirect",
+    "condition": "Generic conversion/reference implementation is unresolved at the reported site; its implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/convert/mod.rs"
+  },
+  "core::ffi::c_str::{impl#5}::to_str": {
+    "class": "callee-total",
+    "condition": "Validates UTF-8 and returns Result; invalid UTF-8 is an error, not a panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/ffi/c_str.rs"
+  },
+  "core::fmt::builders::{impl#4}::field": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::builders::{impl#4}::field_with": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::builders::{impl#4}::finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::builders::{impl#4}::finish_non_exhaustive": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::builders::{impl#8}::entries": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::builders::{impl#8}::finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#10}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#12}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#14}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#16}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#18}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#20}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#22}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#24}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#26}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#28}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#29}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#30}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#31}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#32}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#33}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#34}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#35}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#36}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#38}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#40}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#42}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#4}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#6}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::num::{impl#8}::fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::rt::{impl#0}::from_usize": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_c_like_enum_write_str": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_list": {
+    "class": "callee-unknown",
+    "condition": "Builder construction immediately writes its name/opening delimiter through the caller-provided fmt::Write, which can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct": {
+    "class": "callee-unknown",
+    "condition": "Builder construction immediately writes its name/opening delimiter through the caller-provided fmt::Write, which can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct_field1_finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct_field2_finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct_field3_finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct_field4_finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct_field5_finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::debug_struct_fields_finish": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::write_fmt": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#13}::write_str": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::fmt::{impl#7}::from_str": {
+    "class": "callee-unknown",
+    "condition": "Formatting can invoke arbitrary Debug/Display/Write implementations; source does not justify a total contract.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/fmt/mod.rs; rust/library/core/src/fmt/builders.rs"
+  },
+  "core::hash::impls::{impl#10}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::hash::impls::{impl#11}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::hash::impls::{impl#12}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::hash::impls::{impl#13}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::hash::impls::{impl#16}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::hash::impls::{impl#5}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::hash::impls::{impl#9}::hash": {
+    "class": "callee-unknown",
+    "condition": "Primitive hashing delegates to caller-supplied Hasher::write_*; arbitrary hasher can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/hash/mod.rs:813"
+  },
+  "core::intrinsics::discriminant_value": {
+    "class": "callee-total",
+    "condition": "Compiler intrinsic reads the discriminant of a valid reference.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/intrinsics/mod.rs"
+  },
+  "core::iter::adapters::chain::{impl#1}::find": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::chain::{impl#1}::fold": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::chain::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::copied::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::enumerate::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::filter::{impl#3}::count": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::filter::{impl#3}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::filter_map::{impl#2}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::flatten::{impl#11}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::flatten::{impl#3}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::map::{impl#2}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::rev::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::skip::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::step_by::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::take::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::adapters::zip::{impl#1}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::range::{impl#10}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::range::{impl#6}::next": {
+    "class": "callee-unknown",
+    "condition": "Iterator adapter/range implementation may call an underlying iterator, Step, or callback; no universal effect established.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/range.rs; rust/library/core/src/iter/adapters/"
+  },
+  "core::iter::traits::collect::IntoIterator::into_iter": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::collect::{impl#0}::into_iter": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::exact_size::ExactSizeIterator::len": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::exact_size::{impl#0}::len": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::any": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::chain": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::collect": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::count": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::enumerate": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::filter": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::filter_map": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::find": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::find_map": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::for_each": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::map": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::max_by_key": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::next": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::position": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::reduce": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::rev": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::skip": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::step_by": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::sum": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::iter::traits::iterator::Iterator::zip": {
+    "class": "dyn/indirect",
+    "condition": "Generic iterator/collector dispatch; callbacks, element operations, and collection implementation determine panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/iter/traits/iterator.rs; rust/library/core/src/iter/traits/collect.rs"
+  },
+  "core::num::nonzero::{impl#80}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#11}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#11}::checked_mul": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#11}::saturating_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#11}::saturating_sub": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#3}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#5}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#7}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#7}::saturating_sub": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#8}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#8}::saturating_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#8}::saturating_mul": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#8}::saturating_sub": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#9}::checked_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#9}::saturating_add": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#9}::saturating_mul": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::num::{impl#9}::saturating_sub": {
+    "class": "callee-total",
+    "condition": "Checked/saturating arithmetic returns None or a saturated result on overflow.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/num/uint_macros.rs; rust/library/core/src/num/int_macros.rs"
+  },
+  "core::ops::function::Fn::call": {
+    "class": "dyn/indirect",
+    "condition": "Unresolved callable dispatch; supplied function/closure determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/ops/function.rs"
+  },
+  "core::ops::function::FnMut::call_mut": {
+    "class": "dyn/indirect",
+    "condition": "Unresolved callable dispatch; supplied function/closure determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/ops/function.rs"
+  },
+  "core::ops::function::FnOnce::call_once": {
+    "class": "dyn/indirect",
+    "condition": "Unresolved callable dispatch; supplied function/closure determines panic behavior.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/ops/function.rs"
+  },
+  "core::option::{impl#0}::and_then": {
+    "class": "callee-conditional",
+    "condition": "The selected closure panics, or dropping an owned input/capture panics (including an uninvoked closure).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::as_deref": {
+    "class": "callee-unknown",
+    "condition": "Delegates to the element Clone/Deref/DerefMut; no universal panic-free contract for arbitrary implementations.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::as_deref_mut": {
+    "class": "callee-unknown",
+    "condition": "Delegates to the element Clone/Deref/DerefMut; no universal panic-free contract for arbitrary implementations.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::expect": {
+    "class": "callee-conditional",
+    "condition": "Panics exactly when the Option is None.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::is_none_or": {
+    "class": "callee-conditional",
+    "condition": "The selected closure panics, or dropping an owned input/capture panics (including an uninvoked closure).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::is_some_and": {
+    "class": "callee-conditional",
+    "condition": "The selected closure panics, or dropping an owned input/capture panics (including an uninvoked closure).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::map": {
+    "class": "callee-conditional",
+    "condition": "The selected closure panics, or dropping an owned input/capture panics (including an uninvoked closure).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::map_or": {
+    "class": "callee-conditional",
+    "condition": "The mapping closure or Drop of an unused owned default/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs:1224"
+  },
+  "core::option::{impl#0}::map_or_else": {
+    "class": "callee-conditional",
+    "condition": "The selected fallback/mapping closure panics, or dropping an unused closure/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::ok_or_else": {
+    "class": "callee-conditional",
+    "condition": "The selected fallback/mapping closure panics, or dropping an unused closure/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::unwrap": {
+    "class": "callee-conditional",
+    "condition": "Panics exactly when the Option is None.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#0}::unwrap_or_else": {
+    "class": "callee-conditional",
+    "condition": "The selected fallback/mapping closure panics, or dropping an unused closure/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#3}::cloned": {
+    "class": "callee-unknown",
+    "condition": "Delegates to the element Clone/Deref/DerefMut; no universal panic-free contract for arbitrary implementations.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs"
+  },
+  "core::option::{impl#6}::clone": {
+    "class": "callee-unknown",
+    "condition": "Some delegates to the element Clone implementation, which can panic; None is total.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/option.rs:2278"
+  },
+  "core::panicking::assert_failed": {
+    "class": "direct-panic",
+    "condition": "Direct panic entry point (some formatting paths invoke user formatters).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/panicking.rs"
+  },
+  "core::panicking::panic": {
+    "class": "direct-panic",
+    "condition": "Direct panic entry point (some formatting paths invoke user formatters).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/panicking.rs"
+  },
+  "core::panicking::panic_fmt": {
+    "class": "direct-panic",
+    "condition": "Direct panic entry point (some formatting paths invoke user formatters).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/panicking.rs"
+  },
+  "core::panicking::todo_default_msg": {
+    "class": "direct-panic",
+    "condition": "Direct panic entry point (some formatting paths invoke user formatters).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/panicking.rs"
+  },
+  "core::panicking::unimplemented_default_msg": {
+    "class": "direct-panic",
+    "condition": "Direct panic entry point (some formatting paths invoke user formatters).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/panicking.rs"
+  },
+  "core::panicking::unreachable_default_msg": {
+    "class": "direct-panic",
+    "condition": "Direct panic entry point (some formatting paths invoke user formatters).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/panicking.rs"
+  },
+  "core::ptr::non_null::{impl#3}::new_unchecked": {
+    "class": "callee-conditional",
+    "condition": "Null pointer violates the unsafe precondition; UB checks can panic/abort. Valid non-null input does not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/ptr/non_null.rs:238"
+  },
+  "core::result::{impl#0}::and_then": {
+    "class": "callee-conditional",
+    "condition": "The selected mapping/fallback closure panics, or dropping an owned value/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs"
+  },
+  "core::result::{impl#0}::expect": {
+    "class": "callee-conditional",
+    "condition": "Panics on Err; formatting the error may also panic on that path.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs"
+  },
+  "core::result::{impl#0}::map": {
+    "class": "callee-conditional",
+    "condition": "The selected mapping/fallback closure panics, or dropping an owned value/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs"
+  },
+  "core::result::{impl#0}::map_err": {
+    "class": "callee-conditional",
+    "condition": "The selected mapping/fallback closure panics, or dropping an owned value/capture panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs"
+  },
+  "core::result::{impl#0}::unwrap": {
+    "class": "callee-conditional",
+    "condition": "Panics on Err; formatting the error may also panic on that path.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs"
+  },
+  "core::result::{impl#27}::branch": {
+    "class": "callee-total",
+    "condition": "Moves Ok payload into ControlFlow::Continue or Err payload into ControlFlow::Break; no conversion, callback, allocation, or payload drop.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs:2181"
+  },
+  "core::result::{impl#28}::from_residual": {
+    "class": "callee-unknown",
+    "condition": "Err conversion calls From::from; arbitrary error conversion can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/result.rs"
+  },
+  "core::slice::index::{impl#0}::index": {
+    "class": "callee-conditional",
+    "condition": "Index/range outside slice bounds; ranges also require start <= end.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/index.rs"
+  },
+  "core::slice::index::{impl#1}::index_mut": {
+    "class": "callee-conditional",
+    "condition": "Index/range outside slice bounds; ranges also require start <= end.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/index.rs"
+  },
+  "core::slice::iter::{impl#171}::all": {
+    "class": "callee-conditional",
+    "condition": "The user predicate/folding closure panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#171}::any": {
+    "class": "callee-conditional",
+    "condition": "The user predicate/folding closure panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#171}::fold": {
+    "class": "callee-conditional",
+    "condition": "The user predicate/folding closure panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#171}::next": {
+    "class": "callee-total",
+    "condition": "Built-in slice iterator pointer arithmetic guarded by remaining length.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter.rs; rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#171}::position": {
+    "class": "callee-conditional",
+    "condition": "The user predicate/folding closure panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#178}::any": {
+    "class": "callee-conditional",
+    "condition": "The user predicate/folding closure panics.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#178}::next": {
+    "class": "callee-total",
+    "condition": "Built-in slice iterator pointer arithmetic guarded by remaining length.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter.rs; rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#17}::next": {
+    "class": "callee-total",
+    "condition": "Built-in slice iterator pointer arithmetic guarded by remaining length.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter.rs; rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#1}::into_iter": {
+    "class": "callee-total",
+    "condition": "Built-in slice iterator pointer arithmetic guarded by remaining length.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter.rs; rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::iter::{impl#2}::into_iter": {
+    "class": "callee-total",
+    "condition": "Built-in slice iterator pointer arithmetic guarded by remaining length.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/iter.rs; rust/library/core/src/slice/iter/macros.rs"
+  },
+  "core::slice::{impl#0}::copy_from_slice": {
+    "class": "callee-conditional",
+    "condition": "Source and destination lengths differ.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/mod.rs"
+  },
+  "core::slice::{impl#0}::iter": {
+    "class": "callee-total",
+    "condition": "Creates a slice iterator or reads slice metadata; no element callback.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/mod.rs"
+  },
+  "core::slice::{impl#0}::iter_mut": {
+    "class": "callee-total",
+    "condition": "Creates a slice iterator or reads slice metadata; no element callback.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/mod.rs"
+  },
+  "core::slice::{impl#0}::len": {
+    "class": "callee-total",
+    "condition": "Creates a slice iterator or reads slice metadata; no element callback.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/slice/mod.rs"
+  },
+  "core::str::traits::{impl#1}::eq": {
+    "class": "callee-total",
+    "condition": "String equality compares bytes and lengths.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/traits.rs"
+  },
+  "core::str::traits::{impl#4}::index": {
+    "class": "callee-conditional",
+    "condition": "Invalid range, out of bounds, or non-UTF-8 boundary.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/traits.rs"
+  },
+  "core::str::{impl#0}::ends_with": {
+    "class": "callee-unknown",
+    "condition": "Generic Pattern can invoke a user predicate; literal-pattern instantiations need separate specialization.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/mod.rs; rust/library/core/src/str/pattern.rs"
+  },
+  "core::str::{impl#0}::parse": {
+    "class": "callee-unknown",
+    "condition": "Delegates to arbitrary FromStr::from_str. Parsing failure may return Err, but an arbitrary parser can panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/mod.rs:2797"
+  },
+  "core::str::{impl#0}::split": {
+    "class": "callee-unknown",
+    "condition": "Generic Pattern can invoke a user predicate; literal-pattern instantiations need separate specialization.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/mod.rs; rust/library/core/src/str/pattern.rs"
+  },
+  "core::str::{impl#0}::split_once": {
+    "class": "callee-unknown",
+    "condition": "Generic Pattern can invoke a user predicate; literal-pattern instantiations need separate specialization.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/mod.rs; rust/library/core/src/str/pattern.rs"
+  },
+  "core::str::{impl#0}::starts_with": {
+    "class": "callee-unknown",
+    "condition": "Generic Pattern can invoke a user predicate; literal-pattern instantiations need separate specialization.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/str/mod.rs; rust/library/core/src/str/pattern.rs"
+  },
+  "core::sync::atomic::{impl#34}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#34}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#34}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#34}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#38}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#38}::fetch_and": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#38}::fetch_or": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#38}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#38}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#38}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#42}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#42}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#46}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#46}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#46}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#46}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#4}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#4}::fetch_or": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#4}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#4}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#4}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#50}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#50}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#50}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#50}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#54}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#54}::fetch_add": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#54}::fetch_and": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#54}::fetch_or": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#54}::fetch_sub": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#54}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#54}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#54}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#58}::fetch_add": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#58}::fetch_sub": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#58}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#62}::compare_exchange": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#62}::fetch_add": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#62}::fetch_and": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#62}::fetch_or": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#62}::fetch_sub": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#62}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#62}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#62}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#66}::compare_exchange_weak": {
+    "class": "callee-conditional",
+    "condition": "Invalid failure ordering (Release or AcqRel).",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#66}::fetch_add": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#66}::fetch_sub": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#66}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#66}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#66}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#70}::fetch_add": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#70}::fetch_sub": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::sync::atomic::{impl#70}::load": {
+    "class": "callee-conditional",
+    "condition": "Invalid load ordering: Release or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:752"
+  },
+  "core::sync::atomic::{impl#70}::store": {
+    "class": "callee-conditional",
+    "condition": "Invalid store ordering: Acquire or AcqRel. Valid orderings do not panic.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs:797"
+  },
+  "core::sync::atomic::{impl#70}::swap": {
+    "class": "callee-total",
+    "condition": "All applicable Ordering values accepted; integer read-modify-write wraps.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/sync/atomic.rs"
+  },
+  "core::time::{impl#1}::add": {
+    "class": "callee-conditional",
+    "condition": "Duration addition exceeds the representable maximum, or subtraction would be negative.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/time.rs"
+  },
+  "core::time::{impl#3}::sub": {
+    "class": "callee-conditional",
+    "condition": "Duration addition exceeds the representable maximum, or subtraction would be negative.",
+    "review": "source-family audit",
+    "source": "rust/library/core/src/time.rs"
+  },
+  "device_id::{impl#0}::major": {
+    "class": "callee-total",
+    "condition": "Validated ranged fields are shifted/masked; reconstructed IDs remain within their ranges.",
+    "review": "source-family audit",
+    "source": "kernel/libs/device-id/src/lib.rs:23; :80"
+  },
+  "device_id::{impl#0}::minor": {
+    "class": "callee-total",
+    "condition": "Validated ranged fields are shifted/masked; reconstructed IDs remain within their ranges.",
+    "review": "source-family audit",
+    "source": "kernel/libs/device-id/src/lib.rs:23; :80"
+  },
+  "device_id::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "Validated ranged fields are shifted/masked; reconstructed IDs remain within their ranges.",
+    "review": "source-family audit",
+    "source": "kernel/libs/device-id/src/lib.rs:23; :80"
+  },
+  "device_id::{impl#0}::to_raw": {
+    "class": "callee-total",
+    "condition": "Validated ranged fields are shifted/masked; reconstructed IDs remain within their ranges.",
+    "review": "source-family audit",
+    "source": "kernel/libs/device-id/src/lib.rs:23; :80"
+  },
+  "device_id::{impl#1}::as_encoded_u64": {
+    "class": "callee-total",
+    "condition": "Validated ranged fields are shifted/masked; reconstructed IDs remain within their ranges.",
+    "review": "source-family audit",
+    "source": "kernel/libs/device-id/src/lib.rs:23; :80"
+  },
+  "hashbrown::map::{impl#5}::get": {
+    "class": "callee-unknown",
+    "condition": "Calls caller-supplied Hash/BuildHasher/Equivalent; insert can allocate and unused/replaced keys can run Drop. No universal total contract.",
+    "review": "source-family audit",
+    "source": "registry/hashbrown-0.17.1/src/map.rs:1279; :1806; :1956 (same generic effect caveat for other resolved versions)"
+  },
+  "hashbrown::map::{impl#5}::insert": {
+    "class": "callee-unknown",
+    "condition": "Calls caller-supplied Hash/BuildHasher/Equivalent; insert can allocate and unused/replaced keys can run Drop. No universal total contract.",
+    "review": "source-family audit",
+    "source": "registry/hashbrown-0.17.1/src/map.rs:1279; :1806; :1956 (same generic effect caveat for other resolved versions)"
+  },
+  "hashbrown::map::{impl#5}::remove": {
+    "class": "callee-unknown",
+    "condition": "Calls caller-supplied Hash/BuildHasher/Equivalent; insert can allocate and unused/replaced keys can run Drop. No universal total contract.",
+    "review": "source-family audit",
+    "source": "registry/hashbrown-0.17.1/src/map.rs:1279; :1806; :1956 (same generic effect caveat for other resolved versions)"
+  },
+  "hashbrown::map::{impl#90}::insert": {
+    "class": "callee-unknown",
+    "condition": "Calls caller-supplied Hash/BuildHasher/Equivalent; insert can allocate and unused/replaced keys can run Drop. No universal total contract.",
+    "review": "source-family audit",
+    "source": "registry/hashbrown-0.17.1/src/map.rs:1279; :1806; :1956 (same generic effect caveat for other resolved versions)"
+  },
+  "hashbrown::map::{impl#91}::insert": {
+    "class": "callee-unknown",
+    "condition": "Calls caller-supplied Hash/BuildHasher/Equivalent; insert can allocate and unused/replaced keys can run Drop. No universal total contract.",
+    "review": "source-family audit",
+    "source": "registry/hashbrown-0.17.1/src/map.rs:1279; :1806; :1956 (same generic effect caveat for other resolved versions)"
+  },
+  "ostd::arch::cpu::cpuid::cpuid": {
+    "class": "callee-total",
+    "condition": "x86 CPUID wrapper; no Rust panic path (hardware/platform faults are not Rust panics).",
+    "review": "source-family audit",
+    "source": "ostd/src/arch/x86/cpu/cpuid.rs"
+  },
+  "ostd::log::level::{impl#2}::is_enabled": {
+    "class": "callee-total",
+    "condition": "Compares the numeric log level and filter.",
+    "review": "source-family audit",
+    "source": "ostd/src/log/level.rs:136"
+  },
+  "ostd::log::logger::__write_log_record": {
+    "class": "callee-unknown",
+    "condition": "Invokes the installed dyn Log implementation; logger/formatter effects are external.",
+    "review": "source-family audit",
+    "source": "ostd/src/log/logger.rs:35"
+  },
+  "ostd::log::logger::max_level": {
+    "class": "callee-total",
+    "condition": "max_level loads with Relaxed and clamps the level; Record::new copies fields.",
+    "review": "source-family audit",
+    "source": "ostd/src/log/logger.rs:100; :191; ostd/src/log/level.rs:157"
+  },
+  "ostd::log::logger::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "max_level loads with Relaxed and clamps the level; Record::new copies fields.",
+    "review": "source-family audit",
+    "source": "ostd/src/log/logger.rs:100; :191; ostd/src/log/level.rs:157"
+  },
+  "ostd::mm::frame::segment::{impl#2}::clone": {
+    "class": "callee-unknown",
+    "condition": "Valid frame refcount discharges debug assertions; exhaustion calls OSTD abort/poweroff, whose platform and logging effects are not proved total here.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/frame/mod.rs:248; ostd/src/mm/frame/meta.rs:310; ostd/src/panic.rs:39"
+  },
+  "ostd::mm::frame::{impl#10}::clone": {
+    "class": "callee-unknown",
+    "condition": "Valid frame refcount discharges debug assertions; exhaustion calls OSTD abort/poweroff, whose platform and logging effects are not proved total here.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/frame/mod.rs:248; ostd/src/mm/frame/meta.rs:310; ostd/src/panic.rs:39"
+  },
+  "ostd::mm::io::VmIo::read": {
+    "class": "dyn/indirect",
+    "condition": "Default helpers delegate to the implementor VmIo::read/write; concrete implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:87; :149"
+  },
+  "ostd::mm::io::VmIo::read_bytes": {
+    "class": "dyn/indirect",
+    "condition": "Default helpers delegate to the implementor VmIo::read/write; concrete implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:87; :149"
+  },
+  "ostd::mm::io::VmIo::read_val": {
+    "class": "dyn/indirect",
+    "condition": "Default helpers delegate to the implementor VmIo::read/write; concrete implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:87; :149"
+  },
+  "ostd::mm::io::VmIo::write_bytes": {
+    "class": "dyn/indirect",
+    "condition": "Default helpers delegate to the implementor VmIo::read/write; concrete implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:87; :149"
+  },
+  "ostd::mm::io::VmIo::write_val": {
+    "class": "dyn/indirect",
+    "condition": "Default helpers delegate to the implementor VmIo::read/write; concrete implementation determines panic behavior.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:87; :149"
+  },
+  "ostd::mm::io::util::{impl#2}::read_val": {
+    "class": "callee-unknown",
+    "condition": "Insufficient bytes return Err. Infallible reader uses a volatile load; fallible reader delegates to fault-handling copy code and asserts full initialization on success.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:431; :517"
+  },
+  "ostd::mm::io::util::{impl#2}::write_val": {
+    "class": "callee-unknown",
+    "condition": "Insufficient space returns Err. Infallible writer uses a volatile store; fallible writer delegates to fault-handling copy code whose effects need a contract.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:690; :795"
+  },
+  "ostd::mm::io::util::{impl#3}::fill_zeros": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#10}::read_fallible": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#11}::read_fallible": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#12}::read_fallible": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#13}::write_fallible": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#14}::write_fallible": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#15}::write_fallible": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#1}::to_fallible": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#2}::read_val": {
+    "class": "callee-unknown",
+    "condition": "Insufficient bytes return Err. Infallible reader uses a volatile load; fallible reader delegates to fault-handling copy code and asserts full initialization on success.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:431; :517"
+  },
+  "ostd::mm::io::{impl#3}::has_remain": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#3}::remain": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#3}::skip": {
+    "class": "callee-conditional",
+    "condition": "Requested skip exceeds reader.remain() or writer.avail().",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:613; :930"
+  },
+  "ostd::mm::io::{impl#4}::from": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#5}::fill_zeros": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#5}::to_fallible": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#6}::fill_zeros": {
+    "class": "callee-unknown",
+    "condition": "Copy length is clamped and faults are returned; architecture copy/fault-handling effects still require review.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:330; :367; :740; :878"
+  },
+  "ostd::mm::io::{impl#6}::write_val": {
+    "class": "callee-unknown",
+    "condition": "Insufficient space returns Err. Infallible writer uses a volatile store; fallible writer delegates to fault-handling copy code whose effects need a contract.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:690; :795"
+  },
+  "ostd::mm::io::{impl#7}::avail": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#7}::has_avail": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::io::{impl#7}::skip": {
+    "class": "callee-conditional",
+    "condition": "Requested skip exceeds reader.remain() or writer.avail().",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:613; :930"
+  },
+  "ostd::mm::io::{impl#8}::from": {
+    "class": "callee-total",
+    "condition": "Pointer/length wrapper operations, under valid VmReader/VmWriter invariants; slice conversion preserves them.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/io/mod.rs:480; :582; :622; :755; :899; :961"
+  },
+  "ostd::mm::vm_space::{impl#0}::cursor_mut": {
+    "class": "callee-unknown",
+    "condition": "Delegates to page-table cursor creation with a generic atomic-mode guard and constructs a TLB flusher; context/page-table invariants need a separate contract.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/vm_space.rs:114"
+  },
+  "ostd::mm::vm_space::{impl#4}::flusher": {
+    "class": "callee-total",
+    "condition": "Returns a mutable reference to the stored TLB flusher.",
+    "review": "source-family audit",
+    "source": "ostd/src/mm/vm_space.rs:360"
+  },
+  "ostd::sync::mutex::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "Initializes fields, atomics and empty wait queues; no user callback or fallible allocation.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::mutex::{impl#1}::lock": {
+    "class": "callee-conditional",
+    "condition": "Documented atomic-mode/sleep-context restriction; Mutex explicitly checks it in debug builds; wait/scheduler paths need their invariants.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/mutex.rs:33; ostd/src/sync/rwmutex.rs:131"
+  },
+  "ostd::sync::mutex::{impl#6}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::mutex::{impl#7}::deref_mut": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rcu::non_null::{impl#0}::deref": {
+    "class": "callee-total",
+    "condition": "Returns a reference from the non-null pointer under RCU guard invariants.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rcu/non_null.rs"
+  },
+  "ostd::sync::rcu::non_null::{impl#3}::deref": {
+    "class": "callee-total",
+    "condition": "Returns a reference from the non-null pointer under RCU guard invariants.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rcu/non_null.rs"
+  },
+  "ostd::sync::rcu::{impl#5}::read": {
+    "class": "callee-total",
+    "condition": "Acquires the built-in preemption guard and loads the RCU pointer with Acquire; no pointee conversion until get.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rcu/mod.rs:169; :280; :335"
+  },
+  "ostd::sync::rcu::{impl#6}::read": {
+    "class": "callee-total",
+    "condition": "Acquires the built-in preemption guard and loads the RCU pointer with Acquire; no pointee conversion until get.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rcu/mod.rs:169; :280; :335"
+  },
+  "ostd::sync::rcu::{impl#7}::get": {
+    "class": "callee-unknown",
+    "condition": "Calls generic NonNullPtr::raw_as_ref; implementations need effect contracts. Non-null Rcu invariant discharges the wrapper unwrap.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rcu/mod.rs:214; :358; :392"
+  },
+  "ostd::sync::rcu::{impl#9}::get": {
+    "class": "callee-unknown",
+    "condition": "Calls generic NonNullPtr::raw_as_ref; implementations need effect contracts. Non-null Rcu invariant discharges the wrapper unwrap.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rcu/mod.rs:214; :358; :392"
+  },
+  "ostd::sync::rwarc::{impl#0}::get": {
+    "class": "callee-total",
+    "condition": "Relaxed count load, Acquire fence, and a pointer borrow guarded by unique-writer ownership.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rwarc.rs:68"
+  },
+  "ostd::sync::rwarc::{impl#0}::read": {
+    "class": "callee-total",
+    "condition": "RwLock with the built-in PreemptDisabled guardian; spins and uses valid atomic orderings, no user callback.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rwarc.rs:45; ostd/src/sync/rwlock.rs:149; ostd/src/task/preempt/guard.rs:44"
+  },
+  "ostd::sync::rwarc::{impl#0}::write": {
+    "class": "callee-total",
+    "condition": "RwLock with the built-in PreemptDisabled guardian; spins and uses valid atomic orderings, no user callback.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rwarc.rs:45; ostd/src/sync/rwlock.rs:149; ostd/src/task/preempt/guard.rs:44"
+  },
+  "ostd::sync::rwarc::{impl#4}::read": {
+    "class": "callee-total",
+    "condition": "RwLock with the built-in PreemptDisabled guardian; spins and uses valid atomic orderings, no user callback.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rwarc.rs:45; ostd/src/sync/rwlock.rs:149; ostd/src/task/preempt/guard.rs:44"
+  },
+  "ostd::sync::rwlock::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "Initializes fields, atomics and empty wait queues; no user callback or fallible allocation.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwlock::{impl#12}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwlock::{impl#16}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwlock::{impl#17}::deref_mut": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwlock::{impl#1}::read": {
+    "class": "callee-unknown",
+    "condition": "Calls generic SpinGuardian methods; standard guardians are simple CPU-local/IRQ operations, but custom guardians and debug assertions need a separate effect contract.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs:73; ostd/src/sync/rwlock.rs; ostd/src/sync/guard.rs"
+  },
+  "ostd::sync::rwlock::{impl#1}::write": {
+    "class": "callee-unknown",
+    "condition": "Calls generic SpinGuardian methods; standard guardians are simple CPU-local/IRQ operations, but custom guardians and debug assertions need a separate effect contract.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs:73; ostd/src/sync/rwlock.rs; ostd/src/sync/guard.rs"
+  },
+  "ostd::sync::rwmutex::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "Initializes fields, atomics and empty wait queues; no user callback or fallible allocation.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwmutex::{impl#11}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwmutex::{impl#15}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwmutex::{impl#16}::deref_mut": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::rwmutex::{impl#19}::upgrade": {
+    "class": "callee-total",
+    "condition": "Spins with valid atomic orderings. Successful CAS leaves WRITER set, so dropping the upgrade guard cannot take its wake-all branch; no sleeping or user callback.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/rwmutex.rs:361; :377; :404"
+  },
+  "ostd::sync::rwmutex::{impl#1}::read": {
+    "class": "callee-conditional",
+    "condition": "Documented atomic-mode/sleep-context restriction; Mutex explicitly checks it in debug builds; wait/scheduler paths need their invariants.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/mutex.rs:33; ostd/src/sync/rwmutex.rs:131"
+  },
+  "ostd::sync::rwmutex::{impl#1}::upread": {
+    "class": "callee-conditional",
+    "condition": "Documented atomic-mode/sleep-context restriction; Mutex explicitly checks it in debug builds; wait/scheduler paths need their invariants.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/mutex.rs:33; ostd/src/sync/rwmutex.rs:131"
+  },
+  "ostd::sync::rwmutex::{impl#1}::write": {
+    "class": "callee-conditional",
+    "condition": "Documented atomic-mode/sleep-context restriction; Mutex explicitly checks it in debug builds; wait/scheduler paths need their invariants.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/mutex.rs:33; ostd/src/sync/rwmutex.rs:131"
+  },
+  "ostd::sync::rwmutex::{impl#20}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::spin::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "Initializes fields, atomics and empty wait queues; no user callback or fallible allocation.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::spin::{impl#1}::disable_irq": {
+    "class": "callee-total",
+    "condition": "Reinterprets the lock guardian type using a layout-preserving pointer cast.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs:57"
+  },
+  "ostd::sync::spin::{impl#2}::lock": {
+    "class": "callee-unknown",
+    "condition": "Calls generic SpinGuardian methods; standard guardians are simple CPU-local/IRQ operations, but custom guardians and debug assertions need a separate effect contract.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs:73; ostd/src/sync/rwlock.rs; ostd/src/sync/guard.rs"
+  },
+  "ostd::sync::spin::{impl#7}::deref": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::spin::{impl#8}::deref_mut": {
+    "class": "callee-total",
+    "condition": "Guard invariants supply the protected reference; implementation only dereferences the UnsafeCell/pointer.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/spin.rs; ostd/src/sync/mutex.rs; ostd/src/sync/rwlock.rs; ostd/src/sync/rwmutex.rs"
+  },
+  "ostd::sync::wait::{impl#0}::enqueue": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#0}::new": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#0}::wait_until": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#0}::wake_all": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#0}::wake_one": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#4}::new_pair": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#4}::task": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#4}::wait": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#4}::wait_until_or_cancelled": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#4}::waker": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::sync::wait::{impl#6}::wake_up": {
+    "class": "callee-unknown",
+    "condition": "Waiter/waker construction allocates or reaches scheduler/atomic-mode hooks; no blanket total contract established.",
+    "review": "source-family audit",
+    "source": "ostd/src/sync/wait.rs"
+  },
+  "ostd::task::preempt::guard::disable_preempt": {
+    "class": "callee-total",
+    "condition": "Increments CPU-local guard count through wrapping primitive assembly and constructs a guard; no Rust panic in the constructor path.",
+    "review": "source-family audit",
+    "source": "ostd/src/task/preempt/guard.rs:44; ostd/src/task/preempt/cpu_local.rs:47"
+  },
+  "ostd::task::{impl#0}::current": {
+    "class": "callee-total",
+    "condition": "Reads the CPU-local current-task pointer and wraps it; bootstrap context returns None. This is not CurrentTask::local_data, which has a context restriction.",
+    "review": "source-family audit",
+    "source": "ostd/src/task/mod.rs:87; :286; ostd/src/task/processor.rs:26; ostd/src/cpu/local/cell.rs:244"
+  },
+  "ostd::timer::jiffies::{impl#0}::as_u64": {
+    "class": "callee-total",
+    "condition": "Returns the wrapped integer field.",
+    "review": "source-family audit",
+    "source": "ostd/src/timer/jiffies.rs"
+  },
+  "ostd::timer::jiffies::{impl#0}::new": {
+    "class": "callee-total",
+    "condition": "Wraps a u64 field.",
+    "review": "source-family audit",
+    "source": "ostd/src/timer/jiffies.rs:24"
+  },
+  "ostd_pod::Pod::from_bytes": {
+    "class": "callee-conditional",
+    "condition": "Input length differs from size_of::<Self>(); read_from_bytes(...).unwrap().",
+    "review": "source-family audit",
+    "source": "ostd/libs/ostd-pod/src/lib.rs"
+  },
+  "ring_buffer::{impl#6}::ring_buffer": {
+    "class": "callee-unknown",
+    "condition": "Returns a reference via generic R::deref; arbitrary Deref implementations can panic. The two metadata-enabled diagnostics report unresolved Deref.",
+    "review": "source-family audit",
+    "source": "kernel/libs/ring-buffer/src/lib.rs:470"
+  },
+  "spin::once::{impl#4}::call_once": {
+    "class": "callee-conditional",
+    "condition": "Initialization closure panics or Once was previously poisoned.",
+    "review": "source-family audit",
+    "source": "registry/spin-0.9.9/src/once.rs:151"
+  },
+  "spin::once::{impl#5}::get": {
+    "class": "callee-total",
+    "condition": "Acquire load of initialization status; returns None when incomplete/poisoned.",
+    "review": "source-family audit",
+    "source": "registry/spin-0.9.9/src/once.rs:406"
+  },
+  "takeable::{impl#2}::deref": {
+    "class": "callee-conditional",
+    "condition": "Inner Option is None after take or an unwound borrowing closure.",
+    "review": "source-family audit",
+    "source": "registry/takeable-0.2.2/src/lib.rs:168"
+  },
+  "takeable::{impl#5}::as_ref": {
+    "class": "callee-conditional",
+    "condition": "Inner Option is None after take or an unwound borrowing closure.",
+    "review": "source-family audit",
+    "source": "registry/takeable-0.2.2/src/lib.rs:168"
+  },
+  "takeable::{impl#6}::as_mut": {
+    "class": "callee-conditional",
+    "condition": "Inner Option is None after take or an unwound borrowing closure.",
+    "review": "source-family audit",
+    "source": "registry/takeable-0.2.2/src/lib.rs:168"
+  },
+  "zerocopy::FromBytes::mut_from_bytes": {
+    "class": "callee-unknown",
+    "condition": "Size/alignment failures return Result; casting calls KnownLayout operations whose arbitrary implementation effects are unspecified.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:4155; :4445"
+  },
+  "zerocopy::FromBytes::ref_from_bytes": {
+    "class": "callee-unknown",
+    "condition": "Size/alignment failures return Result; casting calls KnownLayout operations whose arbitrary implementation effects are unspecified.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:4155; :4445"
+  },
+  "zerocopy::FromZeros::new_zeroed": {
+    "class": "callee-total",
+    "condition": "mem::zeroed for a valid FromZeros type; no allocation or callback.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:3582"
+  },
+  "zerocopy::IntoBytes::as_bytes": {
+    "class": "callee-total",
+    "condition": "Byte view of a safely implemented padding-free IntoBytes type; compile-time trait/layout requirements, no runtime panic.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs (IntoBytes::as_bytes)"
+  },
+  "zerocopy::IntoBytes::as_mut_bytes": {
+    "class": "callee-total",
+    "condition": "Mutable byte view under IntoBytes + FromBytes invariants; no user callback.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:5822"
+  },
+  "zerocopy::_#10::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#10::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#13::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#13::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#14::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#14::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#34::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#34::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#39::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#39::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#3::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#3::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#5::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#5::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#6::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#6::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#7::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#7::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#8::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#8::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#9::{impl#0}::pointer_to_metadata": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  },
+  "zerocopy::_#9::{impl#0}::raw_from_ptr_len": {
+    "class": "callee-unknown",
+    "condition": "KnownLayout pointer conversion; concrete generated implementation must preserve pointer metadata. No universal contract for arbitrary unsafe trait implementations.",
+    "review": "source-family audit",
+    "source": "registry/zerocopy-0.8.54/src/lib.rs:803; :812; :1130"
+  }
+}

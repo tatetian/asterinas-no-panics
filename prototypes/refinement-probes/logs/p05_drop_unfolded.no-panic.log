@@ -1,0 +1,15 @@
+error[E0999]: type invariant may not hold (when place is folded)
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p05_drop_unfolded.rs:5:31
+  |
+5 | pub fn f(mut s: S) { s.n = 0; }
+  |                               ^
+  |
+note: this is the condition that cannot be proved
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p05_drop_unfolded.rs:3:54
+  |
+3 | pub struct S { #[cfg_attr(flux, flux::field(usize{v: v > 0}))] n: usize }
+  |                                                      ^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

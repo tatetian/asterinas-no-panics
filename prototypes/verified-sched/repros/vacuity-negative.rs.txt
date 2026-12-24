@@ -1,0 +1,6 @@
+
+#[cfg(flux)]
+fn p9_vacuity_negative(n: NiceValue, p: super::sched_class::RealTimePriority, cpu: ostd::cpu::CpuId) {
+    let _ = (n, p, cpu);
+    assert!(false);
+}

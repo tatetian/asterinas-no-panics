@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(1:56189 ~ core[c3cc]::hash::impls::{impl#11}),
+    ),
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(1:56191 ~ core[c3cc]::hash::impls::{impl#11}::hash::H),
+            index: 0,
+            name: "H",
+        },
+    ],
+    has_self: false,
+}

@@ -1,0 +1,20 @@
+$ rustc +nightly-2026-11-23 --edition 2021 --crate-type=lib --out-dir /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/soundness/bomb.rs
+
+exit: 0
+
+$ flux --edition 2021 --crate-type=lib -Fno-panic -Fcheck-overflow=lazy --extern bomb=/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work/libbomb.rlib --out-dir /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/soundness/external_drop.rs
+[1msummary.[0m 2 functions processed: 2 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 21.38ms[0m
+
+exit: 0
+
+$ rustc +nightly-2026-11-23 --edition 2021 -C overflow-checks=off --extern bomb=/root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work/libbomb.rlib -o /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work/external_drop /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/soundness/external_drop.rs
+
+exit: 0
+
+$ /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/.work/external_drop
+
+thread 'main' (692) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/soundness/bomb.rs:4:9:
+external Drop panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+exit: 101

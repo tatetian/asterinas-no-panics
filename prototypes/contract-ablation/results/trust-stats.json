@@ -1,0 +1,39 @@
+{
+  "entries": 720,
+  "by_kind": {
+    "extern-fn": 17,
+    "extern-struct": 16,
+    "extern-impl": 107,
+    "extern-trait": 15,
+    "extern-enum": 4,
+    "trusted": 540,
+    "ignore": 13,
+    "trusted_derive": 7,
+    "library-trusted": 1
+  },
+  "function_schemas_by_crate": {
+    "flux-alloc": 19,
+    "flux-core": 198,
+    "stoic-core-specs": 43,
+    "stoic-ostd-specs": 31,
+    "vendored-dependency": 0,
+    "kernel": 0
+  },
+  "function_schemas_by_tier": {
+    "S1-import": 178,
+    "T-cond": 50,
+    "T-effect": 38,
+    "T-total": 25,
+    "seed-exclusion": 0
+  },
+  "function_schemas_by_target_crate": {
+    "alloc": 22,
+    "core": 228,
+    "align_ext": 10,
+    "ostd": 29,
+    "bitflags": 2
+  },
+  "macro_template_blocks": 8,
+  "missing_citations": 0,
+  "note": "Physical declaration schemas, macros counted once; not expanded function contracts. Tier labels classify whole extern blocks, which may mix inherited and new effects; library-stats.json counts exact per-stage additions. Exclusion attribute sites are not excluded body counts."
+}

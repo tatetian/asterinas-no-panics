@@ -1,0 +1,21 @@
+error[E0999]: call to core[223e]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs:31:17
+   |
+31 |                 panic!("invalid signal number");
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs:38:9
+   |
+38 |         map[(num.0 - 1) as usize]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0999]: assertion might fail: possible out-of-bounds access
+  --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/patterns/flux/p02_newtype_index.rs:44:9
+   |
+44 |         map[(num.0 - 1) as usize] = action;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+Error: process exited unsuccessfully: exit status: 1

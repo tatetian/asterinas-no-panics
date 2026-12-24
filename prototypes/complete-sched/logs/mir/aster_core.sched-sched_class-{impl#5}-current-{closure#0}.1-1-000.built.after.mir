@@ -1,0 +1,22 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::current::{closure#0}` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::current::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/mod.rs:393:35: 393:51}, _2: &((alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>), sched::sched_class::CurrentRuntime)) -> &alloc::sync::Arc<ostd::task::Task> {
+    let mut _0: &alloc::sync::Arc<ostd::task::Task>;
+    let _3: &alloc::sync::Arc<ostd::task::Task>;
+    scope 1 {
+        debug task => _3;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = &(((*_2).0: (alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)).0: alloc::sync::Arc<ostd::task::Task>);
+        _0 = copy _3;
+        StorageDead(_3);
+        return;
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _2);
+        unreachable;
+    }
+}

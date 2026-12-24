@@ -1,0 +1,3 @@
+∀ .  
+  true ~ Subtype(Input) at 143:10: 143:15
+  ∀ a0: Result. (a0 == a0) ~ Subtype(Output) at 143:10: 143:15

@@ -1,0 +1,54 @@
+// MIR for `sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:78:1: 78:17>::kind` after analysis
+
+fn sched::sched_class::policy::<impl at kernel/core/src/sched/sched_class/policy.rs:78:1: 78:17>::kind(_1: &sched::sched_class::policy::SchedPolicy) -> sched::sched_class::policy::SchedPolicyKind {
+    debug self => _1;
+    let mut _0: sched::sched_class::policy::SchedPolicyKind;
+    let mut _2: isize;
+
+    bb0: {
+        PlaceMention(_1);
+        _2 = discriminant((*_1));
+        switchInt(move _2) -> [0: bb2, 1: bb3, 2: bb4, 3: bb5, otherwise: bb1];
+    }
+
+    bb1: {
+        FakeRead(ForMatchedPlace(None), _1);
+        unreachable;
+    }
+
+    bb2: {
+        falseEdge -> [real: bb8, imaginary: bb3];
+    }
+
+    bb3: {
+        falseEdge -> [real: bb7, imaginary: bb4];
+    }
+
+    bb4: {
+        falseEdge -> [real: bb6, imaginary: bb5];
+    }
+
+    bb5: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Idle;
+        goto -> bb9;
+    }
+
+    bb6: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Fair;
+        goto -> bb9;
+    }
+
+    bb7: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::RealTime;
+        goto -> bb9;
+    }
+
+    bb8: {
+        _0 = sched::sched_class::policy::SchedPolicyKind::Stop;
+        goto -> bb9;
+    }
+
+    bb9: {
+        return;
+    }
+}

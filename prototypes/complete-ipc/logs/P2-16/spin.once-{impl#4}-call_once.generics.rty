@@ -1,0 +1,17 @@
+Generics {
+    parent: Some(
+        DefId(29:314 ~ spin[deee]::once::{impl#4}),
+    ),
+    parent_count: 2,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(29:318 ~ spin[deee]::once::{impl#4}::call_once::F),
+            index: 2,
+            name: "F",
+        },
+    ],
+    has_self: false,
+}

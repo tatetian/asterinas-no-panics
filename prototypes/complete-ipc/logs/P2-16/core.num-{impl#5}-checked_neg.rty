@@ -1,0 +1,20 @@
+(
+    Generics {
+        parent: Some(
+            DefId(1:1314 ~ core[c3cc]::num::{impl#5}),
+        ),
+        parent_count: 0,
+        own_params: [],
+        has_self: false,
+    },
+    EarlyBinder(
+        RefinementGenerics {
+            parent: Some(
+                DefId(1:1314 ~ core[c3cc]::num::{impl#5}),
+            ),
+            parent_count: 0,
+            own_params: [],
+        },
+    ),
+    fn(isize[@num]) -> Option<{b0. isize[b0] | b0 == -num }>[Option { num > core::num::<impl isize>::MIN }],
+)

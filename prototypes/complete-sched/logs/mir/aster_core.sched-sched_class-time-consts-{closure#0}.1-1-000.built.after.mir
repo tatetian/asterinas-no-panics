@@ -1,0 +1,83 @@
+// MIR for `sched::sched_class::time::consts::{closure#0}` after built
+
+fn sched::sched_class::time::consts::{closure#0}(_1: {closure@kernel/core/src/sched/sched_class/time.rs:39:23: 39:25}) -> (u64, u64) {
+    let mut _0: (u64, u64);
+    let _2: u64;
+    let _3: u64;
+    let mut _4: (u64, u64);
+    let mut _5: u64;
+    let mut _6: u64;
+    let mut _7: u64;
+    let mut _8: u64;
+    let mut _9: bool;
+    let mut _10: u64;
+    let mut _11: u64;
+    let mut _12: u64;
+    let mut _13: u64;
+    let mut _14: bool;
+    scope 1 {
+        debug a => _2;
+        debug b => _3;
+    }
+
+    bb0: {
+        StorageLive(_4);
+        _4 = sched::sched_class::time::tsc_factors() -> [return: bb1, unwind: bb5];
+    }
+
+    bb1: {
+        PlaceMention(_4);
+        StorageLive(_2);
+        _2 = copy (_4.0: u64);
+        StorageLive(_3);
+        _3 = copy (_4.1: u64);
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _3;
+        _6 = Mul(const sched::sched_class::time::BASE_SLICE_NS, move _7);
+        StorageDead(_7);
+        StorageLive(_8);
+        _8 = copy _2;
+        _9 = Eq(copy _8, const 0_u64);
+        assert(!move _9, "attempt to divide `{}` by zero", copy _6) -> [success: bb3, unwind: bb5];
+    }
+
+    bb2: {
+        FakeRead(ForMatchedPlace(None), _4);
+        unreachable;
+    }
+
+    bb3: {
+        _5 = Div(move _6, move _8);
+        StorageDead(_8);
+        StorageDead(_6);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = copy _3;
+        _11 = Mul(const sched::sched_class::time::MIN_PERIOD_NS, move _12);
+        StorageDead(_12);
+        StorageLive(_13);
+        _13 = copy _2;
+        _14 = Eq(copy _13, const 0_u64);
+        assert(!move _14, "attempt to divide `{}` by zero", copy _11) -> [success: bb4, unwind: bb5];
+    }
+
+    bb4: {
+        _10 = Div(move _11, move _13);
+        StorageDead(_13);
+        StorageDead(_11);
+        _0 = (move _5, move _10);
+        StorageDead(_10);
+        StorageDead(_5);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+}

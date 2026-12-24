@@ -1,0 +1,48 @@
+COMMAND: cargo +nightly-2026-11-23 flux check -p jhash --target x86_64-unknown-none --message-format short
+    Checking jhash v0.1.0 (/root/no-panic-tools/aster-exp2/kernel/libs/jhash)
+kernel/libs/jhash/src/lib.rs:61:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:55:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:50:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:90:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:64:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:94:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:102:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:110:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:86:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:114:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:74:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:98:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:78:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:106:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:82:29: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:63:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:49:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:58:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:118:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:57:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:62:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:52:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:56:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:51:13: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:170:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:171:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:169:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:183:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:179:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:187:28: error[E0999]: assertion might fail: possible out-of-bounds access
+kernel/libs/jhash/src/lib.rs:206:24: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:209:24: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:212:24: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:218:24: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:221:24: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:224:20: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:215:24: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:234:10: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:238:10: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:246:10: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:242:10: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:250:10: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+kernel/libs/jhash/src/lib.rs:230:10: error[E0999]: call to core[c3cc]::num::{impl#8}::rotate_left may panic: MightPanic(Transitive)
+error: could not compile `jhash` (lib) due to 43 previous errors
+EXIT: 101
+ELAPSED_SECONDS: 0.743

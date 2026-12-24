@@ -1,0 +1,17 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:37:1: 37:10>::MAX` after analysis-post-cleanup
+
+const sched::nice::<impl at kernel/core/src/sched/nice.rs:37:1: 37:10>::MAX: sched::nice::Nice = {
+    let mut _0: sched::nice::Nice;
+
+    bb0: {
+        _0 = sched::nice::Nice::new(const aster_util::ranged_integer::RangedI8::<-20, 19>::MAX) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

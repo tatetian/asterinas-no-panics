@@ -1,0 +1,118 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:21:32: 21:41>::eq` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:21:32: 21:41>::eq(_1: &sched::sched_class::real_time::RealTimePolicy, _2: &sched::sched_class::real_time::RealTimePolicy) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: bool;
+    let mut _4: isize;
+    let mut _5: &sched::sched_class::real_time::RealTimePolicy;
+    let mut _6: isize;
+    let mut _7: &sched::sched_class::real_time::RealTimePolicy;
+    let mut _8: (&sched::sched_class::real_time::RealTimePolicy, &sched::sched_class::real_time::RealTimePolicy);
+    let mut _9: &sched::sched_class::real_time::RealTimePolicy;
+    let mut _10: &sched::sched_class::real_time::RealTimePolicy;
+    let mut _11: isize;
+    let mut _12: isize;
+    let _13: &core::option::Option<core::num::NonZero<u32>>;
+    let _14: &core::option::Option<core::num::NonZero<u32>>;
+    let mut _15: &&core::option::Option<core::num::NonZero<u32>>;
+    let mut _16: &&core::option::Option<core::num::NonZero<u32>>;
+    scope 1 {
+        debug __self_0 => _13;
+        debug __arg1_0 => _14;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &(*_1);
+        _4 = core::intrinsics::discriminant_value::<sched::sched_class::real_time::RealTimePolicy>(move _5) -> [return: bb1, unwind: bb12];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &(*_2);
+        _6 = core::intrinsics::discriminant_value::<sched::sched_class::real_time::RealTimePolicy>(move _7) -> [return: bb2, unwind: bb12];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        _3 = Eq(move _4, move _6);
+        switchInt(move _3) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy _1;
+        StorageLive(_10);
+        _10 = copy _2;
+        _8 = (move _9, move _10);
+        StorageDead(_10);
+        StorageDead(_9);
+        PlaceMention(_8);
+        _12 = discriminant((*(_8.0: &sched::sched_class::real_time::RealTimePolicy)));
+        switchInt(move _12) -> [1: bb6, otherwise: bb5];
+    }
+
+    bb4: {
+        StorageDead(_6);
+        StorageDead(_4);
+        _0 = const false;
+        goto -> bb11;
+    }
+
+    bb5: {
+        _0 = const true;
+        goto -> bb10;
+    }
+
+    bb6: {
+        _11 = discriminant((*(_8.1: &sched::sched_class::real_time::RealTimePolicy)));
+        switchInt(move _11) -> [1: bb7, otherwise: bb5];
+    }
+
+    bb7: {
+        falseEdge -> [real: bb8, imaginary: bb5];
+    }
+
+    bb8: {
+        StorageLive(_13);
+        _13 = &(((*(_8.0: &sched::sched_class::real_time::RealTimePolicy)) as RoundRobin).0: core::option::Option<core::num::NonZero<u32>>);
+        StorageLive(_14);
+        _14 = &(((*(_8.1: &sched::sched_class::real_time::RealTimePolicy)) as RoundRobin).0: core::option::Option<core::num::NonZero<u32>>);
+        StorageLive(_15);
+        _15 = &_13;
+        StorageLive(_16);
+        _16 = &_14;
+        _0 = <&core::option::Option<core::num::NonZero<u32>> as core::cmp::PartialEq>::eq(move _15, move _16) -> [return: bb9, unwind: bb12];
+    }
+
+    bb9: {
+        StorageDead(_16);
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageDead(_13);
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_8);
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb12 (cleanup): {
+        resume;
+    }
+}

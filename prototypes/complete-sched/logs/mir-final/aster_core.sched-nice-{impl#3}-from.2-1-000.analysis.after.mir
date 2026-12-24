@@ -1,0 +1,22 @@
+// MIR for `sched::nice::<impl at kernel/core/src/sched/nice.rs:61:1: 61:23>::from` after analysis
+
+fn sched::nice::<impl at kernel/core/src/sched/nice.rs:61:1: 61:23>::from(_1: sched::nice::Nice) -> i8 {
+    debug value => _1;
+    let mut _0: i8;
+    let mut _2: aster_util::ranged_integer::RangedI8<-20, 19>;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy (_1.0: aster_util::ranged_integer::RangedI8<-20, 19>);
+        _0 = aster_util::ranged_integer::RangedI8::<-20, 19>::get(move _2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,131 @@
+--- upstream/flux-core/Cargo.toml
++++ no_std/flux-core/Cargo.toml
+@@ -1,13 +1,12 @@
+ [package]
+ name = "flux-core"
+ version = "0.1.0"
+-edition.workspace = true
++edition = "2024"
+ 
+ [dependencies]
+-flux-attrs = { path = "../flux-attrs", version = "0.1.0" }
++flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs", version = "0.1.0" }
+ 
+-[lints]
+-workspace = true
++[workspace]
+ 
+ [package.metadata.flux]
+ enabled = true
+--- upstream/flux-core/src/lib.rs
++++ no_std/flux-core/src/lib.rs
+@@ -59,7 +59,7 @@
+             flux,
+             flux::specs {
+                 $(#[$attr])*
+-                impl std::cmp::PartialEq for $type_name {
++                impl core::cmp::PartialEq for $type_name {
+                     #[reft] fn is_eq(self: $type_name, other: $type_name, res: bool) -> bool {
+                         res <=> (self == other)
+                     }
+--- upstream/flux-alloc/Cargo.toml
++++ no_std/flux-alloc/Cargo.toml
+@@ -1,14 +1,13 @@
+ [package]
+ name = "flux-alloc"
+ version = "0.1.0"
+-edition.workspace = true
++edition = "2024"
+ 
+ [dependencies]
+-flux-attrs = { path = "../flux-attrs", version = "0.1.0" }
++flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs", version = "0.1.0" }
+ flux-core = { path = "../flux-core", version = "0.1.0" }
+ 
+-[lints]
+-workspace = true
++[workspace]
+ 
+ [package.metadata.flux]
+ enabled = true
+--- upstream/flux-alloc/src/boxed.rs
++++ no_std/flux-alloc/src/boxed.rs
+@@ -1,6 +1,7 @@
++use alloc::{boxed::Box, vec::Vec};
+ extern crate alloc;
+ 
+-use std::mem::MaybeUninit;
++use core::mem::MaybeUninit;
+ 
+ use flux_attrs::*;
+ 
+--- upstream/flux-alloc/src/lib.rs
++++ no_std/flux-alloc/src/lib.rs
+@@ -1,4 +1,4 @@
+-// #![no_std]
++#![no_std]
+ #![cfg_attr(doc, deny(rustdoc::broken_intra_doc_links))]
+ #![cfg_attr(flux, allow(internal_features))]
+ #![cfg_attr(flux, feature(allocator_ext, liballoc_internals))]
+@@ -24,3 +24,5 @@
+ #[cfg(any(flux, doc))]
+ #[allow(unused_extern_crates)]
+ extern crate flux_core;
++
++extern crate alloc;
+--- upstream/flux-alloc/src/rc.rs
++++ no_std/flux-alloc/src/rc.rs
+@@ -1,6 +1,6 @@
+-use std::{
++use core::ops::Deref;
++use alloc::{
+     alloc::{Allocator, AllocatorClone, Global},
+-    ops::Deref,
+     rc::Rc,
+ };
+ 
+--- upstream/flux-alloc/src/slice.rs
++++ no_std/flux-alloc/src/slice.rs
+@@ -1,4 +1,5 @@
+-use std::alloc::Allocator;
++use alloc::{boxed::Box, vec::Vec};
++use alloc::alloc::Allocator;
+ 
+ use flux_attrs::*;
+ 
+--- upstream/flux-alloc/src/string.rs
++++ no_std/flux-alloc/src/string.rs
+@@ -1,3 +1,4 @@
++use alloc::string::{String, ToString};
+ use flux_attrs::*;
+ 
+ #[extern_spec]
+--- upstream/flux-alloc/src/vec/mod.rs
++++ no_std/flux-alloc/src/vec/mod.rs
+@@ -1,7 +1,6 @@
+-use std::{
++use core::{ops::{Deref, DerefMut, Index, IndexMut}, slice::SliceIndex};
++use alloc::{vec::Vec,
+     alloc::{Allocator, Global},
+-    ops::{Deref, DerefMut, Index, IndexMut},
+-    slice::SliceIndex,
+ };
+ 
+ use flux_attrs::*;
+@@ -73,14 +72,14 @@
+ 
+ // ---------------------------------------------------------------------------------------
+ 
+-#[extern_spec(std::vec)]
++#[extern_spec(alloc::vec)]
+ #[assoc(fn as_deref(v: Self, target: int) -> bool { v.len == target })]
+ impl<T, A: Allocator> Deref for Vec<T, A> {
+     #[sig(fn(self: &Self[@v]) -> &[T][v])]
+     fn deref(&self) -> &[T];
+ }
+ 
+-#[extern_spec(std::vec)]
++#[extern_spec(alloc::vec)]
+ impl<T, A: Allocator> DerefMut for Vec<T, A> {
+     #[sig(fn(self: &mut Self[@v]) -> &mut [T][v])]
+     fn deref_mut(&mut self) -> &mut [T];

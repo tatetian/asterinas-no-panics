@@ -1,0 +1,41 @@
+// MIR for `sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::try_pick_next` after built
+
+fn sched::sched_class::<impl at kernel/core/src/sched/sched_class/mod.rs:391:1: 391:40>::try_pick_next(_1: &mut sched::sched_class::PerCpuClassRqSet) -> core::option::Option<&alloc::sync::Arc<ostd::task::Task>> {
+    debug self => _1;
+    let mut _0: core::option::Option<&alloc::sync::Arc<ostd::task::Task>>;
+    let mut _2: core::option::Option<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>;
+    let mut _3: &mut sched::sched_class::PerCpuClassRqSet;
+    let mut _4: {closure@kernel/core/src/sched/sched_class/mod.rs:397:42: 397:48};
+    let mut _5: &mut sched::sched_class::PerCpuClassRqSet;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = &mut (*_1);
+        _2 = sched::sched_class::PerCpuClassRqSet::pick_next_entity(move _3) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = &mut (*_1);
+        _4 = {closure@kernel/core/src/sched/sched_class/mod.rs:397:42: 397:48} { self: move _5 };
+        StorageDead(_5);
+        _0 = core::option::Option::<(alloc::sync::Arc<ostd::task::Task>, alloc::sync::Arc<thread::Thread>)>::and_then::<&alloc::sync::Arc<ostd::task::Task>, {closure@kernel/core/src/sched/sched_class/mod.rs:397:42: 397:48}>(move _2, move _4) -> [return: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+
+    bb3 (cleanup): {
+        drop(_2) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,855 @@
+[
+  {
+    "label": "p2-mut-priority-off-by-one",
+    "file": "sched_class/real_time.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::real_time::PrioArray::enqueue",
+        "primary": true,
+        "owned": true,
+        "message": "assertion might fail: possible out-of-bounds access",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+            "byte_start": 3901,
+            "byte_end": 3934,
+            "line_start": 126,
+            "line_end": 126,
+            "column_start": 26,
+            "column_end": 59,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        let queue = &mut self.queue[usize::from(prio) + 1];",
+                "highlight_start": 26,
+                "highlight_end": 59
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-weight-index",
+    "file": "sched_class/fair.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::fair::nice_to_weight",
+        "primary": true,
+        "owned": true,
+        "message": "assertion might fail: possible out-of-bounds access",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+            "byte_start": 1130,
+            "byte_end": 1180,
+            "line_start": 39,
+            "line_end": 39,
+            "column_start": 5,
+            "column_end": 55,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "    nice_to_weight[(nice.value().get() + 21) as usize]",
+                "highlight_start": 5,
+                "highlight_end": 55
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-cpu-bound",
+    "file": "sched_class/mod.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::ClassScheduler::new",
+        "primary": true,
+        "owned": true,
+        "message": "refinement type error",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+            "byte_start": 9867,
+            "byte_end": 9888,
+            "line_start": 305,
+            "line_end": 305,
+            "column_start": 31,
+            "column_end": 52,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "            rqs.push(class_rq(CpuId::new(id as u32)));",
+                "highlight_start": 31,
+                "highlight_end": 52
+              }
+            ],
+            "label": "a precondition cannot be proved",
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-removed-validation",
+    "file": "sched_class/real_time.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::real_time::PrioArray::pop",
+        "primary": true,
+        "owned": true,
+        "message": "assertion might fail: possible out-of-bounds access",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+            "byte_start": 4431,
+            "byte_end": 4447,
+            "line_start": 142,
+            "line_end": 142,
+            "column_start": 30,
+            "column_end": 46,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "            let queue = &mut self.queue[prio];",
+                "highlight_start": 30,
+                "highlight_end": 46
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-checked-to-unwrap",
+    "file": "sched_class/real_time.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::real_time::PrioArray::pop",
+        "primary": true,
+        "owned": true,
+        "message": "refinement type error",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+            "byte_start": 4188,
+            "byte_end": 4224,
+            "line_start": 136,
+            "line_end": 136,
+            "column_start": 24,
+            "column_end": 60,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "            let prio = self.map.iter_ones().next().unwrap();",
+                "highlight_start": 24,
+                "highlight_end": 60
+              }
+            ],
+            "label": "a precondition cannot be proved",
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-zero-divisor",
+    "file": "sched_class/fair.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::fair::FairAttr::update_vruntime",
+        "primary": true,
+        "owned": true,
+        "message": "assertion might fail: possible division by zero",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+            "byte_start": 4846,
+            "byte_end": 4882,
+            "line_start": 130,
+            "line_end": 130,
+            "column_start": 21,
+            "column_end": 57,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        let delta = delta * WEIGHT_0 / (weight - weight);",
+                "highlight_start": 21,
+                "highlight_end": 57
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-weakened-field",
+    "file": "nice.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::nice::AtomicNice::new",
+        "primary": true,
+        "owned": true,
+        "message": "refinement type error",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/nice.rs",
+            "byte_start": 679,
+            "byte_end": 719,
+            "line_start": 24,
+            "line_end": 24,
+            "column_start": 9,
+            "column_end": 49,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        Self(AtomicI8::new(value.value().get()))",
+                "highlight_start": 9,
+                "highlight_end": 49
+              }
+            ],
+            "label": "a precondition cannot be proved",
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      },
+      {
+        "owner": "sched::nice::AtomicNice::load",
+        "primary": true,
+        "owned": true,
+        "message": "refinement type error",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/nice.rs",
+            "byte_start": 775,
+            "byte_end": 850,
+            "line_start": 28,
+            "line_end": 28,
+            "column_start": 9,
+            "column_end": 84,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        Nice::try_from(self.0.load(core::sync::atomic::Ordering::Relaxed)).unwrap()",
+                "highlight_start": 9,
+                "highlight_end": 84
+              }
+            ],
+            "label": "a precondition cannot be proved",
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-atomic-store-range",
+    "file": "nice.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::nice::AtomicNice::store",
+        "primary": true,
+        "owned": true,
+        "message": "refinement type error",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/nice.rs",
+            "byte_start": 912,
+            "byte_end": 980,
+            "line_start": 32,
+            "line_end": 33,
+            "column_start": 9,
+            "column_end": 62,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        self.0",
+                "highlight_start": 9,
+                "highlight_end": 15
+              },
+              {
+                "text": "            .store(20, core::sync::atomic::Ordering::Relaxed);",
+                "highlight_start": 1,
+                "highlight_end": 62
+              }
+            ],
+            "label": "a precondition cannot be proved",
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-probe-nice",
+    "file": "nice.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::nice::Nice::value",
+        "primary": true,
+        "owned": true,
+        "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/nice.rs",
+            "byte_start": 1285,
+            "byte_end": 1299,
+            "line_start": 46,
+            "line_end": 46,
+            "column_start": 9,
+            "column_end": 23,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        assert!(false);",
+                "highlight_start": 9,
+                "highlight_end": 23
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": {
+              "span": {
+                "file_name": "kernel/core/src/sched/nice.rs",
+                "byte_start": 1285,
+                "byte_end": 1299,
+                "line_start": 46,
+                "line_end": 46,
+                "column_start": 9,
+                "column_end": 23,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "        assert!(false);",
+                    "highlight_start": 9,
+                    "highlight_end": 23
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              },
+              "macro_decl_name": "assert!",
+              "def_site_span": {
+                "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+                "byte_start": 64922,
+                "byte_end": 64941,
+                "line_start": 1738,
+                "line_end": 1738,
+                "column_start": 5,
+                "column_end": 24,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "    macro_rules! assert {",
+                    "highlight_start": 5,
+                    "highlight_end": 24
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-probe-weight",
+    "file": "sched_class/fair.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::fair::nice_to_weight",
+        "primary": true,
+        "owned": true,
+        "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+            "byte_start": 636,
+            "byte_end": 650,
+            "line_start": 27,
+            "line_end": 27,
+            "column_start": 9,
+            "column_end": 23,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        assert!(false);",
+                "highlight_start": 9,
+                "highlight_end": 23
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": {
+              "span": {
+                "file_name": "kernel/core/src/sched/sched_class/fair.rs",
+                "byte_start": 636,
+                "byte_end": 650,
+                "line_start": 27,
+                "line_end": 27,
+                "column_start": 9,
+                "column_end": 23,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "        assert!(false);",
+                    "highlight_start": 9,
+                    "highlight_end": 23
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              },
+              "macro_decl_name": "assert!",
+              "def_site_span": {
+                "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+                "byte_start": 64922,
+                "byte_end": 64941,
+                "line_start": 1738,
+                "line_end": 1738,
+                "column_start": 5,
+                "column_end": 24,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "    macro_rules! assert {",
+                    "highlight_start": 5,
+                    "highlight_end": 24
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-probe-rt",
+    "file": "sched_class/real_time.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::real_time::RealTimeAttr::new",
+        "primary": true,
+        "owned": true,
+        "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+            "byte_start": 2269,
+            "byte_end": 2283,
+            "line_start": 76,
+            "line_end": 76,
+            "column_start": 9,
+            "column_end": 23,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        assert!(false);",
+                "highlight_start": 9,
+                "highlight_end": 23
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": {
+              "span": {
+                "file_name": "kernel/core/src/sched/sched_class/real_time.rs",
+                "byte_start": 2269,
+                "byte_end": 2283,
+                "line_start": 76,
+                "line_end": 76,
+                "column_start": 9,
+                "column_end": 23,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "        assert!(false);",
+                    "highlight_start": 9,
+                    "highlight_end": 23
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              },
+              "macro_decl_name": "assert!",
+              "def_site_span": {
+                "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+                "byte_start": 64922,
+                "byte_end": 64941,
+                "line_start": 1738,
+                "line_end": 1738,
+                "column_start": 5,
+                "column_end": 24,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "    macro_rules! assert {",
+                    "highlight_start": 5,
+                    "highlight_end": 24
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-probe-clock",
+    "file": "sched_class/time.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::time::compute_tsc_factors",
+        "primary": true,
+        "owned": true,
+        "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/time.rs",
+            "byte_start": 579,
+            "byte_end": 593,
+            "line_start": 17,
+            "line_end": 17,
+            "column_start": 9,
+            "column_end": 23,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        assert!(false);",
+                "highlight_start": 9,
+                "highlight_end": 23
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": {
+              "span": {
+                "file_name": "kernel/core/src/sched/sched_class/time.rs",
+                "byte_start": 579,
+                "byte_end": 593,
+                "line_start": 17,
+                "line_end": 17,
+                "column_start": 9,
+                "column_end": 23,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "        assert!(false);",
+                    "highlight_start": 9,
+                    "highlight_end": 23
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              },
+              "macro_decl_name": "assert!",
+              "def_site_span": {
+                "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+                "byte_start": 64922,
+                "byte_end": 64941,
+                "line_start": 1738,
+                "line_end": 1738,
+                "column_start": 5,
+                "column_end": 24,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "    macro_rules! assert {",
+                    "highlight_start": 5,
+                    "highlight_end": 24
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-probe-rq-helper",
+    "file": "sched_class/mod.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::ClassScheduler::with_local_rq_mut",
+        "primary": true,
+        "owned": true,
+        "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+            "byte_start": 8894,
+            "byte_end": 8908,
+            "line_start": 279,
+            "line_end": 279,
+            "column_start": 9,
+            "column_end": 23,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        assert!(false);",
+                "highlight_start": 9,
+                "highlight_end": 23
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": {
+              "span": {
+                "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+                "byte_start": 8894,
+                "byte_end": 8908,
+                "line_start": 279,
+                "line_end": 279,
+                "column_start": 9,
+                "column_end": 23,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "        assert!(false);",
+                    "highlight_start": 9,
+                    "highlight_end": 23
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              },
+              "macro_decl_name": "assert!",
+              "def_site_span": {
+                "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+                "byte_start": 64922,
+                "byte_end": 64941,
+                "line_start": 1738,
+                "line_end": 1738,
+                "column_start": 5,
+                "column_end": 24,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "    macro_rules! assert {",
+                    "highlight_start": 5,
+                    "highlight_end": 24
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-probe-rq-read-helper",
+    "file": "sched_class/mod.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "sched::sched_class::ClassScheduler::with_local_rq",
+        "primary": true,
+        "owned": true,
+        "message": "call to core[9cbf]::panicking::panic may panic: MightPanic(NoMIRAvailable)",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+            "byte_start": 9231,
+            "byte_end": 9245,
+            "line_start": 287,
+            "line_end": 287,
+            "column_start": 9,
+            "column_end": 23,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        assert!(false);",
+                "highlight_start": 9,
+                "highlight_end": 23
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": {
+              "span": {
+                "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+                "byte_start": 9231,
+                "byte_end": 9245,
+                "line_start": 287,
+                "line_end": 287,
+                "column_start": 9,
+                "column_end": 23,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "        assert!(false);",
+                    "highlight_start": 9,
+                    "highlight_end": 23
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              },
+              "macro_decl_name": "assert!",
+              "def_site_span": {
+                "file_name": "/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
+                "byte_start": 64922,
+                "byte_end": 64941,
+                "line_start": 1738,
+                "line_end": 1738,
+                "column_start": 5,
+                "column_end": 24,
+                "is_primary": false,
+                "text": [
+                  {
+                    "text": "    macro_rules! assert {",
+                    "highlight_start": 5,
+                    "highlight_end": 24
+                  }
+                ],
+                "label": null,
+                "suggested_replacement": null,
+                "suggestion_applicability": null,
+                "expansion": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "p2-mut-cpu-index",
+    "file": "sched_class/mod.rs",
+    "expected_rejection": true,
+    "rejected": true,
+    "diagnostics": [
+      {
+        "owner": "<sched::sched_class::ClassScheduler as ostd::task::scheduler::Scheduler>::enqueue",
+        "primary": true,
+        "owned": true,
+        "message": "assertion might fail: possible out-of-bounds access",
+        "spans": [
+          {
+            "file_name": "kernel/core/src/sched/sched_class/mod.rs",
+            "byte_start": 7442,
+            "byte_end": 7479,
+            "line_start": 235,
+            "line_end": 235,
+            "column_start": 22,
+            "column_end": 59,
+            "is_primary": true,
+            "text": [
+              {
+                "text": "        let mut rq = self.rqs[u32::from(cpu) as usize + 1].lock();",
+                "highlight_start": 22,
+                "highlight_end": 59
+              }
+            ],
+            "label": null,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "expansion": null
+          }
+        ]
+      }
+    ]
+  }
+]

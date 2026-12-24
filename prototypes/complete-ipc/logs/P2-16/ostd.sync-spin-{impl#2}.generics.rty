@@ -1,0 +1,23 @@
+Generics {
+    parent: None,
+    parent_count: 0,
+    own_params: [
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(7:6304 ~ ostd[0e74]::sync::spin::{impl#2}::T),
+            index: 0,
+            name: "T",
+        },
+        GenericParamDef {
+            kind: Base {
+                has_default: false,
+            },
+            def_id: DefId(7:6305 ~ ostd[0e74]::sync::spin::{impl#2}::G),
+            index: 1,
+            name: "G",
+        },
+    ],
+    has_self: false,
+}

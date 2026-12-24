@@ -1,0 +1,48 @@
+// MIR for `sched::stats::scheduler_stats::nr_queued_and_running` after analysis
+
+fn sched::stats::scheduler_stats::nr_queued_and_running() -> (u32, u32) {
+    let mut _0: (u32, u32);
+    let mut _1: &dyn sched::stats::scheduler_stats::SchedulerStats;
+    let _2: &&dyn sched::stats::scheduler_stats::SchedulerStats;
+    let mut _3: core::option::Option<&&dyn sched::stats::scheduler_stats::SchedulerStats>;
+    let mut _4: &spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>;
+    let _5: &spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>;
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = const {alloc30296: &spin::once::Once<&dyn sched::stats::scheduler_stats::SchedulerStats>};
+        _4 = &(*_5);
+        _3 = spin::once::Once::<&dyn sched::stats::scheduler_stats::SchedulerStats>::get(move _4) -> [return: bb1, unwind: bb4];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        _2 = core::option::Option::<&&dyn sched::stats::scheduler_stats::SchedulerStats>::unwrap(move _3) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        _1 = &(*(*_2));
+        StorageDead(_3);
+        _0 = <dyn sched::stats::scheduler_stats::SchedulerStats as sched::stats::scheduler_stats::SchedulerStats>::nr_queued_and_running(move _1) -> [return: bb3, unwind: bb4];
+    }
+
+    bb3: {
+        StorageDead(_5);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}
+
+alloc30296 (static: sched::stats::scheduler_stats::SCHEDULER_STATS, size: 24, align: 8) {
+    0x00 │ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ │ ░░░░░░░░░░░░░░░░
+    0x10 │ 00 __ __ __ __ __ __ __                         │ .░░░░░░░
+}

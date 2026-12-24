@@ -1,0 +1,15 @@
+// MIR for `sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::is_empty` after analysis
+
+fn sched::sched_class::real_time::<impl at kernel/core/src/sched/sched_class/real_time.rs:204:1: 204:38>::is_empty(_1: &sched::sched_class::real_time::RealTimeClassRq) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let mut _2: usize;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy ((*_1).3: usize);
+        _0 = Eq(move _2, const 0_usize);
+        StorageDead(_2);
+        return;
+    }
+}

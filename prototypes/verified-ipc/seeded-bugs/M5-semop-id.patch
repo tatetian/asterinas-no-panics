@@ -1,0 +1,13 @@
+--- a/kernel/core/src/syscall/semop.rs
++++ b/kernel/core/src/syscall/semop.rs
+@@ -56,9 +56,7 @@
+         semid, sops, nsops, timeout
+     );
+ 
+-    let Ok(semid) = IpcId::try_from(semid.cast_unsigned()) else {
+-        return Err(errno!(EINVAL, "non-positive semaphore IDs are invalid"));
+-    };
++    let semid = IpcId::try_from(semid.cast_unsigned()).unwrap();
+ 
+     if nsops == 0 {
+         return Err(errno!(EINVAL, "the number of operations is zero"));
