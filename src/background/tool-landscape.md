@@ -58,8 +58,8 @@ without Flux.
 
 For this task, three features matter most:
 
-* a **no-panic mode**: an effect analysis over the call graph plus the rule that, in a
-  function that must not panic, every callee must be shown not to;
+* a **no-panic mode**, which turns "this function never panics" into something the tool
+  checks ([described below](#fluxs-no-panic-mode));
 * **modular checking through traits**, including trait objects;
 * a **lazy overflow mode** that models wrapping arithmetic soundly without demanding
   overflow proofs.
@@ -67,10 +67,86 @@ For this task, three features matter most:
 Flux has been used to verify isolation properties of the Tock embedded kernel
 ([Related Work](../discussion/related-work.md)), which is evidence both for its
 applicability to kernel code and for the annotation overhead being tolerable.
+That work proved that processes cannot reach each other's memory. It did not prove that
+Tock never panics, and it did not use the no-panic mode.
 
 Its weaknesses, as found in our experiments: the no-panic mode is young and has soundness
 gaps; library specifications are thin; some Rust constructs crash the tool;
 facts that are not about values need encodings or extensions.
+
+### Flux's no-panic mode
+
+The design leans on this one feature more than on any other, so this section says what
+it is and how much is known about it.
+
+Flux was built to check facts that someone wrote on a signature, such as "this index is
+below the length of that slice". That alone does not give panic freedom. If a function
+calls a library function that may panic, and nothing is written on that library
+function, the call is accepted.
+
+The no-panic mode adds the missing rule. It has two parts.
+
+* **A mark.** A function can be marked `no_panic`, meaning "this never panics". Inside a
+  marked function, Flux requires every call to go to a function that also never panics.
+  The callee qualifies if it carries the mark itself, if it carries a conditional mark
+  (`no_panic_if`) whose condition holds at this call, or if Flux can work out the answer
+  on its own.
+* **A way to work it out.** Most functions the kernel calls are small library functions
+  that nobody will ever annotate. For these, Flux reads the callee's compiled body and
+  the bodies of everything it calls in turn. It accepts the callee if it finds nothing
+  beneath it that could panic: no call to a panic function, no check inserted by the
+  compiler, no call whose target it cannot determine. This walk does no reasoning about
+  values. A bounds check counts as a possible panic even where it can never fail.
+
+The checks in a function's *own* body, such as an index or a division, are not part of
+the mode. The ordinary refinement check handles them and must prove that each one
+cannot fail.
+
+**Whole-crate** refers to a switch in the crate's manifest, `no-panic = true`, that puts
+the mark on every function of the crate at once. The claim is then about the crate and
+not about selected functions: nothing in it panics, as long as everything it calls
+outside itself passes one of the two tests above.
+
+**How much is known about it.** Less than about the rest of Flux, and the choice of tool
+should be read with that in mind.
+
+* It is not what Flux is known for. The published work on Flux, the Tock result
+  included, is about other properties. We know of no published proof that used the
+  no-panic mode, on a kernel or on anything else. The Flux manual describes the switch
+  in two sentences.
+* The evidence for it is therefore our own, and it is mixed. The mode processed the whole
+  core kernel and rejected every panicking variant in the pattern suite. Our probes also
+  found cases it accepts wrongly: a panic in a destructor from another crate, a call
+  through a function pointer, a coroutine
+  ([Hardening](../design/hardening.md#effect-layer-probes)).
+* Later, the ring-buffer case study found a defect in the walk itself. With the kernel's
+  build settings it ignored the compiler-inserted checks inside library functions, so a
+  library function that divides or indexes was taken to be panic-free
+  ([Findings G.14](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored)).
+  The probes had missed it because they were not run with those settings.
+
+**Why choose Flux all the same.** The choice is of the engine underneath, not of this
+layer.
+
+* The expensive part of a verifier is reading real Rust as the compiler sees it,
+  inferring the facts that hold inside loops, and solving the resulting conditions
+  quickly. That part of Flux is published, has been used on a production kernel, and is
+  what no other candidate offers at this annotation cost.
+* The no-panic layer on top is small and simple: the walk is a few hundred lines of Rust,
+  and the rule at call sites is one more condition in the checker. A kernel project can read
+  all of it, test it and repair it. The defect above was repaired by changing one arm
+  of one `match`.
+* The alternatives are worse on the points that cannot be repaired cheaply. Verus has no
+  such gap at call sites, because every call from verified code needs a specification,
+  but it asks for hand-written loop invariants, and in the experiment below it could not
+  handle nine of twenty kernel idioms. Writing a new tool would mean rebuilding the
+  engine.
+
+The design does not take the mode's word for anything. Each kind of construct it must
+handle has a probe that it has to reject, each contract is tested by removing it, the
+verdicts on the case-study crate were compared with execution, and the binary audit
+looks at the compiled image independently
+([Trust and the TCB](../design/trust.md)).
 
 ### Verus
 
@@ -177,15 +253,19 @@ We choose **Flux** as the verification engine, and extend it.
 
 | Requirement | Flux today | Planned |
 |---|---|---|
-| Q1 Sound | gaps in drop glue, function pointers, coroutines | closed by hardening (E1) |
+| Q1 Sound | gaps in drop glue, function pointers, coroutines; built-in checks in library bodies ignored (patched, G.14) | closed by hardening (E1) |
 | Q2 Modular | yes | — |
 | Q3 Inference | yes | — |
 | Q4 Idiomatic Rust | accepts it; proofs often need rewrites for lack of contracts; some crashes | contract library (E2); robustness (E6); guards as places (E4) |
-| Q5 Panic freedom | whole-crate mode | ledger output (E7) |
+| Q5 Panic freedom | whole-crate mode; young, with no published use | ledger output (E7); probes and tests of the mode itself |
 | Q6 Cross-crate specs | host `std` only | `no_std` contract crates (E2) |
 | Q7 Faithful | MIR-level; lazy overflow | binary audit as cross-check |
 | Q8 Predictable | decidable logic; rare timeouts | per-function timeout |
 | Q9 Maintained | active; tracks nightly | — |
+
+The decision rests on Flux's engine and not on the maturity of its no-panic mode, which
+this design treats as a component to be hardened and tested
+([above](#fluxs-no-panic-mode)).
 
 The decision is not exclusive.
 Verus remains the tool for OSTD, whose panic contracts Stoic consumes;
