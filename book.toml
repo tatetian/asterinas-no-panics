@@ -8,6 +8,8 @@ title = "Stoic: Proving Panic Freedom for the Asterinas Kernel"
 create-missing = false
 
 [output.html]
+site-url = "/asterinas-no-panics/"
+git-repository-url = "https://github.com/tatetian/asterinas-no-panics"
 default-theme = "light"
 preferred-dark-theme = "navy"
 additional-js = ["mermaid.min.js", "mermaid-init.js"]
