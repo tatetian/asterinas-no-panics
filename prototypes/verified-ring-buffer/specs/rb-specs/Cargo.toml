@@ -1,0 +1,15 @@
+[package]
+name = "rb-specs"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+flux-core = { path = "../flux-core" }
+ostd = { path = "/root/no-panic-tools/aster-exp9/ostd" }
+ostd-pod = { path = "/root/no-panic-tools/aster-exp9/ostd/libs/ostd-pod" }
+
+[package.metadata.flux]
+enabled = true

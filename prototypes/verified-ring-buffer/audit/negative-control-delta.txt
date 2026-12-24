@@ -1,0 +1,17 @@
+kernel/core/src/device/pty/driver.rs:43:35: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/device/tty/line_discipline.rs:89:26: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/fs/fs_impls/virtiofs/inode/page_cache.rs:281:5: error[E0999]: call to ostd::mm::io::{impl#3}::limit
+kernel/core/src/fs/pipe/common.rs:381:5: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/net/socket/unix/stream/connected.rs:43:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/net/socket/unix/stream/connected.rs:44:42: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/net/socket/vsock/transport/connection/send.rs:115:17: error[E0999]: call to ostd::mm::io::{impl#7}::limit
+kernel/core/src/util/ring_buffer.rs:105:13: error[E0999]: call to ostd::mm::io::{impl#3}::limit
+kernel/core/src/util/ring_buffer.rs:105:13: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/util/ring_buffer.rs:50:13: error[E0999]: call to ostd::mm::io::{impl#7}::limit
+kernel/core/src/util/ring_buffer.rs:50:13: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/util/ring_buffer.rs:54:13: error[E0999]: call to ostd::mm::io::{impl#7}::limit
+kernel/core/src/util/ring_buffer.rs:60:13: error[E0999]: call to ostd::mm::io::{impl#7}::limit
+kernel/core/src/util/ring_buffer.rs:60:13: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/util/ring_buffer.rs:95:13: error[E0999]: call to ostd::mm::io::{impl#3}::limit
+kernel/core/src/util/ring_buffer.rs:95:13: error[E0999]: refinement type error: a precondition cannot be proved
+kernel/core/src/util/ring_buffer.rs:99:13: error[E0999]: call to ostd::mm::io::{impl#3}::limit

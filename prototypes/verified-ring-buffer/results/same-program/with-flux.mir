@@ -1,0 +1,1655 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:115:1: 115:48>::ring_buffer(_1: &alloc::sync::Arc<RingBuffer<T>>) -> &RingBuffer<T> {
+    debug self => _1;
+    let mut _0: &RingBuffer<T>;
+
+    bb0: {
+        _0 = <alloc::sync::Arc<RingBuffer<T>> as core::ops::Deref>::deref(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:121:1: 121:48>::ring_buffer(_1: &&mut RingBuffer<T>) -> &RingBuffer<T> {
+    debug self => _1;
+    let mut _0: &RingBuffer<T>;
+    let mut _2: &mut RingBuffer<T>;
+
+    bb0: {
+        _2 = no_retag copy (*_1);
+        _0 = &(*_2);
+        return;
+    }
+}
+
+const _: () = {
+    let mut _0: ();
+    let mut _1: bool;
+    let mut _2: !;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = Eq(const RingBuffer::<u8>::MAX_NBYTES, const 9223372036854771712_usize);
+        switchInt(move _1) -> [0: bb1, otherwise: bb2];
+    }
+
+    bb1: {
+        StorageLive(_2);
+        ConstEvalCounter;
+        _2 = core::panicking::panic(const "assertion failed: RingBuffer::<u8>::MAX_NBYTES == 0x7FFF_FFFF_FFFF_F000") -> bb3;
+    }
+
+    bb2: {
+        _0 = const ();
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}
+
+alloc1 (size: 71, align: 1) {
+    0x00 │ 61 73 73 65 72 74 69 6f 6e 20 66 61 69 6c 65 64 │ assertion failed
+    0x10 │ 3a 20 52 69 6e 67 42 75 66 66 65 72 3a 3a 3c 75 │ : RingBuffer::<u
+    0x20 │ 38 3e 3a 3a 4d 41 58 5f 4e 42 59 54 45 53 20 3d │ 8>::MAX_NBYTES =
+    0x30 │ 3d 20 30 78 37 46 46 46 5f 46 46 46 46 5f 46 46 │ = 0x7FFF_FFFF_FF
+    0x40 │ 46 46 5f 46 30 30 30                            │ FF_F000
+}
+
+const <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::MAX_NBYTES: usize = {
+    let mut _0: usize;
+    let mut _1: usize;
+    let mut _2: usize;
+    let mut _3: (usize, bool);
+    let mut _4: (usize, bool);
+
+    bb0: {
+        StorageLive(_1);
+        _1 = const core::num::<impl isize>::MAX as usize (IntToInt);
+        StorageLive(_2);
+        _3 = SubWithOverflow(const ostd::mm::PAGE_SIZE, const 1_usize);
+        assert(!move (_3.1: bool), "attempt to compute `{} - {}`, which would overflow", const ostd::mm::PAGE_SIZE, const 1_usize) -> [success: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _2 = move (_3.0: usize);
+        _4 = SubWithOverflow(copy _1, copy _2);
+        assert(!move (_4.1: bool), "attempt to compute `{} - {}`, which would overflow", move _1, move _2) -> [success: bb2, unwind: bb3];
+    }
+
+    bb2: {
+        _0 = move (_4.0: usize);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::new(_1: usize) -> RingBuffer<T> {
+    debug capacity => _1;
+    let mut _0: RingBuffer<T>;
+    let mut _2: bool;
+    let _3: !;
+    let mut _4: core::fmt::Arguments<'_>;
+    let _5: usize;
+    let mut _6: core::option::Option<usize>;
+    let mut _7: usize;
+    let mut _8: bool;
+    let _9: !;
+    let mut _10: core::fmt::Arguments<'_>;
+    let mut _12: usize;
+    let mut _14: core::result::Result<ostd::mm::Segment<()>, ostd::Error>;
+    let mut _15: &ostd::mm::FrameAllocOptions;
+    let _16: &mut ostd::mm::FrameAllocOptions;
+    let mut _17: &mut ostd::mm::FrameAllocOptions;
+    let mut _18: ostd::mm::FrameAllocOptions;
+    let mut _19: core::sync::atomic::Atomic<usize>;
+    let mut _20: core::sync::atomic::Atomic<usize>;
+    scope 1 {
+        debug nbytes => _5;
+        let _11: usize;
+        scope 2 {
+            debug nframes => _11;
+            let _13: ostd::mm::Segment<()>;
+            scope 3 {
+                debug segment => _13;
+            }
+        }
+    }
+
+    bb0: {
+        _2 = core::num::<impl usize>::is_power_of_two(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        switchInt(move _2) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        _7 = core::mem::size_of::<T>() -> [return: bb5, unwind unreachable];
+    }
+
+    bb3: {
+        _4 = core::fmt::Arguments::<'_>::from_str(const "capacity must be a power of two") -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _3 = core::panicking::panic_fmt(move _4) -> unwind unreachable;
+    }
+
+    bb5: {
+        _6 = core::num::<impl usize>::checked_mul(copy _1, move _7) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _5 = core::option::Option::<usize>::unwrap(move _6) -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _8 = Le(copy _5, const RingBuffer::<T>::MAX_NBYTES);
+        switchInt(move _8) -> [0: bb9, otherwise: bb8];
+    }
+
+    bb8: {
+        _12 = core::num::<impl usize>::div_ceil(copy _5, const ostd::mm::PAGE_SIZE) -> [return: bb11, unwind unreachable];
+    }
+
+    bb9: {
+        _10 = core::fmt::Arguments::<'_>::from_str(const "capacity is too large") -> [return: bb10, unwind unreachable];
+    }
+
+    bb10: {
+        _9 = core::panicking::panic_fmt(move _10) -> unwind unreachable;
+    }
+
+    bb11: {
+        _11 = <usize as core::cmp::Ord>::max(move _12, const 1_usize) -> [return: bb12, unwind unreachable];
+    }
+
+    bb12: {
+        _18 = ostd::mm::FrameAllocOptions::new() -> [return: bb13, unwind unreachable];
+    }
+
+    bb13: {
+        _17 = &mut _18;
+        _16 = ostd::mm::FrameAllocOptions::zeroed(move _17, const false) -> [return: bb14, unwind unreachable];
+    }
+
+    bb14: {
+        _15 = &(*_16);
+        _14 = ostd::mm::FrameAllocOptions::alloc_segment(move _15, copy _11) -> [return: bb15, unwind unreachable];
+    }
+
+    bb15: {
+        _13 = core::result::Result::<ostd::mm::Segment<()>, ostd::Error>::unwrap(move _14) -> [return: bb16, unwind unreachable];
+    }
+
+    bb16: {
+        _19 = core::sync::atomic::Atomic::<usize>::new(const 0_usize) -> [return: bb17, unwind unreachable];
+    }
+
+    bb17: {
+        _20 = core::sync::atomic::Atomic::<usize>::new(const 0_usize) -> [return: bb18, unwind unreachable];
+    }
+
+    bb18: {
+        _0 = RingBuffer::<T> { segment: copy _13, capacity: copy _1, tail: move _19, head: move _20, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        return;
+    }
+}
+
+alloc29 (size: 21, align: 1) {
+    0x00 │ 63 61 70 61 63 69 74 79 20 69 73 20 74 6f 6f 20 │ capacity is too 
+    0x10 │ 6c 61 72 67 65                                  │ large
+}
+
+alloc28 (size: 31, align: 1) {
+    0x00 │ 63 61 70 61 63 69 74 79 20 6d 75 73 74 20 62 65 │ capacity must be
+    0x10 │ 20 61 20 70 6f 77 65 72 20 6f 66 20 74 77 6f    │  a power of two
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::split(_1: RingBuffer<T>) -> (Producer<T, alloc::sync::Arc<RingBuffer<T>>>, Consumer<T, alloc::sync::Arc<RingBuffer<T>>>) {
+    debug self => _1;
+    let mut _0: (Producer<T, alloc::sync::Arc<RingBuffer<T>>>, Consumer<T, alloc::sync::Arc<RingBuffer<T>>>);
+    let _2: Producer<T, alloc::sync::Arc<RingBuffer<T>>>;
+    let mut _3: alloc::sync::Arc<RingBuffer<T>>;
+    let mut _5: alloc::sync::Arc<RingBuffer<T>>;
+    let _6: &alloc::sync::Arc<RingBuffer<T>>;
+    scope 1 {
+        debug producer => _2;
+        let _4: Consumer<T, alloc::sync::Arc<RingBuffer<T>>>;
+        scope 2 {
+            debug consumer => _4;
+        }
+    }
+
+    bb0: {
+        _3 = alloc::sync::Arc::<RingBuffer<T>>::new(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _2 = Producer::<T, alloc::sync::Arc<RingBuffer<T>>> { rb: move _3, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        _6 = &(_2.0: alloc::sync::Arc<RingBuffer<T>>);
+        _5 = <alloc::sync::Arc<RingBuffer<T>> as core::clone::Clone>::clone(copy _6) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _4 = Consumer::<T, alloc::sync::Arc<RingBuffer<T>>> { rb: move _5, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        _0 = (copy _2, copy _4);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::capacity(_1: &RingBuffer<T>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+
+    bb0: {
+        _0 = copy ((*_1).1: usize);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::segment(_1: &RingBuffer<T>) -> &ostd::mm::Segment<()> {
+    debug self => _1;
+    let mut _0: &ostd::mm::Segment<()>;
+
+    bb0: {
+        _0 = &((*_1).0: ostd::mm::Segment<()>);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::offset_of(_1: &RingBuffer<T>, _2: core::num::Wrapping<usize>) -> usize {
+    debug self => _1;
+    debug counter => _2;
+    let mut _0: usize;
+    let mut _3: usize;
+    let mut _4: usize;
+    let mut _5: usize;
+
+    bb0: {
+        _3 = copy (_2.0: usize);
+        _5 = copy ((*_1).1: usize);
+        _4 = Sub(move _5, const 1_usize);
+        _0 = BitAnd(move _3, move _4);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::is_empty(_1: &RingBuffer<T>) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let mut _2: usize;
+
+    bb0: {
+        _2 = RingBuffer::<T>::len(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = Eq(move _2, const 0_usize);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::is_full(_1: &RingBuffer<T>) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let mut _2: usize;
+
+    bb0: {
+        _2 = RingBuffer::<T>::free_len(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = Eq(move _2, const 0_usize);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::len(_1: &RingBuffer<T>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let mut _2: usize;
+    let mut _3: core::num::Wrapping<usize>;
+    let mut _4: core::num::Wrapping<usize>;
+    let mut _5: core::num::Wrapping<usize>;
+    let mut _6: usize;
+
+    bb0: {
+        _4 = RingBuffer::<T>::tail(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _5 = RingBuffer::<T>::head(copy _1) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _3 = <core::num::Wrapping<usize> as core::ops::Sub>::sub(move _4, move _5) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _2 = copy (_3.0: usize);
+        _6 = copy ((*_1).1: usize);
+        _0 = <usize as core::cmp::Ord>::min(move _2, move _6) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::free_len(_1: &RingBuffer<T>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let mut _2: usize;
+    let mut _3: usize;
+
+    bb0: {
+        _2 = copy ((*_1).1: usize);
+        _3 = RingBuffer::<T>::len(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = Sub(move _2, move _3);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::head(_1: &RingBuffer<T>) -> core::num::Wrapping<usize> {
+    debug self => _1;
+    let mut _0: core::num::Wrapping<usize>;
+    let mut _2: usize;
+    let mut _3: &core::sync::atomic::Atomic<usize>;
+    let mut _4: core::sync::atomic::Ordering;
+
+    bb0: {
+        _3 = &((*_1).3: core::sync::atomic::Atomic<usize>);
+        _4 = core::sync::atomic::Ordering::Acquire;
+        _2 = core::sync::atomic::Atomic::<usize>::load(move _3, move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = core::num::Wrapping::<usize>(move _2);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::tail(_1: &RingBuffer<T>) -> core::num::Wrapping<usize> {
+    debug self => _1;
+    let mut _0: core::num::Wrapping<usize>;
+    let mut _2: usize;
+    let mut _3: &core::sync::atomic::Atomic<usize>;
+    let mut _4: core::sync::atomic::Ordering;
+
+    bb0: {
+        _3 = &((*_1).2: core::sync::atomic::Atomic<usize>);
+        _4 = core::sync::atomic::Ordering::Acquire;
+        _2 = core::sync::atomic::Atomic::<usize>::load(move _3, move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = core::num::Wrapping::<usize>(move _2);
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::advance_tail(_1: &RingBuffer<T>, _2: core::num::Wrapping<usize>, _3: usize) -> () {
+    debug self => _1;
+    debug tail => _2;
+    debug len => _3;
+    let mut _0: ();
+    let _4: ();
+    let mut _5: &mut core::num::Wrapping<usize>;
+    let _6: ();
+    let mut _7: &core::sync::atomic::Atomic<usize>;
+    let mut _8: usize;
+    let mut _9: core::sync::atomic::Ordering;
+
+    bb0: {
+        _5 = &mut _2;
+        _4 = <core::num::Wrapping<usize> as core::ops::AddAssign<usize>>::add_assign(move _5, copy _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _7 = &((*_1).2: core::sync::atomic::Atomic<usize>);
+        _8 = copy (_2.0: usize);
+        _9 = core::sync::atomic::Ordering::Release;
+        _6 = core::sync::atomic::Atomic::<usize>::store(move _7, move _8, move _9) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::advance_head(_1: &RingBuffer<T>, _2: core::num::Wrapping<usize>, _3: usize) -> () {
+    debug self => _1;
+    debug head => _2;
+    debug len => _3;
+    let mut _0: ();
+    let _4: ();
+    let mut _5: &mut core::num::Wrapping<usize>;
+    let _6: ();
+    let mut _7: &core::sync::atomic::Atomic<usize>;
+    let mut _8: usize;
+    let mut _9: core::sync::atomic::Ordering;
+
+    bb0: {
+        _5 = &mut _2;
+        _4 = <core::num::Wrapping<usize> as core::ops::AddAssign<usize>>::add_assign(move _5, copy _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _7 = &((*_1).3: core::sync::atomic::Atomic<usize>);
+        _8 = copy (_2.0: usize);
+        _9 = core::sync::atomic::Ordering::Release;
+        _6 = core::sync::atomic::Atomic::<usize>::store(move _7, move _8, move _9) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::reset_head(_1: &RingBuffer<T>) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let _2: core::num::Wrapping<usize>;
+    let _3: ();
+    let mut _4: &core::sync::atomic::Atomic<usize>;
+    let mut _5: usize;
+    let mut _6: core::sync::atomic::Ordering;
+    scope 1 {
+        debug new_head => _2;
+    }
+
+    bb0: {
+        _2 = RingBuffer::<T>::tail(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _4 = &((*_1).3: core::sync::atomic::Atomic<usize>);
+        _5 = copy (_2.0: usize);
+        _6 = core::sync::atomic::Ordering::Release;
+        _3 = core::sync::atomic::Atomic::<usize>::store(move _4, move _5, move _6) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:147:1: 147:22>::clear(_1: &mut RingBuffer<T>) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let _2: ();
+    let mut _3: &core::sync::atomic::Atomic<usize>;
+    let mut _4: core::sync::atomic::Ordering;
+    let _5: ();
+    let mut _6: &core::sync::atomic::Atomic<usize>;
+    let mut _7: core::sync::atomic::Ordering;
+
+    bb0: {
+        _3 = &((*_1).2: core::sync::atomic::Atomic<usize>);
+        _4 = core::sync::atomic::Ordering::Release;
+        _2 = core::sync::atomic::Atomic::<usize>::store(move _3, const 0_usize, move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _6 = &((*_1).3: core::sync::atomic::Atomic<usize>);
+        _7 = core::sync::atomic::Ordering::Release;
+        _5 = core::sync::atomic::Atomic::<usize>::store(move _6, const 0_usize, move _7) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:312:1: 312:20>::commit_read(_1: &mut RingBuffer<u8>, _2: usize) -> () {
+    debug self => _1;
+    debug len => _2;
+    let mut _0: ();
+    let _3: usize;
+    let mut _4: &RingBuffer<u8>;
+    let mut _6: &RingBuffer<u8>;
+    let _7: ();
+    let mut _8: &RingBuffer<u8>;
+    let mut _9: usize;
+    scope 1 {
+        debug available => _3;
+        let _5: core::num::Wrapping<usize>;
+        scope 2 {
+            debug head => _5;
+        }
+    }
+
+    bb0: {
+        _4 = &(*_1);
+        _3 = RingBuffer::<u8>::len(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _6 = &(*_1);
+        _5 = RingBuffer::<u8>::head(move _6) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _8 = &(*_1);
+        _9 = <usize as core::cmp::Ord>::min(copy _2, copy _3) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _7 = RingBuffer::<u8>::advance_head(move _8, copy _5, move _9) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:330:1: 330:27>::push(_1: &mut RingBuffer<T>, _2: T) -> core::option::Option<()> {
+    debug self => _1;
+    debug item => _2;
+    let mut _0: core::option::Option<()>;
+    let mut _3: Producer<T, &mut RingBuffer<T>>;
+    let mut _4: &mut Producer<T, &mut RingBuffer<T>>;
+    scope 1 {
+        debug producer => _3;
+    }
+
+    bb0: {
+        _3 = Producer::<T, &mut RingBuffer<T>> { rb: copy _1, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        _4 = &mut _3;
+        _0 = Producer::<T, &mut RingBuffer<T>>::push(move _4, copy _2) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:330:1: 330:27>::push_slice(_1: &mut RingBuffer<T>, _2: &[T]) -> core::option::Option<()> {
+    debug self => _1;
+    debug items => _2;
+    let mut _0: core::option::Option<()>;
+    let mut _3: Producer<T, &mut RingBuffer<T>>;
+    let mut _4: &mut Producer<T, &mut RingBuffer<T>>;
+    scope 1 {
+        debug producer => _3;
+    }
+
+    bb0: {
+        _3 = Producer::<T, &mut RingBuffer<T>> { rb: copy _1, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        _4 = &mut _3;
+        _0 = Producer::<T, &mut RingBuffer<T>>::push_slice(move _4, copy _2) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:330:1: 330:27>::pop(_1: &mut RingBuffer<T>) -> core::option::Option<T> {
+    debug self => _1;
+    let mut _0: core::option::Option<T>;
+    let mut _2: Consumer<T, &mut RingBuffer<T>>;
+    let mut _3: &mut Consumer<T, &mut RingBuffer<T>>;
+    scope 1 {
+        debug consumer => _2;
+    }
+
+    bb0: {
+        _2 = Consumer::<T, &mut RingBuffer<T>> { rb: copy _1, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        _3 = &mut _2;
+        _0 = Consumer::<T, &mut RingBuffer<T>>::pop(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:330:1: 330:27>::pop_slice(_1: &mut RingBuffer<T>, _2: &mut [T]) -> core::option::Option<()> {
+    debug self => _1;
+    debug items => _2;
+    let mut _0: core::option::Option<()>;
+    let mut _3: Consumer<T, &mut RingBuffer<T>>;
+    let mut _4: &mut Consumer<T, &mut RingBuffer<T>>;
+    scope 1 {
+        debug consumer => _3;
+    }
+
+    bb0: {
+        _3 = Consumer::<T, &mut RingBuffer<T>> { rb: copy _1, phantom: const ZeroSized: core::marker::PhantomData<T> };
+        _4 = &mut _3;
+        _0 = Consumer::<T, &mut RingBuffer<T>>::pop_slice(move _4, copy _2) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:380:1: 380:49>::push(_1: &mut Producer<T, R>, _2: T) -> core::option::Option<()> {
+    debug self => _1;
+    debug item => _2;
+    let mut _0: core::option::Option<()>;
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+    let mut _5: bool;
+    let mut _9: usize;
+    let mut _11: &ostd::mm::Segment<()>;
+    let _12: &mut ostd::mm::VmWriter<'_, ostd::mm::Infallible>;
+    let mut _13: &mut ostd::mm::VmWriter<'_, ostd::mm::Infallible>;
+    let _14: ();
+    let mut _15: core::result::Result<(), ostd::Error>;
+    let mut _16: &mut ostd::mm::VmWriter<'_, ostd::mm::Infallible>;
+    let _17: &T;
+    let _18: ();
+    scope 1 {
+        debug rb => _3;
+        let _6: core::num::Wrapping<usize>;
+        scope 2 {
+            debug tail => _6;
+            let _7: usize;
+            scope 3 {
+                debug offset => _7;
+                let _8: usize;
+                scope 4 {
+                    debug byte_offset => _8;
+                    let mut _10: ostd::mm::VmWriter<'_, ostd::mm::Infallible>;
+                    scope 5 {
+                        debug writer => _10;
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _5 = RingBuffer::<T>::is_full(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        switchInt(move _5) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _0 = core::option::Option::<()>::None;
+        goto -> bb13;
+    }
+
+    bb4: {
+        _6 = RingBuffer::<T>::tail(copy _3) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _7 = RingBuffer::<T>::offset_of(copy _3, copy _6) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _9 = core::mem::size_of::<T>() -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _8 = Mul(copy _7, move _9);
+        _11 = &((*_3).0: ostd::mm::Segment<()>);
+        _10 = <ostd::mm::Segment<()> as ostd::mm::io::util::HasVmReaderWriter>::writer(move _11) -> [return: bb8, unwind unreachable];
+    }
+
+    bb8: {
+        _13 = &mut _10;
+        _12 = ostd::mm::VmWriter::<'_, ostd::mm::Infallible>::skip(move _13, copy _8) -> [return: bb9, unwind unreachable];
+    }
+
+    bb9: {
+        _16 = &mut _10;
+        _17 = &_2;
+        _15 = ostd::mm::VmWriter::<'_, ostd::mm::Infallible>::write_val::<T>(move _16, copy _17) -> [return: bb10, unwind unreachable];
+    }
+
+    bb10: {
+        _14 = core::result::Result::<(), ostd::Error>::unwrap(move _15) -> [return: bb11, unwind unreachable];
+    }
+
+    bb11: {
+        _18 = RingBuffer::<T>::advance_tail(copy _3, copy _6, const 1_usize) -> [return: bb12, unwind unreachable];
+    }
+
+    bb12: {
+        _0 = core::option::Option::<()>::Some(const ());
+        goto -> bb13;
+    }
+
+    bb13: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:380:1: 380:49>::push_slice(_1: &mut Producer<T, R>, _2: &[T]) -> core::option::Option<()> {
+    debug self => _1;
+    debug items => _2;
+    let mut _0: core::option::Option<()>;
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+    let mut _6: bool;
+    let mut _7: usize;
+    let mut _11: usize;
+    let mut _12: bool;
+    let mut _13: usize;
+    let mut _14: usize;
+    let _15: ();
+    let mut _16: core::result::Result<(), ostd::Error>;
+    let mut _17: &ostd::mm::Segment<()>;
+    let _18: &[T];
+    let mut _19: core::ops::RangeTo<usize>;
+    let mut _20: usize;
+    let mut _21: usize;
+    let _22: ();
+    let mut _23: core::result::Result<(), ostd::Error>;
+    let mut _24: &ostd::mm::Segment<()>;
+    let _25: &[T];
+    let mut _26: core::ops::RangeFrom<usize>;
+    let mut _27: usize;
+    let mut _28: usize;
+    let _29: ();
+    let mut _30: core::result::Result<(), ostd::Error>;
+    let mut _31: &ostd::mm::Segment<()>;
+    let _32: ();
+    scope 1 {
+        debug rb => _3;
+        let _5: usize;
+        scope 2 {
+            debug nitems => _5;
+            let _8: core::num::Wrapping<usize>;
+            scope 3 {
+                debug tail => _8;
+                let _9: usize;
+                scope 4 {
+                    debug offset => _9;
+                    let _10: usize;
+                    scope 5 {
+                        debug byte_offset => _10;
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _5 = PtrMetadata(copy _2);
+        _7 = RingBuffer::<T>::free_len(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _6 = Lt(move _7, copy _5);
+        switchInt(move _6) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _0 = core::option::Option::<()>::None;
+        goto -> bb18;
+    }
+
+    bb4: {
+        _8 = RingBuffer::<T>::tail(copy _3) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _9 = RingBuffer::<T>::offset_of(copy _3, copy _8) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _11 = core::mem::size_of::<T>() -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _10 = Mul(copy _9, move _11);
+        _14 = copy ((*_3).1: usize);
+        _13 = Sub(move _14, copy _9);
+        _12 = Gt(copy _5, move _13);
+        switchInt(move _12) -> [0: bb14, otherwise: bb8];
+    }
+
+    bb8: {
+        _17 = &((*_3).0: ostd::mm::Segment<()>);
+        _21 = copy ((*_3).1: usize);
+        _20 = Sub(move _21, copy _9);
+        _19 = core::ops::RangeTo::<usize> { end: move _20 };
+        _18 = <[T] as core::ops::Index<core::ops::RangeTo<usize>>>::index(copy _2, move _19) -> [return: bb9, unwind unreachable];
+    }
+
+    bb9: {
+        _16 = <ostd::mm::Segment<()> as ostd::mm::VmIo>::write_slice::<T>(move _17, copy _10, copy _18) -> [return: bb10, unwind unreachable];
+    }
+
+    bb10: {
+        _15 = core::result::Result::<(), ostd::Error>::unwrap(move _16) -> [return: bb11, unwind unreachable];
+    }
+
+    bb11: {
+        _24 = &((*_3).0: ostd::mm::Segment<()>);
+        _28 = copy ((*_3).1: usize);
+        _27 = Sub(move _28, copy _9);
+        _26 = core::ops::RangeFrom::<usize> { start: move _27 };
+        _25 = <[T] as core::ops::Index<core::ops::RangeFrom<usize>>>::index(copy _2, move _26) -> [return: bb12, unwind unreachable];
+    }
+
+    bb12: {
+        _23 = <ostd::mm::Segment<()> as ostd::mm::VmIo>::write_slice::<T>(move _24, const 0_usize, copy _25) -> [return: bb13, unwind unreachable];
+    }
+
+    bb13: {
+        _22 = core::result::Result::<(), ostd::Error>::unwrap(move _23) -> [return: bb16, unwind unreachable];
+    }
+
+    bb14: {
+        _31 = &((*_3).0: ostd::mm::Segment<()>);
+        _30 = <ostd::mm::Segment<()> as ostd::mm::VmIo>::write_slice::<T>(move _31, copy _10, copy _2) -> [return: bb15, unwind unreachable];
+    }
+
+    bb15: {
+        _29 = core::result::Result::<(), ostd::Error>::unwrap(move _30) -> [return: bb16, unwind unreachable];
+    }
+
+    bb16: {
+        _32 = RingBuffer::<T>::advance_tail(copy _3, copy _8, copy _5) -> [return: bb17, unwind unreachable];
+    }
+
+    bb17: {
+        _0 = core::option::Option::<()>::Some(const ());
+        goto -> bb18;
+    }
+
+    bb18: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::capacity(_1: &Producer<T, R>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::capacity(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::is_empty(_1: &Producer<T, R>) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::is_empty(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::is_full(_1: &Producer<T, R>) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::is_full(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::len(_1: &Producer<T, R>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::len(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::free_len(_1: &Producer<T, R>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::free_len(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::head(_1: &Producer<T, R>) -> core::num::Wrapping<usize> {
+    debug self => _1;
+    let mut _0: core::num::Wrapping<usize>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::head(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::tail(_1: &Producer<T, R>) -> core::num::Wrapping<usize> {
+    debug self => _1;
+    let mut _0: core::num::Wrapping<usize>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::tail(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:436:1: 436:44>::segment(_1: &Producer<T, R>) -> &ostd::mm::Segment<()> {
+    debug self => _1;
+    let mut _0: &ostd::mm::Segment<()>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::segment(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:447:1: 447:44>::ring_buffer(_1: &Producer<T, R>) -> &RingBuffer<T> {
+    debug self => _1;
+    let mut _0: &RingBuffer<T>;
+    let mut _2: &R;
+
+    bb0: {
+        _2 = &((*_1).0: R);
+        _0 = <R as RingBufferRef<T>>::ring_buffer(move _2) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:447:1: 447:44>::commit_write(_1: &mut Producer<T, R>, _2: usize) -> () {
+    debug self => _1;
+    debug len => _2;
+    let mut _0: ();
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+    let _7: ();
+    let mut _8: usize;
+    scope 1 {
+        debug rb => _3;
+        let _5: usize;
+        scope 2 {
+            debug free_len => _5;
+            let _6: core::num::Wrapping<usize>;
+            scope 3 {
+                debug tail => _6;
+            }
+        }
+    }
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _5 = RingBuffer::<T>::free_len(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _6 = RingBuffer::<T>::tail(copy _3) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _8 = <usize as core::cmp::Ord>::min(copy _2, copy _5) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _7 = RingBuffer::<T>::advance_tail(copy _3, copy _6, move _8) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:471:1: 471:49>::pop(_1: &mut Consumer<T, R>) -> core::option::Option<T> {
+    debug self => _1;
+    let mut _0: core::option::Option<T>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+    let mut _4: bool;
+    let mut _8: usize;
+    let mut _10: &ostd::mm::Segment<()>;
+    let _11: &mut ostd::mm::VmReader<'_, ostd::mm::Infallible>;
+    let mut _12: &mut ostd::mm::VmReader<'_, ostd::mm::Infallible>;
+    let mut _14: core::result::Result<T, ostd::Error>;
+    let mut _15: &mut ostd::mm::VmReader<'_, ostd::mm::Infallible>;
+    let _16: ();
+    scope 1 {
+        debug rb => _2;
+        let _5: core::num::Wrapping<usize>;
+        scope 2 {
+            debug head => _5;
+            let _6: usize;
+            scope 3 {
+                debug offset => _6;
+                let _7: usize;
+                scope 4 {
+                    debug byte_offset => _7;
+                    let mut _9: ostd::mm::VmReader<'_, ostd::mm::Infallible>;
+                    scope 5 {
+                        debug reader => _9;
+                        let _13: T;
+                        scope 6 {
+                            debug item => _13;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _4 = RingBuffer::<T>::is_empty(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        switchInt(move _4) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _0 = core::option::Option::<T>::None;
+        goto -> bb13;
+    }
+
+    bb4: {
+        _5 = RingBuffer::<T>::head(copy _2) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _6 = RingBuffer::<T>::offset_of(copy _2, copy _5) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _8 = core::mem::size_of::<T>() -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _7 = Mul(copy _6, move _8);
+        _10 = &((*_2).0: ostd::mm::Segment<()>);
+        _9 = <ostd::mm::Segment<()> as ostd::mm::io::util::HasVmReaderWriter>::reader(move _10) -> [return: bb8, unwind unreachable];
+    }
+
+    bb8: {
+        _12 = &mut _9;
+        _11 = ostd::mm::VmReader::<'_, ostd::mm::Infallible>::skip(move _12, copy _7) -> [return: bb9, unwind unreachable];
+    }
+
+    bb9: {
+        _15 = &mut _9;
+        _14 = ostd::mm::VmReader::<'_, ostd::mm::Infallible>::read_val::<T>(move _15) -> [return: bb10, unwind unreachable];
+    }
+
+    bb10: {
+        _13 = core::result::Result::<T, ostd::Error>::unwrap(move _14) -> [return: bb11, unwind unreachable];
+    }
+
+    bb11: {
+        _16 = RingBuffer::<T>::advance_head(copy _2, copy _5, const 1_usize) -> [return: bb12, unwind unreachable];
+    }
+
+    bb12: {
+        _0 = core::option::Option::<T>::Some(copy _13);
+        goto -> bb13;
+    }
+
+    bb13: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:471:1: 471:49>::pop_slice(_1: &mut Consumer<T, R>, _2: &mut [T]) -> core::option::Option<()> {
+    debug self => _1;
+    debug items => _2;
+    let mut _0: core::option::Option<()>;
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+    let mut _6: &[T];
+    let mut _7: bool;
+    let mut _8: usize;
+    let mut _12: usize;
+    let mut _13: bool;
+    let mut _14: usize;
+    let mut _15: usize;
+    let _16: ();
+    let mut _17: core::result::Result<(), ostd::Error>;
+    let mut _18: &ostd::mm::Segment<()>;
+    let mut _19: &mut [T];
+    let mut _20: core::ops::RangeTo<usize>;
+    let mut _21: usize;
+    let mut _22: usize;
+    let _23: ();
+    let mut _24: core::result::Result<(), ostd::Error>;
+    let mut _25: &ostd::mm::Segment<()>;
+    let mut _26: &mut [T];
+    let mut _27: core::ops::RangeFrom<usize>;
+    let mut _28: usize;
+    let mut _29: usize;
+    let _30: ();
+    let mut _31: core::result::Result<(), ostd::Error>;
+    let mut _32: &ostd::mm::Segment<()>;
+    let _33: ();
+    scope 1 {
+        debug rb => _3;
+        let _5: usize;
+        scope 2 {
+            debug nitems => _5;
+            let _9: core::num::Wrapping<usize>;
+            scope 3 {
+                debug head => _9;
+                let _10: usize;
+                scope 4 {
+                    debug offset => _10;
+                    let _11: usize;
+                    scope 5 {
+                        debug byte_offset => _11;
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _6 = &(*_2);
+        _5 = PtrMetadata(move _6);
+        _8 = RingBuffer::<T>::len(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _7 = Lt(move _8, copy _5);
+        switchInt(move _7) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _0 = core::option::Option::<()>::None;
+        goto -> bb18;
+    }
+
+    bb4: {
+        _9 = RingBuffer::<T>::head(copy _3) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _10 = RingBuffer::<T>::offset_of(copy _3, copy _9) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _12 = core::mem::size_of::<T>() -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _11 = Mul(copy _10, move _12);
+        _15 = copy ((*_3).1: usize);
+        _14 = Sub(move _15, copy _10);
+        _13 = Gt(copy _5, move _14);
+        switchInt(move _13) -> [0: bb14, otherwise: bb8];
+    }
+
+    bb8: {
+        _18 = &((*_3).0: ostd::mm::Segment<()>);
+        _22 = copy ((*_3).1: usize);
+        _21 = Sub(move _22, copy _10);
+        _20 = core::ops::RangeTo::<usize> { end: move _21 };
+        _19 = <[T] as core::ops::IndexMut<core::ops::RangeTo<usize>>>::index_mut(copy _2, move _20) -> [return: bb9, unwind unreachable];
+    }
+
+    bb9: {
+        _17 = <ostd::mm::Segment<()> as ostd::mm::VmIo>::read_slice::<T>(move _18, copy _11, copy _19) -> [return: bb10, unwind unreachable];
+    }
+
+    bb10: {
+        _16 = core::result::Result::<(), ostd::Error>::unwrap(move _17) -> [return: bb11, unwind unreachable];
+    }
+
+    bb11: {
+        _25 = &((*_3).0: ostd::mm::Segment<()>);
+        _29 = copy ((*_3).1: usize);
+        _28 = Sub(move _29, copy _10);
+        _27 = core::ops::RangeFrom::<usize> { start: move _28 };
+        _26 = <[T] as core::ops::IndexMut<core::ops::RangeFrom<usize>>>::index_mut(copy _2, move _27) -> [return: bb12, unwind unreachable];
+    }
+
+    bb12: {
+        _24 = <ostd::mm::Segment<()> as ostd::mm::VmIo>::read_slice::<T>(move _25, const 0_usize, copy _26) -> [return: bb13, unwind unreachable];
+    }
+
+    bb13: {
+        _23 = core::result::Result::<(), ostd::Error>::unwrap(move _24) -> [return: bb16, unwind unreachable];
+    }
+
+    bb14: {
+        _32 = &((*_3).0: ostd::mm::Segment<()>);
+        _31 = <ostd::mm::Segment<()> as ostd::mm::VmIo>::read_slice::<T>(move _32, copy _11, copy _2) -> [return: bb15, unwind unreachable];
+    }
+
+    bb15: {
+        _30 = core::result::Result::<(), ostd::Error>::unwrap(move _31) -> [return: bb16, unwind unreachable];
+    }
+
+    bb16: {
+        _33 = RingBuffer::<T>::advance_head(copy _3, copy _9, copy _5) -> [return: bb17, unwind unreachable];
+    }
+
+    bb17: {
+        _0 = core::option::Option::<()>::Some(const ());
+        goto -> bb18;
+    }
+
+    bb18: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:471:1: 471:49>::skip(_1: &mut Consumer<T, R>, _2: usize) -> () {
+    debug self => _1;
+    debug count => _2;
+    let mut _0: ();
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+    let _7: ();
+    let mut _8: usize;
+    scope 1 {
+        debug rb => _3;
+        let _5: usize;
+        scope 2 {
+            debug len => _5;
+            let _6: core::num::Wrapping<usize>;
+            scope 3 {
+                debug head => _6;
+            }
+        }
+    }
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _5 = RingBuffer::<T>::len(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _6 = RingBuffer::<T>::head(copy _3) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _8 = <usize as core::cmp::Ord>::min(copy _2, copy _5) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _7 = RingBuffer::<T>::advance_head(copy _3, copy _6, move _8) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:471:1: 471:49>::clear(_1: &mut Consumer<T, R>) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let _2: ();
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _2 = RingBuffer::<T>::reset_head(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::capacity(_1: &Consumer<T, R>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::capacity(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::is_empty(_1: &Consumer<T, R>) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::is_empty(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::is_full(_1: &Consumer<T, R>) -> bool {
+    debug self => _1;
+    let mut _0: bool;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::is_full(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::len(_1: &Consumer<T, R>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::len(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::free_len(_1: &Consumer<T, R>) -> usize {
+    debug self => _1;
+    let mut _0: usize;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::free_len(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::head(_1: &Consumer<T, R>) -> core::num::Wrapping<usize> {
+    debug self => _1;
+    let mut _0: core::num::Wrapping<usize>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::head(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::tail(_1: &Consumer<T, R>) -> core::num::Wrapping<usize> {
+    debug self => _1;
+    let mut _0: core::num::Wrapping<usize>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::tail(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:548:1: 548:44>::segment(_1: &Consumer<T, R>) -> &ostd::mm::Segment<()> {
+    debug self => _1;
+    let mut _0: &ostd::mm::Segment<()>;
+    let _2: &RingBuffer<T>;
+    let mut _3: &R;
+
+    bb0: {
+        _3 = &((*_1).0: R);
+        _2 = <R as RingBufferRef<T>>::ring_buffer(move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = RingBuffer::<T>::segment(copy _2) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:559:1: 559:44>::ring_buffer(_1: &Consumer<T, R>) -> &RingBuffer<T> {
+    debug self => _1;
+    let mut _0: &RingBuffer<T>;
+    let mut _2: &R;
+
+    bb0: {
+        _2 = &((*_1).0: R);
+        _0 = <R as RingBufferRef<T>>::ring_buffer(move _2) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn <impl at kernel/libs/ring-buffer/src/lib.rs:559:1: 559:44>::commit_read(_1: &mut Consumer<T, R>, _2: usize) -> () {
+    debug self => _1;
+    debug len => _2;
+    let mut _0: ();
+    let _3: &RingBuffer<T>;
+    let mut _4: &R;
+    let _7: ();
+    let mut _8: usize;
+    scope 1 {
+        debug rb => _3;
+        let _5: usize;
+        scope 2 {
+            debug available => _5;
+            let _6: core::num::Wrapping<usize>;
+            scope 3 {
+                debug head => _6;
+            }
+        }
+    }
+
+    bb0: {
+        _4 = &((*_1).0: R);
+        _3 = <R as RingBufferRef<T>>::ring_buffer(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _5 = RingBuffer::<T>::len(copy _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _6 = RingBuffer::<T>::head(copy _3) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _8 = <usize as core::cmp::Ord>::min(copy _2, copy _5) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _7 = RingBuffer::<T>::advance_head(copy _3, copy _6, move _8) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _0 = const ();
+        return;
+    }
+}

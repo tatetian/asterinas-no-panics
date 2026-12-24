@@ -143,11 +143,20 @@ parts.
   call into the standard library, OSTD, and the rest of the kernel. What the proofs
   assume about those callees is written down (for the scheduler: 145 signatures and 11
   conditions on the execution context) and is not yet proved.
+* **One crate was taken all the way, and the verifier's answer was checked.** The
+  kernel's ring buffer, the queue behind pipes, terminals and Unix sockets, now passes
+  the verifier with 30 lines of annotation. Getting there exposed four ways to make the
+  crate panic. We then injected 49 bugs and *ran* each one: the verifier had reported
+  every bug that we could make panic, and it raised two false alarms.
 * **The verifier is not ready.** Today's Flux accepts some programs that panic. The
-  fixes are specified in this document and not implemented.
+  fixes are specified in this document and, with one exception, not implemented. The
+  exception is a defect that the ring-buffer work found and fixed: in the kernel's build
+  configuration, Flux overlooked division and bounds checks inside library functions.
 
 So **no part of the kernel has been verified** in the sense of the
-[theorem](overview/theorem.md). The experiments show that the approach is feasible and
+[theorem](overview/theorem.md). The ring buffer comes closest: its proof rests on a
+written list of 30 assumptions. The 21 that are an axiom or describe library and OSTD
+functions were each tested or reviewed by a second party. None is proved. The experiments show that the approach is feasible and
 where the remaining work is.
 
 ### The experiments one by one
@@ -191,6 +200,15 @@ zero reports. About a fifth of the scheduler's lines changed on the way. Both mo
 kernels boot and pass the regression tests that the original passes.
 ([D](appendix/verified-modules.md))
 
+**Can one crate be finished, and is the verifier right about it?**
+We took the ring-buffer crate (494 lines) from 85 reports to none. Four of the things we
+had to fix were real: the crate panicked for zero-sized items and for very large
+capacities, two threads could corrupt it through one method, and three methods panicked
+on purpose when a caller passed a wrong count. Then we tested the proof instead of the
+code. Of 49 injected bugs, the verifier reported 25. Running all 49 under random
+operations made 23 of those 25 panic, and none of the 24 it accepted. The same exercise
+uncovered a defect in Flux itself. ([I](appendix/ring-buffer.md))
+
 **Do annotations change the kernel?**
 In the case we tested, no: the machine code with and without annotations is identical,
 byte for byte. We later found a way to fool this check, and the document now specifies
@@ -203,12 +221,15 @@ them in the core kernel. Matching them against the proof has not been done.
 
 **Can Flux's answer be trusted for this property?**
 Not yet. We wrote 41 small programs that try to get a panic past it. Six were accepted
-and panic when run. ([Soundness Hardening](design/hardening.md))
+and panic when run. A seventh gap, which the 41 programs could not see because they ran
+on a development machine and not in the kernel's configuration, turned up later and is
+fixed. ([Soundness Hardening](design/hardening.md),
+[G.14](appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored))
 
 **Did the work find bugs in the kernel?**
 A few: the sleeping hazard above, several internal functions that panic on inputs
-their current callers happen not to pass, and two arithmetic mistakes in the scheduler
-that are not panics. ([G](appendix/findings.md))
+their current callers happen not to pass, the problems in the ring buffer, and two
+arithmetic mistakes in the scheduler that are not panics. ([G](appendix/findings.md))
 
 The same results as one table, with all numbers and caveats, are in the
 [Design Overview](overview/README.md#status-of-the-prototypes).

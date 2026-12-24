@@ -1,0 +1,416 @@
+[
+ {
+  "id": 0,
+  "line": 33,
+  "attribute": "#[reflect]",
+  "item": "enum Ordering {",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:45:49: error[E0999]: enum variant cannot be used as a refinement value"
+ },
+ {
+  "id": 1,
+  "line": 45,
+  "attribute": "#[no_panic]",
+  "item": "fn load(&self, order: Ordering) -> usize;",
+  "status": "NEEDED",
+  "diagnostics": 2,
+  "first_other_error": null
+ },
+ {
+  "id": 2,
+  "line": 46,
+  "attribute": "#[sig(fn(&AtomicUsize, Ordering{o: o != Ordering::Release && o != Ordering::AcqRel}) -> usize)]",
+  "item": "fn load(&self, order: Ordering) -> usize;",
+  "status": "UNNEEDED",
+  "diagnostics": 0,
+  "first_other_error": null
+ },
+ {
+  "id": 3,
+  "line": 50,
+  "attribute": "#[no_panic]",
+  "item": "fn store(&self, val: usize, order: Ordering);",
+  "status": "NEEDED",
+  "diagnostics": 5,
+  "first_other_error": null
+ },
+ {
+  "id": 4,
+  "line": 51,
+  "attribute": "#[sig(fn(&AtomicUsize, usize, Ordering{o: o != Ordering::Acquire && o != Ordering::AcqRel}))]",
+  "item": "fn store(&self, val: usize, order: Ordering);",
+  "status": "UNNEEDED",
+  "diagnostics": 0,
+  "first_other_error": null
+ },
+ {
+  "id": 5,
+  "line": 59,
+  "attribute": "#[no_panic]",
+  "item": "fn new(value: T) -> Arc<T>;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 6,
+  "line": 67,
+  "attribute": "#[assoc(fn clone_no_panic() -> bool { false })]",
+  "item": "trait AllocatorClone {}",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:72:13: error[E0999]: associated refinement `clone_no_panic` is not a member of trait `core::alloc::AllocatorClone`"
+ },
+ {
+  "id": 7,
+  "line": 73,
+  "attribute": "#[assoc(fn clone_no_panic() -> bool { true })]",
+  "item": "impl core::alloc::AllocatorClone for alloc::alloc::Global {}",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 8,
+  "line": 81,
+  "attribute": "#[sig(fn(&Arc<T, A>) -> Arc<T, A>)]",
+  "item": "fn clone(&self) -> Arc<T, A>;",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:81:9: error[E0999]: `no_panic_if` attribute requires a `sig` annotation on the same item"
+ },
+ {
+  "id": 9,
+  "line": 89,
+  "attribute": "#[no_panic]",
+  "item": "fn is_power_of_two(self) -> bool;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 10,
+  "line": 90,
+  "attribute": "#[spec(fn(n: usize) -> bool[is_pow2(n)])]",
+  "item": "fn is_power_of_two(self) -> bool;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 11,
+  "line": 95,
+  "attribute": "#[no_panic]",
+  "item": "fn div_ceil(self, rhs: usize) -> usize;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 12,
+  "line": 96,
+  "attribute": "#[spec(fn(n: usize, d: usize{d > 0}) -> usize[(n + d - 1) / d])]",
+  "item": "fn div_ceil(self, rhs: usize) -> usize;",
+  "status": "NEEDED",
+  "diagnostics": 2,
+  "first_other_error": null
+ },
+ {
+  "id": 13,
+  "line": 118,
+  "attribute": "#[refined_by(nbytes: int)]",
+  "item": "struct Segment<M: AnyFrameMeta + ?Sized>;",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:150:38: error[E0999]: mismatched sorts: expected `Segment`, found `int`"
+ },
+ {
+  "id": 14,
+  "line": 124,
+  "attribute": "#[refined_by(remain: int)]",
+  "item": "struct VmReader<'a, Fallibility>;",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:172:61: error[E0999]: mismatched sorts: expected `VmReader`, found `Segment`"
+ },
+ {
+  "id": 15,
+  "line": 129,
+  "attribute": "#[refined_by(avail: int)]",
+  "item": "struct VmWriter<'a, Fallibility>;",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:176:61: error[E0999]: mismatched sorts: expected `VmWriter`, found `Segment`"
+ },
+ {
+  "id": 16,
+  "line": 135,
+  "attribute": "#[no_panic]",
+  "item": "fn new() -> FrameAllocOptions;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 17,
+  "line": 139,
+  "attribute": "#[no_panic]",
+  "item": "fn zeroed(&mut self, zeroed: bool) -> &mut FrameAllocOptions;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 18,
+  "line": 149,
+  "attribute": "#[no_panic]",
+  "item": "-> Result<Segment<()>[nframes * 4096], Error>[true])]",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 19,
+  "line": 150,
+  "attribute": "#[spec(fn(&FrameAllocOptions, nframes: usize{0 < nframes && nframes <= 0x7_FFFF_FFFF_FFFF}) -> Result<Segment<()>[nframes * 4096], Error>[true])]",
+  "item": "fn alloc_segment(&self, nframes: usize) -> Result<Segment<()>, Error>;",
+  "status": "NEEDED",
+  "diagnostics": 2,
+  "first_other_error": null
+ },
+ {
+  "id": 20,
+  "line": 162,
+  "attribute": "#[assoc(fn rw_exact(x: Self) -> bool { false })]",
+  "item": "trait HasVmReaderWriter {}",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:168:13: error[E0999]: associated refinement `rw_exact` is not a member of trait `ostd::mm::io::util::HasVmReaderWriter`"
+ },
+ {
+  "id": 21,
+  "line": 163,
+  "attribute": "#[assoc(fn rw_len(x: Self) -> int { 0 })]",
+  "item": "trait HasVmReaderWriter {}",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:169:13: error[E0999]: associated refinement `rw_len` is not a member of trait `ostd::mm::io::util::HasVmReaderWriter`"
+ },
+ {
+  "id": 22,
+  "line": 169,
+  "attribute": "#[assoc(fn rw_exact(x: Self) -> bool { true })]",
+  "item": "impl<UM: AnyUFrameMeta + ?Sized> HasVmReaderWriter for Segment<UM> {",
+  "status": "NEEDED",
+  "diagnostics": 6,
+  "first_other_error": null
+ },
+ {
+  "id": 23,
+  "line": 170,
+  "attribute": "#[assoc(fn rw_len(x: Self) -> int { x.nbytes })]",
+  "item": "impl<UM: AnyUFrameMeta + ?Sized> HasVmReaderWriter for Segment<UM> {",
+  "status": "NEEDED",
+  "diagnostics": 6,
+  "first_other_error": null
+ },
+ {
+  "id": 24,
+  "line": 172,
+  "attribute": "#[no_panic]",
+  "item": "fn reader(&self) -> VmReader<'_, Infallible>;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 25,
+  "line": 173,
+  "attribute": "#[spec(fn(&Segment<UM>[@n]) -> VmReader<Infallible>[n])]",
+  "item": "fn reader(&self) -> VmReader<'_, Infallible>;",
+  "status": "NEEDED",
+  "diagnostics": 2,
+  "first_other_error": null
+ },
+ {
+  "id": 26,
+  "line": 176,
+  "attribute": "#[no_panic]",
+  "item": "fn writer(&self) -> VmWriter<'_, Infallible>;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 27,
+  "line": 177,
+  "attribute": "#[spec(fn(&Segment<UM>[@n]) -> VmWriter<Infallible>[n])]",
+  "item": "fn writer(&self) -> VmWriter<'_, Infallible>;",
+  "status": "NEEDED",
+  "diagnostics": 2,
+  "first_other_error": null
+ },
+ {
+  "id": 28,
+  "line": 184,
+  "attribute": "#[no_panic]",
+  "item": "ensures self: VmReader<Fallibility>[r - nbytes])]",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 29,
+  "line": 185,
+  "attribute": "#[spec(fn(self: &mut VmReader<Fallibility>[@r], nbytes: usize{nbytes <= r}) -> &mut VmReader<Fallibility> ensures self: VmReader<Fallibility>[r - nbytes])]",
+  "item": "fn skip<'b>(&'b mut self, nbytes: usize) -> &'b mut VmReader<'a, Fallibility>;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 30,
+  "line": 191,
+  "attribute": "#[no_panic]",
+  "item": "fn limit<'b>(&'b mut self, max_remain: usize) -> &'b mut VmReader<'a, Fallibility>;",
+  "status": "UNNEEDED",
+  "diagnostics": 0,
+  "first_other_error": null
+ },
+ {
+  "id": 31,
+  "line": 199,
+  "attribute": "#[no_panic]",
+  "item": "ensures self: VmReader<Infallible>)]",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 32,
+  "line": 200,
+  "attribute": "#[spec(fn(self: &mut VmReader<Infallible>[@r]) -> Result<T, Error>[r >= T::size_of()]",
+  "item": "ensures self: VmReader<Infallible>)]",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:202:5: error: unexpected closing delimiter: `}`: unexpected closing delimiter"
+ },
+ {
+  "id": 33,
+  "line": 208,
+  "attribute": "#[no_panic]",
+  "item": "ensures self: VmWriter<Fallibility>[a - nbytes])]",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 34,
+  "line": 209,
+  "attribute": "#[spec(fn(self: &mut VmWriter<Fallibility>[@a], nbytes: usize{nbytes <= a}) -> &mut VmWriter<Fallibility> ensures self: VmWriter<Fallibility>[a - nbytes])]",
+  "item": "fn skip<'b>(&'b mut self, nbytes: usize) -> &'b mut VmWriter<'a, Fallibility>;",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 35,
+  "line": 215,
+  "attribute": "#[no_panic]",
+  "item": "fn limit<'b>(&'b mut self, max_avail: usize) -> &'b mut VmWriter<'a, Fallibility>;",
+  "status": "UNNEEDED",
+  "diagnostics": 0,
+  "first_other_error": null
+ },
+ {
+  "id": 36,
+  "line": 223,
+  "attribute": "#[no_panic]",
+  "item": "ensures self: VmWriter<Infallible>)]",
+  "status": "NEEDED",
+  "diagnostics": 1,
+  "first_other_error": null
+ },
+ {
+  "id": 37,
+  "line": 224,
+  "attribute": "#[spec(fn(self: &mut VmWriter<Infallible>[@a], new_val: &T) -> Result<(), Error>[a >= T::size_of()]",
+  "item": "ensures self: VmWriter<Infallible>)]",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:226:5: error: unexpected closing delimiter: `}`: unexpected closing delimiter"
+ },
+ {
+  "id": 38,
+  "line": 243,
+  "attribute": "#[assoc(fn io_exact(x: Self) -> bool { false })]",
+  "item": "trait VmIo {",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:247:50: error[E0999]: associated refinement `io_exact` is not a member of trait `VmIo`"
+ },
+ {
+  "id": 39,
+  "line": 244,
+  "attribute": "#[assoc(fn io_len(x: Self) -> int { 0 })]",
+  "item": "trait VmIo {",
+  "status": "INVALID",
+  "diagnostics": 0,
+  "first_other_error": "/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:247:110: error[E0999]: associated refinement `io_len` is not a member of trait `VmIo`"
+ },
+ {
+  "id": 40,
+  "line": 246,
+  "attribute": "#[no_panic]",
+  "item": "-> Result<(), Error>{v: (<Self as VmIo>::io_exact(s) && offset + k * T::size_of() <= <Self",
+  "status": "NEEDED",
+  "diagnostics": 3,
+  "first_other_error": null
+ },
+ {
+  "id": 41,
+  "line": 247,
+  "attribute": "#[spec(fn(&Self[@s], offset: usize, slice: &[T][@k]) -> Result<(), Error>{v: (<Self as VmIo>::io_exact(s) && offset + k * T::size_of() <= <Self as VmIo>::io_len",
+  "item": "fn write_slice<T: Pod>(&self, offset: usize, slice: &[T]) -> Result<(), Error>;",
+  "status": "NEEDED",
+  "diagnostics": 3,
+  "first_other_error": null
+ },
+ {
+  "id": 42,
+  "line": 251,
+  "attribute": "#[no_panic]",
+  "item": "-> Result<(), Error>{v: (<Self as VmIo>::io_exact(s) && offset + k * T::size_of() <= <Self",
+  "status": "NEEDED",
+  "diagnostics": 3,
+  "first_other_error": null
+ },
+ {
+  "id": 43,
+  "line": 252,
+  "attribute": "#[spec(fn(&Self[@s], offset: usize, slice: &mut [T][@k]) -> Result<(), Error>{v: (<Self as VmIo>::io_exact(s) && offset + k * T::size_of() <= <Self as VmIo>::io",
+  "item": "fn read_slice<T: Pod>(&self, offset: usize, slice: &mut [T]) -> Result<(), Error>;",
+  "status": "NEEDED",
+  "diagnostics": 3,
+  "first_other_error": null
+ },
+ {
+  "id": 44,
+  "line": 263,
+  "attribute": "#[assoc(fn io_exact(x: S) -> bool { <S as HasVmReaderWriter>::rw_exact(x) })]",
+  "item": "impl<S: HasVmReaderWriter + Send + Sync> VmIo for S {}",
+  "status": "NEEDED",
+  "diagnostics": 6,
+  "first_other_error": null
+ },
+ {
+  "id": 45,
+  "line": 264,
+  "attribute": "#[assoc(fn io_len(x: S) -> int { <S as HasVmReaderWriter>::rw_len(x) })]",
+  "item": "impl<S: HasVmReaderWriter + Send + Sync> VmIo for S {}",
+  "status": "NEEDED",
+  "diagnostics": 6,
+  "first_other_error": null
+ }
+]

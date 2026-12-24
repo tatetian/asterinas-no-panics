@@ -5,11 +5,15 @@ for IPC) and the agents classified the changes as behaviour-preserving. Nothing 
 tested that. `run.sh` builds a tree in release mode with the kernel's own tool chain and
 runs the kernel's regression suite under QEMU/KVM with 4 CPUs.
 
-| Tree | Test programs with a summary | Checks passed | Checks failed | Where the run ends |
+| Tree | Test cases with a summary | Checks passed (sum of the summaries) | Checks failed | Where the run ends |
 |---|---:|---:|---:|---|
-| Unmodified kernel (`b995536e3`) | 208 | 1,843 | 0 | in `test_non_canonical_rip_to_sigsegv` |
-| Scheduler proof tree | 208 | 1,843 | 0 | same place |
-| IPC proof tree | 208 | 1,843 | 0 | same place |
+| Unmodified kernel (`b995536e3`) | 208 | 1,752 | 0 | in `test_non_canonical_rip_to_sigsegv` |
+| Scheduler proof tree | 208 | 1,752 | 0 | same place |
+| IPC proof tree | 208 | 1,752 | 0 | same place |
+
+An earlier version of this table said "test programs" and 1,843. The 208 are test cases
+(one program has several), and 1,843 counted printed lines, including those of the
+unfinished case.
 
 The per-test summaries of the three runs are identical (`*/summaries.txt`).
 

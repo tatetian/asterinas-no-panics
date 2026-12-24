@@ -1,0 +1,13 @@
+[ktest runner] running 247 tests in 5 crates
+[ktest runner] skipping crate "osdk-frame-allocator".
+[ktest runner] skipping crate "osdk-heap-allocator".
+[ktest runner] skipping crate "osdk-test-kernel".
+[ktest runner] skipping crate "ostd".
+running 5 tests in crate "ring-buffer"
+test ring_buffer::test::rb_basics ... ok
+test ring_buffer::test::rb_write_read_all ... ok
+test ring_buffer::test::rb_write_read_one ... ok
+test ring_buffer::test::rb_zero_sized_items ... ok
+test ring_buffer::test::rb_wraps_around_the_end ... ok
+test result: ok. 5 passed; 0 failed; 0 filtered out.
+[ktest runner] All crates tested.

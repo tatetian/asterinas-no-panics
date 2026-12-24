@@ -183,6 +183,19 @@ inference whenever the inference succeeds, and we keep it only where inference i
 (typically because a panic lies behind a condition that never holds, or behind an intrinsic).
 Those residual cases are the ones that need attention.
 
+The inference is itself part of the verifier and can be wrong. In the revision of Flux we
+use, it ignored built-in checks in library bodies for builds that abort on panic, which is
+the kernel's configuration
+([Findings G.14](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored)).
+The defect was found by a check that we now require for every verified crate:
+
+* **Need test.** Remove each contract attribute in turn and run the verifier. If the proof
+  still goes through, there are two possibilities. The contract is unused, and is deleted
+  so that the trust ledger stays minimal. Or the verifier derived the same fact some other
+  way, and that derivation must be understood before it is relied upon. The test costs one
+  verifier run per attribute; for the ring-buffer crate, 46 runs of half a second
+  ([Appendix I](../appendix/ring-buffer.md#is-the-proof-worth-anything)).
+
 For conditional contracts we use **differential testing**:
 a harness generates arguments, evaluates the contract's condition, calls the real function
 under `catch_unwind` on the host, and reports any call that panicked although the condition

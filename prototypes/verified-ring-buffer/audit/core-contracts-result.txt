@@ -1,0 +1,3 @@
+Command: rustc --edition=2021 -O /root/Workspace/asterinas-no-panic/no-panic/prototypes/verified-ring-buffer/contract-tests/core_contracts.rs -o /root/no-panic-tools/rb-factcheck/core-contracts-check
+Execution exit status: 0
+Output: core contracts: all checks passed (8201 values per argument)

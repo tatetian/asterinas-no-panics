@@ -1,0 +1,2 @@
+bodies: 51 with the verifier's cfg, 51 without
+only with: 0; only without: 0; different: 0

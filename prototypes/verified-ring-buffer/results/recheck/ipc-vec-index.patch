@@ -1,0 +1,12 @@
+diff --git a/prototypes/complete-ipc/specs/flux-alloc/src/vec/mod.rs b/prototypes/complete-ipc/specs/flux-alloc/src/vec/mod.rs
+index 36c526e..dc9848d 100644
+--- a/prototypes/complete-ipc/specs/flux-alloc/src/vec/mod.rs
++++ b/prototypes/complete-ipc/specs/flux-alloc/src/vec/mod.rs
+@@ -56,6 +56,7 @@ impl<T: Clone, A: Allocator + Clone> Clone for Vec<T, A> {
+ 
+ #[extern_spec]
+ impl<T, I: SliceIndex<[T]>, A: Allocator> Index<I> for Vec<T, A> {
++    #[no_panic]
+     #[assume_parametric(T)]
+     #[spec(fn(&Vec<T, A>[@len], {I[@idx] | <I as SliceIndex<[T]>>::in_bounds(idx, len)}) -> _)]
+     fn index(z: &Vec<T, A>, index: I) -> &<I as SliceIndex<[T]>>::Output;

@@ -1,0 +1,166 @@
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/no-panic-tools/rb-specs-x/rb-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+   |
+warning: `rb-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/no-panic-tools/rb-specs-x/flux-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ enabled = true
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ enabled = true
+13 + [lints]
+   |
+warning: `flux-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> kernel/libs/rb-ext-probe/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ check-overflow = "lazy"
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ check-overflow = "lazy"
+16 + [lints]
+   |
+warning: `rb-ext-probe` (manifest) generated 1 warning
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:37:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  44.90ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 291.56ms
+warning: `ostd` (lib) generated 32 warnings
+warning: `flux-core` (lib) generated 18 warnings
+    Checking rb-specs v0.1.0 (/root/no-panic-tools/rb-specs-x/rb-specs)
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:10:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:13:7: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:17:7: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:117:7: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:10:27: warning: the feature `allocator_api` has been partially stabilized since 1.100.0 and is succeeded by the feature `allocator_ext`
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                   4.01ms
+Functions checked:                                         0
+Min:                                                     0ns
+Max:                                                     0ns
+Mean:                                                    0ns
+Std. Dev.:                                               0ns
+────────────────────────────────────────────────────────────
+<crate attribute>:1:27: warning: feature `custom_inner_attributes` is declared but not used
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 49.84ms
+warning: `rb-specs` (lib) generated 6 warnings
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp9x/kernel/libs/ring-buffer)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 388.97ms
+Functions checked:                                        48
+Min:                                                107.17µs
+Max:                                                 42.81ms
+Mean:                                                 7.99ms
+Std. Dev.:                                           12.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• Consumer::<T, R>::pop_slice                        42.81ms
+• Producer::<T, R>::push_slice                       42.73ms
+• RingBuffer::<T>::new                               37.96ms
+• Producer::<T, R>::push                             27.70ms
+• Consumer::<T, R>::pop                              26.75ms
+────────────────────────────────────────────────────────────
+summary. 48 functions processed: 48 checked; 0 trusted; 0 ignored. 39 constraints solved. Finished in 445.36ms
+    Checking rb-ext-probe v0.1.0 (/root/no-panic-tools/aster-exp9x/kernel/libs/rb-ext-probe)
+kernel/libs/rb-ext-probe/src/lib.rs:6:7: warning: unexpected `cfg` condition name: `flux`
+kernel/libs/rb-ext-probe/src/lib.rs:8:7: warning: unexpected `cfg` condition name: `flux`
+kernel/libs/rb-ext-probe/src/lib.rs:175:5: error[E0999]: assertion might fail: possible division by zero
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                  94.58ms
+Functions checked:                                         8
+Min:                                                112.50µs
+Max:                                                 33.41ms
+Mean:                                                11.48ms
+Std. Dev.:                                           13.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• …as ProducerU8Ext>::write_fallible_with_max_len    33.41ms
+• …gBuffer<u8> as RingBufferU8Ext>::pick_fallible    31.31ms
+• probe_local_division                               18.36ms
+• …ducer<u8, R> as ProducerU8Ext>::write_fallible     5.37ms
+• … as ConsumerU8Ext>::read_fallible_with_max_len     2.69ms
+────────────────────────────────────────────────────────────
+warning: `rb-ext-probe` (lib) generated 2 warnings
+error: could not compile `rb-ext-probe` (lib) due to 1 previous error; 2 warnings emitted
+exit 101

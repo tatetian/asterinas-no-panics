@@ -48,3 +48,4 @@
   - [F. Binary Audit Results](appendix/binary-audit.md)
   - [G. Findings](appendix/findings.md)
   - [H. Reproducing the Experiments](appendix/reproduce.md)
+  - [I. Case Study: A Verified Crate](appendix/ring-buffer.md)

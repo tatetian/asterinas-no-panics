@@ -1,0 +1,182 @@
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/no-panic-tools/rb-specs-x/rb-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+   |
+warning: `rb-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> kernel/libs/rb-ext-probe/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ check-overflow = "lazy"
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ check-overflow = "lazy"
+16 + [lints]
+   |
+warning: `rb-ext-probe` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/no-panic-tools/rb-specs-x/flux-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ enabled = true
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ enabled = true
+13 + [lints]
+   |
+warning: `flux-core` (manifest) generated 1 warning
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `ostd` (lib) generated 32 warnings
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp9x/kernel/libs/ring-buffer)
+kernel/libs/ring-buffer/src/lib.rs:101:23: error[E0999]: call to ostd[d7f4]::mm::frame::allocator::{impl#1}::new may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:101:23: error[E0999]: call to ostd[d7f4]::mm::frame::allocator::{impl#1}::alloc_segment may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:97:23: error[E0999]: call to core[c3cc]::num::{impl#11}::checked_mul may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:92:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:97:23: error[E0999]: call to core[c3cc]::option::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:101:23: error[E0999]: call to ostd[d7f4]::mm::frame::allocator::{impl#1}::zeroed may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:93:13: error[E0999]: call to core[c3cc]::num::{impl#11}::is_power_of_two may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:101:23: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:97:23: error[E0999]: call to core[c3cc]::num::{impl#11}::div_ceil may panic: MightPanic(SynthesizedPanic)
+kernel/libs/ring-buffer/src/lib.rs:121:17: error[E0999]: call to alloc[95af]::rcs::arc::{impl#16}::new may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:125:17: error[E0999]: call to alloc[95af]::rcs::arc::{impl#32}::clone may panic: MightPanic(UnresolvedCall(DefId(1:3729 ~ core[c3cc]::clone::Clone::clone)))
+kernel/libs/ring-buffer/src/lib.rs:172:18: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::load may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:180:18: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::load may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:189:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::store may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:198:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::store may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:206:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::store may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:214:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::store may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:215:9: error[E0999]: call to core[c3cc]::sync::atomic::{impl#70}::store may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:230:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:297:12: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:309:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:305:26: error[E0999]: call to ostd[d7f4]::mm::frame::untyped::{impl#3}::writer may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:307:9: error[E0999]: call to ostd[d7f4]::mm::io::{impl#5}::write_val may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:307:9: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:301:20: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:306:9: error[E0999]: call to ostd[d7f4]::mm::io::{impl#7}::skip may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:305:26: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:302:32: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:332:49: error[E0999]: call to core[c3cc]::slice::index::{impl#0}::index may panic: MightPanic(UnresolvedCall(DefId(1:14938 ~ core[c3cc]::slice::index::SliceIndex::index)))
+kernel/libs/ring-buffer/src/lib.rs:338:13: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:334:13: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:332:52: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:335:39: error[E0999]: call to core[c3cc]::slice::index::{impl#0}::index may panic: MightPanic(UnresolvedCall(DefId(1:14938 ~ core[c3cc]::slice::index::SliceIndex::index)))
+kernel/libs/ring-buffer/src/lib.rs:326:32: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:341:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:331:13: error[E0999]: call to ostd[d7f4]::mm::io::VmIo::write_slice may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:331:13: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:325:20: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:335:40: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:338:13: error[E0999]: call to ostd[d7f4]::mm::io::VmIo::write_slice may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:334:13: error[E0999]: call to ostd[d7f4]::mm::io::VmIo::write_slice may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:331:13: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:334:13: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:329:30: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:321:12: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:338:13: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:369:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:374:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:390:20: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:396:20: error[E0999]: call to ostd[d7f4]::mm::io::{impl#1}::read_val may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:394:26: error[E0999]: call to ostd[d7f4]::mm::frame::untyped::{impl#3}::reader may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:394:26: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:391:32: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:398:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:396:20: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:386:12: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:395:9: error[E0999]: call to ostd[d7f4]::mm::io::{impl#3}::skip may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:420:13: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:424:42: error[E0999]: call to core[c3cc]::slice::index::{impl#1}::index_mut may panic: MightPanic(UnresolvedCall(DefId(1:14939 ~ core[c3cc]::slice::index::SliceIndex::index_mut)))
+kernel/libs/ring-buffer/src/lib.rs:420:13: error[E0999]: call to ostd[d7f4]::mm::io::VmIo::read_slice may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:423:13: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:414:20: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:424:43: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:427:13: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:418:30: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:410:12: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:423:13: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:423:13: error[E0999]: call to ostd[d7f4]::mm::io::VmIo::read_slice may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:421:55: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:421:52: error[E0999]: call to core[c3cc]::slice::index::{impl#1}::index_mut may panic: MightPanic(UnresolvedCall(DefId(1:14939 ~ core[c3cc]::slice::index::SliceIndex::index_mut)))
+kernel/libs/ring-buffer/src/lib.rs:427:13: error[E0999]: call to core[c3cc]::result::{impl#0}::unwrap may panic: MightPanic(Transitive)
+kernel/libs/ring-buffer/src/lib.rs:430:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:427:13: error[E0999]: call to ostd[d7f4]::mm::io::VmIo::read_slice may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:420:13: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:415:32: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:444:20: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:441:19: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:442:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:445:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:452:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:471:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:489:9: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:484:9: error[E0999]: call to core[c3cc]::panicking::panic_fmt may panic: MightPanic(NoMIRAvailable)
+kernel/libs/ring-buffer/src/lib.rs:346:1: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+kernel/libs/ring-buffer/src/lib.rs:456:1: error[E0999]: call to core[c3cc]::ops::deref::Deref::deref may panic: MightPanic(NotInCallGraph)
+
+───────────────────── Timing Report ────────────────────────
+Total running time:                                 760.62ms
+Functions checked:                                        44
+Min:                                                133.26µs
+Max:                                                 58.44ms
+Mean:                                                17.16ms
+Std. Dev.:                                           12.00ms
+────────────────────────────────────────────────────────────
+Top 5 Functions 
+• Producer::<T, R>::push_slice                       58.44ms
+• Consumer::<T, R>::pop_slice                        54.24ms
+• RingBuffer::<T>::new                               33.83ms
+• Producer::<T, R>::push                             30.99ms
+• Consumer::<T, R>::pop                              30.23ms
+────────────────────────────────────────────────────────────
+error: could not compile `ring-buffer` (lib) due to 99 previous errors
+exit 101

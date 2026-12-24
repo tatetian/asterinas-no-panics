@@ -166,7 +166,7 @@ the last column records the status of each rule in the version we tested.
 | Rule | Terminator / construct | Requirement | Status |
 |---|---|---|---|
 | R-Assert | `Assert(cond, ..)` | `cond` is proved under the path condition | implemented |
-| R-Call | `Call` with statically resolved callee `g` | path infeasible, **or** `g` has contract `no_panic_if(φ)` and `φ` is proved, **or** `g` is inferred `WillNotPanic` | implemented |
+| R-Call | `Call` with statically resolved callee `g` | path infeasible, **or** `g` has contract `no_panic_if(φ)` and `φ` is proved, **or** `g` is inferred `WillNotPanic` | implemented, with a defect in the inference: under `panic = "abort"` it ignored `Assert` terminators in the bodies of callees. Found and fixed during the ring-buffer case study ([G.14](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored)) |
 | R-Generic | `Call` to a trait method on a type parameter | resolved per monomorphic instance; otherwise the trait method's declared contract | implemented |
 | R-Dyn | `Call` through `dyn Trait` | the trait method's declared contract; every implementation is checked against it | implemented for traits of verified crates; conservative for external traits |
 | R-Closure | `Call` of `Fn*::call*` on a closure or generic `F` | effect-polymorphic contract (`no_panic_if(F::no_panic())`) or resolved instance | implemented |
@@ -279,6 +279,11 @@ The rules above constrain the verifier. One more constrains what may be written 
 attribute of the form `#[cfg_attr(flux, flux::A(..))]`, where `A` is one of: `sig`,
 `spec`, `refined_by`, `field`, `invariant`, `variant`, `constant`, `qualifier`, `defs`,
 `no_panic`, `no_panic_if`. Each of these states a lemma that the verifier then checks.
+One exception inside the list: a `defs` block may contain a `property`, which is an
+*axiom* that the verifier assumes. A `property`, and the `properties` attribute that
+requests it for a function, are trust-ledger entries. The ring-buffer case study has one
+([Appendix I](../appendix/ring-buffer.md#the-one-axiom)), and two false variants of it
+were accepted without complaint.
 Everything else is a change to what is trusted and goes through the trust ledger:
 `trusted`, `ignore`, `opaque`, `assume_parametric`, `extern_spec`, every per-item option
 (overflow mode, solver, time-outs), every `#[cfg(flux)]` or `#[cfg(not(flux))]` item,
@@ -318,6 +323,13 @@ not implemented.
   derives) belong, for the theorem, to the trusted set of the crate that provides the
   macro: they are excluded from checking and recorded in the trust ledger per macro, not
   silently skipped.
+* **Probes run in the product's configuration.** Both suites ran on a development host,
+  where a panic unwinds. The kernel aborts on panic, and one defect of the verifier exists
+  only in that configuration
+  ([G.14](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored)).
+  It went unnoticed until a proof on the kernel's target turned out not to need a
+  contract that it should have needed. The suites must be run for the kernel's target,
+  panic strategy, and profile.
 * **Probes are generated, not only written.** Both suites were written by hand from a
   list of things that might go wrong, and the second exists because a reviewer's list was
   longer than ours. The durable form is a generator: one probe per MIR operator, per

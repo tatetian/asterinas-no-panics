@@ -1,0 +1,132 @@
+diff --git a/kernel/core/src/device/evdev/file.rs b/kernel/core/src/device/evdev/file.rs
+index 6584b6e..38b253c 100644
+--- a/kernel/core/src/device/evdev/file.rs
++++ b/kernel/core/src/device/evdev/file.rs
+@@ -210,6 +210,10 @@ impl EvdevFileInner {
+ }
+ 
+ impl EvdevFile {
++    #[cfg_attr(flux, flux::sig(
++        fn(buffer_size: usize{ring_buffer::valid_capacity(buffer_size, 24)}, evdev: Weak<EvdevDevice>)
++            -> (EvdevFile, RbProducer<EvdevEvent>)
++    ))]
+     pub(super) fn new(
+         buffer_size: usize,
+         evdev: Weak<EvdevDevice>,
+diff --git a/kernel/core/src/device/evdev/mod.rs b/kernel/core/src/device/evdev/mod.rs
+index c5636e7..c69deb1 100644
+--- a/kernel/core/src/device/evdev/mod.rs
++++ b/kernel/core/src/device/evdev/mod.rs
+@@ -174,6 +174,10 @@ impl EvdevDevice {
+     }
+ 
+     /// Creates a new opened evdev file for this evdev device.
++    #[cfg_attr(flux, flux::sig(
++        fn(self: &Arc<EvdevDevice>, buffer_size: usize{ring_buffer::valid_capacity(buffer_size, 24)})
++            -> Result<Box<EvdevFile>>
++    ))]
+     fn create_file(self: &Arc<Self>, buffer_size: usize) -> Result<Box<EvdevFile>> {
+         // Create the evdev file and get the producer.
+         let (file, producer) = EvdevFile::new(buffer_size, Arc::downgrade(self));
+diff --git a/kernel/core/src/fs/pipe/common.rs b/kernel/core/src/fs/pipe/common.rs
+index 32a6378..2bdcda1 100644
+--- a/kernel/core/src/fs/pipe/common.rs
++++ b/kernel/core/src/fs/pipe/common.rs
+@@ -380,6 +380,9 @@ fn new_pair() -> (PipeReader, PipeWriter) {
+     new_pair_with_capacity(DEFAULT_PIPE_BUF_SIZE)
+ }
+ 
++#[cfg_attr(flux, flux::sig(
++    fn(capacity: usize{ring_buffer::valid_capacity(capacity, 1)}) -> (PipeReader, PipeWriter)
++))]
+ fn new_pair_with_capacity(capacity: usize) -> (PipeReader, PipeWriter) {
+     let (producer, consumer) = RingBuffer::new(capacity).split();
+     let (producer_state, consumer_state) =
+diff --git a/kernel/core/src/util/ring_buffer.rs b/kernel/core/src/util/ring_buffer.rs
+index a9f13e3..f07417b 100644
+--- a/kernel/core/src/util/ring_buffer.rs
++++ b/kernel/core/src/util/ring_buffer.rs
+@@ -1,12 +1,11 @@
+ // SPDX-License-Identifier: MPL-2.0
+ 
+-use core::{
+-    num::Wrapping,
+-    ops::{Deref, Range},
+-};
++use core::{num::Wrapping, ops::Range};
+ 
+ use ostd::mm::io::util::HasVmReaderWriter;
+-pub(crate) use ring_buffer::{Consumer, Producer, RbConsumer, RbProducer, RingBuffer};
++pub(crate) use ring_buffer::{
++    Consumer, Producer, RbConsumer, RbProducer, RingBuffer, RingBufferRef,
++};
+ 
+ use super::{MultiRead, MultiWrite};
+ use crate::prelude::*;
+@@ -28,7 +27,7 @@ pub(crate) trait ProducerU8Ext {
+     ) -> Result<usize>;
+ }
+ 
+-impl<R: Deref<Target = RingBuffer<u8>>> ProducerU8Ext for Producer<u8, R> {
++impl<R: RingBufferRef<u8>> ProducerU8Ext for Producer<u8, R> {
+     fn write_fallible(&mut self, reader: &mut dyn MultiRead) -> Result<usize> {
+         self.write_fallible_with_max_len(reader, usize::MAX)
+     }
+@@ -38,26 +37,28 @@ impl<R: Deref<Target = RingBuffer<u8>>> ProducerU8Ext for Producer<u8, R> {
+         reader: &mut dyn MultiRead,
+         max_len: usize,
+     ) -> Result<usize> {
+-        let free_len = self.free_len().min(max_len);
+-
+-        let tail = self.tail();
+-        let offset = tail.0 & (self.capacity() - 1);
+-
+-        let write_len = if offset + free_len > self.capacity() {
++        // All quantities below are taken from one reference to the ring buffer,
++        // so that they are known to describe the same buffer.
++        let rb = self.ring_buffer();
++        let capacity = rb.capacity();
++        let free_len = rb.free_len().min(max_len);
++        let offset = rb.offset_of(rb.tail());
++
++        let write_len = if offset + free_len > capacity {
+             // Write into two separate parts
+             let mut write_len = 0;
+ 
+-            let mut writer = self.segment().writer();
+-            writer.skip(offset).limit(self.capacity() - offset);
++            let mut writer = rb.segment().writer();
++            writer.skip(offset).limit(capacity - offset);
+             write_len += reader.read(&mut writer)?;
+ 
+-            let mut writer = self.segment().writer();
+-            writer.limit(free_len - (self.capacity() - offset));
++            let mut writer = rb.segment().writer();
++            writer.limit(free_len - (capacity - offset));
+             write_len += reader.read(&mut writer)?;
+ 
+             write_len
+         } else {
+-            let mut writer = self.segment().writer();
++            let mut writer = rb.segment().writer();
+             writer.skip(offset).limit(free_len);
+             reader.read(&mut writer)?
+         };
+@@ -86,7 +87,7 @@ impl RingBufferU8Ext for RingBuffer<u8> {
+         writer: &mut dyn MultiWrite,
+     ) -> Result<usize> {
+         let len = (range.end - range.start).0;
+-        let offset = range.start.0 & (self.capacity() - 1);
++        let offset = self.offset_of(range.start);
+ 
+         if offset + len > self.capacity() {
+             // Read from two separate parts
+@@ -126,7 +127,7 @@ pub(crate) trait ConsumerU8Ext {
+     ) -> Result<usize>;
+ }
+ 
+-impl<R: Deref<Target = RingBuffer<u8>>> ConsumerU8Ext for Consumer<u8, R> {
++impl<R: RingBufferRef<u8>> ConsumerU8Ext for Consumer<u8, R> {
+     fn read_fallible(&mut self, writer: &mut dyn MultiWrite) -> Result<usize> {
+         self.read_fallible_with_max_len(writer, usize::MAX)
+     }

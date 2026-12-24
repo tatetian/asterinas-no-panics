@@ -1,0 +1,10 @@
+# A workspace of its own, so that Cargo does not look for one further up.
+[workspace]
+resolver = "2"
+members = ["harness", "original", "ostd", "ostd-pod"]
+
+[profile.release]
+# The configuration the proof assumes: no debug assertions, wrapping arithmetic.
+debug-assertions = false
+overflow-checks = false
+panic = "unwind"

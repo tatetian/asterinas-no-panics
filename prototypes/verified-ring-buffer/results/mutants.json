@@ -1,0 +1,1154 @@
+[
+ {
+  "id": 0,
+  "kind": "annot",
+  "line": 16,
+  "original": "rb_specs::core_specs::is_pow2(capacity) && capacity * item_size <= 0x7FFF_FFFF_FFFF_F000",
+  "mutation": "rb_specs::core_specs::is_pow2\\(capacity\\) &&  -> ''",
+  "new_line": "        capacity * item_size <= 0x7FFF_FFFF_FFFF_F000",
+  "status": "KILLED",
+  "flux_lines": [
+   "163"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 1,
+  "kind": "annot",
+  "line": 16,
+  "original": "rb_specs::core_specs::is_pow2(capacity) && capacity * item_size <= 0x7FFF_FFFF_FFFF_F000",
+  "mutation": " && capacity \\* item_size <= 0x7FFF_FFFF_FFFF_F000 -> ''",
+  "new_line": "        rb_specs::core_specs::is_pow2(capacity)",
+  "status": "KILLED",
+  "flux_lines": [
+   "168",
+   "169"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 2,
+  "kind": "annot",
+  "line": 16,
+  "original": "rb_specs::core_specs::is_pow2(capacity) && capacity * item_size <= 0x7FFF_FFFF_FFFF_F000",
+  "mutation": "<= 0x7FFF_FFFF_FFFF_F000$ -> '<= 0x7FFF_FFFF_FFFF_FFFF'",
+  "new_line": "        rb_specs::core_specs::is_pow2(capacity) && capacity * item_size <= 0x7FFF_FFFF_FFFF_FFFF",
+  "status": "KILLED",
+  "flux_lines": [
+   "169"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 3,
+  "kind": "annot",
+  "line": 16,
+  "original": "rb_specs::core_specs::is_pow2(capacity) && capacity * item_size <= 0x7FFF_FFFF_FFFF_F000",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        rb_specs::core_specs::is_pow2(capacity) && capacity * item_size < 0x7FFF_FFFF_FFFF_F000",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 4,
+  "kind": "annot",
+  "line": 20,
+  "original": "0 <= y => (0 <= [&](x, y) && [&](x, y) <= y)",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        0 < y => (0 <= [&](x, y) && [&](x, y) <= y)",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 5,
+  "kind": "annot",
+  "line": 20,
+  "original": "0 <= y => (0 <= [&](x, y) && [&](x, y) <= y)",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        0 <= y => (0 < [&](x, y) && [&](x, y) <= y)",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 6,
+  "kind": "annot",
+  "line": 20,
+  "original": "0 <= y => (0 <= [&](x, y) && [&](x, y) <= y)",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        0 <= y => (0 <= [&](x, y) && [&](x, y) < y)",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 7,
+  "kind": "annot",
+  "line": 71,
+  "original": "#[cfg_attr(flux, flux::refined_by(cap: int))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "71",
+   "74",
+   "76"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 8,
+  "kind": "annot",
+  "line": 72,
+  "original": "#[cfg_attr(flux, flux::invariant(cap > 0))]",
+  "mutation": "cap > 0 -> 'cap >= 0'",
+  "new_line": "#[cfg_attr(flux, flux::invariant(cap >= 0))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 9,
+  "kind": "annot",
+  "line": 72,
+  "original": "#[cfg_attr(flux, flux::invariant(cap > 0))]",
+  "mutation": " >  -> ' >= '",
+  "new_line": "#[cfg_attr(flux, flux::invariant(cap >= 0))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 10,
+  "kind": "annot",
+  "line": 72,
+  "original": "#[cfg_attr(flux, flux::invariant(cap > 0))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "226"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 11,
+  "kind": "annot",
+  "line": 75,
+  "original": "#[cfg_attr(flux, flux::field(Segment<()>{n: cap * T::size_of() <= n}))]",
+  "mutation": "cap \\* T::size_of\\(\\) <= n -> '(cap - 1) * T::size_of() <= n'",
+  "new_line": "    #[cfg_attr(flux, flux::field(Segment<()>{n: (cap - 1) * T::size_of() <= n}))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "216",
+   "396",
+   "420",
+   "427",
+   "487",
+   "511",
+   "518"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 12,
+  "kind": "annot",
+  "line": 75,
+  "original": "#[cfg_attr(flux, flux::field(Segment<()>{n: cap * T::size_of() <= n}))]",
+  "mutation": " <=  -> ' < '",
+  "new_line": "    #[cfg_attr(flux, flux::field(Segment<()>{n: cap * T::size_of() < n}))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "177"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 13,
+  "kind": "annot",
+  "line": 75,
+  "original": "#[cfg_attr(flux, flux::field(Segment<()>{n: cap * T::size_of() <= n}))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "215",
+   "394",
+   "395",
+   "419",
+   "422",
+   "426",
+   "485",
+   "486",
+   "510",
+   "513",
+   "517"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 14,
+  "kind": "annot",
+  "line": 77,
+  "original": "#[cfg_attr(flux, flux::field(usize[cap]))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "71"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 15,
+  "kind": "code",
+  "line": 145,
+  "original": "const _: () = assert!(RingBuffer::<u8>::MAX_NBYTES == 0x7FFF_FFFF_FFFF_F000);",
+  "mutation": " == 0 -> ' != 0'",
+  "new_line": "const _: () = assert!(RingBuffer::<u8>::MAX_NBYTES != 0x7FFF_FFFF_FFFF_F000);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:145:15: error[E0080]: evaluation panicked: assertion failed: RingBuffer::<u8>::MAX_NBYTES != 0x7FFF_FFFF_FFFF_F000: evaluation of `_` failed here"
+ },
+ {
+  "id": 16,
+  "kind": "code",
+  "line": 151,
+  "original": "pub const MAX_NBYTES: usize = isize::MAX as usize - (PAGE_SIZE - 1);",
+  "mutation": " -  -> ' + '",
+  "new_line": "    pub const MAX_NBYTES: usize = isize::MAX as usize + (PAGE_SIZE - 1);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:145:15: error[E0080]: evaluation panicked: assertion failed: RingBuffer::<u8>::MAX_NBYTES == 0x7FFF_FFFF_FFFF_F000: evaluation of `_` failed here"
+ },
+ {
+  "id": 17,
+  "kind": "code",
+  "line": 151,
+  "original": "pub const MAX_NBYTES: usize = isize::MAX as usize - (PAGE_SIZE - 1);",
+  "mutation": " -  -> ' + '",
+  "new_line": "    pub const MAX_NBYTES: usize = isize::MAX as usize - (PAGE_SIZE + 1);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:145:15: error[E0080]: evaluation panicked: assertion failed: RingBuffer::<u8>::MAX_NBYTES == 0x7FFF_FFFF_FFFF_F000: evaluation of `_` failed here"
+ },
+ {
+  "id": 18,
+  "kind": "code",
+  "line": 151,
+  "original": "pub const MAX_NBYTES: usize = isize::MAX as usize - (PAGE_SIZE - 1);",
+  "mutation": " - 1\\) -> ' - 0)'",
+  "new_line": "    pub const MAX_NBYTES: usize = isize::MAX as usize - (PAGE_SIZE - 0);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:145:15: error[E0080]: evaluation panicked: assertion failed: RingBuffer::<u8>::MAX_NBYTES == 0x7FFF_FFFF_FFFF_F000: evaluation of `_` failed here"
+ },
+ {
+  "id": 19,
+  "kind": "annot",
+  "line": 159,
+  "original": "#[cfg_attr(flux, flux::sig( fn(capacity: usize{valid_capacity(capacity, T::size_of())}) -> RingBuffer<T>[capacity] ))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "160",
+   "165",
+   "166"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 20,
+  "kind": "annot",
+  "line": 160,
+  "original": "fn(capacity: usize{valid_capacity(capacity, T::size_of())}) -> RingBuffer<T>[capacity]",
+  "mutation": "\\{valid_capacity\\(capacity, T::size_of\\(\\)\\)\\} -> ''",
+  "new_line": "        fn(capacity: usize) -> RingBuffer<T>[capacity]",
+  "status": "KILLED",
+  "flux_lines": [
+   "163",
+   "168",
+   "169"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 21,
+  "kind": "annot",
+  "line": 160,
+  "original": "fn(capacity: usize{valid_capacity(capacity, T::size_of())}) -> RingBuffer<T>[capacity]",
+  "mutation": "valid_capacity\\(capacity, T::size_of\\(\\)\\) -> 'valid_capacity(capacity, 1)'",
+  "new_line": "        fn(capacity: usize{valid_capacity(capacity, 1)}) -> RingBuffer<T>[capacity]",
+  "status": "KILLED",
+  "flux_lines": [
+   "168",
+   "169"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 22,
+  "kind": "code",
+  "line": 169,
+  "original": "assert!(nbytes <= Self::MAX_NBYTES, \"capacity is too large\");",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        assert!(nbytes < Self::MAX_NBYTES, \"capacity is too large\");",
+  "status": "KILLED",
+  "flux_lines": [
+   "169"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 23,
+  "kind": "code",
+  "line": 169,
+  "original": "assert!(nbytes <= Self::MAX_NBYTES, \"capacity is too large\");",
+  "mutation": "^\\s*assert!\\(nbytes <= Self::MAX_NBYTES.*$ -> ''",
+  "new_line": "",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 24,
+  "kind": "code",
+  "line": 171,
+  "original": "let nframes = nbytes.div_ceil(PAGE_SIZE).max(1);",
+  "mutation": "\\.max\\(1\\) -> ''",
+  "new_line": "        let nframes = nbytes.div_ceil(PAGE_SIZE);",
+  "status": "KILLED",
+  "flux_lines": [
+   "172"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 25,
+  "kind": "code",
+  "line": 171,
+  "original": "let nframes = nbytes.div_ceil(PAGE_SIZE).max(1);",
+  "mutation": "\\.div_ceil\\(PAGE_SIZE\\) -> ' / PAGE_SIZE'",
+  "new_line": "        let nframes = nbytes / PAGE_SIZE.max(1);",
+  "status": "KILLED",
+  "flux_lines": [
+   "172",
+   "177"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 26,
+  "kind": "annot",
+  "line": 203,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize[cap]))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 27,
+  "kind": "annot",
+  "line": 212,
+  "original": "#[cfg_attr(flux, flux::sig( fn(&RingBuffer<T>[@cap]) -> &Segment<()>{n: cap * T::size_of() <= n} ))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 28,
+  "kind": "annot",
+  "line": 213,
+  "original": "fn(&RingBuffer<T>[@cap]) -> &Segment<()>{n: cap * T::size_of() <= n}",
+  "mutation": "cap \\* T::size_of\\(\\) <= n -> '(cap - 1) * T::size_of() <= n'",
+  "new_line": "        fn(&RingBuffer<T>[@cap]) -> &Segment<()>{n: (cap - 1) * T::size_of() <= n}",
+  "status": "KILLED",
+  "flux_lines": [
+   "216"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 29,
+  "kind": "annot",
+  "line": 213,
+  "original": "fn(&RingBuffer<T>[@cap]) -> &Segment<()>{n: cap * T::size_of() <= n}",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        fn(&RingBuffer<T>[@cap]) -> &Segment<()>{n: cap * T::size_of() < n}",
+  "status": "KILLED",
+  "flux_lines": [
+   "216"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 30,
+  "kind": "annot",
+  "line": 222,
+  "original": "#[cfg_attr(flux, flux::properties(MaskBound))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "226"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 31,
+  "kind": "annot",
+  "line": 223,
+  "original": "#[cfg_attr(flux, flux::sig( fn(&RingBuffer<T>[@cap], counter: Wrapping<usize>) -> usize{v: v < cap} ))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "392",
+   "393",
+   "417",
+   "418",
+   "421",
+   "424",
+   "483",
+   "484",
+   "508",
+   "509",
+   "512",
+   "515"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 32,
+  "kind": "annot",
+  "line": 224,
+  "original": "fn(&RingBuffer<T>[@cap], counter: Wrapping<usize>) -> usize{v: v < cap}",
+  "mutation": " <  -> ' <= '",
+  "new_line": "        fn(&RingBuffer<T>[@cap], counter: Wrapping<usize>) -> usize{v: v <= cap}",
+  "status": "KILLED",
+  "flux_lines": [
+   "396",
+   "487"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 33,
+  "kind": "code",
+  "line": 227,
+  "original": "counter.0 & (self.capacity - 1)",
+  "mutation": " -  -> ' + '",
+  "new_line": "        counter.0 & (self.capacity + 1)",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 34,
+  "kind": "code",
+  "line": 227,
+  "original": "counter.0 & (self.capacity - 1)",
+  "mutation": "\\(self\\.capacity - 1\\) -> 'self.capacity'",
+  "new_line": "        counter.0 & self.capacity",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 35,
+  "kind": "code",
+  "line": 227,
+  "original": "counter.0 & (self.capacity - 1)",
+  "mutation": " - 1\\) -> ' - 0)'",
+  "new_line": "        counter.0 & (self.capacity - 0)",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 36,
+  "kind": "code",
+  "line": 227,
+  "original": "counter.0 & (self.capacity - 1)",
+  "mutation": "counter\\.0 &  -> 'counter.0 | '",
+  "new_line": "        counter.0 | (self.capacity - 1)",
+  "status": "KILLED",
+  "flux_lines": [
+   "227"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 37,
+  "kind": "code",
+  "line": 232,
+  "original": "self.len() == 0",
+  "mutation": " == 0 -> ' != 0'",
+  "new_line": "        self.len() != 0",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 38,
+  "kind": "code",
+  "line": 237,
+  "original": "self.free_len() == 0",
+  "mutation": " == 0 -> ' != 0'",
+  "new_line": "        self.free_len() != 0",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 39,
+  "kind": "annot",
+  "line": 241,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v <= cap}))]",
+  "mutation": "usize\\{v: v <= cap\\} -> 'usize'",
+  "new_line": "    #[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "257",
+   "514"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 40,
+  "kind": "annot",
+  "line": 241,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v <= cap}))]",
+  "mutation": " <=  -> ' < '",
+  "new_line": "    #[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v < cap}))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "251"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 41,
+  "kind": "annot",
+  "line": 241,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v <= cap}))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "256",
+   "513"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 42,
+  "kind": "code",
+  "line": 251,
+  "original": "(self.tail() - self.head()).0.min(self.capacity)",
+  "mutation": " -  -> ' + '",
+  "new_line": "        (self.tail() + self.head()).0.min(self.capacity)",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 43,
+  "kind": "code",
+  "line": 251,
+  "original": "(self.tail() - self.head()).0.min(self.capacity)",
+  "mutation": "\\.min\\(self\\.capacity\\) -> ''",
+  "new_line": "        (self.tail() - self.head()).0",
+  "status": "KILLED",
+  "flux_lines": [
+   "251"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 44,
+  "kind": "annot",
+  "line": 255,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v <= cap}))]",
+  "mutation": "usize\\{v: v <= cap\\} -> 'usize'",
+  "new_line": "    #[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "423"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 45,
+  "kind": "annot",
+  "line": 255,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v <= cap}))]",
+  "mutation": " <=  -> ' < '",
+  "new_line": "    #[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v < cap}))]",
+  "status": "KILLED",
+  "flux_lines": [
+   "257"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 46,
+  "kind": "annot",
+  "line": 255,
+  "original": "#[cfg_attr(flux, flux::sig(fn(&RingBuffer<T>[@cap]) -> usize{v: v <= cap}))]",
+  "mutation": "attribute dropped",
+  "new_line": null,
+  "status": "KILLED",
+  "flux_lines": [
+   "422"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 47,
+  "kind": "code",
+  "line": 257,
+  "original": "self.capacity - self.len()",
+  "mutation": " -  -> ' + '",
+  "new_line": "        self.capacity + self.len()",
+  "status": "KILLED",
+  "flux_lines": [
+   "257"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 48,
+  "kind": "code",
+  "line": 265,
+  "original": "Wrapping(self.head.load(Ordering::Acquire))",
+  "mutation": "Ordering::Acquire -> 'Ordering::Release'",
+  "new_line": "        Wrapping(self.head.load(Ordering::Release))",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:265:33: error: atomic loads cannot have `Release` or `AcqRel` ordering"
+ },
+ {
+  "id": 49,
+  "kind": "code",
+  "line": 273,
+  "original": "Wrapping(self.tail.load(Ordering::Acquire))",
+  "mutation": "Ordering::Acquire -> 'Ordering::Release'",
+  "new_line": "        Wrapping(self.tail.load(Ordering::Release))",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:273:33: error: atomic loads cannot have `Release` or `AcqRel` ordering"
+ },
+ {
+  "id": 50,
+  "kind": "code",
+  "line": 282,
+  "original": "self.tail.store(tail.0, Ordering::Release);",
+  "mutation": "Ordering::Release -> 'Ordering::Acquire'",
+  "new_line": "        self.tail.store(tail.0, Ordering::Acquire);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:282:33: error: atomic stores cannot have `Acquire` or `AcqRel` ordering"
+ },
+ {
+  "id": 51,
+  "kind": "code",
+  "line": 291,
+  "original": "self.head.store(head.0, Ordering::Release);",
+  "mutation": "Ordering::Release -> 'Ordering::Acquire'",
+  "new_line": "        self.head.store(head.0, Ordering::Acquire);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:291:33: error: atomic stores cannot have `Acquire` or `AcqRel` ordering"
+ },
+ {
+  "id": 52,
+  "kind": "code",
+  "line": 299,
+  "original": "self.head.store(new_head.0, Ordering::Release);",
+  "mutation": "Ordering::Release -> 'Ordering::Acquire'",
+  "new_line": "        self.head.store(new_head.0, Ordering::Acquire);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:299:37: error: atomic stores cannot have `Acquire` or `AcqRel` ordering"
+ },
+ {
+  "id": 53,
+  "kind": "code",
+  "line": 307,
+  "original": "self.tail.store(0, Ordering::Release);",
+  "mutation": "Ordering::Release -> 'Ordering::Acquire'",
+  "new_line": "        self.tail.store(0, Ordering::Acquire);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:307:28: error: atomic stores cannot have `Acquire` or `AcqRel` ordering"
+ },
+ {
+  "id": 54,
+  "kind": "code",
+  "line": 308,
+  "original": "self.head.store(0, Ordering::Release);",
+  "mutation": "Ordering::Release -> 'Ordering::Acquire'",
+  "new_line": "        self.head.store(0, Ordering::Acquire);",
+  "status": "INVALID",
+  "flux_lines": [],
+  "first_other_error": "kernel/libs/ring-buffer/src/lib.rs:308:28: error: atomic stores cannot have `Acquire` or `AcqRel` ordering"
+ },
+ {
+  "id": 55,
+  "kind": "code",
+  "line": 324,
+  "original": "debug_assert!(len <= available, \"commit_read: len exceeds available items\");",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        debug_assert!(len < available, \"commit_read: len exceeds available items\");",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 56,
+  "kind": "code",
+  "line": 326,
+  "original": "self.advance_head(head, len.min(available));",
+  "mutation": "\\.min\\(available\\) -> ''",
+  "new_line": "        self.advance_head(head, len);",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 57,
+  "kind": "code",
+  "line": 391,
+  "original": "let offset = rb.offset_of(tail);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> 'rb.capacity'",
+  "new_line": "        let offset = rb.capacity;",
+  "status": "KILLED",
+  "flux_lines": [
+   "396"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 58,
+  "kind": "code",
+  "line": 391,
+  "original": "let offset = rb.offset_of(tail);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> '0'",
+  "new_line": "        let offset = 0;",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 59,
+  "kind": "code",
+  "line": 392,
+  "original": "let byte_offset = offset * size_of::<T>();",
+  "mutation": "offset \\* size_of::<T>\\(\\) -> 'offset * size_of::<T>() + 1'",
+  "new_line": "        let byte_offset = offset * size_of::<T>() + 1;",
+  "status": "KILLED",
+  "flux_lines": [
+   "395",
+   "396"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 60,
+  "kind": "code",
+  "line": 410,
+  "original": "if rb.free_len() < nitems {",
+  "mutation": " <  -> ' <= '",
+  "new_line": "        if rb.free_len() <= nitems {",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 61,
+  "kind": "code",
+  "line": 415,
+  "original": "let offset = rb.offset_of(tail);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> 'rb.capacity'",
+  "new_line": "        let offset = rb.capacity;",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 62,
+  "kind": "code",
+  "line": 415,
+  "original": "let offset = rb.offset_of(tail);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> '0'",
+  "new_line": "        let offset = 0;",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 63,
+  "kind": "code",
+  "line": 416,
+  "original": "let byte_offset = offset * size_of::<T>();",
+  "mutation": "offset \\* size_of::<T>\\(\\) -> 'offset * size_of::<T>() + 1'",
+  "new_line": "        let byte_offset = offset * size_of::<T>() + 1;",
+  "status": "KILLED",
+  "flux_lines": [
+   "420",
+   "427"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 64,
+  "kind": "code",
+  "line": 418,
+  "original": "if nitems > rb.capacity - offset {",
+  "mutation": " >  -> ' >= '",
+  "new_line": "        if nitems >= rb.capacity - offset {",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 65,
+  "kind": "code",
+  "line": 418,
+  "original": "if nitems > rb.capacity - offset {",
+  "mutation": " -  -> ' + '",
+  "new_line": "        if nitems > rb.capacity + offset {",
+  "status": "KILLED",
+  "flux_lines": [
+   "421",
+   "424",
+   "427"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 66,
+  "kind": "code",
+  "line": 421,
+  "original": ".write_slice(byte_offset, &items[..rb.capacity - offset])",
+  "mutation": " -  -> ' + '",
+  "new_line": "                .write_slice(byte_offset, &items[..rb.capacity + offset])",
+  "status": "KILLED",
+  "flux_lines": [
+   "420",
+   "421"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 67,
+  "kind": "code",
+  "line": 421,
+  "original": ".write_slice(byte_offset, &items[..rb.capacity - offset])",
+  "mutation": "\\[\\.\\.rb\\.capacity - offset\\] -> '[..rb.capacity - offset + 1]'",
+  "new_line": "                .write_slice(byte_offset, &items[..rb.capacity - offset + 1])",
+  "status": "KILLED",
+  "flux_lines": [
+   "420"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 68,
+  "kind": "code",
+  "line": 424,
+  "original": ".write_slice(0, &items[rb.capacity - offset..])",
+  "mutation": " -  -> ' + '",
+  "new_line": "                .write_slice(0, &items[rb.capacity + offset..])",
+  "status": "KILLED",
+  "flux_lines": [
+   "424"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 69,
+  "kind": "code",
+  "line": 424,
+  "original": ".write_slice(0, &items[rb.capacity - offset..])",
+  "mutation": "\\[rb\\.capacity - offset\\.\\.\\] -> '[rb.capacity - offset - 1..]'",
+  "new_line": "                .write_slice(0, &items[rb.capacity - offset - 1..])",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 70,
+  "kind": "code",
+  "line": 424,
+  "original": ".write_slice(0, &items[rb.capacity - offset..])",
+  "mutation": "write_slice\\(0,  -> 'write_slice(1, '",
+  "new_line": "                .write_slice(1, &items[rb.capacity - offset..])",
+  "status": "KILLED",
+  "flux_lines": [
+   "423"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 71,
+  "kind": "code",
+  "line": 465,
+  "original": "debug_assert!(len <= free_len, \"commit_write: len exceeds free space\");",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        debug_assert!(len < free_len, \"commit_write: len exceeds free space\");",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 72,
+  "kind": "code",
+  "line": 467,
+  "original": "rb.advance_tail(tail, len.min(free_len));",
+  "mutation": "\\.min\\(free_len\\) -> ''",
+  "new_line": "        rb.advance_tail(tail, len);",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 73,
+  "kind": "code",
+  "line": 482,
+  "original": "let offset = rb.offset_of(head);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> 'rb.capacity'",
+  "new_line": "        let offset = rb.capacity;",
+  "status": "KILLED",
+  "flux_lines": [
+   "487"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 74,
+  "kind": "code",
+  "line": 482,
+  "original": "let offset = rb.offset_of(head);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> '0'",
+  "new_line": "        let offset = 0;",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 75,
+  "kind": "code",
+  "line": 483,
+  "original": "let byte_offset = offset * size_of::<T>();",
+  "mutation": "offset \\* size_of::<T>\\(\\) -> 'offset * size_of::<T>() + 1'",
+  "new_line": "        let byte_offset = offset * size_of::<T>() + 1;",
+  "status": "KILLED",
+  "flux_lines": [
+   "486",
+   "487"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 76,
+  "kind": "code",
+  "line": 501,
+  "original": "if rb.len() < nitems {",
+  "mutation": " <  -> ' <= '",
+  "new_line": "        if rb.len() <= nitems {",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 77,
+  "kind": "code",
+  "line": 506,
+  "original": "let offset = rb.offset_of(head);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> 'rb.capacity'",
+  "new_line": "        let offset = rb.capacity;",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 78,
+  "kind": "code",
+  "line": 506,
+  "original": "let offset = rb.offset_of(head);",
+  "mutation": "rb\\.offset_of\\((tail|head)\\) -> '0'",
+  "new_line": "        let offset = 0;",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 79,
+  "kind": "code",
+  "line": 507,
+  "original": "let byte_offset = offset * size_of::<T>();",
+  "mutation": "offset \\* size_of::<T>\\(\\) -> 'offset * size_of::<T>() + 1'",
+  "new_line": "        let byte_offset = offset * size_of::<T>() + 1;",
+  "status": "KILLED",
+  "flux_lines": [
+   "511",
+   "518"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 80,
+  "kind": "code",
+  "line": 509,
+  "original": "if nitems > rb.capacity - offset {",
+  "mutation": " >  -> ' >= '",
+  "new_line": "        if nitems >= rb.capacity - offset {",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 81,
+  "kind": "code",
+  "line": 509,
+  "original": "if nitems > rb.capacity - offset {",
+  "mutation": " -  -> ' + '",
+  "new_line": "        if nitems > rb.capacity + offset {",
+  "status": "KILLED",
+  "flux_lines": [
+   "512",
+   "515",
+   "518"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 82,
+  "kind": "code",
+  "line": 512,
+  "original": ".read_slice(byte_offset, &mut items[..rb.capacity - offset])",
+  "mutation": " -  -> ' + '",
+  "new_line": "                .read_slice(byte_offset, &mut items[..rb.capacity + offset])",
+  "status": "KILLED",
+  "flux_lines": [
+   "511",
+   "512"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 83,
+  "kind": "code",
+  "line": 512,
+  "original": ".read_slice(byte_offset, &mut items[..rb.capacity - offset])",
+  "mutation": "\\[\\.\\.rb\\.capacity - offset\\] -> '[..rb.capacity - offset + 1]'",
+  "new_line": "                .read_slice(byte_offset, &mut items[..rb.capacity - offset + 1])",
+  "status": "KILLED",
+  "flux_lines": [
+   "511"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 84,
+  "kind": "code",
+  "line": 515,
+  "original": ".read_slice(0, &mut items[rb.capacity - offset..])",
+  "mutation": " -  -> ' + '",
+  "new_line": "                .read_slice(0, &mut items[rb.capacity + offset..])",
+  "status": "KILLED",
+  "flux_lines": [
+   "515"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 85,
+  "kind": "code",
+  "line": 515,
+  "original": ".read_slice(0, &mut items[rb.capacity - offset..])",
+  "mutation": "\\[rb\\.capacity - offset\\.\\.\\] -> '[rb.capacity - offset - 1..]'",
+  "new_line": "                .read_slice(0, &mut items[rb.capacity - offset - 1..])",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 86,
+  "kind": "code",
+  "line": 515,
+  "original": ".read_slice(0, &mut items[rb.capacity - offset..])",
+  "mutation": "read_slice\\(0,  -> 'read_slice(1, '",
+  "new_line": "                .read_slice(1, &mut items[rb.capacity - offset..])",
+  "status": "KILLED",
+  "flux_lines": [
+   "514"
+  ],
+  "first_other_error": null
+ },
+ {
+  "id": 87,
+  "kind": "code",
+  "line": 533,
+  "original": "debug_assert!(len >= count, \"skip: count exceeds available items\");",
+  "mutation": " >=  -> ' > '",
+  "new_line": "        debug_assert!(len > count, \"skip: count exceeds available items\");",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 88,
+  "kind": "code",
+  "line": 536,
+  "original": "rb.advance_head(head, count.min(len));",
+  "mutation": "\\.min\\(len\\) -> ''",
+  "new_line": "        rb.advance_head(head, count);",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 89,
+  "kind": "code",
+  "line": 577,
+  "original": "debug_assert!(len <= available, \"commit_read: len exceeds available items\");",
+  "mutation": " <=  -> ' < '",
+  "new_line": "        debug_assert!(len < available, \"commit_read: len exceeds available items\");",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ },
+ {
+  "id": 90,
+  "kind": "code",
+  "line": 579,
+  "original": "rb.advance_head(head, len.min(available));",
+  "mutation": "\\.min\\(available\\) -> ''",
+  "new_line": "        rb.advance_head(head, len);",
+  "status": "SURVIVED",
+  "flux_lines": [],
+  "first_other_error": null
+ }
+]

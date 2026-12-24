@@ -13,6 +13,7 @@ to run it again. All artefacts live next to the book, under `no-panic/prototypes
 | [F. Binary Audit Results](binary-audit.md) | What does the release image contain? | `prototypes/panic-audit/` |
 | [G. Findings](findings.md) | Which possible panics, tool defects, and design errors did the work uncover? | `prototypes/flux-census/soundness-probes/`, `prototypes/refinement-probes/` |
 | [H. Reproducing the Experiments](reproduce.md) | How to rerun everything | — |
+| [I. Case Study: A Verified Crate](ring-buffer.md) | Can one crate be taken all the way, and is the verifier's answer right? | `prototypes/verified-ring-buffer/` |
 
 ## How the experiments were conducted
 

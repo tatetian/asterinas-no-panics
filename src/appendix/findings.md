@@ -183,11 +183,12 @@ by the proof effort and reproduced.
 | Flux | `panic!` inside an `async` block, and awaiting an external panicking future, are accepted | `soundness-probes/async_*.rs` |
 | Flux | With an include filter, bodies outside the filter are assumed panic-free callees (the crate-wide default applies to them although they are not checked) | `prototypes/verified-modules/REPORT.md` |
 | Flux | Default overflow mode (`none`) accepts a function that panics after wrap-around in a release build | this book, [The Verifier](../design/verifier.md) |
+| Flux | With `panic = "abort"`, a call to a library function that has no contract is accepted although the function's body contains a built-in check that can fail (division by zero, index out of bounds). Found later than the others, and fixed; see [G.14](#g14-verifier-built-in-checks-in-library-bodies-were-ignored) | `prototypes/verified-ring-buffer/flux-assert-fix.patch`, `results/logs/extension-probe.log` |
 | Verus (`0.2026.12.20`) | A caller dropping a value with an unverified panicking destructor verifies, also with `--no-cheating`; functions may unwind by default | `prototypes/patterns/verus/logs/probe_drop*.log` |
 
 The fourth and fifth are behaviours of options, not defects, but they are traps for anyone
-reading "0 errors" as "cannot panic". Each accepted program was compiled and run, and
-panicked.
+reading "0 errors" as "cannot panic". Each accepted program of the first five rows was
+compiled and run, and panicked.
 
 The refinement-layer probes (`prototypes/refinement-probes/`), written after the
 review, add two entries of a different kind. Neither is a defect in Flux's checking of
@@ -251,3 +252,80 @@ the tool's defects should report its own.
 None of these errors corresponds to a known bug in today's kernel. The only exclusive
 borrow of the cell in the fourth row is a temporary that dies in its statement.
 
+## G.14 Verifier: built-in checks in library bodies were ignored
+
+This defect was found during the ring-buffer case study
+([Appendix I](ring-buffer.md#a-defect-in-the-verifier)), after the rest of this book was
+written. It affects numbers reported elsewhere in the book, so it is described here in
+full.
+
+**What was wrong.** When checked code calls a library function, and no contract says that
+the function does not panic, Flux decides the question by reading the function's compiled
+body and everything that body calls. That walk skipped a built-in check (Rust's checks
+for division by zero, for an index out of bounds, for arithmetic overflow) if the check
+was marked as unable to *unwind*. In a build with `panic = "abort"` every check is marked
+that way. The kernel is such a build. So in the kernel's configuration, and not in the
+default configuration of a development host, the walk treated every built-in check inside
+library code as if it could not fail.
+
+Explicit panics were not affected: `panic!`, `unwrap` and `expect` are calls to the panic
+machinery and were always followed. Checks in the code *being verified* were not affected
+either; the type checker proves those, and this walk is not involved.
+
+**How it was found.** For each contract of the ring-buffer proof we asked whether the
+proof fails without it. Removing "`usize::div_ceil` does not panic" changed nothing,
+although `div_ceil` divides. Two probes then confirmed the cause: calls to
+`i64::rem_euclid(n, d)` and `u32::div_ceil(n, d)`, with no contract and no constraint on
+`d`, were accepted in the kernel's configuration and rejected on a host.
+
+**The fix** replaces one case of one `match` in Flux: count every built-in check, whatever its unwind action
+(`prototypes/verified-ring-buffer/flux-assert-fix.patch`). The fixed verifier is
+conservative: it does not look at whether a check in a library body can actually fail. A
+function whose check is provably dead, such as `usize::is_multiple_of`, which tests for
+zero before it divides, is now reported until it gets a contract.
+
+**Effect on the results of this book.** We repeated the affected runs with the fixed
+verifier, in the release configuration.
+
+| Result | Before the fix | After the fix |
+|---|---|---|
+| Ring-buffer crate ([I](ring-buffer.md)) | 0 diagnostics | 0 diagnostics; one more contract attribute is needed, and was already present |
+| Scheduler ([D](verified-modules.md)) | 0 diagnostics in the module | 0 diagnostics in the module |
+| System V IPC ([D](verified-modules.md)) | 0 diagnostics in the module | **1**: `sops[i]` on a `Vec` in `sem.rs`, inside `while i < sops.len()` |
+| Core kernel, tree of the ring-buffer study | 13,140 diagnostics | 13,233: 93 more, 91 of them at source positions that had no diagnostic before |
+
+The IPC diagnostic is not a possible panic. The contract for indexing a `Vec`, which comes
+from Flux's own library, requires the index to be in bounds, and the verifier proves that
+at this line. What the contract did not say is "and then the call does not panic". The
+unfixed verifier inferred that from the body, wrongly; the fixed one asks for it to be
+stated. {{#include generated/ipc-recheck.md}}
+
+The 91 new positions in the core kernel are calls that the unfixed verifier accepted
+without a reason:
+
+| Calls | Function | Can the check fail? |
+|---:|---|---|
+| 46 | indexing a `Vec` (no contracts for `alloc` were loaded in that run) | yes, if the index is out of bounds |
+| 26 | `is_multiple_of` | no: the function tests for zero first |
+| 10 | constructors and accessors of `Duration` (`from_millis`, `from_nanos`, `subsec_micros`) | not examined one by one |
+| 5 | `div_ceil` | yes, for a zero divisor |
+| 4 | `next_multiple_of`, `is_loopback`, and `+` called through the operator trait | not examined one by one |
+
+The whole-kernel numbers in [Appendix B](flux-trial.md) were measured before the fix, on
+a slightly different tree. We did not repeat them. In the run above the fix adds 0.7% to
+the count; we expect an effect of that size on the earlier numbers, and have not measured
+it.
+
+One more observation. With the build flags used for the scheduler and IPC proofs, which
+left overflow checks on in `core`, the fixed verifier reports four further calls in the
+scheduler and three in IPC, all to `fmt::Arguments::from_str`. Its body contains
+`len << 1`, and with overflow checks on, the compiler emits a check that the shift amount
+1 is less than 64. That check cannot fail, and it does not exist in a release build. It is
+a reminder that the verifier must run on exactly the configuration that ships
+([R-Same](../design/hardening.md)).
+
+**Why the probes missed it.** The 41 probes of [Soundness Hardening](../design/hardening.md)
+run on a host, with the default panic strategy. The defect exists only under
+`panic = "abort"`. Probes must run in the configuration of the product. The check that
+did find it, "does the proof need each thing it trusts?", costs one verifier run per
+contract and is now part of the method ([Trust and the TCB](../design/trust.md)).

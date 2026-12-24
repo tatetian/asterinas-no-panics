@@ -1,0 +1,190 @@
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/no-panic-tools/rb-specs-x/rb-specs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ enabled = true
+16 + [lints]
+   |
+warning: `rb-specs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> /root/no-panic-tools/rb-specs-x/flux-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ enabled = true
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ enabled = true
+13 + [lints]
+   |
+warning: `flux-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> kernel/libs/rb-ext-probe/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+15 ~ check-overflow = "lazy"
+16 + [lints]
+17 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+15 ~ check-overflow = "lazy"
+16 + [lints]
+   |
+warning: `rb-ext-probe` (manifest) generated 1 warning
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling libc v0.2.186
+   Compiling zerocopy v0.8.54
+   Compiling getrandom v0.3.4
+   Compiling syn v1.0.109
+   Compiling syn v2.0.118
+   Compiling cfg-if v1.0.4
+   Compiling thiserror v2.0.18
+   Compiling radium v0.7.0
+   Compiling rustversion v1.0.23
+   Compiling fnv v1.0.7
+   Compiling const_fn v0.4.12
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.10.0
+   Compiling darling_core v0.13.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling ptr_meta_derive v0.3.1
+   Compiling thiserror-impl v2.0.18
+   Compiling rand_core v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling flux-attrs-impl v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs-impl)
+   Compiling num-traits v0.2.19
+   Compiling rand_chacha v0.9.0
+   Compiling zerocopy-derive v0.8.54
+   Compiling syn v3.0.10
+   Compiling darling_macro v0.13.4
+   Compiling x86 v0.52.0
+   Compiling flux-attrs v0.1.0 (/root/no-panic-tools/flux-src/lib/flux-attrs)
+   Compiling darling v0.13.4
+   Compiling rand v0.9.5
+   Compiling int-to-c-enum-derive v0.2.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/int-to-c-enum/derive)
+   Compiling ostd-pod-macros v0.4.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/ostd-pod/macros)
+   Compiling padding-struct v0.2.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/padding-struct)
+   Compiling ostd-macros v0.19.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/ostd-macros)
+   Compiling inherit-methods-macro v0.1.0 (https://github.com/asterinas/inherit-methods-macro?rev=98f7e3e#98f7e3eb)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+    Checking bitflags v2.13.0
+    Checking scopeguard v1.2.0
+    Checking bit_field v0.10.4
+    Checking uguid v2.2.1
+    Checking lock_api v0.4.14
+    Checking bitflags v1.3.2
+    Checking log v0.4.33
+    Checking tap v1.0.1
+    Checking raw-cpuid v10.7.0
+    Checking spin v0.9.9
+    Checking wyz v0.5.1
+    Checking ptr_meta v0.3.1
+    Checking lazy_static v1.5.0
+    Checking volatile v0.4.6
+    Checking funty v2.0.0
+    Checking multiboot2-common v0.3.0
+    Checking x86_64 v0.15.5
+    Checking iced-x86 v1.21.0
+    Checking bitvec v1.1.1
+    Checking uefi-raw v0.12.0
+    Checking uefi-raw v0.14.0
+    Checking gimli v0.34.0
+    Checking multiboot2 v0.24.1
+    Checking unwinding v0.2.11
+    Checking tdx-guest v0.5.0
+    Checking id-alloc v0.1.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/id-alloc)
+    Checking acpi v5.2.0
+    Checking uart_16550 v0.10.0
+    Checking smallvec v1.15.2
+    Checking ostd-test v0.19.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/ostd-test)
+    Checking linux-boot-params v0.19.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/linux-bzimage/boot-params)
+    Checking gimli v0.28.1
+    Checking volatile v0.6.1
+    Checking int-to-c-enum v0.2.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/int-to-c-enum)
+    Checking align_ext v0.1.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/align_ext)
+    Checking flux-core v0.1.0 (/root/no-panic-tools/rb-specs-x/flux-core)
+    Checking ostd-pod v0.4.0 (/root/no-panic-tools/aster-exp9x/ostd/libs/ostd-pod)
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:3:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:4:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:5:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:6:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:11:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:14:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:17:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:20:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:23:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:26:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:29:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:32:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/num/mod.rs:1:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/lib.rs:37:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/iter/mod.rs:2:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/slice/index.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/array/mod.rs:1:11: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/flux-core/src/array/mod.rs:3:11: warning: unexpected `cfg` condition name: `flux`
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 541.08ms
+warning: `flux-core` (lib) generated 18 warnings
+    Checking ostd v0.19.0 (/root/no-panic-tools/aster-exp9x/ostd)
+ostd/src/arch/x86/cpu/context/mod.rs:699:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:700:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:701:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:702:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:703:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:735:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:736:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:737:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:738:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:739:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:740:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:741:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:742:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:743:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:744:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:745:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:746:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:747:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:748:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/cpu/context/mod.rs:749:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:36:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:37:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:38:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:39:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:40:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:41:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:62:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:63:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:99:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:118:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:176:5: warning: identifier contains an uncommon character: 'ẕ'
+ostd/src/arch/x86/kernel/acpi/remapping.rs:177:5: warning: identifier contains an uncommon character: 'ẕ'
+warning: `ostd` (lib) generated 32 warnings
+    Checking rb-specs v0.1.0 (/root/no-panic-tools/rb-specs-x/rb-specs)
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:10:13: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:13:7: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:17:7: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:102:7: warning: unexpected `cfg` condition name: `flux`
+/root/no-panic-tools/rb-specs-x/rb-specs/src/lib.rs:10:27: warning: the feature `allocator_api` has been partially stabilized since 1.100.0 and is succeeded by the feature `allocator_ext`
+<crate attribute>:1:27: warning: feature `custom_inner_attributes` is declared but not used
+summary. 0 functions processed: 0 checked; 0 trusted; 0 ignored. 0 constraints solved. Finished in 97.13ms
+warning: `rb-specs` (lib) generated 6 warnings
+    Checking ring-buffer v0.1.0 (/root/no-panic-tools/aster-exp9x/kernel/libs/ring-buffer)
+summary. 48 functions processed: 48 checked; 0 trusted; 0 ignored. 39 constraints solved. Finished in 616.94ms
+    Finished `flux` profile [unoptimized + debuginfo] target(s) in 40.71s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-23-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

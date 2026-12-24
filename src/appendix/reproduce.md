@@ -152,6 +152,37 @@ INITRAMFS_BUILD_DIR=<dir> no-panic/prototypes/boot-test/run.sh <kernel tree> <la
 python3 no-panic/prototypes/taxonomy/weighted.py
 ```
 
+### The ring-buffer case study
+
+Everything for [Appendix I](ring-buffer.md) is in `prototypes/verified-ring-buffer/`;
+its `README.md` lists the commands. In short:
+
+```sh
+cd no-panic/prototypes/verified-ring-buffer
+
+# Apply the changes to a copy of the kernel tree
+git -C <tree> apply "$PWD/patches/ring-buffer.patch" "$PWD/patches/aster-core.patch"
+
+# The verifier, with the fix of flux-assert-fix.patch applied to Flux
+scripts/rbflux.sh /tmp/rb.log && grep summary /tmp/rb.log
+
+# Contract tests, and the randomised tests on a host
+rustc --edition=2021 -O contract-tests/core_contracts.rs -o /tmp/ct && /tmp/ct
+(cd host-model && RUSTFLAGS="--cfg ktest" cargo test --release --lib)
+
+# Mutants, their execution, contract dependencies, same-program check
+scripts/mutants.py <tree> scripts/rbflux.sh <out-dir>
+scripts/fuzz_mutants.py <out-dir>/mutants.json <tree>/kernel/libs/ring-buffer/src/lib.rs host-model <out.json>
+scripts/contract_deps.py specs/rb-specs/src/lib.rs scripts/rbflux.sh <out-dir>
+scripts/same_program.sh <tree> "$PWD/results/same-program"
+```
+
+The runner scripts and `specs/rb-specs/Cargo.toml` contain the paths of the machine the
+experiments ran on. The patched verifier is built with
+`cargo build --release -p flux-driver` in a Flux checkout at `94a2273` with the patch
+applied; the resulting `flux-driver` replaces the one in a copy of the Flux sysroot,
+selected with `FLUX_SYSROOT`.
+
 ## H.9 Ghost-context prototype
 
 ```sh

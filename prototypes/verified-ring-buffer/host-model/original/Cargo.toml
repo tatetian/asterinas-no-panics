@@ -1,0 +1,15 @@
+[package]
+name = "ring-buffer-original"
+version = "0.0.0"
+edition = "2024"
+
+[lib]
+name = "ring_buffer"
+
+[dependencies]
+inherit-methods-macro = "0.1.0"
+ostd = { path = "../ostd" }
+ostd-pod = { path = "../ostd-pod" }
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }

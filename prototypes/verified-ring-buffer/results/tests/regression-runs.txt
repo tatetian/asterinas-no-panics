@@ -1,0 +1,21 @@
+# Each run boots the kernel in a virtual machine and runs the regression suite. No run completes the suite:
+# every run ends inside the test case named in the last column, and the runner reports failure, for the baseline as well.
+# baseline, base-2..7: unmodified kernel. rb: first run of the modified kernel (earlier revision).
+# rb-2..9: modified kernel; rb-8 and rb-9 use the final sources.
+# run | test cases completed | checks passed (sum of the summaries) | checks failed | printed "passed" lines | hash of the summary lines | where the output ends | runner verdict
+baseline | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+base-2 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+base-3 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+base-4 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+base-5 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+base-6 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+base-7 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb | 205 | 1742 | 0 | 1826 | ba7fa14e449f | test_socket_read_with_timeout_does_not_restart summary | FAIL
+rb-2 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-3 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-4 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-5 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-6 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-7 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-8 | 208 | 1752 | 0 | 1844 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL
+rb-9 | 208 | 1752 | 0 | 1843 | 8bc811c3a05e | test_non_canonical_rip_to_sigsegv | FAIL

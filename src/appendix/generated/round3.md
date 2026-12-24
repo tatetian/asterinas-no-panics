@@ -76,8 +76,8 @@ exclusions. In the terms of [Rollout and CI](../design/rollout.md) the modules a
   unfiltered runs would measure more;
 * "behaviour-preserving" is the agent's classification of its own changes. After the
   review we booted both modified trees and ran the kernel's regression suite on 4 CPUs
-  (`prototypes/boot-test/`): 208 test programs and 1,843 checks pass, with results
-  identical to the unmodified kernel's. The evidence is thin. The suite stops at the
+  (`prototypes/boot-test/`): 208 test cases complete, with 1,752 checks passed and none
+  failed, identical to the unmodified kernel's results. The evidence is thin. The suite stops at the
   same test in all three runs, the unmodified kernel included; it has seven programs
   for scheduler system calls and none for System V semaphores; and the conformance
   suite was not run.

@@ -55,8 +55,12 @@ A reader should treat the theorem as the specification of what must be establish
 Flux's no-panic mode is recent. Probing found five accepted programs that panic because
 a path to a panic is not followed, and one more that is accepted because a trusted
 annotation about library code was false ([Hardening](../design/hardening.md)); an agent
-found an incorrect iterator model in the specifications shipped with the tool; there
-will be more. Both probe suites were written by hand from lists of what might go wrong,
+found an incorrect iterator model in the specifications shipped with the tool; and the
+ring-buffer case study found that, in the kernel's own build configuration, the tool
+ignored built-in checks inside library functions
+([Findings G.14](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored)).
+That last defect is fixed in our copy. It had been present in every run reported in this
+book, and no probe had caught it. There will be more. Both probe suites were written by hand from lists of what might go wrong,
 and the second list came from a reviewer. The mitigations — probe suites, mutants, binary
 audit — reduce the risk of an *unnoticed* gap, but the argument for the
 theorem is only as good as the rule set and its implementation.
@@ -331,6 +335,16 @@ For a reader weighing the numbers in this book:
 * **Tool versions.** Every number depends on one Flux commit (`94a2273`) with the local
   patches listed in [Appendix H](../appendix/reproduce.md), and on a compiler one week
   newer than the kernel's.
+* **Numbers measured before a fix to the verifier.** All whole-kernel numbers and the
+  first proofs of the scheduler and IPC were produced before the defect of
+  [Findings G.14](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored)
+  was found. With the fix, the scheduler is unchanged, IPC needs one more contract
+  attribute, and the whole-kernel count of diagnostics rises by less than one percent.
+  The whole-kernel tables were not regenerated.
+* **One crate, taken all the way.** The ring-buffer study
+  ([Appendix I](../appendix/ring-buffer.md)) is the only place where the verifier's
+  answers were compared with execution. It is 494 lines, chosen by us, and its proof
+  needs no reasoning about concurrency or execution context.
 * **The orchestrator was a person.** Between rounds, a person read the results and
   rewrote the brief. The loop as designed has not run unattended.
 

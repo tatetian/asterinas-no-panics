@@ -1,0 +1,9 @@
+running 184 tests in crate "aster-core"
+test aster_core::fs::pipe::common::test::read_empty ... ok
+test aster_core::fs::pipe::common::test::write_full ... ok
+test aster_core::fs::pipe::common::test::read_closed ... ok
+test aster_core::fs::pipe::common::test::write_closed ... ok
+test aster_core::fs::pipe::common::test::write_atomicity ... ok
+test aster_core::util::ring_buffer::test::rb_write_read_all_with_ext ... ok
+test aster_core::util::ring_buffer::test::rb_write_read_one_with_ext ... ok
+test result: ok. 184 passed; 0 failed; 0 filtered out.

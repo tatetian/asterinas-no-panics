@@ -1,0 +1,68 @@
+function bodies: 48
+
+calls: 143 sites, 55 distinct
+   26  <R as RingBufferRef<T>>::ring_buffer
+    7  Result::<(), Error>::unwrap
+    7  RingBuffer::<T>::head
+    7  RingBuffer::<T>::len
+    7  RingBuffer::<T>::tail
+    5  <usize as Ord>::min
+    5  Atomic::<usize>::store
+    5  RingBuffer::<T>::free_len
+    5  size_of::<T>
+    4  RingBuffer::<T>::advance_head
+    4  RingBuffer::<T>::offset_of
+    3  <Segment<()> as VmIo>::read_slice::<T>
+    3  <Segment<()> as VmIo>::write_slice::<T>
+    3  RingBuffer::<T>::advance_tail
+    3  RingBuffer::<T>::is_empty
+    3  RingBuffer::<T>::is_full
+    2  <Wrapping<usize> as AddAssign<usize>>::add_assign
+    2  Arguments::<'_>::from_str
+    2  Atomic::<usize>::load
+    2  Atomic::<usize>::new
+    2  RingBuffer::<T>::capacity
+    2  RingBuffer::<T>::segment
+    2  panic_fmt
+    1  <Arc<RingBuffer<T>> as Clone>::clone
+    1  <Arc<RingBuffer<T>> as Deref>::deref
+    1  <Segment<()> as HasVmReaderWriter>::reader
+    1  <Segment<()> as HasVmReaderWriter>::writer
+    1  <Wrapping<usize> as Sub>::sub
+    1  <[T] as Index<RangeFrom<usize>>>::index
+    1  <[T] as Index<RangeTo<usize>>>::index
+    1  <[T] as IndexMut<RangeFrom<usize>>>::index_mut
+    1  <[T] as IndexMut<RangeTo<usize>>>::index_mut
+    1  <impl usize>::checked_mul
+    1  <impl usize>::div_ceil
+    1  <impl usize>::is_power_of_two
+    1  <usize as Ord>::max
+    1  Arc::<RingBuffer<T>>::new
+    1  Consumer::<T, &mut RingBuffer<T>>::pop
+    1  Consumer::<T, &mut RingBuffer<T>>::pop_slice
+    1  FrameAllocOptions::alloc_segment
+    1  FrameAllocOptions::new
+    1  FrameAllocOptions::zeroed
+    1  Option::<usize>::unwrap
+    1  Producer::<T, &mut RingBuffer<T>>::push
+    1  Producer::<T, &mut RingBuffer<T>>::push_slice
+    1  Result::<Segment<()>, Error>::unwrap
+    1  Result::<T, Error>::unwrap
+    1  RingBuffer::<T>::reset_head
+    1  RingBuffer::<u8>::advance_head
+    1  RingBuffer::<u8>::head
+    1  RingBuffer::<u8>::len
+    1  VmReader::<'_, Infallible>::read_val::<T>
+    1  VmReader::<'_, Infallible>::skip
+    1  VmWriter::<'_, Infallible>::skip
+    1  VmWriter::<'_, Infallible>::write_val::<T>
+
+drop terminators (by type of the dropped place): 0 sites, 0 distinct
+
+assert terminators: 0 sites, 0 distinct
+
+indirect calls: 0 sites, 0 distinct
+
+in constants (not part of any function body): 3 sites, 2 distinct
+    2  evaluated at compile time: assert
+    1  evaluated at compile time: panic

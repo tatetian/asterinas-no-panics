@@ -1,0 +1,17 @@
+     Running unittests src/lib.rs (/root/no-panic-tools/target-host9/release/build/ostd/bc1c0c4e3f19d756/out/ostd-bc1c0c4e3f19d756)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (/root/no-panic-tools/target-host9/release/build/ostd-pod/8c156839bd921996/out/ostd_pod-8c156839bd921996)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (/root/no-panic-tools/target-host9/release/build/ring-buffer/9cff65fe53ec8dec/out/ring_buffer-9cff65fe53ec8dec)
+test test::nopanic_commit_read_of_bytes ... ok
+test test::nopanic_new ... ok
+test test::nopanic_owned_operations ... ok
+test test::nopanic_split_operations ... ok
+test test::model_queue_behaviour ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+     Running unittests src/lib.rs (/root/no-panic-tools/target-host9/release/build/ring-buffer-original/34400711412d9e37/out/ring_buffer-34400711412d9e37)
+test test::original_panics_for_zero_sized_items ... ok
+test test::original_panics_in_push_slice_after_an_overcommit ... ok
+test test::original_panics_inside_ostd_for_a_large_capacity ... ok
+test test::original_panics_on_a_count_that_is_too_large ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

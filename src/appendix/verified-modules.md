@@ -26,7 +26,7 @@ per target.
 |---|---:|---:|---|
 | `jhash` (hash function used by hash tables) | 255 | 43 → **0** | **whole crate verified**: 8 functions, 0 trusted, 0 ignored |
 | `cpio-decoder` (initramfs archive parser) | 421 | 72 → 86 | one helper verified; crate blocked |
-| `ring-buffer` (SPSC ring buffer over OSTD segments) | 494 | 98 → 30 | a fallible constructor verified separately; crate blocked |
+| `ring-buffer` (SPSC ring buffer over OSTD segments) | 494 | 98 → 30 | a fallible constructor verified separately; crate blocked (later completed: [Appendix I](ring-buffer.md)) |
 | `process/signal/{sig_num, sig_mask, sig_disposition}.rs` in `aster-core` | 441 | 41 → 38 | the three array-index obligations discharged; module blocked |
 
 ### What worked: `jhash`

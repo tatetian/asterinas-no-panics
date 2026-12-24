@@ -1,0 +1,29 @@
+diff --git a/crates/flux-opt/src/call_graph.rs b/crates/flux-opt/src/call_graph.rs
+index 68fe6a7..c1cea6e 100644
+--- a/crates/flux-opt/src/call_graph.rs
++++ b/crates/flux-opt/src/call_graph.rs
+@@ -9,7 +9,7 @@ use rustc_hir::{
+     def_id::{CrateNum, DefId, LOCAL_CRATE},
+ };
+ use rustc_middle::{
+-    mir::{Location, TerminatorKind, UnwindAction},
++    mir::{Location, TerminatorKind},
+     ty::{EarlyBinder, Instance, InstanceKind, TyCtxt, TypingEnv},
+ };
+ 
+@@ -166,11 +166,10 @@ fn callees_in_body<'tcx>(
+                     _ => CallSiteKind::DynamicDispatch,
+                 }
+             }
+-            TerminatorKind::Assert { unwind, .. }
+-                if !matches!(unwind, UnwindAction::Unreachable) =>
+-            {
+-                CallSiteKind::SynthesizedPanic
+-            }
++            // A failing `Assert` enters the panic machinery whatever its unwind action is.
++            // With `panic = "abort"` every unwind action is `Unreachable`; the panic still
++            // happens.
++            TerminatorKind::Assert { .. } => CallSiteKind::SynthesizedPanic,
+             _ => continue,
+         };
+         call_sites.push(CallSite { location, kind });
