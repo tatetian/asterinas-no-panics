@@ -1,0 +1,18 @@
+[package]
+name = "mini-asterinas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+stoic-core-specs = { path = "../specs/stoic-core-specs" }
+stoic-ostd-specs = { path = "../specs/stoic-ostd-specs" }
+ostd = { path = "../asterinas/ostd" }
+spin = "0.9"
+ostd-pod = { path = "../asterinas/ostd/libs/ostd-pod" }
+osdk-frame-allocator = { path = "../asterinas/osdk/deps/frame-allocator" }
+
+[package.metadata.flux]
+enabled = true
+no-panic = true
+check-overflow = "lazy"

@@ -23,7 +23,7 @@ The theorem is about one image. It is re-established for every configuration tha
 
 ## Fatal sinks
 
-A **fatal sink** is one of
+A **fatal sink** is one of the following four things:
 
 1. a call to `core::panicking::panic_fmt` or `core::panicking::panic_nounwind_fmt`
    (the only callers of the `panic_impl` language item, hence of `#[panic_handler]`);
@@ -34,6 +34,17 @@ A **fatal sink** is one of
    `ostd::power::poweroff` and `ostd::power::restart` are *not* sinks by themselves: a
    requested shutdown calls them too. They are sinks when called with a failure exit
    code, which makes the argument an obligation at each call site.
+4. an instruction in OSTD that raises a processor exception in kernel mode because of a
+   value that the kernel supplied. For example, `WRFSBASE` raises one for an address that is
+   not canonical, `XRSTOR` for a malformed floating-point image, and `IRETQ` for an invalid
+   return address. OSTD cannot continue from such an exception. Rust knows nothing about it:
+   the source shows an ordinary call that returns. These instructions are therefore part of
+   the trust ledger, each as a precondition in the contract of the OSTD function that
+   executes it.
+
+   The first version of this theorem had only items 1 to 3. The
+   [kernel-scale experiment](../experiment/proof.md#panics-that-are-not-in-the-code) found
+   three bugs that it did not cover.
 
 A **panic site** is a MIR terminator through which a function can reach a fatal sink:
 an `Assert` terminator, a `Call`, a `Drop`, or a `TailCall` whose callee may reach a sink.

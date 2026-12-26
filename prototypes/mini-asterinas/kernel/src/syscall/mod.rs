@@ -42,7 +42,12 @@ pub fn dispatch(thread: &Thread, context: &mut UserContext) -> bool {
                 .find(|v| signals.mask & (1 << (v.0 - 1)) == 0)
                 .map(|v| v.0)
         };
-        if signal.is_some_and(|sig| thread.process.actions.lock()[sig - 1][1] & SA_RESTART != 0) {
+        if signal.map_or(false, |sig| {
+            if sig == 0 || sig > 64 {
+                return false;
+            }
+            thread.process.actions.lock()[sig - 1][1] & SA_RESTART != 0
+        }) {
             context.set_rip(context.rip() - 2);
             return false;
         }
@@ -63,12 +68,19 @@ fn strings(thread: &Thread, ptr: usize) -> Result<Vec<String>> {
     if ptr == 0 {
         return Ok(result);
     }
+    let mut total = 0;
     for i in 0..4096 {
         let address: usize = vm.load(ptr + i * 8)?;
         if address == 0 {
             return Ok(result);
         }
-        result.push(vm.string(address)?);
+        let text = vm.string(address)?;
+        // Many pointers may name one string, so bound the copies while they are made.
+        total += text.len();
+        if total > 2 * 1024 * 1024 {
+            return_errno!(E2BIG);
+        }
+        result.push(text);
     }
     return_errno!(E2BIG);
 }
@@ -111,7 +123,7 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             } else {
                 vm.validate(a[1], buffer.len(), 2)?;
                 let count = file.read(&mut buffer, offset)?;
-                vm.write(a[1], &buffer[..count])?;
+                vm.write(a[1], buffer.get(..count).ok_or(Error(Errno::EIO))?)?;
                 Ok(count)
             }
         }
@@ -441,7 +453,14 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             .iter()
             .enumerate()
             {
-                data[i * 65..i * 65 + text.len()].copy_from_slice(text.as_bytes());
+                let target = data
+                    .get_mut(i * 65..i * 65 + text.len())
+                    .ok_or(Error(Errno::EIO))?;
+                let source = text.as_bytes();
+                if target.len() != source.len() {
+                    return_errno!(EIO);
+                }
+                target.copy_from_slice(source);
             }
             vm.write(a[0], &data)?;
             Ok(0)
@@ -461,9 +480,13 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                     }
                     table.insert(file, a[1] == 1030, a[2])
                 }
-                1 => Ok(table.entries[&a[0]].cloexec as usize),
+                1 => Ok(table.entries.get(&a[0]).ok_or(Error(Errno::EBADF))?.cloexec as usize),
                 2 => {
-                    table.entries.get_mut(&a[0]).unwrap().cloexec = a[2] & 1 != 0;
+                    table
+                        .entries
+                        .get_mut(&a[0])
+                        .ok_or(Error(Errno::EBADF))?
+                        .cloexec = a[2] & 1 != 0;
                     Ok(0)
                 }
                 3 => Ok(file.state.lock().flags),
@@ -507,16 +530,17 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
         110 => Ok(t.process.parent.load(Ordering::Relaxed) as usize),
         158 => {
             if a[0] == 0x1001 || a[0] == 0x1002 {
-                if a[1] >= crate::vm::TOP {
+                let address = a[1];
+                if address >= crate::vm::TOP {
                     return_errno!(EPERM);
                 }
                 let guard = ostd::irq::disable_local();
                 let mut arch = t.arch.disable_irq().lock();
                 if a[0] == 0x1002 {
-                    arch.fs = FsBase::new(a[1]);
+                    arch.fs = FsBase::new(address);
                     arch.fs.load();
                 } else {
-                    arch.gs = GsBase::new(a[1]);
+                    arch.gs = GsBase::new(address);
                     arch.gs.load(&guard);
                 }
             } else {
@@ -561,7 +585,12 @@ pub fn random(bytes: &mut [u8]) -> Result<()> {
         let value = (0..32)
             .find_map(|_| ostd::arch::read_random())
             .ok_or(Error(Errno::EAGAIN))?;
-        chunk.copy_from_slice(&value.to_ne_bytes()[..chunk.len()]);
+        let source = value.to_ne_bytes();
+        let source = source.get(..chunk.len()).ok_or(Error(Errno::EIO))?;
+        if source.len() != chunk.len() {
+            return_errno!(EIO);
+        }
+        chunk.copy_from_slice(source);
     }
     Ok(())
 }

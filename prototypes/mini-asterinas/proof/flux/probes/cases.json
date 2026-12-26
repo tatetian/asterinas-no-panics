@@ -1,0 +1,298 @@
+[
+  {
+    "name": "array_index_callback",
+    "contract": "array::index"
+  },
+  {
+    "name": "array_index_mut_callback",
+    "contract": "array::index_mut"
+  },
+  {
+    "name": "option_unwrap",
+    "contract": "Option::unwrap"
+  },
+  {
+    "name": "option_expect",
+    "contract": "Option::expect"
+  },
+  {
+    "name": "result_unwrap",
+    "contract": "Result::unwrap"
+  },
+  {
+    "name": "result_expect",
+    "contract": "Result::expect"
+  },
+  {
+    "name": "slice_index",
+    "contract": "[T]::index"
+  },
+  {
+    "name": "slice_index_mut",
+    "contract": "[T]::index_mut"
+  },
+  {
+    "name": "array_index",
+    "contract": "array::index"
+  },
+  {
+    "name": "array_index_mut",
+    "contract": "array::index_mut"
+  },
+  {
+    "name": "split_at",
+    "contract": "[T]::split_at"
+  },
+  {
+    "name": "split_at_mut",
+    "contract": "[T]::split_at_mut"
+  },
+  {
+    "name": "copy_from_slice",
+    "contract": "[T]::copy_from_slice"
+  },
+  {
+    "name": "vec_capacity",
+    "contract": "Vec::with_capacity"
+  },
+  {
+    "name": "vec_repeat",
+    "contract": "vec::from_elem_global"
+  },
+  {
+    "name": "vec_index",
+    "contract": "Vec::index"
+  },
+  {
+    "name": "vec_index_mut",
+    "contract": "Vec::index_mut"
+  },
+  {
+    "name": "atomicbool_load",
+    "contract": "AtomicBool::load"
+  },
+  {
+    "name": "atomicbool_store",
+    "contract": "AtomicBool::store"
+  },
+  {
+    "name": "atomicu8_load",
+    "contract": "AtomicU8::load"
+  },
+  {
+    "name": "atomicu8_store",
+    "contract": "AtomicU8::store"
+  },
+  {
+    "name": "atomicu32_load",
+    "contract": "AtomicU32::load"
+  },
+  {
+    "name": "atomicu32_store",
+    "contract": "AtomicU32::store"
+  },
+  {
+    "name": "atomicu64_load",
+    "contract": "AtomicU64::load"
+  },
+  {
+    "name": "atomicu64_store",
+    "contract": "AtomicU64::store"
+  },
+  {
+    "name": "atomicusize_load",
+    "contract": "AtomicUsize::load"
+  },
+  {
+    "name": "atomicusize_store",
+    "contract": "AtomicUsize::store"
+  },
+  {
+    "name": "atomici32_load",
+    "contract": "AtomicI32::load"
+  },
+  {
+    "name": "atomici32_store",
+    "contract": "AtomicI32::store"
+  },
+  {
+    "name": "div",
+    "contract": "&u64::div"
+  },
+  {
+    "name": "rem",
+    "contract": "&u64::rem"
+  },
+  {
+    "name": "vmreader_skip",
+    "contract": "VmReader::skip"
+  },
+  {
+    "name": "vmwriter_skip",
+    "contract": "VmWriter::skip"
+  },
+  {
+    "name": "cursor_jump",
+    "contract": "CursorMut::jump"
+  },
+  {
+    "name": "cursor_unmap",
+    "contract": "CursorMut::unmap"
+  },
+  {
+    "name": "cursor_map",
+    "contract": "CursorMut::map"
+  },
+  {
+    "name": "cursor_create",
+    "contract": "VmSpace::cursor_mut"
+  },
+  {
+    "name": "callback_option_map",
+    "contract": "Option::map"
+  },
+  {
+    "name": "callback_option_and_then",
+    "contract": "Option::and_then"
+  },
+  {
+    "name": "callback_option_or_else",
+    "contract": "Option::or_else"
+  },
+  {
+    "name": "callback_option_unwrap_or_else",
+    "contract": "Option::unwrap_or_else"
+  },
+  {
+    "name": "callback_option_ok_or_else",
+    "contract": "Option::ok_or_else"
+  },
+  {
+    "name": "callback_option_map_or",
+    "contract": "Option::map_or"
+  },
+  {
+    "name": "callback_option_get_or_insert_with",
+    "contract": "Option::get_or_insert_with"
+  },
+  {
+    "name": "callback_map_err",
+    "contract": "Result::map_err"
+  },
+  {
+    "name": "callback_result_and_then",
+    "contract": "Result::and_then"
+  },
+  {
+    "name": "callback_vec_retain",
+    "contract": "Vec::retain"
+  },
+  {
+    "name": "callback_vec_retain_mut",
+    "contract": "Vec::retain_mut"
+  },
+  {
+    "name": "callback_wait",
+    "contract": "WaitQueue::wait_until"
+  },
+  {
+    "name": "effect_option_map",
+    "contract": "Option::map"
+  },
+  {
+    "name": "effect_option_and_then",
+    "contract": "Option::and_then"
+  },
+  {
+    "name": "effect_option_or_else",
+    "contract": "Option::or_else"
+  },
+  {
+    "name": "effect_option_unwrap_or_else",
+    "contract": "Option::unwrap_or_else"
+  },
+  {
+    "name": "effect_option_ok_or_else",
+    "contract": "Option::ok_or_else"
+  },
+  {
+    "name": "effect_option_map_or",
+    "contract": "Option::map_or"
+  },
+  {
+    "name": "effect_option_get_or_insert_with",
+    "contract": "Option::get_or_insert_with"
+  },
+  {
+    "name": "effect_map_err",
+    "contract": "Result::map_err"
+  },
+  {
+    "name": "effect_result_and_then",
+    "contract": "Result::and_then"
+  },
+  {
+    "name": "effect_vec_retain",
+    "contract": "Vec::retain"
+  },
+  {
+    "name": "effect_vec_retain_mut",
+    "contract": "Vec::retain_mut"
+  },
+  {
+    "name": "effect_wait",
+    "contract": "WaitQueue::wait_until"
+  },
+  {
+    "name": "range_next",
+    "contract": "Range::next"
+  },
+  {
+    "name": "div_ceil",
+    "contract": "u64::div_ceil"
+  },
+  {
+    "name": "enumerate_next",
+    "contract": "Enumerate::next"
+  },
+  {
+    "name": "try_into",
+    "contract": "TryInto::try_into"
+  },
+  {
+    "name": "try_from",
+    "contract": "TryFrom::try_from model"
+  },
+  {
+    "name": "vmio_read_bytes",
+    "contract": "VmIo blanket::read_bytes"
+  },
+  {
+    "name": "vmio_write_bytes",
+    "contract": "VmIo blanket::write_bytes"
+  },
+  {
+    "name": "no_false",
+    "contract": "all contracts: panic remains reported"
+  },
+  {
+    "name": "false_after_valid_calls",
+    "contract": "all contracts: cannot prove false from valid calls"
+  },
+  {
+    "name": "btree_iter_next",
+    "contract": "BTreeMap::iter::next"
+  },
+  {
+    "name": "btree_keys_next",
+    "contract": "BTreeMap::keys::next"
+  },
+  {
+    "name": "btree_values_next",
+    "contract": "BTreeMap::values::next"
+  },
+  {
+    "name": "cursor_flusher_state",
+    "contract": "CursorMut::flusher"
+  }
+]

@@ -87,9 +87,9 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
                 let state = t.process.state.lock();
                 if n == 118 { state.uid } else { state.gid }
             };
-            for i in 0..3 {
-                vm.store(a[i], &ids[i])?;
-            }
+            vm.store(a[0], &ids[0])?;
+            vm.store(a[1], &ids[1])?;
+            vm.store(a[2], &ids[2])?;
             Ok(0)
         }
         109 | 121 | 124 => {
@@ -214,9 +214,10 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             }
             15 => {
                 let mut name = [0u8; 16];
-                for (i, byte) in name.iter_mut().take(15).enumerate() {
-                    *byte = vm.load(a[1] + i)?;
-                    if *byte == 0 {
+                for i in 0..15 {
+                    let byte = vm.load(a[1] + i)?;
+                    name[i] = byte;
+                    if byte == 0 {
                         break;
                     }
                 }

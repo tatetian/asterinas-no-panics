@@ -1,0 +1,67 @@
+[
+  {
+    "title": "current() unwraps None when a non-thread (bootstrap) task resolves a /proc/self path",
+    "file": "kernel/src/process/mod.rs",
+    "line": 133,
+    "function": "current",
+    "sink": "S2",
+    "cause": "`process::current()` does `Task::current().unwrap().data().downcast_ref::<Arc<Thread>>().unwrap()`. The boot task spawned in `main`/`process::boot` is an OSTD task whose `data` is NOT an `Arc<Thread>`, so the second `unwrap()` panics. `boot()` calls `elf::load(\"/\", path, ...)` which calls `fs::lookup`, and if `path` resolves through `/proc/self` or `/proc/thread-self`, `fs::proc::lookup` calls `process::current()` from this non-thread task.",
+    "trigger": "Boot the kernel with a kernel command line whose init path goes through procfs, e.g. `init=/proc/self/exe`. `process::boot` runs on the bootstrap task; `elf::load` -> `fs::lookup(\"/\",\"/proc/self/exe\")` -> `fs::proc::lookup(\"/proc/self\")` -> `process::current()` -> unwrap on None.",
+    "class": "boot-input",
+    "confidence": "demonstrated",
+    "repro": null,
+    "suggested_fix": "Make `current()` return `Option`/`Result` (or have `proc::lookup` of /proc/self fall back gracefully when there is no current thread), instead of unwrapping. The `credentials()` helper in fs/mod.rs already shows the safe pattern."
+  },
+  {
+    "title": "clone/clone3 with CLONE_SETTLS accepts a non-canonical TLS base; wrfsbase #GP panics the kernel",
+    "file": "kernel/src/process/mod.rs",
+    "line": 424,
+    "function": "clone_task",
+    "sink": "S4",
+    "cause": "When CLONE_SETTLS is set, `arch.fs = FsBase::new(tls)` stores the raw user `tls` value with no canonical-address check (contrast syscall 158 arch_prctl, which rejects a[1] >= vm::TOP). On the child's first run, `process::restore` (line 154) calls `arch.fs.load()` which executes `wrfsbase`. Writing a non-canonical address to FSBASE raises #GP in kernel context; OSTD's kernel trap handler cannot handle it and panics (asterinas/ostd/src/arch/x86/trap/mod.rs).",
+    "trigger": "Call clone(CLONE_VM|CLONE_SETTLS, ...) or clone3 with tls = 0x8000000000000000 (any non-canonical value). The child task is scheduled, `restore` runs `wrfsbase`, #GP, kernel panic.",
+    "class": "user",
+    "confidence": "demonstrated",
+    "repro": "#define _GNU_SOURCE\n#include <sched.h>\n#include <signal.h>\n#include <sys/syscall.h>\n#include <sys/wait.h>\n#include <unistd.h>\nint main(void){\n    long r = syscall(SYS_clone, SIGCHLD | CLONE_SETTLS, 0, 0, 0, 0x8000000000000000ul);\n    if (r == 0) syscall(SYS_exit, 0);\n    wait(0);\n    return 0;\n}\n",
+    "suggested_fix": "Validate `tls` the same way arch_prctl ARCH_SET_FS does (reject >= vm::TOP, i.e. non-canonical) in clone_task before `FsBase::new(tls)`, returning EPERM/EINVAL."
+  },
+  {
+    "title": "rt_sigreturn loads a user-supplied FPU image; xrstor/fxrstor on a malformed image #GP panics the kernel",
+    "file": "kernel/src/signal.rs",
+    "line": 347,
+    "function": "sigreturn",
+    "sink": "S4",
+    "cause": "`sigreturn` reads the saved FPU pointer `uc[28]` and the FPU bytes from the user stack into `arch.fpu` (line 343) and then calls `arch.fpu.load()` (line 347). `FpuContext::load` executes `_xrstor64`/`_fxrstor64` over attacker-controlled bytes. An invalid MXCSR (reserved bits set) or an invalid XSAVE header raises #GP in kernel context, which OSTD's kernel trap handler cannot handle and panics.",
+    "trigger": "Install a SA_SIGINFO handler, raise a signal, and in the handler corrupt the saved FPU image in the ucontext (e.g. set MXCSR to 0xffffffff, or set reserved bytes of the XSAVE header). On return the kernel runs rt_sigreturn -> FpuContext::load -> xrstor -> #GP -> panic.",
+    "class": "user",
+    "confidence": "demonstrated",
+    "repro": "#define _GNU_SOURCE\n#include <signal.h>\n#include <ucontext.h>\n#include <unistd.h>\nstatic void h(int s, siginfo_t *i, void *u){\n    ((ucontext_t *)u)->uc_mcontext.fpregs->mxcsr = 0xffffffff;\n}\nint main(void){\n    struct sigaction a = { .sa_sigaction = h, .sa_flags = SA_SIGINFO };\n    sigaction(SIGUSR1, &a, 0);\n    kill(getpid(), SIGUSR1);\n    return 0;\n}\n",
+    "suggested_fix": "Sanitize the restored FPU image before loading: force reserved MXCSR bits to 0 (mask with mxcsr_mask), validate/zero the XSAVE header XSTATE_BV/XCOMP_BV against supported features, or use an xrstor variant that tolerates bad state. OSTD could also expose a fallible load."
+  },
+  {
+    "title": "Reading an attacker-sized file (vec![0; inode.size]) aborts the kernel on allocation failure",
+    "file": "kernel/src/fs/mod.rs",
+    "line": 96,
+    "function": "Node::bytes",
+    "sink": "S3",
+    "cause": "`Node::bytes` does `vec![0; self.inner.lock().size]`. `size` is attacker-controlled via ftruncate/truncate (syscall 76/77 only reject `size > RLIMIT_FSIZE`, whose default is u64::MAX, and `inode.truncate` sets `size` without allocating pages). `bytes()` is then used by `elf::load` (elf.rs:165 and :202) to read a whole executable/interpreter. A request for, e.g., 2^62 bytes is an allocation whose size the attacker chooses; the global allocator fails and OSTD's `#[alloc_error_handler]` aborts (poweroff), halting the machine.",
+    "trigger": "Create a file, ftruncate it to a huge size (e.g. 1<<62), then execve it. `elf::load` -> `node.bytes()` -> `vec![0; 1<<62]` -> allocation failure -> alloc_error_handler abort.",
+    "class": "user",
+    "confidence": "demonstrated",
+    "repro": "#include <fcntl.h>\n#include <unistd.h>\nint main(void){\n    int fd = open(\"/big\", O_CREAT | O_RDWR, 0755);\n    ftruncate(fd, 1L << 62);\n    close(fd);\n    char *v[] = { \"/big\", 0 };\n    execve(\"/big\", v, 0);\n    return 0;\n}\n",
+    "suggested_fix": "Bound the amount read for executable parsing (reject files larger than a sane cap with ENOEXEC/EFBIG before allocating), and/or read incrementally. Generally avoid `vec![0; user_size]`; use `try_reserve`/a capped read."
+  },
+  {
+    "title": "Last Arc<File>/Endpoint dropped while the process.files spin lock is held acquires a Mutex in atomic mode",
+    "file": "kernel/src/process/mod.rs",
+    "line": 510,
+    "function": "exit",
+    "sink": "S6",
+    "cause": "`exit` (line 510), `exec` (line 695) and the `clone_task` error path replace `*process.files.lock() = ...`. `process.files` is a `SpinLock` (preempt-disabled = atomic mode). The replacement drops the previous `Arc<Mutex<FileTable>>`, and if it is the last reference this drops every `Fd`/`Arc<File>`; `File::drop` -> `fs::locks::drop_file` takes the global `RECORDS` *Mutex* (and `Endpoint::drop` takes the pipe *Mutex*), plus `wait::notify`. Taking a sleepable `Mutex` in atomic mode is illegal. In a release build `Mutex::lock` skips the debug atomic-mode check, so an *uncontended* lock returns without sleeping (ordinary process exits do not panic); but if the Mutex must actually block, parking goes through `scheduler::switch_to_task` -> `atomic_mode::might_sleep()`, which panics unconditionally.",
+    "trigger": "On the single-CPU test configuration no code holds RECORDS/pipe across a sleep, so the lock can never be contended enough to block, and the panic cannot be reached (observed: normal exits with open files do not panic). On SMP, exit/exec of a process whose last File reference carries an advisory lock, concurrent with another CPU holding RECORDS, forces the drop-site Mutex to block -> might_sleep panic.",
+    "class": "latent",
+    "confidence": "likely",
+    "repro": null,
+    "suggested_fix": "Do not drop user-owned File/Endpoint objects while holding the `process.files` spin lock. Take the old `Arc<Mutex<FileTable>>` out under the lock, drop the guard, then drop the Arc in task context (as `exit` already does for other structures)."
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "anonymous_closure.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:5:8: error[E0107]: method takes 0 generic arguments but 1 generic argument was supplied: expected 0 generic arguments"
+    ]
+  },
+  "any_extern.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:3:6: error: invalid extern_spec: unsupported type Type::TraitObject { attrs: [], dyn_token: Some(Token![dyn]), bounds: [TypeParamBound::Trait(TraitBound { paren_token: None, lifetimes: None, modifiers: TraitBoundModifiers, maybe: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { ident: \"core\", span: #0 bytes(58..62) }, arguments: PathArguments::None }, Token![::], PathSegment { ident: Ident { ident: \"any\", span: #0 bytes(64..67) }, arguments: PathArguments::None }, Token![::], PathSegment { ident: Ident { ident: \"Any\", span: #0 bytes(69..72) }, arguments: PathArguments::None }] } }), Token![+], TypeParamBound::Trait(TraitBound { paren_token: None, lifetimes: None, modifiers: TraitBoundModifiers, maybe: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { ident: \"Send\", span: #0 bytes(75..79) }, arguments: PathArguments::None }] } }), Token![+], TypeParamBound::Trait(TraitBound { paren_token: None, lifetimes: None, modifiers: TraitBoundModifiers, maybe: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { ident: \"Sync\", span: #0 bytes(82..86) }, arguments: PathArguments::None }] } })] }"
+    ]
+  },
+  "drop_effect.rs": {
+    "exit": 0,
+    "reproduced": true,
+    "diagnostics": []
+  },
+  "filter.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:7:2: error: internal compiler error: crates/flux-infer/src/projections.rs:402:13: impossible case reached"
+    ]
+  },
+  "ref_div_result.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:5:48: error[E0999]: method has an incompatible refinement annotation: expected a refinement of `<u64 as core::ops::Div>::Output`"
+    ]
+  },
+  "retain_capture.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:17:49: error[E0999]: internal flux error: crates/flux-infer/src/infer.rs:961:22",
+      "active.rs:10:36: error[E0999]: call to alloc[95af]::collections::btree::map::{impl#2}::clone may panic: MightPanic(Transitive)"
+    ]
+  },
+  "try_into_length.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:7:43: error[E0999]: refinement type error: a precondition cannot be proved"
+    ]
+  },
+  "vec_slice_length.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "diagnostics": [
+      "active.rs:8:5: error[E0999]: call to core[c3cc]::panicking::panic may panic: MightPanic(NoMIRAvailable)"
+    ]
+  }
+}

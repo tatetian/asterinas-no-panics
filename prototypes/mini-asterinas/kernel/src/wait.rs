@@ -37,10 +37,14 @@ impl Registration {
     }
 
     pub fn wait(&self) {
-        let t = crate::process::current();
-        t.blocked.store(true, Ordering::Relaxed);
+        let thread = crate::process::current();
+        if let Some(thread) = &thread {
+            thread.blocked.store(true, Ordering::Relaxed);
+        }
         self.waiter.wait();
-        t.blocked.store(false, Ordering::Relaxed);
+        if let Some(thread) = &thread {
+            thread.blocked.store(false, Ordering::Relaxed);
+        }
     }
 }
 

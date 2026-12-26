@@ -1,0 +1,1930 @@
+[
+  {
+    "id": "C0001",
+    "function": "Option model",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0002",
+    "function": "Result model",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0003",
+    "function": "Option::is_some",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0004",
+    "function": "Option::is_none",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0005",
+    "function": "Option::as_ref",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0006",
+    "function": "Option::as_mut",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0007",
+    "function": "Option::unwrap",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "option_unwrap"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0008",
+    "function": "Option::expect",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "option_expect"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0009",
+    "function": "Option::take",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0010",
+    "function": "Option::replace",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0011",
+    "function": "Option::unwrap_or",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0012",
+    "function": "Option::ok_or",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0013",
+    "function": "Option::map",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_map",
+      "effect_option_map"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0014",
+    "function": "Option::and_then",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_and_then",
+      "effect_option_and_then"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0015",
+    "function": "Option::or_else",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_or_else",
+      "effect_option_or_else"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0016",
+    "function": "Option::unwrap_or_else",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_unwrap_or_else",
+      "effect_option_unwrap_or_else"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0017",
+    "function": "Option::ok_or_else",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_ok_or_else",
+      "effect_option_ok_or_else"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0018",
+    "function": "Option::map_or",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_map_or",
+      "effect_option_map_or"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0019",
+    "function": "Option::get_or_insert_with",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_option_get_or_insert_with",
+      "effect_option_get_or_insert_with"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0020",
+    "function": "Result::is_ok",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0021",
+    "function": "Result::is_err",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0022",
+    "function": "Result::as_ref",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0023",
+    "function": "Result::as_mut",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0024",
+    "function": "Result::unwrap",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "result_unwrap"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0025",
+    "function": "Result::expect",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "result_expect"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0026",
+    "function": "Result::map_err",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_map_err",
+      "effect_map_err"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0027",
+    "function": "Result::and_then",
+    "host": "options_results + random_structures",
+    "flux_probes": [
+      "callback_result_and_then",
+      "effect_result_and_then"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0028",
+    "function": "Range model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0029",
+    "function": "RangeTo model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0030",
+    "function": "RangeFrom model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0031",
+    "function": "SliceIndex model",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0032",
+    "function": "usize SliceIndex",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0033",
+    "function": "ops::Range<usize> SliceIndex",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0034",
+    "function": "ops::RangeTo<usize> SliceIndex",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0035",
+    "function": "ops::RangeFrom<usize> SliceIndex",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0036",
+    "function": "ops::RangeFull SliceIndex",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0037",
+    "function": "[T]::index",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "slice_index"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0038",
+    "function": "[T]::index_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "slice_index_mut"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0039",
+    "function": "[T]::len",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0040",
+    "function": "[T]::is_empty",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0041",
+    "function": "[T]::first",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0042",
+    "function": "[T]::last",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0043",
+    "function": "[T]::split_at",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "split_at"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0044",
+    "function": "[T]::split_at_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "split_at_mut"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0045",
+    "function": "[T]::copy_from_slice",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "copy_from_slice"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0046",
+    "function": "[T]::iter",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0047",
+    "function": "[T]::get",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0048",
+    "function": "[T]::get_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0049",
+    "function": "slice::Iter model",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0050",
+    "function": "slice::Iter::next",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0051",
+    "function": "array::try_from",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0052",
+    "function": "usize::checked_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0053",
+    "function": "usize::checked_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0054",
+    "function": "usize::checked_mul",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0055",
+    "function": "usize::saturating_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0056",
+    "function": "usize::saturating_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0057",
+    "function": "usize::checked_div",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0058",
+    "function": "usize::is_power_of_two",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0059",
+    "function": "usize::min",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0060",
+    "function": "usize::max",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0061",
+    "function": "u64::checked_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0062",
+    "function": "u64::checked_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0063",
+    "function": "u64::checked_mul",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0064",
+    "function": "u64::saturating_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0065",
+    "function": "u64::saturating_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0066",
+    "function": "u64::checked_div",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0067",
+    "function": "u64::saturating_mul",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0068",
+    "function": "u64::div_ceil",
+    "host": "integers + random_structures",
+    "flux_probes": [
+      "div_ceil"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0069",
+    "function": "u64::min",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0070",
+    "function": "u64::max",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0071",
+    "function": "u32::checked_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0072",
+    "function": "u32::checked_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0073",
+    "function": "u32::checked_mul",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0074",
+    "function": "u32::saturating_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0075",
+    "function": "u32::saturating_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0076",
+    "function": "u32::checked_div",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0077",
+    "function": "u32::min",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0078",
+    "function": "u32::max",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0079",
+    "function": "i32::checked_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0080",
+    "function": "i32::checked_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0081",
+    "function": "i32::checked_mul",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0082",
+    "function": "i32::saturating_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0083",
+    "function": "i32::saturating_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0084",
+    "function": "i32::min",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0085",
+    "function": "i32::max",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0086",
+    "function": "i64::checked_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0087",
+    "function": "i64::checked_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0088",
+    "function": "i64::checked_mul",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0089",
+    "function": "i64::saturating_add",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0090",
+    "function": "i64::saturating_sub",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0091",
+    "function": "i64::min",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0092",
+    "function": "i64::max",
+    "host": "integers + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0093",
+    "function": "mem::size_of",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0094",
+    "function": "mem::align_of",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0095",
+    "function": "mem::replace",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0096",
+    "function": "mem::forget",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0097",
+    "function": "Index::index",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0098",
+    "function": "array::index",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "array_index_callback",
+      "array_index"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0099",
+    "function": "IndexMut::index_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0100",
+    "function": "array::index_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "array_index_mut_callback",
+      "array_index_mut"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0101",
+    "function": "&u64::div",
+    "host": "integers + random_structures",
+    "flux_probes": [
+      "div"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0102",
+    "function": "&u64::rem",
+    "host": "integers + random_structures",
+    "flux_probes": [
+      "rem"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0103",
+    "function": "Step model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0104",
+    "function": "usize Step",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0105",
+    "function": "i32 Step",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0106",
+    "function": "Range::next",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [
+      "range_next"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0107",
+    "function": "Iterator::into_iter",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0108",
+    "function": "Iterator finite model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0109",
+    "function": "Iterator::enumerate",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0110",
+    "function": "Enumerate model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0111",
+    "function": "Enumerate::next",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [
+      "enumerate_next"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0112",
+    "function": "TryFrom::try_from model",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [
+      "try_from"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0113",
+    "function": "TryInto::try_into",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [
+      "try_into"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0114",
+    "function": "str::eq",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0115",
+    "function": "Vec model",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0116",
+    "function": "Vec::new",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0117",
+    "function": "Vec::with_capacity",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "vec_capacity"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0118",
+    "function": "Vec::push",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0119",
+    "function": "Vec::len",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0120",
+    "function": "Vec::is_empty",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0121",
+    "function": "Vec::pop",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0122",
+    "function": "Vec::truncate",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0123",
+    "function": "Vec::retain",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "callback_vec_retain",
+      "effect_vec_retain"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0124",
+    "function": "Vec::retain_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "callback_vec_retain_mut",
+      "effect_vec_retain_mut"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0125",
+    "function": "Vec::deref",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0126",
+    "function": "Vec::deref_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0127",
+    "function": "Vec::index",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "vec_index"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0128",
+    "function": "Vec::index_mut",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "vec_index_mut"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0129",
+    "function": "vec::from_elem_global",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [
+      "vec_repeat"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0130",
+    "function": "Arc::new",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0131",
+    "function": "Arc::deref",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0132",
+    "function": "Arc::clone",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0133",
+    "function": "BTreeMap::get",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0134",
+    "function": "BTreeMap::get_mut",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0135",
+    "function": "BTreeMap::contains_key",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0136",
+    "function": "BTreeMap::remove",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0137",
+    "function": "BTreeMap::insert",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0138",
+    "function": "String::clone",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0139",
+    "function": "Box::new",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0140",
+    "function": "Box::new_uninit",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0141",
+    "function": "Weak::strong_count",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0142",
+    "function": "Ordering model",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0143",
+    "function": "AtomicBool::load",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicbool_load"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0144",
+    "function": "AtomicBool::store",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicbool_store"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0145",
+    "function": "AtomicBool::swap",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0146",
+    "function": "AtomicU8::load",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicu8_load"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0147",
+    "function": "AtomicU8::store",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicu8_store"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0148",
+    "function": "AtomicU32::load",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicu32_load"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0149",
+    "function": "AtomicU32::store",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicu32_store"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0150",
+    "function": "AtomicU64::load",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicu64_load"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0151",
+    "function": "AtomicU64::store",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicu64_store"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0152",
+    "function": "AtomicU64::fetch_add",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0153",
+    "function": "AtomicU64::fetch_max",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0154",
+    "function": "AtomicUsize::load",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicusize_load"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0155",
+    "function": "AtomicUsize::store",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomicusize_store"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0156",
+    "function": "AtomicI32::load",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomici32_load"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0157",
+    "function": "AtomicI32::store",
+    "host": "remaining + random_structures",
+    "flux_probes": [
+      "atomici32_store"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0158",
+    "function": "str::from_utf8",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0159",
+    "function": "Mutex::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0160",
+    "function": "Mutex::lock",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0161",
+    "function": "Mutex::get_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0162",
+    "function": "MutexGuard::deref",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0163",
+    "function": "MutexGuard::deref_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0164",
+    "function": "SpinLockGuard::deref",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0165",
+    "function": "SpinLockGuard::deref_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0166",
+    "function": "SpinLock::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0167",
+    "function": "SpinLock::lock",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0168",
+    "function": "SpinLock::disable_irq",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0169",
+    "function": "Waiter::new_pair",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0170",
+    "function": "Waiter::wait",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0171",
+    "function": "WaitQueue::wait_until",
+    "host": null,
+    "flux_probes": [
+      "callback_wait",
+      "effect_wait"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0172",
+    "function": "Waker::wake_up",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0173",
+    "function": "Task::current",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0174",
+    "function": "Task::yield_now",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0175",
+    "function": "Task::start",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0176",
+    "function": "Task::schedule_info",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0177",
+    "function": "Task::data",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0178",
+    "function": "CurrentTask::deref",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0179",
+    "function": "CursorMut model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0180",
+    "function": "VmSpace::cursor_mut",
+    "host": null,
+    "flux_probes": [
+      "cursor_create"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0181",
+    "function": "VmSpace::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0182",
+    "function": "CursorMut::flusher",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0183",
+    "function": "CursorMut::virt_addr",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0184",
+    "function": "CursorMut::jump",
+    "host": null,
+    "flux_probes": [
+      "cursor_jump"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0185",
+    "function": "CursorMut::unmap",
+    "host": null,
+    "flux_probes": [
+      "cursor_unmap"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0186",
+    "function": "CursorMut::map",
+    "host": null,
+    "flux_probes": [
+      "cursor_map"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0187",
+    "function": "VmReader model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0188",
+    "function": "VmReader::remain",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0189",
+    "function": "VmReader::skip",
+    "host": null,
+    "flux_probes": [
+      "vmreader_skip"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0190",
+    "function": "VmReader::limit",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0191",
+    "function": "VmReader::to_fallible",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0192",
+    "function": "VmWriter model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0193",
+    "function": "VmWriter::avail",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0194",
+    "function": "VmWriter::skip",
+    "host": null,
+    "flux_probes": [
+      "vmwriter_skip"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0195",
+    "function": "VmWriter::limit",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0196",
+    "function": "VmWriter::to_fallible",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0197",
+    "function": "VmReader::from(slice)",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0198",
+    "function": "VmWriter::from(slice)",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0199",
+    "function": "FrameAllocOptions::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0200",
+    "function": "FrameAllocOptions::alloc_frame",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0201",
+    "function": "TaskOptions::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0202",
+    "function": "TaskOptions::data",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0203",
+    "function": "TaskOptions::build",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0204",
+    "function": "TaskOptions::spawn",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0205",
+    "function": "UserContext::general_regs_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0206",
+    "function": "UserContext::take_exception",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0207",
+    "function": "UserContext::rflags",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0208",
+    "function": "UserContext::set_rflags",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0209",
+    "function": "UserContext::rax",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0210",
+    "function": "UserContext::rbx",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0211",
+    "function": "UserContext::rcx",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0212",
+    "function": "UserContext::rdx",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0213",
+    "function": "UserContext::rsi",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0214",
+    "function": "UserContext::rdi",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0215",
+    "function": "UserContext::rbp",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0216",
+    "function": "UserContext::rsp",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0217",
+    "function": "UserContext::r8",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0218",
+    "function": "UserContext::r9",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0219",
+    "function": "UserContext::r10",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0220",
+    "function": "UserContext::r11",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0221",
+    "function": "UserContext::r12",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0222",
+    "function": "UserContext::r13",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0223",
+    "function": "UserContext::r14",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0224",
+    "function": "UserContext::r15",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0225",
+    "function": "UserContext::rip",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0226",
+    "function": "UserContext::set_rsp",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0227",
+    "function": "UserContext::set_rip",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0228",
+    "function": "UserContext::set_rdi",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0229",
+    "function": "UserContext::set_rsi",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0230",
+    "function": "UserContext::set_rdx",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0231",
+    "function": "UserContext::set_rax",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0232",
+    "function": "FsBase::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0233",
+    "function": "FsBase::addr",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0234",
+    "function": "GsBase::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0235",
+    "function": "GsBase::addr",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0236",
+    "function": "UserMode::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0237",
+    "function": "UserMode::context",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0238",
+    "function": "UserMode::context_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0239",
+    "function": "irq::disable_local",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0240",
+    "function": "task::disable_preempt",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0241",
+    "function": "HasVmReaderWriter effect model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0242",
+    "function": "Frame::reader",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0243",
+    "function": "Frame::writer",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0244",
+    "function": "VmIo blanket::read_bytes",
+    "host": null,
+    "flux_probes": [
+      "vmio_read_bytes"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0245",
+    "function": "VmIo blanket::write_bytes",
+    "host": null,
+    "flux_probes": [
+      "vmio_write_bytes"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
+  },
+  {
+    "id": "C0246",
+    "function": "spin::Once::get",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0247",
+    "function": "AtomicCpuId::set_to_none",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0248",
+    "function": "CpuId::bsp",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0249",
+    "function": "cpu::num_cpus",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0250",
+    "function": "PageProperty::new_user",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0251",
+    "function": "boot::boot_info",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0252",
+    "function": "arch::tsc_freq",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0253",
+    "function": "arch::read_tsc",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0254",
+    "function": "arch::read_random",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0255",
+    "function": "task::inject_pre_schedule_handler",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0256",
+    "function": "task::inject_post_schedule_handler",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0257",
+    "function": "scheduler::inject_scheduler",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0258",
+    "function": "task::halt_cpu",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  }
+]

@@ -34,9 +34,13 @@ impl Endpoint {
                 if pipe.bytes.is_empty() && pipe.writers != 0 {
                     return_errno!(EAGAIN);
                 }
-                let count = bytes.len().min(pipe.bytes.len());
-                for byte in &mut bytes[..count] {
-                    *byte = pipe.bytes.pop_front().unwrap();
+                let mut count = 0;
+                while count < bytes.len() {
+                    let Some(byte) = pipe.bytes.pop_front() else {
+                        break;
+                    };
+                    bytes[count] = byte;
+                    count += 1;
                 }
                 crate::wait::notify();
                 Ok(count)
@@ -71,7 +75,7 @@ impl Endpoint {
                 if pipe.readers == 0 {
                     return_errno!(EPIPE);
                 }
-                let count = bytes.len().min(65536 - pipe.bytes.len());
+                let count = bytes.len().min(65536usize.saturating_sub(pipe.bytes.len()));
                 if count == 0 || bytes.len() <= 4096 && count < bytes.len() {
                     return_errno!(EAGAIN);
                 }
@@ -83,7 +87,9 @@ impl Endpoint {
                 if bytes.len() < 8 {
                     return_errno!(EINVAL);
                 }
-                let add = u64::from_ne_bytes(bytes[..8].try_into().unwrap());
+                let add = u64::from_ne_bytes(
+                    <[u8; 8]>::try_from(&bytes[..8]).map_err(|_| Error(Errno::EINVAL))?,
+                );
                 if add == u64::MAX {
                     return_errno!(EINVAL);
                 }
@@ -187,7 +193,7 @@ pub fn fifo(node: &Node, flags: usize) -> Result<Endpoint> {
                     break;
                 }
             }
-            if crate::signal::pending(&crate::process::current()) {
+            if crate::signal::interrupted() {
                 return_errno!(EINTR);
             }
             wait.wait();

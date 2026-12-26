@@ -563,7 +563,8 @@ impl Callbacks for Extract {
             // Non-generic workspace bodies have canonical definition keys and are
             // extracted by their owning crate; external library bodies are walked.
             let n = tcx.crate_name(i.def_id().krate).to_string();
-            let workspace = n == "ostd" || n == "asterinas" || n.starts_with("aster_");
+            let workspace =
+                n == "ostd" || n == "asterinas" || n == "mini_asterinas" || n.starts_with("aster_");
             let reason = if matches!(
                 i.def,
                 InstanceKind::Intrinsic(_) | InstanceKind::LlvmIntrinsic(_)

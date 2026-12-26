@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["kernel"]
+exclude = ["asterinas", "target"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+
+# A panic aborts the kernel. This is the default of the bare-metal target.
+[profile.release]
+lto = false

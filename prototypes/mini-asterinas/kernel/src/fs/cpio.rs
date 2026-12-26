@@ -9,12 +9,17 @@ pub fn unpack(bytes: &[u8]) -> Result<()> {
         let header = bytes
             .get(offset..offset + 110)
             .ok_or(Error(Errno::EINVAL))?;
-        if &header[..6] != b"070701" && &header[..6] != b"070702" {
+        let magic = header.get(..6).ok_or(Error(Errno::EINVAL))?;
+        if magic != b"070701" && magic != b"070702" {
             return_errno!(EINVAL);
         }
         let field = |i: usize| -> Result<usize> {
-            let text = core::str::from_utf8(&header[6 + i * 8..14 + i * 8])
-                .map_err(|_| Error(Errno::EINVAL))?;
+            let text = core::str::from_utf8(
+                header
+                    .get(6 + i * 8..14 + i * 8)
+                    .ok_or(Error(Errno::EINVAL))?,
+            )
+            .map_err(|_| Error(Errno::EINVAL))?;
             usize::from_str_radix(text, 16).map_err(|_| Error(Errno::EINVAL))
         };
         let namesize = field(11)?;

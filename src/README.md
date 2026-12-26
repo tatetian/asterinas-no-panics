@@ -161,9 +161,18 @@ parts.
   fixes are specified in this document and, with one exception, not implemented. The
   exception is a defect that the ring-buffer work found and fixed: in the kernel's build
   configuration, Flux overlooked division and bounds checks inside library functions.
+* **The whole method was applied to a whole kernel.** [MiniAsterinas](experiment/README.md)
+  is a small rewrite of Asterinas: about 6,500 lines of safe Rust and 151 Linux system calls,
+  passing 368 programs of two test suites. Two reviews found five panic bugs in it, and
+  1.5 million random system calls found none. After these were fixed, the verifier checks all
+  functions of the kernel and reports no possible panic, provided that a written list of assumptions
+  about the libraries is true. The work on the proof found a sixth bug that everything before had missed. It
+  also showed two weak points. A kernel can crash without any panic in its code, when it
+  gives the processor a bad value; the design now covers this. And an assumption of the proof, that memory is
+  abundant, had hidden a mistake with which a program could still stop the kernel.
 
-So **no part of the kernel has been verified** in the sense of the
-[theorem](overview/theorem.md). The ring buffer comes closest: its proof rests on a
+So **no part of Asterinas has been verified** in the sense of the
+[theorem](overview/theorem.md). Within Asterinas, the ring buffer comes closest: its proof rests on a
 written list of 30 assumptions. The 21 that are an axiom or describe library and OSTD
 functions were each tested or reviewed by a second party. None is proved. The experiments show that the approach is feasible and
 where the remaining work is.
@@ -265,6 +274,7 @@ The same results as one table, with all numbers and caveats, are in the
 | the precise claim and its assumptions | [The Theorem and Its Assumptions](overview/theorem.md) |
 | the component you care about | [Detailed Design](design/README.md) |
 | what does not work | [Limitations](discussion/limitations.md) |
+| the whole method run on a real kernel | [A Kernel-Scale Experiment](experiment/README.md) |
 | the data | [Appendix](appendix/README.md) |
 
 The book is written for kernel developers. It assumes familiarity with Rust and operating

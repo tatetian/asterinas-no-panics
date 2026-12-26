@@ -1,0 +1,16 @@
+[package]
+name = "contract-probes"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[lib]
+path = "active.rs"
+[dependencies]
+stoic-core-specs = { path = "../specs/stoic-core-specs" }
+stoic-ostd-specs = { path = "../specs/stoic-ostd-specs" }
+flux-attrs = { path = "/root/no-panic-tools/flux-src/lib/flux-attrs" }
+ostd = { path = "../asterinas/ostd" }
+[package.metadata.flux]
+enabled = true
+no-panic = true
+check-overflow = "lazy"

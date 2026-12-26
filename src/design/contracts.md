@@ -168,10 +168,19 @@ impl<'a, Fallibility> VmReader<'a, Fallibility> {
 }
 ```
 
-Three kinds of OSTD contracts need care.
+Four kinds of OSTD contracts need care.
 
 * **Context-dependent panics** (`might_sleep`, `Task::current`, CPU-local access with
   preemption enabled) are stated with ghost-context conditions, not value preconditions.
+* **Instructions that fault.** Some OSTD functions feed an argument to a privileged
+  instruction, and the processor raises an exception in kernel mode if the value is bad.
+  `FsBase::load` executes `WRFSBASE`, which rejects an address that is not canonical. The
+  function never panics in the sense of Rust, and its documentation is silent, so the
+  tempting contract "never panics" is wrong. The rule for the author is: follow the function
+  down to its assembly, and ask of each instruction which operand values it rejects. The
+  precondition then goes where the value is created (`FsBase::new`), so that a missing check
+  is reported at its cause. The [experiment](../experiment/proof.md) found three bugs of
+  this kind.
 * **Callbacks into the kernel.** Where OSTD calls kernel-provided closures and trait
   objects — interrupt handlers, the scheduler, the page-fault and system-call entry points —
   the contract runs in the other direction: the *kernel's* function must be panic-free under

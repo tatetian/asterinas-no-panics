@@ -66,7 +66,7 @@ impl FileTable {
     }
 
     pub fn insert(&mut self, file: Arc<File>, cloexec: bool, minimum: usize) -> Result<usize> {
-        let limit = crate::process::current().process.limits.lock()[RLIMIT_NOFILE][0] as usize;
+        let limit = crate::process::limit(RLIMIT_NOFILE);
         let fd = (minimum..limit)
             .find(|fd| !self.entries.contains_key(fd))
             .ok_or(Error(Errno::EMFILE))?;
@@ -77,13 +77,15 @@ impl FileTable {
 
 impl File {
     /// Retries readiness under a registered wait, preserving nonblocking semantics.
-    fn stream_io(&self, mut operation: impl FnMut() -> Result<usize>) -> Result<usize> {
+    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> Result<usize>))]
+    #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
+    fn stream_io<F: FnMut() -> Result<usize>>(&self, mut operation: F) -> Result<usize> {
         let wait = crate::wait::Registration::new(None);
         loop {
             let blocking = self.state.lock().flags & O_NONBLOCK == 0;
             match operation() {
                 Err(Error(Errno::EAGAIN)) if blocking => {
-                    if crate::signal::pending(&crate::process::current()) {
+                    if crate::signal::interrupted() {
                         return_errno!(EINTR);
                     }
                     wait.wait();
@@ -232,9 +234,11 @@ impl File {
         } else {
             offset.unwrap_or(state.offset)
         };
-        let limit = crate::process::current().process.limits.lock()[RLIMIT_FSIZE][0] as usize;
+        let limit = crate::process::limit(RLIMIT_FSIZE);
         if !bytes.is_empty() && at >= limit {
-            crate::signal::queue(&crate::process::current(), 25, 0, 0);
+            if let Some(thread) = crate::process::current() {
+                crate::signal::queue(&thread, 25, 0, 0);
+            }
             return_errno!(EFBIG);
         }
         let count = inode.write(at, &bytes[..bytes.len().min(limit.saturating_sub(at))])?;

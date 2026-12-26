@@ -20,19 +20,26 @@ ghost-context framework).
 
 **The excluded failure modes are real.**
 Memory exhaustion and stack overflow are assumed away (A3, A4).
-In today's kernel both end in a panic or a fault. A deployment that needs the full
+In today's kernel both end in a panic or a fault.
+The assumption about memory can also hide a mistake: in the
+[kernel-scale experiment](../experiment/proof.md#what-the-proof-did-not-say), a program could exhaust the memory of a
+kernel with a finished proof, at no cost to itself. A deployment that needs the full
 guarantee must address them: fallible allocation in the kernel's own containers, and a
 stack-depth analysis — for which the call graph built here is the starting point, with
 recursion and dynamic dispatch as the hard parts.
 
-**CPU exceptions in kernel mode** (page faults on kernel addresses, general-protection
-faults, machine checks) are not panics in Rust's sense, and this proof says nothing about
-whether they occur. Some are expected and recovered by OSTD (a fault while copying from
-user memory becomes an error return); memory safety (A1) rules out the ones that stem
-from wild pointers; the rest depend on hardware and firmware behaving (A6).
-The handlers for *unexpected* kernel-mode exceptions end in a fatal sink inside OSTD.
-For the theorem they must be covered by OSTD's contract and the environment assumptions —
-which is to say, trusted — and they remain in the image.
+**CPU exceptions in kernel mode** are only partly covered. Some are expected, and OSTD
+recovers from them: a fault while copying from user memory becomes an error return.
+Memory safety (A1) rules out the ones that come from wild pointers. Machine checks depend on
+the hardware (A6). An earlier version of this chapter said that the rest depend on hardware
+and firmware as well. That was wrong. A privileged instruction also raises an exception when the
+kernel gives it a bad value, and that value can come from a user program. The
+[kernel-scale experiment](../experiment/proof.md) found three such bugs, and the theorem now
+counts these exceptions as fatal.
+What remains is the question whether the list of such instructions is complete. No tool checks it.
+OSTD has a limited number of assembly blocks and of wrappers for special instructions, so they can be
+listed mechanically, and a reviewer can state for each which values it rejects. This has been done
+only for the four functions that MiniAsterinas uses.
 
 **Fixing can change behaviour.**
 Where the proof effort finds that a site can fire, the fix is a design decision:
@@ -302,8 +309,10 @@ added. The audit is designed to notice the second; the first relies on review of
 
 ## Scale
 
-**We did not verify the kernel.**
-The largest artefacts are two subsystems of about 1,500 lines each, with no diagnostics
+**We did not verify Asterinas.**
+The largest proof covers [MiniAsterinas](../experiment/README.md), a kernel of 6,500 lines that is a
+smaller rewrite of it, and it is conditional on trusted kernel functions and contracts. In Asterinas itself
+the largest artefacts are two subsystems of about 1,500 lines each, with no diagnostics
 relative to their ledgers — some 2% of `kernel/core/src` — and neither is verified in the
 sense of the theorem.
 The whole-crate run establishes that the tool *processes* `aster-core` and at what cost; it

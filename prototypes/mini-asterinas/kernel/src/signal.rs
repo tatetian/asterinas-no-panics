@@ -2,8 +2,7 @@
 //! Signal queues and the x86-64 rt signal frame ABI.
 use core::sync::atomic::Ordering;
 
-use ostd::arch::cpu::context::{GeneralRegs, UserContext};
-use ostd_pod::Pod;
+use ostd::arch::cpu::context::{FpuContext, GeneralRegs, UserContext};
 
 use crate::{
     prelude::*,
@@ -63,6 +62,14 @@ pub fn pending(t: &Thread) -> bool {
     })
 }
 
+/// Whether the running thread has a signal that must end its wait.
+pub fn interrupted() -> bool {
+    match process::current() {
+        Some(thread) => pending(&thread),
+        None => false,
+    }
+}
+
 /// Selects recipients by PID, TID or process group and checks credentials.
 pub fn send(sender: &Thread, pid: i32, signal: usize, by_tid: bool) -> Result<usize> {
     if signal > 64 || by_tid && pid <= 0 {
@@ -75,39 +82,13 @@ pub fn send(sender: &Thread, pid: i32, signal: usize, by_tid: bool) -> Result<us
     let mut seen = Vec::new();
     for thread in &threads {
         let p = &thread.process;
-        let matches = if by_tid {
-            thread.tid() == pid as u32
-        } else if pid > 0 {
-            p.pid == pid as u32
-        } else if pid == -1 {
-            p.pid != 1
-        } else {
-            p.state.lock().pgid == if pid == 0 { pgid } else { pid.unsigned_abs() }
-        };
-        if !matches || !by_tid && seen.contains(&p.pid) {
+        if !recipient_matches(thread, pid, pgid, by_tid) || !by_tid && seen.contains(&p.pid) {
             continue;
         }
-        let masked = signal != 0 && thread.signals.lock().mask & (1 << (signal - 1)) != 0;
-        if !by_tid
-            && masked
-            && threads.iter().any(|other| {
-                other.process.pid == p.pid && other.signals.lock().mask & (1 << (signal - 1)) == 0
-            })
-        {
+        if !by_tid && prefer_unmasked(thread, &threads, signal) {
             continue;
         }
-        let sender_ids = {
-            let state = sender.process.state.lock();
-            (state.uid, state.sid)
-        };
-        let permitted = {
-            let state = p.state.lock();
-            sender_ids.0[1] == 0
-                || [sender_ids.0[0], sender_ids.0[1]]
-                    .iter()
-                    .any(|id| *id == state.uid[0] || *id == state.uid[2])
-                || signal == SIGCONT && sender_ids.1 == state.sid
-        };
+        let permitted = may_signal(sender, p, signal);
         if !permitted {
             denied = true;
             continue;
@@ -117,28 +98,7 @@ pub fn send(sender: &Thread, pid: i32, signal: usize, by_tid: bool) -> Result<us
         if signal == 0 {
             continue;
         }
-        if signal == SIGCONT {
-            if p.stopped.swap(false, Ordering::AcqRel) {
-                p.state.lock().event = Some(0xffff);
-            }
-        }
-        crate::wait::notify();
-        if signal == SIGKILL {
-            p.killed.store(10, Ordering::Release);
-            crate::wait::notify();
-        }
-        let action = p.actions.lock()[signal - 1];
-        if (action[0] == 1 || action[0] == 0 && [17, 18, 23, 28].contains(&signal))
-            && thread.signals.lock().mask & (1 << (signal - 1)) == 0
-        {
-            continue;
-        }
-        queue(
-            &thread,
-            signal,
-            if by_tid { -6 } else { 0 },
-            sender.process.pid as usize,
-        );
+        send_one(sender, thread, signal, by_tid);
     }
     if !found {
         if denied {
@@ -186,6 +146,9 @@ pub fn deliver(t: &Thread, context: &mut UserContext) {
         let Some((signal, code, value)) = next else {
             return;
         };
+        if signal == 0 || signal > 64 {
+            continue;
+        }
         let action = t.process.actions.lock()[signal - 1];
         if signal == SIGSTOP || action[0] == 0 && (20..=22).contains(&signal) {
             if !t.process.stopped.swap(true, Ordering::AcqRel) {
@@ -297,7 +260,7 @@ fn frame(
     {
         let _guard = ostd::irq::disable_local();
         let mut arch = t.arch.disable_irq().lock();
-        arch.fpu = ostd::arch::cpu::context::FpuContext::new();
+        arch.fpu = FpuContext::new();
         arch.fpu.load();
     }
     c.set_rflags(c.rflags() & !((1 << 10) | (1 << 8)));
@@ -308,6 +271,27 @@ fn frame(
     c.set_rdx(sp + 8);
     c.set_rax(0);
     Ok(())
+}
+
+/// Clears whatever in a user-supplied image makes XRSTOR or FXRSTOR fault in the kernel:
+/// reserved MXCSR bits, state components that are not enabled, and the rest of the XSAVE header.
+///
+/// Trusted: the verifier does not model the bytes of the image. `sigreturn_fpu.c` tests it.
+#[cfg_attr(flux, flux::trusted)]
+#[cfg_attr(flux, flux::no_panic)]
+#[cfg_attr(flux, flux::sig(fn(fpu: &mut FpuContext) ensures fpu: FpuContext[true]))]
+fn sanitize_fpu(fpu: &mut FpuContext) {
+    let enabled = FpuContext::new().features();
+    if let (Some(features), Some(enabled)) = (fpu.features_mut(), enabled) {
+        *features = *features & enabled;
+    }
+    let bytes = fpu.as_bytes_mut();
+    if let Some(high_half) = bytes.get_mut(26..28) {
+        high_half.fill(0);
+    }
+    if let Some(rest_of_header) = bytes.get_mut(520..576) {
+        rest_of_header.fill(0);
+    }
 }
 
 /// Restores the interrupted user context from its signal frame.
@@ -340,16 +324,12 @@ pub fn sigreturn(t: &Thread, c: &mut UserContext) -> Result<usize> {
         signals.alt.copy_from_slice(&uc[2..5]);
     }
     if uc[28] != 0 {
-        // Restore only the legacy x87/SSE area from the user image, never a whole XSAVE image:
-        // a corrupt XSAVE header or MXCSR would fault XRSTOR in kernel mode. The extended state
-        // keeps its current value, and the reserved MXCSR bits are cleared.
-        let mut legacy = [0u8; 512];
-        t.vm().read(uc[28], &mut legacy)?;
-        let mxcsr = u32::from_ne_bytes(legacy[24..28].try_into().unwrap()) & 0xffff;
-        legacy[24..28].copy_from_slice(&mxcsr.to_ne_bytes());
+        let mut fpu = FpuContext::new();
+        t.vm().read(uc[28], fpu.as_bytes_mut())?;
+        sanitize_fpu(&mut fpu);
         let _guard = ostd::irq::disable_local();
         let mut arch = t.arch.disable_irq().lock();
-        *arch.fpu.fxsave_area_mut() = ostd::arch::cpu::context::FxSaveArea::from_bytes(&legacy);
+        arch.fpu = fpu;
         arch.fpu.load();
     }
     Ok(c.rax())
@@ -372,22 +352,29 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
             }
             let old = {
                 let mut actions = t.process.actions.lock();
-                let old = actions[a[0] - 1];
+                let slot = actions
+                    .get_mut(a[0].checked_sub(1).ok_or(Error(Errno::EINVAL))?)
+                    .ok_or(Error(Errno::EINVAL))?;
+                let old = *slot;
                 if let Some(action) = action {
-                    actions[a[0] - 1] = action;
+                    *slot = action;
                 }
                 old
             };
             if a[2] != 0 {
                 vm.store(a[2], &old)?;
             }
-            if action.is_some_and(|action| action[0] == 1) {
-                let threads: Vec<_> = process::THREADS
-                    .lock()
-                    .values()
-                    .filter(|thread| thread.process.pid == t.process.pid)
-                    .cloned()
-                    .collect();
+            if action.map_or(false, |action| action[0] == 1) {
+                let threads = {
+                    let table = process::THREADS.lock();
+                    let mut threads = Vec::new();
+                    for thread in table.values() {
+                        if thread.process.pid == t.process.pid {
+                            threads.push(thread.clone());
+                        }
+                    }
+                    threads
+                };
                 for thread in threads {
                     thread.signals.lock().queue.retain(|v| v.0 != a[0]);
                 }
@@ -468,7 +455,7 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
                     }
                     return Ok(signal);
                 }
-                if deadline.is_some_and(|end| crate::time::now() >= end) {
+                if deadline.map_or(false, |end| crate::time::now() >= end) {
                     return_errno!(EAGAIN);
                 }
                 if pending(t) {
@@ -481,13 +468,14 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
             if a[1] > 8 {
                 return_errno!(EINVAL);
             }
-            let mask = t
-                .signals
-                .lock()
-                .queue
-                .iter()
-                .fold(0u64, |mask, v| mask | (1 << (v.0 - 1)));
-            vm.write(a[0], &mask.to_ne_bytes()[..a[1]])?;
+            let mut mask = 0u64;
+            for signal in t.signals.lock().queue.iter() {
+                mask |= 1 << (signal.0 - 1);
+            }
+            vm.write(
+                a[0],
+                mask.to_ne_bytes().get(..a[1]).ok_or(Error(Errno::EINVAL))?,
+            )?;
         }
         34 | 130 => {
             if n == 130 {
@@ -542,4 +530,76 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
         }
     }
     Ok(0)
+}
+
+fn may_signal(sender: &Thread, p: &process::Process, signal: usize) -> bool {
+    let sender_ids = {
+        let state = sender.process.state.lock();
+        (state.uid, state.sid)
+    };
+    let permitted = {
+        let state = p.state.lock();
+        sender_ids.0[1] == 0
+            || [sender_ids.0[0], sender_ids.0[1]]
+                .iter()
+                .any(|id| *id == state.uid[0] || *id == state.uid[2])
+            || signal == SIGCONT && sender_ids.1 == state.sid
+    };
+    permitted
+}
+
+fn send_one(sender: &Thread, thread: &Thread, signal: usize, by_tid: bool) {
+    if signal == 0 || signal > 64 {
+        return;
+    }
+    let p = &thread.process;
+    if signal == SIGCONT {
+        if p.stopped.swap(false, Ordering::AcqRel) {
+            p.state.lock().event = Some(0xffff);
+        }
+    }
+    crate::wait::notify();
+    if signal == SIGKILL {
+        p.killed.store(10, Ordering::Release);
+        crate::wait::notify();
+    }
+    let action = p.actions.lock()[signal - 1];
+    if (action[0] == 1 || action[0] == 0 && [17, 18, 23, 28].contains(&signal))
+        && thread.signals.lock().mask & (1 << (signal - 1)) == 0
+    {
+        return;
+    }
+    queue(
+        &thread,
+        signal,
+        if by_tid { -6 } else { 0 },
+        sender.process.pid as usize,
+    );
+}
+
+fn recipient_matches(thread: &Thread, pid: i32, pgid: u32, by_tid: bool) -> bool {
+    let p = &thread.process;
+    if by_tid {
+        thread.tid() == pid as u32
+    } else if pid > 0 {
+        p.pid == pid as u32
+    } else if pid == -1 {
+        p.pid != 1
+    } else {
+        p.state.lock().pgid == if pid == 0 { pgid } else { pid.unsigned_abs() }
+    }
+}
+fn prefer_unmasked(thread: &Thread, threads: &[Arc<Thread>], signal: usize) -> bool {
+    let masked = signal != 0 && thread.signals.lock().mask & (1 << (signal - 1)) != 0;
+    if !masked {
+        return false;
+    }
+    for other in threads.iter() {
+        if other.process.pid == thread.process.pid
+            && other.signals.lock().mask & (1 << (signal - 1)) == 0
+        {
+            return true;
+        }
+    }
+    false
 }

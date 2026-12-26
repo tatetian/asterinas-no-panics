@@ -1,0 +1,93 @@
+[
+  {
+    "title": "clone(CLONE_SETTLS) with a non-canonical TLS base makes the kernel execute WRFSBASE and take a #GP",
+    "file": "kernel/src/process/mod.rs",
+    "line": 424,
+    "function": "clone_task",
+    "sink": "S4",
+    "cause": "clone_task stores the user-supplied `tls` word verbatim into the child's architectural state: `arch.fs = FsBase::new(tls)` (line 424), with no range check. When the child task first runs, `run` calls `restore` (process/mod.rs:153), which does `arch.fs.load()` -> OSTD `FsBase::load` -> `wrfsbase(tls)` (asterinas/ostd/src/arch/x86/cpu/context/mod.rs:112). WRFSBASE raises #GP(0) for a non-canonical operand. The fault happens in ring 0, so OSTD's kernel trap handler reaches the `panic!(\"Cannot handle kernel CPU exception: GeneralProtectionFault ...\")` arm (asterinas/ostd/src/arch/x86/trap/mod.rs). Note that arch_prctl(ARCH_SET_FS) is guarded by `a[1] >= TOP` (syscall/mod.rs:510) but clone/clone3 have no such guard.",
+    "trigger": ["call clone/clone3 with CLONE_SETTLS set and a non-canonical tls value (e.g. 1<<63)", "the child task is scheduled and run() -> restore() loads fsbase", "WRFSBASE #GP -> kernel trap handler -> panic (also reloaded on every later schedule of that thread)"],
+    "class": "user",
+    "confidence": "demonstrated",
+    "repro": "#include <signal.h>\n#include <sys/syscall.h>\n#include <unistd.h>\nint main(void) {\n\tsyscall(SYS_clone, 0x80000 /*CLONE_SETTLS*/ | SIGCHLD, 0, 0, 0, 1UL << 63);\n\tfor (;;) pause();\n}\n",
+    "suggested_fix": "In clone_task, reject a `tls` that is not a canonical user address (e.g. `tls >= TOP` or the non-canonical range) with EPERM/EINVAL, mirroring the arch_prctl check, before storing it into `arch.fs`."
+  },
+  {
+    "title": "rt_sigreturn restores an attacker-controlled FPU/XSAVE image, so XRSTOR #GPs in the kernel",
+    "file": "kernel/src/signal.rs",
+    "line": 347,
+    "function": "sigreturn",
+    "sink": "S4",
+    "cause": "sigreturn reads the saved FPU area pointed at by uc[28] from user memory into a fresh FpuContext (`t.vm().read(uc[28], fpu.as_bytes_mut())`, line 343) and then does `arch.fpu.load()` (line 347) -> OSTD `_xrstor64` (asterinas/ostd/src/arch/x86/cpu/context/mod.rs:FpuContext::load). XRSTOR raises #GP when the XSAVE header's XSTATE_BV/XCOMP_BV or reserved bytes are invalid (e.g. reserved bytes set, or XSTATE_BV bits not in XCR0). The user fully controls these bytes because they live on the signal frame written by frame(). The #GP is taken in ring 0 -> OSTD kernel trap handler panics. (The same reload happens on every subsequent restore() of the thread, so even a single bad frame wedges the thread permanently.)",
+    "trigger": ["install a SA_SIGINFO handler for any catchable signal", "inside the handler, corrupt the XSAVE header of uc->uc_mcontext.fpregs (set the reserved bytes after the 512-byte legacy area)", "return from the handler -> rt_sigreturn -> XRSTOR #GP -> kernel panic"],
+    "class": "user",
+    "confidence": "demonstrated",
+    "repro": "#define _GNU_SOURCE\n#include <signal.h>\n#include <string.h>\n#include <ucontext.h>\nstatic void h(int s, siginfo_t *i, void *c) {\n\tucontext_t *uc = c;\n\tmemset((char *)uc->uc_mcontext.fpregs + 512, 0xff, 64);\n}\nint main(void) {\n\tstruct sigaction a = { .sa_sigaction = h, .sa_flags = SA_SIGINFO };\n\tsigaction(SIGUSR1, &a, 0);\n\traise(SIGUSR1);\n\treturn 0;\n}\n",
+    "suggested_fix": "Do not XRSTOR an untrusted image. Either validate the XSAVE header (XSTATE_BV subset of the supported mask, XCOMP_BV/reserved bytes zero) before loading, or restore only the legacy FXSAVE area, or use a fault-tolerant restore path that converts a #GP into a SIGSEGV to the process instead of a kernel exception."
+  },
+  {
+    "title": "execve of a huge (sparse/truncated) regular file does `vec![0; size]`, aborting the machine on the attacker-chosen size",
+    "file": "kernel/src/fs/mod.rs",
+    "line": 96,
+    "function": "bytes",
+    "sink": "S3",
+    "cause": "elf::load reads the whole executable with `node.bytes()` (process/elf.rs:165, and :202 for the interpreter), which does `let mut bytes = vec![0; self.inner.lock().size]` (fs/mod.rs:96). `size` is attacker-controlled: ftruncate(2) (files.rs n=76/77, `inode.truncate(a[1])`) sets `Inode.size` to an arbitrary usize with no isize::MAX clamp (unlike Inode::write), and RLIMIT_FSIZE defaults to u64::MAX. A size near 1<<62 makes the global allocator fail and OSTD's alloc_error_handler calls `crate::panic::abort()` (machine death); a size above isize::MAX makes `vec![0; size]` panic with 'capacity overflow'. Either way the single machine is lost.",
+    "trigger": ["open a file O_CREAT|O_RDWR with execute bits, ftruncate it to e.g. 1<<62", "execve that file", "elf::load -> node.bytes() -> vec![0; 1<<62] -> alloc failure -> abort (demonstrated: 'Failed to allocate a large slot' / 'Heap allocation error, layout size=0x4000000000000000')"],
+    "class": "user",
+    "confidence": "demonstrated",
+    "repro": "#include <fcntl.h>\n#include <unistd.h>\nint main(void) {\n\tint fd = open(\"/big\", O_CREAT | O_RDWR, 0755);\n\tftruncate(fd, 1L << 62);\n\tclose(fd);\n\tchar *argv[] = { \"/big\", 0 };\n\texecve(\"/big\", argv, argv + 1);\n\treturn 0;\n}\n",
+    "suggested_fix": "Cap the executable size before allocating (reject files larger than a sane ELF limit with ENOMEM/E2BIG), and read the file incrementally / only the needed bytes rather than materializing the whole file; also clamp Inode::truncate size to isize::MAX."
+  },
+  {
+    "title": "process::current().unwrap() panics in any non-thread (boot/worker) task context; reachable via proc at boot",
+    "file": "kernel/src/process/mod.rs",
+    "line": 133,
+    "function": "current",
+    "sink": "S2",
+    "cause": "current() does `Task::current().unwrap().data().downcast_ref::<Arc<Thread>>().unwrap().clone()`. The boot task, the timer worker, and the signal/idle tasks have no Arc<Thread> as their task data, so the second unwrap is None -> panic. proc::lookup(\"/proc/self\"|\"/proc/thread-self\") calls current() (fs/proc.rs:79). During boot, process::boot -> elf::load -> fs::lookup resolves the init path while running in the boot task (no Thread); if the init path goes through /proc/self (or /proc/<...> self-link), current() is invoked from the boot task and unwraps None.",
+    "trigger": ["boot with a kernel command line whose init= resolves through /proc/self, e.g. `init=/proc/self/exe`", "process::boot -> elf::load -> fs::lookup -> proc::lookup(\"/proc/self\") -> process::current().unwrap() in the boot task -> panic (demonstrated)"],
+    "class": "boot-input",
+    "confidence": "demonstrated",
+    "repro": null,
+    "suggested_fix": "Make current() return Result/Option and have proc::lookup and other callers propagate an error (ENOENT/ESRCH) when there is no current Thread, instead of unwrapping; or resolve the init path strictly within a real process context."
+  },
+  {
+    "title": "clone3 propagates the same unchecked TLS base to fsbase (WRFSBASE #GP)",
+    "file": "kernel/src/syscall/mod.rs",
+    "line": 366,
+    "function": "call",
+    "sink": "S4",
+    "cause": "The clone3 path (n=435) reads args[7] as the TLS value and passes it to `process::clone_task(..., args[7])` (syscall/mod.rs:366) with CLONE_SETTLS; clone_task then does the same unchecked `arch.fs = FsBase::new(tls)` as finding #1. Same kernel #GP on the child's first restore(). Not separately booted but mechanically identical to the demonstrated clone() case.",
+    "trigger": ["clone3 with a clone_args struct whose set_tid/tls field (args[7]) is non-canonical and flags include CLONE_SETTLS", "child restore() -> WRFSBASE #GP -> kernel panic"],
+    "class": "user",
+    "confidence": "certain",
+    "repro": null,
+    "suggested_fix": "Same fix as finding #1: validate the TLS base in clone_task, covering both clone and clone3 callers."
+  },
+  {
+    "title": "AddressSpace::fork assumes every resident page lies under a mapped area (range(..=addr).next_back().unwrap())",
+    "file": "kernel/src/vm/mod.rs",
+    "line": 634,
+    "function": "fork",
+    "sink": "S2",
+    "cause": "fork iterates `parent.pages` and for each page does `areas.range(..=addr).next_back().unwrap().1.shared` (line 634). This unwraps None if any resident page has no area with base <= addr (i.e. a page below the lowest area). The present callers maintain the invariant that pages are only inserted inside an area and are removed together with areas (remove_locked, resize_brk, remap all keep pages and areas in step), so it does not fire today; but nothing inside fork() enforces it, and a future divergence between the `pages` and `areas` maps would turn into a kernel panic rather than an error.",
+    "trigger": ["would require a resident page whose address is below every VMA base at fork() time; not reachable with the current page/area bookkeeping"],
+    "class": "latent",
+    "confidence": "unsure",
+    "repro": null,
+    "suggested_fix": "Use `if let Some((_, area)) = areas.range(..=addr).next_back()` and skip / drop pages with no covering area instead of unwrapping, or assert the invariant explicitly at the points that mutate pages/areas."
+  },
+  {
+    "title": "exec() unwraps THREADS.remove(tid) for a non-leader thread calling execve",
+    "file": "kernel/src/process/mod.rs",
+    "line": 683,
+    "function": "exec",
+    "sink": "S2",
+    "cause": "When a non-leader thread (t.tid() != t.process.pid) calls execve, exec() does `threads.remove(&t.tid()).unwrap()` (line 683) to re-key it to the process pid. It relies on the running thread still being present in THREADS. With the current design the running thread is only removed by its own exit(), and exec first drains all other threads (execing barrier), so the entry is present; the unwrap is thus an unchecked invariant rather than an input-reachable bug.",
+    "trigger": ["a thread whose tid != pid survives the execing barrier and reaches line 683; present invariant guarantees the entry exists, so not currently triggerable"],
+    "class": "latent",
+    "confidence": "unsure",
+    "repro": null,
+    "suggested_fix": "Handle a missing entry gracefully (e.g. `if let Some(thread) = threads.remove(&t.tid())`), or document and assert the invariant."
+  }
+]

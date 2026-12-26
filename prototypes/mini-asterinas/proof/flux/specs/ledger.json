@@ -1,0 +1,3194 @@
+[
+  {
+    "id": "C0001",
+    "function": "Option model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:598",
+    "note": ""
+  },
+  {
+    "id": "C0002",
+    "function": "Result model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/result.rs:558",
+    "note": ""
+  },
+  {
+    "id": "C0003",
+    "function": "Option::is_some",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:633",
+    "note": ""
+  },
+  {
+    "id": "C0004",
+    "function": "Option::is_none",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:682",
+    "note": ""
+  },
+  {
+    "id": "C0005",
+    "function": "Option::as_ref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:743",
+    "note": ""
+  },
+  {
+    "id": "C0006",
+    "function": "Option::as_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:766",
+    "note": ""
+  },
+  {
+    "id": "C0007",
+    "function": "Option::unwrap",
+    "category": "LIB",
+    "condition": "is_some",
+    "source": "library/core/src/option.rs:1013",
+    "note": ""
+  },
+  {
+    "id": "C0008",
+    "function": "Option::expect",
+    "category": "LIB",
+    "condition": "is_some",
+    "source": "library/core/src/option.rs:968",
+    "note": ""
+  },
+  {
+    "id": "C0009",
+    "function": "Option::take",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:1902",
+    "note": ""
+  },
+  {
+    "id": "C0010",
+    "function": "Option::replace",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:1962",
+    "note": ""
+  },
+  {
+    "id": "C0011",
+    "function": "Option::unwrap_or",
+    "category": "GEN",
+    "condition": "discarded T destructor is panic-free",
+    "source": "library/core/src/option.rs:1038",
+    "note": ""
+  },
+  {
+    "id": "C0012",
+    "function": "Option::ok_or",
+    "category": "GEN",
+    "condition": "discarded E destructor is panic-free",
+    "source": "library/core/src/option.rs:1335",
+    "note": ""
+  },
+  {
+    "id": "C0013",
+    "function": "Option::map",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1160",
+    "note": ""
+  },
+  {
+    "id": "C0014",
+    "function": "Option::and_then",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1539",
+    "note": ""
+  },
+  {
+    "id": "C0015",
+    "function": "Option::or_else",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1645",
+    "note": ""
+  },
+  {
+    "id": "C0016",
+    "function": "Option::unwrap_or_else",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1061",
+    "note": ""
+  },
+  {
+    "id": "C0017",
+    "function": "Option::ok_or_else",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1361",
+    "note": ""
+  },
+  {
+    "id": "C0018",
+    "function": "Option::map_or",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1224",
+    "note": ""
+  },
+  {
+    "id": "C0019",
+    "function": "Option::get_or_insert_with",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures/default destructors are panic-free",
+    "source": "library/core/src/option.rs:1807",
+    "note": ""
+  },
+  {
+    "id": "C0020",
+    "function": "Result::is_ok",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/result.rs:594",
+    "note": ""
+  },
+  {
+    "id": "C0021",
+    "function": "Result::is_err",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/result.rs:647",
+    "note": ""
+  },
+  {
+    "id": "C0022",
+    "function": "Result::as_ref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/result.rs:769",
+    "note": ""
+  },
+  {
+    "id": "C0023",
+    "function": "Result::as_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/result.rs:799",
+    "note": ""
+  },
+  {
+    "id": "C0024",
+    "function": "Result::unwrap",
+    "category": "LIB",
+    "condition": "is_ok",
+    "source": "library/core/src/result.rs:1226",
+    "note": ""
+  },
+  {
+    "id": "C0025",
+    "function": "Result::expect",
+    "category": "LIB",
+    "condition": "is_ok",
+    "source": "library/core/src/result.rs:1178",
+    "note": ""
+  },
+  {
+    "id": "C0026",
+    "function": "Result::map_err",
+    "category": "GEN",
+    "condition": "O invocation and discarded captures are panic-free",
+    "source": "library/core/src/result.rs:961",
+    "note": ""
+  },
+  {
+    "id": "C0027",
+    "function": "Result::and_then",
+    "category": "GEN",
+    "condition": "F invocation and discarded captures are panic-free",
+    "source": "library/core/src/result.rs:1481",
+    "note": ""
+  },
+  {
+    "id": "C0028",
+    "function": "Range model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/range.rs:85",
+    "note": ""
+  },
+  {
+    "id": "C0029",
+    "function": "RangeTo model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/range.rs:285",
+    "note": ""
+  },
+  {
+    "id": "C0030",
+    "function": "RangeFrom model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/range.rs:201",
+    "note": ""
+  },
+  {
+    "id": "C0031",
+    "function": "SliceIndex model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/index.rs:126",
+    "note": "Sealed trait. Unknown implementations have uninterpreted bounds."
+  },
+  {
+    "id": "C0032",
+    "function": "usize SliceIndex",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/index.rs:179",
+    "note": ""
+  },
+  {
+    "id": "C0033",
+    "function": "ops::Range<usize> SliceIndex",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/index.rs:325",
+    "note": ""
+  },
+  {
+    "id": "C0034",
+    "function": "ops::RangeTo<usize> SliceIndex",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/index.rs:472",
+    "note": ""
+  },
+  {
+    "id": "C0035",
+    "function": "ops::RangeFrom<usize> SliceIndex",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/index.rs:513",
+    "note": ""
+  },
+  {
+    "id": "C0036",
+    "function": "ops::RangeFull SliceIndex",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/index.rs:609",
+    "note": ""
+  },
+  {
+    "id": "C0037",
+    "function": "[T]::index",
+    "category": "LIB",
+    "condition": "index is in bounds (range start <= end <= len)",
+    "source": "library/core/src/slice/index.rs:18",
+    "note": ""
+  },
+  {
+    "id": "C0038",
+    "function": "[T]::index_mut",
+    "category": "LIB",
+    "condition": "index is in bounds (range start <= end <= len)",
+    "source": "library/core/src/slice/index.rs:31",
+    "note": ""
+  },
+  {
+    "id": "C0039",
+    "function": "[T]::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:118",
+    "note": ""
+  },
+  {
+    "id": "C0040",
+    "function": "[T]::is_empty",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:138",
+    "note": ""
+  },
+  {
+    "id": "C0041",
+    "function": "[T]::first",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:157",
+    "note": ""
+  },
+  {
+    "id": "C0042",
+    "function": "[T]::last",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:303",
+    "note": ""
+  },
+  {
+    "id": "C0043",
+    "function": "[T]::split_at",
+    "category": "LIB",
+    "condition": "mid <= len",
+    "source": "library/core/src/slice/mod.rs:1983",
+    "note": ""
+  },
+  {
+    "id": "C0044",
+    "function": "[T]::split_at_mut",
+    "category": "LIB",
+    "condition": "mid <= len",
+    "source": "library/core/src/slice/mod.rs:2017",
+    "note": ""
+  },
+  {
+    "id": "C0045",
+    "function": "[T]::copy_from_slice",
+    "category": "LIB",
+    "condition": "source and destination have equal lengths",
+    "source": "library/core/src/slice/mod.rs:4355",
+    "note": ""
+  },
+  {
+    "id": "C0046",
+    "function": "[T]::iter",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:1061",
+    "note": ""
+  },
+  {
+    "id": "C0047",
+    "function": "[T]::get",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:594",
+    "note": ""
+  },
+  {
+    "id": "C0048",
+    "function": "[T]::get_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:622",
+    "note": ""
+  },
+  {
+    "id": "C0049",
+    "function": "slice::Iter model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/iter.rs:69",
+    "note": ""
+  },
+  {
+    "id": "C0050",
+    "function": "slice::Iter::next",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/iter/macros.rs:157",
+    "note": ""
+  },
+  {
+    "id": "C0051",
+    "function": "array::try_from",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/array/mod.rs:258",
+    "note": ""
+  },
+  {
+    "id": "C0052",
+    "function": "usize::checked_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1031",
+    "note": ""
+  },
+  {
+    "id": "C0053",
+    "function": "usize::checked_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1186",
+    "note": ""
+  },
+  {
+    "id": "C0054",
+    "function": "usize::checked_mul",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1428",
+    "note": ""
+  },
+  {
+    "id": "C0055",
+    "function": "usize::saturating_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2590",
+    "note": ""
+  },
+  {
+    "id": "C0056",
+    "function": "usize::saturating_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2634",
+    "note": ""
+  },
+  {
+    "id": "C0057",
+    "function": "usize::checked_div",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1517",
+    "note": ""
+  },
+  {
+    "id": "C0058",
+    "function": "usize::is_power_of_two",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:3985",
+    "note": ""
+  },
+  {
+    "id": "C0059",
+    "function": "usize::min",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2289",
+    "note": ""
+  },
+  {
+    "id": "C0060",
+    "function": "usize::max",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2294",
+    "note": ""
+  },
+  {
+    "id": "C0061",
+    "function": "u64::checked_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1031",
+    "note": ""
+  },
+  {
+    "id": "C0062",
+    "function": "u64::checked_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1186",
+    "note": ""
+  },
+  {
+    "id": "C0063",
+    "function": "u64::checked_mul",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1428",
+    "note": ""
+  },
+  {
+    "id": "C0064",
+    "function": "u64::saturating_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2590",
+    "note": ""
+  },
+  {
+    "id": "C0065",
+    "function": "u64::saturating_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2634",
+    "note": ""
+  },
+  {
+    "id": "C0066",
+    "function": "u64::checked_div",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1517",
+    "note": ""
+  },
+  {
+    "id": "C0067",
+    "function": "u64::saturating_mul",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2679",
+    "note": ""
+  },
+  {
+    "id": "C0068",
+    "function": "u64::div_ceil",
+    "category": "LIB",
+    "condition": "divisor is nonzero",
+    "source": "library/core/src/num/uint_macros.rs:3881",
+    "note": ""
+  },
+  {
+    "id": "C0069",
+    "function": "u64::min",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2289",
+    "note": ""
+  },
+  {
+    "id": "C0070",
+    "function": "u64::max",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2294",
+    "note": ""
+  },
+  {
+    "id": "C0071",
+    "function": "u32::checked_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1031",
+    "note": ""
+  },
+  {
+    "id": "C0072",
+    "function": "u32::checked_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1186",
+    "note": ""
+  },
+  {
+    "id": "C0073",
+    "function": "u32::checked_mul",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1428",
+    "note": ""
+  },
+  {
+    "id": "C0074",
+    "function": "u32::saturating_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2590",
+    "note": ""
+  },
+  {
+    "id": "C0075",
+    "function": "u32::saturating_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:2634",
+    "note": ""
+  },
+  {
+    "id": "C0076",
+    "function": "u32::checked_div",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/uint_macros.rs:1517",
+    "note": ""
+  },
+  {
+    "id": "C0077",
+    "function": "u32::min",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2289",
+    "note": ""
+  },
+  {
+    "id": "C0078",
+    "function": "u32::max",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2294",
+    "note": ""
+  },
+  {
+    "id": "C0079",
+    "function": "i32::checked_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:666",
+    "note": ""
+  },
+  {
+    "id": "C0080",
+    "function": "i32::checked_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:805",
+    "note": ""
+  },
+  {
+    "id": "C0081",
+    "function": "i32::checked_mul",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:944",
+    "note": ""
+  },
+  {
+    "id": "C0082",
+    "function": "i32::saturating_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:2094",
+    "note": ""
+  },
+  {
+    "id": "C0083",
+    "function": "i32::saturating_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:2136",
+    "note": ""
+  },
+  {
+    "id": "C0084",
+    "function": "i32::min",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2289",
+    "note": ""
+  },
+  {
+    "id": "C0085",
+    "function": "i32::max",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2294",
+    "note": ""
+  },
+  {
+    "id": "C0086",
+    "function": "i64::checked_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:666",
+    "note": ""
+  },
+  {
+    "id": "C0087",
+    "function": "i64::checked_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:805",
+    "note": ""
+  },
+  {
+    "id": "C0088",
+    "function": "i64::checked_mul",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:944",
+    "note": ""
+  },
+  {
+    "id": "C0089",
+    "function": "i64::saturating_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:2094",
+    "note": ""
+  },
+  {
+    "id": "C0090",
+    "function": "i64::saturating_sub",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/num/int_macros.rs:2136",
+    "note": ""
+  },
+  {
+    "id": "C0091",
+    "function": "i64::min",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2289",
+    "note": ""
+  },
+  {
+    "id": "C0092",
+    "function": "i64::max",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:2294",
+    "note": ""
+  },
+  {
+    "id": "C0093",
+    "function": "mem::size_of",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/mem/mod.rs:375",
+    "note": ""
+  },
+  {
+    "id": "C0094",
+    "function": "mem::align_of",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/mem/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0095",
+    "function": "mem::replace",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/mem/mod.rs:963",
+    "note": ""
+  },
+  {
+    "id": "C0096",
+    "function": "mem::forget",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/mem/mod.rs:191",
+    "note": ""
+  },
+  {
+    "id": "C0097",
+    "function": "Index::index",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/index.rs:73",
+    "note": "Open trait; no panic-freedom promised by this declaration."
+  },
+  {
+    "id": "C0098",
+    "function": "array::index",
+    "category": "GEN",
+    "condition": "index is in bounds (range start <= end <= N); delegated slice indexing is panic-free",
+    "source": "library/core/src/array/mod.rs:389",
+    "note": ""
+  },
+  {
+    "id": "C0099",
+    "function": "IndexMut::index_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/index.rs:179",
+    "note": "Open trait; no panic-freedom promised by this declaration."
+  },
+  {
+    "id": "C0100",
+    "function": "array::index_mut",
+    "category": "GEN",
+    "condition": "index is in bounds (range start <= end <= N); delegated slice indexing is panic-free",
+    "source": "library/core/src/array/mod.rs:401",
+    "note": ""
+  },
+  {
+    "id": "C0101",
+    "function": "&u64::div",
+    "category": "LIB",
+    "condition": "divisor is nonzero",
+    "source": "library/core/src/ops/arith.rs:493; library/core/src/internal_macros.rs:23",
+    "note": ""
+  },
+  {
+    "id": "C0102",
+    "function": "&u64::rem",
+    "category": "LIB",
+    "condition": "divisor is nonzero",
+    "source": "library/core/src/ops/arith.rs:602; library/core/src/internal_macros.rs:23",
+    "note": ""
+  },
+  {
+    "id": "C0103",
+    "function": "Step model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/range.rs:25",
+    "note": "No law for custom Step implementations."
+  },
+  {
+    "id": "C0104",
+    "function": "usize Step",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/range.rs:317; library/core/src/iter/range.rs:370",
+    "note": ""
+  },
+  {
+    "id": "C0105",
+    "function": "i32 Step",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/range.rs:317; library/core/src/iter/range.rs:370",
+    "note": ""
+  },
+  {
+    "id": "C0106",
+    "function": "Range::next",
+    "category": "LIB",
+    "condition": "A is a supported primitive Step (usize or i32)",
+    "source": "library/core/src/iter/range.rs:1102",
+    "note": ""
+  },
+  {
+    "id": "C0107",
+    "function": "Iterator::into_iter",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/traits/collect.rs:321",
+    "note": ""
+  },
+  {
+    "id": "C0108",
+    "function": "Iterator finite model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/traits/iterator.rs:39",
+    "note": "No assumptions about arbitrary iterators."
+  },
+  {
+    "id": "C0109",
+    "function": "Iterator::enumerate",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/traits/iterator.rs:1064",
+    "note": "Stores the iterator without invoking next. limit is initial remaining length for supported finite iterators, usize::MAX otherwise."
+  },
+  {
+    "id": "C0110",
+    "function": "Enumerate model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/adapters/enumerate.rs:18",
+    "note": ""
+  },
+  {
+    "id": "C0111",
+    "function": "Enumerate::next",
+    "category": "GEN",
+    "condition": "audited finite inner iterator; count + remaining <= stored limit <= usize::MAX (type invariant); inner next is panic-free",
+    "source": "library/core/src/iter/adapters/enumerate.rs:79",
+    "note": "remaining is the number of future Some results for the supported slice/primitive-range iterators. Unknown implementations are excluded by finite=false. Count stays unchanged on None."
+  },
+  {
+    "id": "C0112",
+    "function": "TryFrom::try_from model",
+    "category": "GEN",
+    "condition": "implementation opts into conversion_no_panic; default false",
+    "source": "library/core/src/convert/mod.rs:704",
+    "note": ""
+  },
+  {
+    "id": "C0113",
+    "function": "TryInto::try_into",
+    "category": "GEN",
+    "condition": "TryFrom implementation is panic-free; default false",
+    "source": "library/core/src/convert/mod.rs:805",
+    "note": ""
+  },
+  {
+    "id": "C0114",
+    "function": "str::eq",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/str/traits.rs:30; library/core/src/slice/cmp.rs:140",
+    "note": ""
+  },
+  {
+    "id": "C0115",
+    "function": "Vec model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:448",
+    "note": ""
+  },
+  {
+    "id": "C0116",
+    "function": "Vec::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:473",
+    "note": ""
+  },
+  {
+    "id": "C0117",
+    "function": "Vec::with_capacity",
+    "category": "LIB",
+    "condition": "n * size_of(T) <= isize::MAX; global allocation is available and panic-free",
+    "source": "library/alloc/src/vec/mod.rs:534; library/alloc/src/raw_vec/mod.rs:466",
+    "note": ""
+  },
+  {
+    "id": "C0118",
+    "function": "Vec::push",
+    "category": "MEM",
+    "condition": "amortised growth succeeds; allocator is panic-free",
+    "source": "library/alloc/src/vec/mod.rs:965; library/alloc/src/raw_vec/mod.rs:524",
+    "note": ""
+  },
+  {
+    "id": "C0119",
+    "function": "Vec::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:3165",
+    "note": ""
+  },
+  {
+    "id": "C0120",
+    "function": "Vec::is_empty",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:3190",
+    "note": ""
+  },
+  {
+    "id": "C0121",
+    "function": "Vec::pop",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:2927",
+    "note": ""
+  },
+  {
+    "id": "C0122",
+    "function": "Vec::truncate",
+    "category": "GEN",
+    "condition": "removed T destructors are panic-free",
+    "source": "library/alloc/src/vec/mod.rs:1736",
+    "note": ""
+  },
+  {
+    "id": "C0123",
+    "function": "Vec::retain",
+    "category": "GEN",
+    "condition": "F invocation and removed T/capture destructors are panic-free",
+    "source": "library/alloc/src/vec/mod.rs:2411",
+    "note": ""
+  },
+  {
+    "id": "C0124",
+    "function": "Vec::retain_mut",
+    "category": "GEN",
+    "condition": "F invocation and removed T/capture destructors are panic-free",
+    "source": "library/alloc/src/vec/mod.rs:2437",
+    "note": ""
+  },
+  {
+    "id": "C0125",
+    "function": "Vec::deref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:4091",
+    "note": ""
+  },
+  {
+    "id": "C0126",
+    "function": "Vec::deref_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:4100",
+    "note": ""
+  },
+  {
+    "id": "C0127",
+    "function": "Vec::index",
+    "category": "LIB",
+    "condition": "index is in bounds (range start <= end <= len)",
+    "source": "library/alloc/src/vec/mod.rs:4173",
+    "note": ""
+  },
+  {
+    "id": "C0128",
+    "function": "Vec::index_mut",
+    "category": "LIB",
+    "condition": "index is in bounds (range start <= end <= len)",
+    "source": "library/alloc/src/vec/mod.rs:4182",
+    "note": ""
+  },
+  {
+    "id": "C0129",
+    "function": "vec::from_elem_global",
+    "category": "GEN",
+    "condition": "n * size_of(T) <= isize::MAX; Clone and discarded element destructor panic-free; global allocation available; a caller may choose the size only up to a small constant",
+    "source": "library/alloc/src/vec/mod.rs:4019; library/alloc/src/vec/spec_from_elem.rs:13",
+    "note": ""
+  },
+  {
+    "id": "C0130",
+    "function": "Arc::new",
+    "category": "MEM",
+    "condition": "fixed-size global allocation is available and panic-free",
+    "source": "library/alloc/src/rcs/arc.rs:438",
+    "note": ""
+  },
+  {
+    "id": "C0131",
+    "function": "Arc::deref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/rcs/arc.rs:2563",
+    "note": ""
+  },
+  {
+    "id": "C0132",
+    "function": "Arc::clone",
+    "category": "GEN",
+    "condition": "allocator Clone is panic-free",
+    "source": "library/alloc/src/rcs/arc.rs:2514",
+    "note": "Refcount overflow aborts, not unwinds; no claim of termination."
+  },
+  {
+    "id": "C0133",
+    "function": "BTreeMap::get",
+    "category": "GEN",
+    "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
+    "source": "library/alloc/src/collections/btree/map.rs:731",
+    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+  },
+  {
+    "id": "C0134",
+    "function": "BTreeMap::get_mut",
+    "category": "GEN",
+    "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
+    "source": "library/alloc/src/collections/btree/map.rs:1020",
+    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+  },
+  {
+    "id": "C0135",
+    "function": "BTreeMap::contains_key",
+    "category": "GEN",
+    "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
+    "source": "library/alloc/src/collections/btree/map.rs:993",
+    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+  },
+  {
+    "id": "C0136",
+    "function": "BTreeMap::remove",
+    "category": "GEN",
+    "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
+    "source": "library/alloc/src/collections/btree/map.rs:1143",
+    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+  },
+  {
+    "id": "C0137",
+    "function": "BTreeMap::insert",
+    "category": "GEN",
+    "condition": "stable lawful Ord consistent with the stored tree and discarded K destructor are panic-free; allocator operations panic-free; amortised growth succeeds",
+    "source": "library/alloc/src/collections/btree/map.rs:1059; library/alloc/src/collections/btree/map.rs:1515",
+    "note": ""
+  },
+  {
+    "id": "C0138",
+    "function": "String::clone",
+    "category": "MEM",
+    "condition": "global allocation available and panic-free",
+    "source": "library/alloc/src/string.rs:2433; library/alloc/src/vec/mod.rs:4110",
+    "note": ""
+  },
+  {
+    "id": "C0139",
+    "function": "Box::new",
+    "category": "MEM",
+    "condition": "fixed typed allocation available and panic-free",
+    "source": "library/alloc/src/boxed.rs:364; library/alloc/src/boxed.rs:322",
+    "note": ""
+  },
+  {
+    "id": "C0140",
+    "function": "Box::new_uninit",
+    "category": "MEM",
+    "condition": "fixed typed allocation available and panic-free",
+    "source": "library/alloc/src/boxed.rs:396; library/alloc/src/boxed.rs:322",
+    "note": "No initialized-content claim."
+  },
+  {
+    "id": "C0141",
+    "function": "Weak::strong_count",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/rcs/arc.rs:3473; library/alloc/src/rcs/arc.rs:3512",
+    "note": "Concurrent snapshot only; no liveness guarantee for a later upgrade."
+  },
+  {
+    "id": "C0142",
+    "function": "Ordering model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/sync/atomic.rs:465",
+    "note": ""
+  },
+  {
+    "id": "C0143",
+    "function": "AtomicBool::load",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4315",
+    "note": ""
+  },
+  {
+    "id": "C0144",
+    "function": "AtomicBool::store",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Release, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4299",
+    "note": ""
+  },
+  {
+    "id": "C0145",
+    "function": "AtomicBool::swap",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/sync/atomic.rs:902; library/core/src/sync/atomic.rs:4332",
+    "note": "All five orderings valid; fetch_add wraps. No concurrent value axiom."
+  },
+  {
+    "id": "C0146",
+    "function": "AtomicU8::load",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4315",
+    "note": ""
+  },
+  {
+    "id": "C0147",
+    "function": "AtomicU8::store",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Release, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4299",
+    "note": ""
+  },
+  {
+    "id": "C0148",
+    "function": "AtomicU32::load",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4315",
+    "note": ""
+  },
+  {
+    "id": "C0149",
+    "function": "AtomicU32::store",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Release, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4299",
+    "note": ""
+  },
+  {
+    "id": "C0150",
+    "function": "AtomicU64::load",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4315",
+    "note": ""
+  },
+  {
+    "id": "C0151",
+    "function": "AtomicU64::store",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Release, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4299",
+    "note": ""
+  },
+  {
+    "id": "C0152",
+    "function": "AtomicU64::fetch_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/sync/atomic.rs:3541; library/core/src/sync/atomic.rs:4350",
+    "note": "All five orderings valid; fetch_add wraps. No concurrent value axiom."
+  },
+  {
+    "id": "C0153",
+    "function": "AtomicU64::fetch_max",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/sync/atomic.rs:3922; library/core/src/sync/atomic.rs:4625",
+    "note": "All five orderings valid; fetch_add wraps. No concurrent value axiom."
+  },
+  {
+    "id": "C0154",
+    "function": "AtomicUsize::load",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4315",
+    "note": ""
+  },
+  {
+    "id": "C0155",
+    "function": "AtomicUsize::store",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Release, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4299",
+    "note": ""
+  },
+  {
+    "id": "C0156",
+    "function": "AtomicI32::load",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4315",
+    "note": ""
+  },
+  {
+    "id": "C0157",
+    "function": "AtomicI32::store",
+    "category": "LIB",
+    "condition": "ordering is Relaxed, Release, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:4299",
+    "note": ""
+  },
+  {
+    "id": "C0158",
+    "function": "str::from_utf8",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/str/converts.rs:89; library/core/src/str/validations.rs:124",
+    "note": ""
+  },
+  {
+    "id": "C0159",
+    "function": "Mutex::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/mutex.rs:22",
+    "note": ""
+  },
+  {
+    "id": "C0160",
+    "function": "Mutex::lock",
+    "category": "CTX",
+    "condition": "may sleep",
+    "source": "asterinas/ostd/src/sync/mutex.rs:40; asterinas/ostd/src/sync/wait.rs:69",
+    "note": "Current task and scheduler required on contention; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current"
+  },
+  {
+    "id": "C0161",
+    "function": "Mutex::get_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/mutex.rs:62",
+    "note": ""
+  },
+  {
+    "id": "C0162",
+    "function": "MutexGuard::deref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/mutex.rs:127",
+    "note": ""
+  },
+  {
+    "id": "C0163",
+    "function": "MutexGuard::deref_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/mutex.rs:134",
+    "note": ""
+  },
+  {
+    "id": "C0164",
+    "function": "SpinLockGuard::deref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/spin.rs:151",
+    "note": ""
+  },
+  {
+    "id": "C0165",
+    "function": "SpinLockGuard::deref_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/spin.rs:158",
+    "note": ""
+  },
+  {
+    "id": "C0166",
+    "function": "SpinLock::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/spin.rs:44",
+    "note": ""
+  },
+  {
+    "id": "C0167",
+    "function": "SpinLock::lock",
+    "category": "GEN",
+    "condition": "G::guard and guard destructors are panic-free; CPU-local state initialized; preemption count not exhausted",
+    "source": "asterinas/ostd/src/sync/spin.rs:72; asterinas/ostd/src/sync/guard.rs:18",
+    "note": ""
+  },
+  {
+    "id": "C0168",
+    "function": "SpinLock::disable_irq",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/sync/spin.rs:58",
+    "note": ""
+  },
+  {
+    "id": "C0169",
+    "function": "Waiter::new_pair",
+    "category": "CTX",
+    "condition": "current task exists",
+    "source": "asterinas/ostd/src/sync/wait.rs:168",
+    "note": "Task::current().unwrap(); fixed allocation available."
+  },
+  {
+    "id": "C0170",
+    "function": "Waiter::wait",
+    "category": "CTX",
+    "condition": "may sleep",
+    "source": "asterinas/ostd/src/sync/wait.rs:186; asterinas/ostd/src/sync/wait.rs:259",
+    "note": "Scheduler initialized; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current"
+  },
+  {
+    "id": "C0171",
+    "function": "WaitQueue::wait_until",
+    "category": "CTX",
+    "condition": "may sleep",
+    "source": "asterinas/ostd/src/sync/wait.rs:69",
+    "note": "F and capture destructors panic-free; current task and scheduler available; growth succeeds."
+  },
+  {
+    "id": "C0172",
+    "function": "Waker::wake_up",
+    "category": "CTX",
+    "condition": "scheduler initialized; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current",
+    "source": "asterinas/ostd/src/sync/wait.rs:249",
+    "note": ""
+  },
+  {
+    "id": "C0173",
+    "function": "Task::current",
+    "category": "CTX",
+    "condition": "CPU-local task state initialized; Some requires a current task",
+    "source": "asterinas/ostd/src/task/mod.rs:87",
+    "note": "No Some guarantee: bootstrap None remains possible."
+  },
+  {
+    "id": "C0174",
+    "function": "Task::yield_now",
+    "category": "CTX",
+    "condition": "may sleep",
+    "source": "asterinas/ostd/src/task/mod.rs:113; asterinas/ostd/src/task/scheduler/mod.rs:550",
+    "note": "Scheduler initialized; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current"
+  },
+  {
+    "id": "C0175",
+    "function": "Task::start",
+    "category": "CTX",
+    "condition": "not in atomic mode, since the new task may run at once; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current",
+    "source": "asterinas/ostd/src/task/mod.rs:124; asterinas/ostd/src/task/scheduler/mod.rs:500",
+    "note": "The task entry requires independent checking."
+  },
+  {
+    "id": "C0176",
+    "function": "Task::schedule_info",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/task/mod.rs:137",
+    "note": ""
+  },
+  {
+    "id": "C0177",
+    "function": "Task::data",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/task/mod.rs:132",
+    "note": ""
+  },
+  {
+    "id": "C0178",
+    "function": "CurrentTask::deref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/task/mod.rs:324",
+    "note": ""
+  },
+  {
+    "id": "C0179",
+    "function": "CursorMut model",
+    "category": "OSTD",
+    "condition": "x86_64; 4096-byte pages; valid cursor invariants",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:314; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105",
+    "note": ""
+  },
+  {
+    "id": "C0180",
+    "function": "VmSpace::cursor_mut",
+    "category": "OSTD",
+    "condition": "aligned, non-empty range within lower 47-bit user half; G::as_atomic_mode_guard panic-free; CPU-local and page-table state initialized",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:114; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105",
+    "note": "Bounds are conservative: invalid ranges return Err. No Ok guarantee."
+  },
+  {
+    "id": "C0181",
+    "function": "VmSpace::new",
+    "category": "CTX",
+    "condition": "kernel page table initialized with shared kernel nodes; frame allocation available and panic-free",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:80; asterinas/ostd/src/mm/page_table/mod.rs:366",
+    "note": ""
+  },
+  {
+    "id": "C0182",
+    "function": "CursorMut::flusher",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:360",
+    "note": "Returns the disjoint flusher field; neither the borrow nor flusher operations mutate pt_cursor. Cursor bounds and position are preserved. Source review plus Flux preservation and out-of-range probes; runtime VM regression gate."
+  },
+  {
+    "id": "C0183",
+    "function": "CursorMut::virt_addr",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:355",
+    "note": ""
+  },
+  {
+    "id": "C0184",
+    "function": "CursorMut::jump",
+    "category": "OSTD",
+    "condition": "page-aligned address within original cursor range",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:349; asterinas/ostd/src/mm/page_table/cursor/mod.rs:268",
+    "note": "Conservative in-range precondition excludes Err case."
+  },
+  {
+    "id": "C0185",
+    "function": "CursorMut::unmap",
+    "category": "OSTD",
+    "condition": "page-aligned length <= remaining cursor range; TLB/RCU initialized; frame metadata destructors and cross-CPU callbacks panic-free",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:475; asterinas/ostd/src/mm/page_table/cursor/mod.rs:195",
+    "note": "May skip past requested end over absent subtrees; do not promise exact advancement."
+  },
+  {
+    "id": "C0186",
+    "function": "CursorMut::map",
+    "category": "OSTD",
+    "condition": "current 4096-byte slot is unmapped; slot within cursor range; page-table frame allocation available and panic-free",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:373; asterinas/ostd/src/mm/page_table/cursor/mod.rs:429",
+    "note": "Unmapped state is a ledger obligation, not inferred from numeric ghost indices."
+  },
+  {
+    "id": "C0187",
+    "function": "VmReader model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:309",
+    "note": ""
+  },
+  {
+    "id": "C0188",
+    "function": "VmReader::remain",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:582",
+    "note": ""
+  },
+  {
+    "id": "C0189",
+    "function": "VmReader::skip",
+    "category": "OSTD",
+    "condition": "skip byte count <= remaining bytes",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:613",
+    "note": ""
+  },
+  {
+    "id": "C0190",
+    "function": "VmReader::limit",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:599",
+    "note": ""
+  },
+  {
+    "id": "C0191",
+    "function": "VmReader::to_fallible",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:480",
+    "note": ""
+  },
+  {
+    "id": "C0192",
+    "function": "VmWriter model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:649",
+    "note": ""
+  },
+  {
+    "id": "C0193",
+    "function": "VmWriter::avail",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:899",
+    "note": ""
+  },
+  {
+    "id": "C0194",
+    "function": "VmWriter::skip",
+    "category": "OSTD",
+    "condition": "skip byte count <= remaining bytes",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:930",
+    "note": ""
+  },
+  {
+    "id": "C0195",
+    "function": "VmWriter::limit",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:916",
+    "note": ""
+  },
+  {
+    "id": "C0196",
+    "function": "VmWriter::to_fallible",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:755",
+    "note": ""
+  },
+  {
+    "id": "C0197",
+    "function": "VmReader::from(slice)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:622",
+    "note": ""
+  },
+  {
+    "id": "C0198",
+    "function": "VmWriter::from(slice)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:961",
+    "note": ""
+  },
+  {
+    "id": "C0199",
+    "function": "FrameAllocOptions::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/frame/allocator.rs:32",
+    "note": ""
+  },
+  {
+    "id": "C0200",
+    "function": "FrameAllocOptions::alloc_frame",
+    "category": "OSTD",
+    "condition": "frame metadata initialized; allocator returns unused aligned tracked frames and does not panic",
+    "source": "asterinas/ostd/src/mm/frame/allocator.rs:49",
+    "note": "No success guarantee; allocation may return NoMemory. Layout is fixed at 4096 bytes."
+  },
+  {
+    "id": "C0201",
+    "function": "TaskOptions::new",
+    "category": "MEM",
+    "condition": "fixed allocation available and panic-free",
+    "source": "asterinas/ostd/src/task/mod.rs:151",
+    "note": "Stores F; does not execute it. Future task execution must be checked separately."
+  },
+  {
+    "id": "C0202",
+    "function": "TaskOptions::data",
+    "category": "GEN",
+    "condition": "previous data destructor panic-free; fixed allocation available",
+    "source": "asterinas/ostd/src/task/mod.rs:172",
+    "note": ""
+  },
+  {
+    "id": "C0203",
+    "function": "TaskOptions::build",
+    "category": "OSTD",
+    "condition": "kernel virtual-area allocator initialized with 132 free contiguous pages for default 128-page stack; frame metadata and kernel page table initialized; allocator and captured-data destructors panic-free",
+    "source": "asterinas/ostd/src/task/mod.rs:190; asterinas/ostd/src/task/kernel_stack.rs:63; asterinas/ostd/src/mm/kspace/kvirt_area.rs:122",
+    "note": "Task entry closure is stored, not executed. No Ok guarantee."
+  },
+  {
+    "id": "C0204",
+    "function": "TaskOptions::spawn",
+    "category": "OSTD",
+    "condition": "TaskOptions::build conditions; allocation available; not in atomic mode, since the new task may run at once; scheduler initialized; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current",
+    "source": "asterinas/ostd/src/task/mod.rs:261; asterinas/ostd/src/task/scheduler/mod.rs:500",
+    "note": "Schedules entry closure; the entry body still requires independent verification."
+  },
+  {
+    "id": "C0205",
+    "function": "UserContext model",
+    "category": "OSTD",
+    "condition": "rip mirrors the saved user return address",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:61",
+    "note": ""
+  },
+  {
+    "id": "C0206",
+    "function": "UserContext::default",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:66",
+    "note": ""
+  },
+  {
+    "id": "C0207",
+    "function": "UserContext::general_regs_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:334",
+    "note": "The borrow can change rip, so rip is forgotten."
+  },
+  {
+    "id": "C0208",
+    "function": "UserContext::take_exception",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:339",
+    "note": ""
+  },
+  {
+    "id": "C0209",
+    "function": "UserContext::rflags",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:346",
+    "note": ""
+  },
+  {
+    "id": "C0210",
+    "function": "UserContext::set_rflags",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:354",
+    "note": ""
+  },
+  {
+    "id": "C0211",
+    "function": "UserContext::rax",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0212",
+    "function": "UserContext::rbx",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0213",
+    "function": "UserContext::rcx",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0214",
+    "function": "UserContext::rdx",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0215",
+    "function": "UserContext::rsi",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0216",
+    "function": "UserContext::rdi",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0217",
+    "function": "UserContext::rbp",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0218",
+    "function": "UserContext::rsp",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0219",
+    "function": "UserContext::r8",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0220",
+    "function": "UserContext::r9",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0221",
+    "function": "UserContext::r10",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0222",
+    "function": "UserContext::r11",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0223",
+    "function": "UserContext::r12",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0224",
+    "function": "UserContext::r13",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0225",
+    "function": "UserContext::r14",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0226",
+    "function": "UserContext::r15",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0227",
+    "function": "UserContext::rip",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:543",
+    "note": ""
+  },
+  {
+    "id": "C0228",
+    "function": "UserContext::set_rsp",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:549",
+    "note": ""
+  },
+  {
+    "id": "C0229",
+    "function": "UserContext::set_rip",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:549",
+    "note": ""
+  },
+  {
+    "id": "C0230",
+    "function": "UserContext::set_rdi",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:549",
+    "note": ""
+  },
+  {
+    "id": "C0231",
+    "function": "UserContext::set_rsi",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:549",
+    "note": ""
+  },
+  {
+    "id": "C0232",
+    "function": "UserContext::set_rdx",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:549",
+    "note": ""
+  },
+  {
+    "id": "C0233",
+    "function": "UserContext::set_rax",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:549",
+    "note": ""
+  },
+  {
+    "id": "C0234",
+    "function": "UserContext::set_instruction_pointer",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:519",
+    "note": ""
+  },
+  {
+    "id": "C0235",
+    "function": "UserContext::set_stack_pointer",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:519",
+    "note": ""
+  },
+  {
+    "id": "C0236",
+    "function": "UserContext::clone",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:59",
+    "note": ""
+  },
+  {
+    "id": "C0237",
+    "function": "FsBase model",
+    "category": "OSTD",
+    "condition": "WRFSBASE faults in kernel mode on a non-canonical address; the invariant is that every value is canonical",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:110",
+    "note": ""
+  },
+  {
+    "id": "C0238",
+    "function": "FsBase::new",
+    "category": "OSTD",
+    "condition": "the address is canonical",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:114",
+    "note": ""
+  },
+  {
+    "id": "C0239",
+    "function": "FsBase::addr",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:119",
+    "note": ""
+  },
+  {
+    "id": "C0240",
+    "function": "FsBase::save",
+    "category": "OSTD",
+    "condition": "the register holds a canonical address, which the processor guarantees",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:124",
+    "note": ""
+  },
+  {
+    "id": "C0241",
+    "function": "FsBase::load",
+    "category": "OSTD",
+    "condition": "the address is canonical, by the invariant of the type",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:130",
+    "note": ""
+  },
+  {
+    "id": "C0242",
+    "function": "FsBase::default",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:109",
+    "note": ""
+  },
+  {
+    "id": "C0243",
+    "function": "GsBase model",
+    "category": "OSTD",
+    "condition": "WRGSBASE faults in kernel mode on a non-canonical address; the invariant is that every value is canonical",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:138",
+    "note": ""
+  },
+  {
+    "id": "C0244",
+    "function": "GsBase::new",
+    "category": "OSTD",
+    "condition": "the address is canonical",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:142",
+    "note": ""
+  },
+  {
+    "id": "C0245",
+    "function": "GsBase::addr",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:147",
+    "note": ""
+  },
+  {
+    "id": "C0246",
+    "function": "GsBase::save",
+    "category": "OSTD",
+    "condition": "the register holds a canonical address, which the processor guarantees",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:152",
+    "note": ""
+  },
+  {
+    "id": "C0247",
+    "function": "GsBase::load",
+    "category": "OSTD",
+    "condition": "the address is canonical, by the invariant of the type",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:164",
+    "note": ""
+  },
+  {
+    "id": "C0248",
+    "function": "GsBase::default",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:137",
+    "note": ""
+  },
+  {
+    "id": "C0249",
+    "function": "FpuContext model",
+    "category": "OSTD",
+    "condition": "valid means that XRSTOR or FXRSTOR accepts the image: only enabled state components, no reserved MXCSR bits, and a zero reserved header",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:581",
+    "note": ""
+  },
+  {
+    "id": "C0250",
+    "function": "FpuContext::new",
+    "category": "OSTD",
+    "condition": "the initial image is valid",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:588",
+    "note": ""
+  },
+  {
+    "id": "C0251",
+    "function": "FpuContext::save",
+    "category": "OSTD",
+    "condition": "XSAVE and FXSAVE write a valid image",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:601",
+    "note": ""
+  },
+  {
+    "id": "C0252",
+    "function": "FpuContext::load",
+    "category": "OSTD",
+    "condition": "the image is valid; otherwise XRSTOR faults in kernel mode",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:614",
+    "note": ""
+  },
+  {
+    "id": "C0253",
+    "function": "FpuContext::as_bytes",
+    "category": "OSTD",
+    "condition": "the area size found at boot is at most MAX_XSAVE_AREA_SIZE",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:629",
+    "note": ""
+  },
+  {
+    "id": "C0254",
+    "function": "FpuContext::as_bytes_mut",
+    "category": "OSTD",
+    "condition": "the area size found at boot is at most MAX_XSAVE_AREA_SIZE",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:634",
+    "note": "Mutable access can break the image, so validity is forgotten."
+  },
+  {
+    "id": "C0255",
+    "function": "FpuContext::features",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:651",
+    "note": ""
+  },
+  {
+    "id": "C0256",
+    "function": "FpuContext::features_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:661",
+    "note": "Mutable access can break the image, so validity is forgotten."
+  },
+  {
+    "id": "C0257",
+    "function": "FpuContext::clone",
+    "category": "OSTD",
+    "condition": "the area size found at boot is at most MAX_XSAVE_AREA_SIZE",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:675",
+    "note": "The reserved header words of the copy are zero, so a valid image stays valid."
+  },
+  {
+    "id": "C0258",
+    "function": "UserMode model",
+    "category": "OSTD",
+    "condition": "rip mirrors the saved user return address",
+    "source": "asterinas/ostd/src/user.rs:63",
+    "note": ""
+  },
+  {
+    "id": "C0259",
+    "function": "UserMode::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/user.rs:75",
+    "note": ""
+  },
+  {
+    "id": "C0260",
+    "function": "UserMode::context",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/user.rs:97",
+    "note": ""
+  },
+  {
+    "id": "C0261",
+    "function": "UserMode::context_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/user.rs:102",
+    "note": ""
+  },
+  {
+    "id": "C0262",
+    "function": "UserMode::execute",
+    "category": "CTX",
+    "condition": "the return address is canonical, or IRETQ faults in kernel mode; the caller may sleep; the hooks, which are checked with this crate, are panic-free; no machine check, NMI or reserved exception vector; the page below 2^47 is never mapped, so that OSTD can also return after an interrupt",
+    "source": "asterinas/ostd/src/user.rs:90; asterinas/ostd/src/arch/x86/cpu/context/mod.rs:361",
+    "note": ""
+  },
+  {
+    "id": "C0263",
+    "function": "irq::disable_local",
+    "category": "CTX",
+    "condition": "kernel privilege level; valid interrupt state",
+    "source": "asterinas/ostd/src/irq/guard.rs:31; asterinas/ostd/src/arch/x86/irq/ops.rs:40",
+    "note": "Creates atomic mode; callers must release guard before sleeping."
+  },
+  {
+    "id": "C0264",
+    "function": "task::disable_preempt",
+    "category": "CTX",
+    "condition": "CPU-local state initialized; live preemption guard count below 2^31-1",
+    "source": "asterinas/ostd/src/task/preempt/guard.rs:44; asterinas/ostd/src/task/preempt/cpu_local.rs:46",
+    "note": "Creates atomic mode; release before sleeping."
+  },
+  {
+    "id": "C0265",
+    "function": "HasVmReaderWriter effect model",
+    "category": "OSTD",
+    "condition": "only explicitly audited implementations enable rw_no_panic",
+    "source": "asterinas/ostd/src/mm/io/util.rs:20",
+    "note": ""
+  },
+  {
+    "id": "C0266",
+    "function": "Frame::reader",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/frame/untyped.rs:81; asterinas/ostd/src/mm/frame/mod.rs:242",
+    "note": ""
+  },
+  {
+    "id": "C0267",
+    "function": "Frame::writer",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/frame/untyped.rs:90; asterinas/ostd/src/mm/frame/mod.rs:242",
+    "note": ""
+  },
+  {
+    "id": "C0268",
+    "function": "VmIo blanket::read_bytes",
+    "category": "OSTD",
+    "condition": "HasVmReaderWriter::rw_no_panic; offset+buffer length checked for overflow and within object, otherwise Err",
+    "source": "asterinas/ostd/src/mm/io/util.rs:93",
+    "note": "Does not assert panic-freedom of arbitrary overriding VmIo implementations; only the blanket implementation is specified."
+  },
+  {
+    "id": "C0269",
+    "function": "VmIo blanket::write_bytes",
+    "category": "OSTD",
+    "condition": "HasVmReaderWriter::rw_no_panic; offset+buffer length checked for overflow and within object, otherwise Err",
+    "source": "asterinas/ostd/src/mm/io/util.rs:136",
+    "note": "Does not assert panic-freedom of arbitrary overriding VmIo implementations; only the blanket implementation is specified."
+  },
+  {
+    "id": "C0270",
+    "function": "spin::Once::get",
+    "category": "LIB",
+    "condition": "none",
+    "source": "registry/spin-0.9.9/src/once.rs:406; registry/spin-0.9.9/src/once.rs:100",
+    "note": "No promise that initialization completed; does not invoke initializer or R."
+  },
+  {
+    "id": "C0271",
+    "function": "AtomicCpuId::set_to_none",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/task/scheduler/info.rs:59",
+    "note": ""
+  },
+  {
+    "id": "C0272",
+    "function": "CpuId::bsp",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/cpu/id.rs:33",
+    "note": ""
+  },
+  {
+    "id": "C0273",
+    "function": "cpu::num_cpus",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/cpu/id.rs:67",
+    "note": ""
+  },
+  {
+    "id": "C0274",
+    "function": "PageProperty::new_user",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/page_prop.rs:21",
+    "note": ""
+  },
+  {
+    "id": "C0275",
+    "function": "boot::boot_info",
+    "category": "CTX",
+    "condition": "boot::init_after_heap has initialized INFO",
+    "source": "asterinas/ostd/src/boot/mod.rs:48",
+    "note": ""
+  },
+  {
+    "id": "C0276",
+    "function": "arch::tsc_freq",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/mod.rs:140; asterinas/ostd/src/arch/x86/cpu/extension.rs:39",
+    "note": "No nonzero frequency or successful random-result guarantee."
+  },
+  {
+    "id": "C0277",
+    "function": "arch::read_tsc",
+    "category": "CTX",
+    "condition": "TSC instruction available and permitted in current CPU context",
+    "source": "asterinas/ostd/src/arch/x86/mod.rs:147; asterinas/ostd/src/arch/x86/cpu/extension.rs:39",
+    "note": "No nonzero frequency or successful random-result guarantee."
+  },
+  {
+    "id": "C0278",
+    "function": "arch::read_random",
+    "category": "CTX",
+    "condition": "GLOBAL_ISA_EXTENSIONS initialized and accurately describes current CPU",
+    "source": "asterinas/ostd/src/arch/x86/mod.rs:157; asterinas/ostd/src/arch/x86/cpu/extension.rs:39",
+    "note": "No nonzero frequency or successful random-result guarantee."
+  },
+  {
+    "id": "C0279",
+    "function": "task::inject_pre_schedule_handler",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/task/mod.rs:41; registry/spin-0.9.9/src/once.rs:173",
+    "note": "Stores a function pointer in a private Once; initializer cannot panic. Does not invoke handler; later scheduling must verify it."
+  },
+  {
+    "id": "C0280",
+    "function": "task::inject_post_schedule_handler",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/task/mod.rs:48; registry/spin-0.9.9/src/once.rs:173",
+    "note": "Stores a function pointer in a private Once; initializer cannot panic. Does not invoke handler; later scheduling must verify it."
+  },
+  {
+    "id": "C0281",
+    "function": "scheduler::inject_scheduler",
+    "category": "CTX",
+    "condition": "SCHEDULER not initialized, including by the lazy FIFO fallback",
+    "source": "asterinas/ostd/src/task/scheduler/mod.rs:92",
+    "note": "Stores scheduler; later scheduler calls must be checked separately."
+  },
+  {
+    "id": "C0282",
+    "function": "task::halt_cpu",
+    "category": "CTX",
+    "condition": "may sleep",
+    "source": "asterinas/ostd/src/task/preempt/mod.rs:22; asterinas/ostd/src/sync/rcu/mod.rs:534; asterinas/ostd/src/task/scheduler/mod.rs:427",
+    "note": "RCU and CPU-local state initialized; RCU, scheduler, and pre/post-schedule callbacks and destructors panic-free."
+  },
+  {
+    "id": "C0283",
+    "function": "BTreeMap::Iter::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state: remaining length agrees with unvisited tree edges",
+    "source": "library/alloc/src/collections/btree/map.rs:1749; library/alloc/src/collections/btree/navigate.rs:156",
+    "note": "Source-reviewed: zero length returns None; otherwise traversal has a next edge. No allocation, Ord, Clone, user callback or element destruction. Host mixed-direction/exhaustion checks and Flux positive/negative probes; no cardinality or membership refinement."
+  },
+  {
+    "id": "C0284",
+    "function": "BTreeMap::Keys::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state: remaining length agrees with unvisited tree edges",
+    "source": "library/alloc/src/collections/btree/map.rs:2020; library/alloc/src/collections/btree/navigate.rs:156",
+    "note": "Source-reviewed: zero length returns None; otherwise traversal has a next edge. No allocation, Ord, Clone, user callback or element destruction. Host mixed-direction/exhaustion checks and Flux positive/negative probes; no cardinality or membership refinement."
+  },
+  {
+    "id": "C0285",
+    "function": "BTreeMap::Values::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state: remaining length agrees with unvisited tree edges",
+    "source": "library/alloc/src/collections/btree/map.rs:2092; library/alloc/src/collections/btree/navigate.rs:156",
+    "note": "Source-reviewed: zero length returns None; otherwise traversal has a next edge. No allocation, Ord, Clone, user callback or element destruction. Host mixed-direction/exhaustion checks and Flux positive/negative probes; no cardinality or membership refinement."
+  },
+  {
+    "id": "C0286",
+    "function": "Iterator::any",
+    "category": "GEN",
+    "condition": "next and the callback are panic-free; items are dropped without panicking",
+    "source": "library/core/src/iter/traits/iterator.rs:2920",
+    "note": ""
+  },
+  {
+    "id": "C0287",
+    "function": "Iterator::position",
+    "category": "GEN",
+    "condition": "next and the callback are panic-free; items are dropped without panicking",
+    "source": "library/core/src/iter/traits/iterator.rs:3169",
+    "note": ""
+  },
+  {
+    "id": "C0288",
+    "function": "Iterator::find_map",
+    "category": "GEN",
+    "condition": "next and the callback are panic-free; items are dropped without panicking",
+    "source": "library/core/src/iter/traits/iterator.rs:3026",
+    "note": ""
+  },
+  {
+    "id": "C0289",
+    "function": "Iterator::find",
+    "category": "GEN",
+    "condition": "next and the callback are panic-free; items are dropped without panicking",
+    "source": "library/core/src/iter/traits/iterator.rs:2994",
+    "note": ""
+  },
+  {
+    "id": "C0290",
+    "function": "Iterator::collect",
+    "category": "MEM",
+    "condition": "next is panic-free; B is a standard collection; the number of items is bounded by data already in memory",
+    "source": "library/core/src/iter/traits/iterator.rs:2103",
+    "note": ""
+  },
+  {
+    "id": "C0291",
+    "function": "Map::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/map.rs:106",
+    "note": ""
+  },
+  {
+    "id": "C0292",
+    "function": "Filter::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/filter.rs:97",
+    "note": ""
+  },
+  {
+    "id": "C0293",
+    "function": "FilterMap::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/filter_map.rs:63",
+    "note": ""
+  },
+  {
+    "id": "C0294",
+    "function": "Take::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/take.rs:36",
+    "note": ""
+  },
+  {
+    "id": "C0295",
+    "function": "Skip::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/skip.rs:40",
+    "note": ""
+  },
+  {
+    "id": "C0296",
+    "function": "Zip::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/zip.rs:82",
+    "note": ""
+  },
+  {
+    "id": "C0297",
+    "function": "Cloned::next",
+    "category": "GEN",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records); the inner iterator is panic-free",
+    "source": "library/core/src/iter/adapters/cloned.rs:41",
+    "note": ""
+  },
+  {
+    "id": "C0298",
+    "function": "Copied::next",
+    "category": "GEN",
+    "condition": "the inner iterator is panic-free",
+    "source": "library/core/src/iter/adapters/copied.rs:51",
+    "note": ""
+  },
+  {
+    "id": "C0299",
+    "function": "str::starts_with",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:1440",
+    "note": ""
+  },
+  {
+    "id": "C0300",
+    "function": "str::contains",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:1402",
+    "note": ""
+  },
+  {
+    "id": "C0301",
+    "function": "str::strip_prefix",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:2478",
+    "note": ""
+  },
+  {
+    "id": "C0302",
+    "function": "str::split_once",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:2005",
+    "note": ""
+  },
+  {
+    "id": "C0303",
+    "function": "str::trim",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/str/mod.rs:2206",
+    "note": ""
+  },
+  {
+    "id": "C0304",
+    "function": "str::split",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:1690",
+    "note": ""
+  },
+  {
+    "id": "C0305",
+    "function": "str::parse",
+    "category": "GEN",
+    "condition": "F is a primitive integer type, whose from_str reports errors",
+    "source": "library/core/src/str/mod.rs:2797",
+    "note": ""
+  },
+  {
+    "id": "C0306",
+    "function": "str::ends_with",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:1465",
+    "note": ""
+  },
+  {
+    "id": "C0307",
+    "function": "str::rsplit_once",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:2024",
+    "note": ""
+  },
+  {
+    "id": "C0308",
+    "function": "str::trim_end_matches",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:2659",
+    "note": ""
+  },
+  {
+    "id": "C0309",
+    "function": "str::rsplit",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/mod.rs:1786",
+    "note": ""
+  },
+  {
+    "id": "C0310",
+    "function": "Option::get_or_insert",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:1753",
+    "note": ""
+  },
+  {
+    "id": "C0311",
+    "function": "Option::inspect",
+    "category": "GEN",
+    "condition": "the callback is panic-free",
+    "source": "library/core/src/option.rs:1191",
+    "note": ""
+  },
+  {
+    "id": "C0312",
+    "function": "Option::cloned",
+    "category": "GEN",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records)",
+    "source": "library/core/src/option.rs:2162",
+    "note": ""
+  },
+  {
+    "id": "C0313",
+    "function": "Option::clone",
+    "category": "GEN",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records)",
+    "source": "library/core/src/option.rs:2278",
+    "note": ""
+  },
+  {
+    "id": "C0314",
+    "function": "slice::contains",
+    "category": "GEN",
+    "condition": "PartialEq of the element is panic-free (integers)",
+    "source": "library/core/src/slice/mod.rs:2620",
+    "note": ""
+  },
+  {
+    "id": "C0315",
+    "function": "slice::starts_with",
+    "category": "GEN",
+    "condition": "PartialEq of the element is panic-free (integers)",
+    "source": "library/core/src/slice/mod.rs:2650",
+    "note": ""
+  },
+  {
+    "id": "C0316",
+    "function": "slice::fill",
+    "category": "GEN",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records)",
+    "source": "library/core/src/slice/mod.rs:4201",
+    "note": ""
+  },
+  {
+    "id": "C0317",
+    "function": "slice::chunks_mut",
+    "category": "LIB",
+    "condition": "the chunk size is not zero",
+    "source": "library/core/src/slice/mod.rs:1220",
+    "note": ""
+  },
+  {
+    "id": "C0318",
+    "function": "str::Split::next",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/iter.rs:550",
+    "note": ""
+  },
+  {
+    "id": "C0319",
+    "function": "str::RSplit::next",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/iter.rs:550",
+    "note": ""
+  },
+  {
+    "id": "C0320",
+    "function": "array::IntoIter::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/core/src/array/iter.rs:245",
+    "note": ""
+  },
+  {
+    "id": "C0321",
+    "function": "slice::IterMut::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/core/src/slice/iter/macros.rs:157",
+    "note": ""
+  },
+  {
+    "id": "C0322",
+    "function": "slice::ChunksMut::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/core/src/slice/iter.rs:1674",
+    "note": ""
+  },
+  {
+    "id": "C0323",
+    "function": "slice::Iter::any",
+    "category": "GEN",
+    "condition": "the callback is panic-free",
+    "source": "library/core/src/slice/iter/macros.rs:321",
+    "note": ""
+  },
+  {
+    "id": "C0324",
+    "function": "slice::Iter::position",
+    "category": "GEN",
+    "condition": "the callback is panic-free",
+    "source": "library/core/src/slice/iter/macros.rs:372",
+    "note": ""
+  },
+  {
+    "id": "C0325",
+    "function": "&A::eq",
+    "category": "GEN",
+    "condition": "PartialEq of the referent is panic-free (str, integers, byte slices and byte arrays)",
+    "source": "library/core/src/cmp.rs:2426",
+    "note": ""
+  },
+  {
+    "id": "C0326",
+    "function": "&A::ne",
+    "category": "GEN",
+    "condition": "PartialEq of the referent is panic-free (str, integers, byte slices and byte arrays)",
+    "source": "library/core/src/cmp.rs:2426",
+    "note": ""
+  },
+  {
+    "id": "C0327",
+    "function": "fmt::Write::write_fmt",
+    "category": "FMT",
+    "condition": "every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic; the writer is a String",
+    "source": "library/core/src/fmt/mod.rs:214",
+    "note": ""
+  },
+  {
+    "id": "C0328",
+    "function": "BTreeMap::range",
+    "category": "GEN",
+    "condition": "the range has one bound (a two-sided range panics if start > end); Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:1443",
+    "note": ""
+  },
+  {
+    "id": "C0329",
+    "function": "BTreeMap::pop_first",
+    "category": "GEN",
+    "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:886",
+    "note": ""
+  },
+  {
+    "id": "C0330",
+    "function": "BTreeMap::first_key_value",
+    "category": "GEN",
+    "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:824",
+    "note": ""
+  },
+  {
+    "id": "C0331",
+    "function": "BTreeMap::entry",
+    "category": "GEN",
+    "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:1515",
+    "note": ""
+  },
+  {
+    "id": "C0332",
+    "function": "BTreeMap::retain",
+    "category": "GEN",
+    "condition": "the callback and the destructors of removed entries are panic-free; Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:1206",
+    "note": ""
+  },
+  {
+    "id": "C0333",
+    "function": "BTreeMap::clone",
+    "category": "MEM",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records)",
+    "source": "library/alloc/src/collections/btree/map.rs:233",
+    "note": ""
+  },
+  {
+    "id": "C0334",
+    "function": "BTreeMap::Range::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/collections/btree/map.rs:2279",
+    "note": ""
+  },
+  {
+    "id": "C0335",
+    "function": "BTreeMap::IterMut::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/collections/btree/map.rs:1826",
+    "note": ""
+  },
+  {
+    "id": "C0336",
+    "function": "BTreeMap::Range::next_back",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/collections/btree/map.rs:2507",
+    "note": ""
+  },
+  {
+    "id": "C0337",
+    "function": "vec::IntoIter::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/vec/into_iter.rs:269",
+    "note": ""
+  },
+  {
+    "id": "C0338",
+    "function": "VecDeque::Iter::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/collections/vec_deque/iter.rs:92",
+    "note": ""
+  },
+  {
+    "id": "C0339",
+    "function": "Vec::into_iter",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/vec/mod.rs:4262",
+    "note": ""
+  },
+  {
+    "id": "C0340",
+    "function": "Vec::clone",
+    "category": "MEM",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records)",
+    "source": "library/alloc/src/vec/mod.rs:4116",
+    "note": ""
+  },
+  {
+    "id": "C0341",
+    "function": "Vec::clear",
+    "category": "GEN",
+    "condition": "the destructors of the elements are panic-free",
+    "source": "library/alloc/src/vec/mod.rs:3133",
+    "note": ""
+  },
+  {
+    "id": "C0342",
+    "function": "Vec::extend_from_slice",
+    "category": "MEM",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records); the source is already in memory",
+    "source": "library/alloc/src/vec/mod.rs:3729",
+    "note": ""
+  },
+  {
+    "id": "C0343",
+    "function": "Vec::resize",
+    "category": "MEM",
+    "condition": "new_len * size_of(T) <= isize::MAX; the Clone implementation of the item is panic-free (Arc, integers, String and plain records)",
+    "source": "library/alloc/src/vec/mod.rs:3695",
+    "note": ""
+  },
+  {
+    "id": "C0344",
+    "function": "VecDeque::push_back",
+    "category": "MEM",
+    "condition": "amortized growth of a queue already in memory",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:2387",
+    "note": ""
+  },
+  {
+    "id": "C0345",
+    "function": "VecDeque::push_front",
+    "category": "MEM",
+    "condition": "amortized growth of a queue already in memory",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:2344",
+    "note": ""
+  },
+  {
+    "id": "C0346",
+    "function": "VecDeque::pop_front",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:2244",
+    "note": ""
+  },
+  {
+    "id": "C0347",
+    "function": "VecDeque::remove",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:2667",
+    "note": "An index past the end returns None."
+  },
+  {
+    "id": "C0348",
+    "function": "VecDeque::iter",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:1674",
+    "note": ""
+  },
+  {
+    "id": "C0349",
+    "function": "VecDeque::retain",
+    "category": "GEN",
+    "condition": "the callback and the destructors of removed elements are panic-free",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:2844",
+    "note": ""
+  },
+  {
+    "id": "C0350",
+    "function": "String::from_utf8",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:573",
+    "note": ""
+  },
+  {
+    "id": "C0351",
+    "function": "String::from_utf8_lossy",
+    "category": "MEM",
+    "condition": "the source is already in memory",
+    "source": "library/alloc/src/string.rs:632",
+    "note": ""
+  },
+  {
+    "id": "C0352",
+    "function": "ToString::to_string",
+    "category": "FMT",
+    "condition": "every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic",
+    "source": "library/alloc/src/string.rs:3013",
+    "note": ""
+  },
+  {
+    "id": "C0353",
+    "function": "String::add",
+    "category": "MEM",
+    "condition": "the operands are already in memory",
+    "source": "library/alloc/src/string.rs:2895",
+    "note": ""
+  },
+  {
+    "id": "C0354",
+    "function": "Arc::downgrade",
+    "category": "LIB",
+    "condition": "fewer than isize::MAX weak references exist",
+    "source": "library/alloc/src/rcs/arc.rs:2035",
+    "note": ""
+  },
+  {
+    "id": "C0355",
+    "function": "Weak::upgrade",
+    "category": "LIB",
+    "condition": "fewer than isize::MAX strong references exist",
+    "source": "library/alloc/src/rcs/arc.rs:3435",
+    "note": ""
+  },
+  {
+    "id": "C0356",
+    "function": "fmt::format",
+    "category": "FMT",
+    "condition": "every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic",
+    "source": "library/alloc/src/fmt.rs:652",
+    "note": ""
+  },
+  {
+    "id": "C0357",
+    "function": "slice::join",
+    "category": "MEM",
+    "condition": "the pieces are already in memory, so their total length fits in isize",
+    "source": "library/alloc/src/slice.rs:615",
+    "note": ""
+  },
+  {
+    "id": "C0358",
+    "function": "String::eq(str)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:2813",
+    "note": ""
+  },
+  {
+    "id": "C0359",
+    "function": "String::ne(str)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:2813",
+    "note": ""
+  },
+  {
+    "id": "C0360",
+    "function": "String::eq(&'a str)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:2814",
+    "note": ""
+  },
+  {
+    "id": "C0361",
+    "function": "String::ne(&'a str)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:2814",
+    "note": ""
+  },
+  {
+    "id": "C0362",
+    "function": "WaitQueue::wake_one",
+    "category": "CTX",
+    "condition": "scheduler initialized; the scheduler of the kernel is panic-free, has a runnable or idle task whenever OSTD asks for the next one, and reports the running task as current",
+    "source": "asterinas/ostd/src/sync/wait.rs:89",
+    "note": "Uses an IRQ-disabling lock internally."
+  },
+  {
+    "id": "C0363",
+    "function": "TlbFlusher::dispatch_tlb_flush",
+    "category": "OSTD",
+    "condition": "fewer than isize::MAX queued operations; interrupt callbacks of OSTD are panic-free",
+    "source": "asterinas/ostd/src/mm/tlb.rs:82",
+    "note": ""
+  },
+  {
+    "id": "C0364",
+    "function": "TlbFlusher::sync_tlb_flush",
+    "category": "CTX",
+    "condition": "local interrupts are enabled, so that other CPUs can be waited for",
+    "source": "asterinas/ostd/src/mm/tlb.rs:134",
+    "note": ""
+  },
+  {
+    "id": "C0365",
+    "function": "Frame::clone",
+    "category": "OSTD",
+    "condition": "fewer than 2^63 references exist (OSTD aborts on overflow)",
+    "source": "asterinas/ostd/src/mm/frame/mod.rs:247",
+    "note": ""
+  },
+  {
+    "id": "C0366",
+    "function": "ostd::power::poweroff",
+    "category": "OSTD",
+    "condition": "the registered handler is panic-free; reached only when the system is being shut down",
+    "source": "asterinas/ostd/src/power.rs:102",
+    "note": ""
+  },
+  {
+    "id": "C0367",
+    "function": "ostd::console::early_print",
+    "category": "FMT",
+    "condition": "every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic; writing to the serial port returns Ok",
+    "source": "asterinas/ostd/src/console/mod.rs:12",
+    "note": ""
+  },
+  {
+    "id": "C0368",
+    "function": "ostd::timer::register_callback_on_cpu",
+    "category": "CTX",
+    "condition": "called once during boot, after OSTD is initialized; not called from a timer callback, which would borrow the list twice; the callback body is checked with this crate",
+    "source": "asterinas/ostd/src/timer/mod.rs:39",
+    "note": ""
+  },
+  {
+    "id": "C0369",
+    "function": "ostd::task::scheduler::enable_preemption_on_cpu",
+    "category": "CTX",
+    "condition": "called once during boot, after OSTD is initialized, after inject_scheduler",
+    "source": "asterinas/ostd/src/task/scheduler/mod.rs:112",
+    "note": ""
+  },
+  {
+    "id": "C0370",
+    "function": "ostd::log::set_max_level",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/log/logger.rs:180",
+    "note": ""
+  },
+  {
+    "id": "C0371",
+    "function": "AtomicCpuId::set_if_is_none",
+    "category": "OSTD",
+    "condition": "the stored value is NONE or a valid CPU, by the invariant of the type",
+    "source": "asterinas/ostd/src/task/scheduler/info.rs:39",
+    "note": ""
+  },
+  {
+    "id": "C0372",
+    "function": "MemoryRegion::typ",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/boot/memory_region.rs:138",
+    "note": ""
+  },
+  {
+    "id": "C0373",
+    "function": "MemoryRegion::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/boot/memory_region.rs:123",
+    "note": ""
+  },
+  {
+    "id": "C0374",
+    "function": "VmReader::atomic_load",
+    "category": "OSTD",
+    "condition": "the end of the accessed range is aligned to the size of T (true of a reader or writer over a whole frame), so the remaining length decides the alignment",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:565",
+    "note": ""
+  },
+  {
+    "id": "C0375",
+    "function": "VmWriter::atomic_compare_exchange",
+    "category": "OSTD",
+    "condition": "the end of the accessed range is aligned to the size of T (true of a reader or writer over a whole frame), so the remaining length decides the alignment; the reader and the writer end at the same address",
+    "source": "asterinas/ostd/src/mm/io/mod.rs:843",
+    "note": ""
+  },
+  {
+    "id": "C0376",
+    "function": "Iterator::zip",
+    "category": "GEN",
+    "condition": "into_iter of the second operand is panic-free (arrays and standard iterators)",
+    "source": "library/core/src/iter/traits/iterator.rs:647",
+    "note": ""
+  },
+  {
+    "id": "C0377",
+    "function": "str::Chars::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/core/src/str/iter.rs:35",
+    "note": ""
+  },
+  {
+    "id": "C0378",
+    "function": "str::SplitWhitespace::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/core/src/str/iter.rs:1309",
+    "note": ""
+  },
+  {
+    "id": "C0379",
+    "function": "array::eq",
+    "category": "GEN",
+    "condition": "PartialEq of the element is panic-free (integers)",
+    "source": "library/core/src/array/equality.rs:10",
+    "note": ""
+  },
+  {
+    "id": "C0380",
+    "function": "core::array::from_fn",
+    "category": "GEN",
+    "condition": "the callback is panic-free",
+    "source": "library/core/src/array/mod.rs:109",
+    "note": ""
+  },
+  {
+    "id": "C0381",
+    "function": "core::intrinsics::discriminant_value",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/intrinsics/mod.rs:2316",
+    "note": "A compiler intrinsic that reads the tag."
+  },
+  {
+    "id": "C0382",
+    "function": "alloc::boxed::box_assume_init_into_vec_unsafe",
+    "category": "MEM",
+    "condition": "the elements are already on the heap",
+    "source": "library/alloc/src/boxed.rs:341",
+    "note": "The tail of the vec! macro, for which the elements are initialized."
+  },
+  {
+    "id": "C0383",
+    "function": "Vec::extend",
+    "category": "MEM",
+    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory",
+    "source": "library/alloc/src/vec/mod.rs:4302",
+    "note": ""
+  },
+  {
+    "id": "C0384",
+    "function": "BTreeMap::extend",
+    "category": "MEM",
+    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory; Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:2580",
+    "note": ""
+  },
+  {
+    "id": "C0385",
+    "function": "VecDeque::extend",
+    "category": "MEM",
+    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:4024",
+    "note": ""
+  },
+  {
+    "id": "C0386",
+    "function": "Entry::or_insert_with",
+    "category": "GEN",
+    "condition": "the callback is panic-free; Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:167",
+    "note": ""
+  },
+  {
+    "id": "C0387",
+    "function": "Cow::into_owned",
+    "category": "MEM",
+    "condition": "B is str; the source is already in memory",
+    "source": "library/alloc/src/borrow.rs:332",
+    "note": ""
+  },
+  {
+    "id": "C0388",
+    "function": "AtomicU32::fetch_add",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/sync/atomic.rs:3541",
+    "note": "Wraps. All five orderings valid."
+  },
+  {
+    "id": "C0389",
+    "function": "AtomicU32::compare_exchange",
+    "category": "LIB",
+    "condition": "the failure ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:1034",
+    "note": ""
+  },
+  {
+    "id": "C0390",
+    "function": "AtomicU64::compare_exchange",
+    "category": "LIB",
+    "condition": "the failure ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:1034",
+    "note": ""
+  },
+  {
+    "id": "C0391",
+    "function": "AtomicI32::compare_exchange",
+    "category": "LIB",
+    "condition": "the failure ordering is Relaxed, Acquire, or SeqCst",
+    "source": "library/core/src/sync/atomic.rs:1034",
+    "note": ""
+  },
+  {
+    "id": "C0392",
+    "function": "osdk_frame_allocator::load_total_free_size",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/osdk/deps/frame-allocator/src/lib.rs:54",
+    "note": ""
+  },
+  {
+    "id": "C0393",
+    "function": "PageFlags::from_bits_truncate",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/page_prop.rs:97",
+    "note": "Generated by bitflags; masks the bits."
+  },
+  {
+    "id": "C0394",
+    "function": "PageFlags::bitor",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/page_prop.rs:97",
+    "note": "Generated by bitflags."
+  },
+  {
+    "id": "C0395",
+    "function": "PageFaultErrorCode::bits",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/arch/x86/cpu/context/mod.rs:494",
+    "note": "Generated by bitflags."
+  },
+  {
+    "id": "C0396",
+    "function": "FromZeros::new_zeroed",
+    "category": "GEN",
+    "condition": "T is one of the plain-data types of the kernel, whose zerocopy implementations are derived and only reinterpret memory",
+    "source": "registry/zerocopy-0.8.66/src/lib.rs:3897",
+    "note": ""
+  },
+  {
+    "id": "C0397",
+    "function": "IntoBytes::as_bytes",
+    "category": "GEN",
+    "condition": "T is one of the plain-data types of the kernel, whose zerocopy implementations are derived and only reinterpret memory",
+    "source": "registry/zerocopy-0.8.66/src/lib.rs:6113",
+    "note": ""
+  },
+  {
+    "id": "C0398",
+    "function": "IntoBytes::as_mut_bytes",
+    "category": "GEN",
+    "condition": "T is one of the plain-data types of the kernel, whose zerocopy implementations are derived and only reinterpret memory",
+    "source": "registry/zerocopy-0.8.66/src/lib.rs:6191",
+    "note": ""
+  },
+  {
+    "id": "C0399",
+    "function": "UFrame::from",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/mm/frame/mod.rs:330",
+    "note": ""
+  }
+]

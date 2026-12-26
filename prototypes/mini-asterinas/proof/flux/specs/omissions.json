@@ -1,0 +1,1067 @@
+[
+  {
+    "function": "alloc::borrow::{impl#3}::into_owned",
+    "cause": "missing contract",
+    "reason": "Owned string/Cow/join conversion has no validated allocation, Borrow/ToOwned/Clone and UTF-8 result model in this library. The remaining transitive source audit was not completed; no unconditional promise is installed.",
+    "sites": [
+      "kernel/src/fs/cpio.rs:52:32"
+    ]
+  },
+  {
+    "function": "alloc::boxed::box_assume_init_into_vec_unsafe",
+    "cause": "missing contract",
+    "reason": "alloc/boxed.rs:341 is a safe-marked compiler helper with an unsafe initialized-array requirement. No MaybeUninit initialization-state model; do not grant it to arbitrary direct calls.",
+    "sites": [
+      "kernel/src/process/mod.rs:280:20",
+      "kernel/src/process/mod.rs:282:52"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::entry::{impl#4}::or_insert_with",
+    "cause": "missing contract",
+    "reason": "Requires closure effect plus stable tree ordering, allocator operations, and removed/replaced K/V destructors. No accepted combined iterator/entry-state and callback specification; retained as an explicit omission.",
+    "sites": [
+      "kernel/src/fs/cpio.rs:39:13"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#20}::entry",
+    "cause": "missing contract",
+    "reason": "BTree cloning/extending/entry operations combine Ord, Clone or iterator callbacks, allocator behavior and destruction. No blanket generic promise; their transitive tree/entry audit is incomplete.",
+    "sites": [
+      "kernel/src/fs/cpio.rs:39:13"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#20}::range",
+    "cause": "missing contract",
+    "reason": "BTreeMap::range needs start <= end, and cannot have both bounds excluded when equal; lawful stable Ord/Borrow and bound callbacks are also required. No ordered-bound model for generic keys.",
+    "sites": [
+      "kernel/src/vm/mod.rs:185:16",
+      "kernel/src/vm/mod.rs:278:30",
+      "kernel/src/vm/mod.rs:294:30",
+      "kernel/src/vm/mod.rs:442:16",
+      "kernel/src/vm/mod.rs:507:29",
+      "kernel/src/vm/mod.rs:529:24",
+      "kernel/src/vm/mod.rs:563:29",
+      "kernel/src/vm/mod.rs:608:29",
+      "kernel/src/vm/mod.rs:634:17",
+      "kernel/src/vm/mod.rs:681:39"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#20}::retain",
+    "cause": "missing contract",
+    "reason": "Requires closure effect plus stable tree ordering, allocator operations, and removed/replaced K/V destructors. No accepted combined iterator/entry-state and callback specification; retained as an explicit omission.",
+    "sites": [
+      "kernel/src/fs/mod.rs:132:9",
+      "kernel/src/vm/mod.rs:33:13",
+      "kernel/src/vm/mod.rs:225:9",
+      "kernel/src/vm/mod.rs:226:9",
+      "kernel/src/vm/mod.rs:282:13",
+      "kernel/src/vm/mod.rs:570:17"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#22}::next",
+    "cause": "missing contract",
+    "reason": "No validated model of BTree iterator navigation/private node handles. The old blanket iterator contract was removed; this implementation remains untrusted pending its structural audit.",
+    "sites": [
+      "kernel/src/fs/proc.rs:209:42",
+      "kernel/src/vm/mod.rs:165:34",
+      "kernel/src/vm/mod.rs:545:34",
+      "kernel/src/vm/mod.rs:640:30"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#29}::next",
+    "cause": "missing contract",
+    "reason": "No validated model of BTree iterator navigation/private node handles. The old blanket iterator contract was removed; this implementation remains untrusted pending its structural audit.",
+    "sites": [
+      "kernel/src/vm/mod.rs:633:30"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#2}::clone",
+    "cause": "missing contract",
+    "reason": "BTree cloning/extending/entry operations combine Ord, Clone or iterator callbacks, allocator behavior and destruction. No blanket generic promise; their transitive tree/entry audit is incomplete.",
+    "sites": [
+      "kernel/src/fs/file.rs:30:5",
+      "kernel/src/vm/mod.rs:629:24",
+      "kernel/src/vm/mod.rs:632:21",
+      "kernel/src/vm/mod.rs:638:24"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#50}::next",
+    "cause": "missing contract",
+    "reason": "No validated model of BTree iterator navigation/private node handles. The old blanket iterator contract was removed; this implementation remains untrusted pending its structural audit.",
+    "sites": [
+      "kernel/src/wait.rs:61:18"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#61}::next",
+    "cause": "missing contract",
+    "reason": "No validated model of BTree iterator navigation/private node handles. The old blanket iterator contract was removed; this implementation remains untrusted pending its structural audit.",
+    "sites": [
+      "kernel/src/vm/mod.rs:278:30"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#82}::next_back",
+    "cause": "missing contract",
+    "reason": "No validated model of BTree iterator navigation/private node handles. The old blanket iterator contract was removed; this implementation remains untrusted pending its structural audit.",
+    "sites": [
+      "kernel/src/vm/mod.rs:294:30",
+      "kernel/src/vm/mod.rs:507:29",
+      "kernel/src/vm/mod.rs:608:29",
+      "kernel/src/vm/mod.rs:634:17",
+      "kernel/src/vm/mod.rs:681:39"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#89}::extend",
+    "cause": "missing contract",
+    "reason": "BTree cloning/extending/entry operations combine Ord, Clone or iterator callbacks, allocator behavior and destruction. No blanket generic promise; their transitive tree/entry audit is incomplete.",
+    "sites": [
+      "kernel/src/vm/mod.rs:580:9"
+    ]
+  },
+  {
+    "function": "alloc::collections::btree::map::{impl#98}::index",
+    "cause": "missing contract",
+    "reason": "BTreeMap indexing requires that the queried key exists, plus stable lawful Ord/Borrow. No map membership index is modeled; an unconditional no_panic would hide a real panic.",
+    "sites": [
+      "kernel/src/fs/mod.rs:107:22",
+      "kernel/src/syscall/mod.rs:464:38",
+      "kernel/src/vm/mod.rs:656:39",
+      "kernel/src/vm/mod.rs:657:40"
+    ]
+  },
+  {
+    "function": "alloc::collections::vec_deque::{impl#22}::extend",
+    "cause": "missing contract",
+    "reason": "No validated ghost model/audit of the ring-buffer representation and wraparound helpers. Extend additionally needs iterator effects; push needs amortised-growth assumptions. Vec axioms are not reused for VecDeque.",
+    "sites": [
+      "kernel/src/fs/stream.rs:78:17"
+    ]
+  },
+  {
+    "function": "alloc::collections::vec_deque::{impl#6}::iter",
+    "cause": "missing contract",
+    "reason": "No validated ghost model/audit of the ring-buffer representation and wraparound helpers. Extend additionally needs iterator effects; push needs amortised-growth assumptions. Vec axioms are not reused for VecDeque.",
+    "sites": [
+      "kernel/src/signal.rs:39:25",
+      "kernel/src/signal.rs:58:5",
+      "kernel/src/signal.rs:178:23",
+      "kernel/src/syscall/mod.rs:39:13"
+    ]
+  },
+  {
+    "function": "alloc::collections::vec_deque::{impl#6}::pop_front",
+    "cause": "missing contract",
+    "reason": "No validated ghost model/audit of the ring-buffer representation and wraparound helpers. Extend additionally needs iterator effects; push needs amortised-growth assumptions. Vec axioms are not reused for VecDeque.",
+    "sites": [
+      "kernel/src/fs/stream.rs:39:29",
+      "kernel/src/sched.rs:103:20"
+    ]
+  },
+  {
+    "function": "alloc::collections::vec_deque::{impl#6}::push_back",
+    "cause": "missing contract",
+    "reason": "No validated ghost model/audit of the ring-buffer representation and wraparound helpers. Extend additionally needs iterator effects; push needs amortised-growth assumptions. Vec axioms are not reused for VecDeque.",
+    "sites": [
+      "kernel/src/sched.rs:72:13",
+      "kernel/src/sched.rs:113:13",
+      "kernel/src/signal.rs:41:13"
+    ]
+  },
+  {
+    "function": "alloc::collections::vec_deque::{impl#6}::remove",
+    "cause": "missing contract",
+    "reason": "No validated ghost model/audit of the ring-buffer representation and wraparound helpers. Extend additionally needs iterator effects; push needs amortised-growth assumptions. Vec axioms are not reused for VecDeque.",
+    "sites": [
+      "kernel/src/signal.rs:183:32"
+    ]
+  },
+  {
+    "function": "alloc::fmt::format",
+    "cause": "missing contract",
+    "reason": "Formatting invokes Display/Debug and a sink; alloc formatting also unwraps fmt::Error. No model of the formatting argument vtable, callback success, and sink state.",
+    "sites": [
+      "kernel/src/fs/mod.rs:159:9",
+      "kernel/src/fs/mod.rs:176:8",
+      "kernel/src/fs/mod.rs:261:9",
+      "kernel/src/fs/mod.rs:317:20",
+      "kernel/src/fs/proc.rs:80:13",
+      "kernel/src/fs/proc.rs:91:13",
+      "kernel/src/fs/proc.rs:98:27",
+      "kernel/src/fs/proc.rs:105:28",
+      "kernel/src/fs/proc.rs:112:41",
+      "kernel/src/fs/proc.rs:173:25",
+      "kernel/src/fs/proc.rs:191:40",
+      "kernel/src/syscall/mod.rs:127:23"
+    ]
+  },
+  {
+    "function": "alloc::rcs::arc::{impl#25}::downgrade",
+    "cause": "missing contract",
+    "reason": "alloc/rcs/arc.rs:2035,3435 calls panic_arc_overflow on excessive refcounts. Requires a concurrent refcount bound at the increment, plus panic-free allocator cloning for upgrade; no global ownership-count model. This is not MEM.",
+    "sites": [
+      "kernel/src/vm/mod.rs:111:21"
+    ]
+  },
+  {
+    "function": "alloc::rcs::arc::{impl#48}::upgrade",
+    "cause": "missing contract",
+    "reason": "alloc/rcs/arc.rs:2035,3435 calls panic_arc_overflow on excessive refcounts. Requires a concurrent refcount bound at the increment, plus panic-free allocator cloning for upgrade; no global ownership-count model. This is not MEM.",
+    "sites": [
+      "kernel/src/vm/mod.rs:16:29"
+    ]
+  },
+  {
+    "function": "alloc::slice::{impl#0}::join",
+    "cause": "missing contract",
+    "reason": "Owned string/Cow/join conversion has no validated allocation, Borrow/ToOwned/Clone and UTF-8 result model in this library. The remaining transitive source audit was not completed; no unconditional promise is installed.",
+    "sites": [
+      "kernel/src/fs/mod.rs:176:30"
+    ]
+  },
+  {
+    "function": "alloc::string::{impl#0}::from_utf8",
+    "cause": "missing contract",
+    "reason": "Owned string/Cow/join conversion has no validated allocation, Borrow/ToOwned/Clone and UTF-8 result model in this library. The remaining transitive source audit was not completed; no unconditional promise is installed.",
+    "sites": [
+      "kernel/src/vm/mod.rs:424:24"
+    ]
+  },
+  {
+    "function": "alloc::string::{impl#0}::from_utf8_lossy",
+    "cause": "missing contract",
+    "reason": "Owned string/Cow/join conversion has no validated allocation, Borrow/ToOwned/Clone and UTF-8 result model in this library. The remaining transitive source audit was not completed; no unconditional promise is installed.",
+    "sites": [
+      "kernel/src/fs/cpio.rs:52:32",
+      "kernel/src/fs/file.rs:220:42",
+      "kernel/src/fs/proc.rs:120:21"
+    ]
+  },
+  {
+    "function": "alloc::string::{impl#35}::add",
+    "cause": "missing contract",
+    "reason": "Owned string/Cow/join conversion has no validated allocation, Borrow/ToOwned/Clone and UTF-8 result model in this library. The remaining transitive source audit was not completed; no unconditional promise is installed.",
+    "sites": [
+      "kernel/src/fs/proc.rs:142:27",
+      "kernel/src/fs/proc.rs:203:25"
+    ]
+  },
+  {
+    "function": "alloc::string::{impl#43}::to_string",
+    "cause": "missing contract",
+    "reason": "Formatting invokes Display/Debug and a sink; alloc formatting also unwraps fmt::Error. No model of the formatting argument vtable, callback success, and sink state.",
+    "sites": [
+      "kernel/src/fs/file.rs:39:19",
+      "kernel/src/fs/mod.rs:157:9",
+      "kernel/src/fs/mod.rs:259:9",
+      "kernel/src/fs/mod.rs:270:16",
+      "kernel/src/fs/mod.rs:307:17",
+      "kernel/src/fs/proc.rs:109:27",
+      "kernel/src/fs/proc.rs:110:72",
+      "kernel/src/fs/proc.rs:111:39",
+      "kernel/src/fs/proc.rs:120:21",
+      "kernel/src/fs/proc.rs:140:29",
+      "kernel/src/fs/proc.rs:141:32",
+      "kernel/src/process/elf.rs:89:17",
+      "kernel/src/process/mod.rs:280:25",
+      "kernel/src/process/mod.rs:282:57",
+      "kernel/src/process/mod.rs:306:18"
+    ]
+  },
+  {
+    "function": "alloc::vec::into_iter::{impl#6}::next",
+    "cause": "missing contract",
+    "reason": "Owned iterator/extend operations need a remaining-length and destructor/Clone/allocator effect model. No law is assumed for an arbitrary ExactSizeIterator or size_hint; the audited slice iterator model does not cover this API.",
+    "sites": [
+      "kernel/src/syscall/mod.rs:291:22",
+      "kernel/src/vm/mod.rs:18:18",
+      "kernel/src/vm/mod.rs:31:36",
+      "kernel/src/vm/mod.rs:654:22"
+    ]
+  },
+  {
+    "function": "alloc::vec::{impl#19}::into_iter",
+    "cause": "missing contract",
+    "reason": "Owned iterator/extend operations need a remaining-length and destructor/Clone/allocator effect model. No law is assumed for an arbitrary ExactSizeIterator or size_hint; the audited slice iterator model does not cover this API.",
+    "sites": [
+      "kernel/src/syscall/mod.rs:291:22",
+      "kernel/src/vm/mod.rs:18:18",
+      "kernel/src/vm/mod.rs:31:36",
+      "kernel/src/vm/mod.rs:654:22"
+    ]
+  },
+  {
+    "function": "alloc::vec::{impl#22}::extend",
+    "cause": "missing contract",
+    "reason": "Owned iterator/extend operations need a remaining-length and destructor/Clone/allocator effect model. No law is assumed for an arbitrary ExactSizeIterator or size_hint; the audited slice iterator model does not cover this API.",
+    "sites": [
+      "kernel/src/fs/locks.rs:60:5",
+      "kernel/src/process/mod.rs:281:5"
+    ]
+  },
+  {
+    "function": "alloc::vec::{impl#4}::extend_from_slice",
+    "cause": "missing contract",
+    "reason": "Owned iterator/extend operations need a remaining-length and destructor/Clone/allocator effect model. No law is assumed for an arbitrary ExactSizeIterator or size_hint; the audited slice iterator model does not cover this API.",
+    "sites": [
+      "kernel/src/vm/mod.rs:423:17",
+      "kernel/src/vm/mod.rs:426:13"
+    ]
+  },
+  {
+    "function": "core::any::{impl#6}::downcast_ref",
+    "cause": "Flux limitation",
+    "reason": "Inherent dyn Any + Send + Sync extern_spec is rejected by the macro; see probes/limitations/any_extern.rs. No downcast success assumption.",
+    "sites": [
+      "kernel/src/fs/mod.rs:347:17",
+      "kernel/src/fs/mod.rs:365:18",
+      "kernel/src/process/mod.rs:129:5",
+      "kernel/src/process/mod.rs:139:31",
+      "kernel/src/process/mod.rs:150:31"
+    ]
+  },
+  {
+    "function": "core::any::{impl#6}::is",
+    "cause": "Flux limitation",
+    "reason": "Inherent dyn Any + Send + Sync extern_spec is rejected by the macro; see probes/limitations/any_extern.rs. No downcast success assumption.",
+    "sites": [
+      "kernel/src/sched.rs:69:12",
+      "kernel/src/sched.rs:111:17"
+    ]
+  },
+  {
+    "function": "core::array::equality::{impl#0}::eq",
+    "cause": "missing contract",
+    "reason": "Generic/reference PartialEq forwards to caller equality; requires its effect, not an unconditional primitive comparison contract. No PartialEq effect model is installed.",
+    "sites": [
+      "kernel/src/process/mod.rs:177:8"
+    ]
+  },
+  {
+    "function": "core::array::from_fn",
+    "cause": "missing contract",
+    "reason": "Invokes caller FnMut once per element; needs callback and partial-array destructor conditions. No accepted contract for this combination.",
+    "sites": [
+      "kernel/src/process/mod.rs:312:28"
+    ]
+  },
+  {
+    "function": "core::array::iter::{impl#5}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/mod.rs:314:17",
+      "kernel/src/syscall/misc.rs:68:23"
+    ]
+  },
+  {
+    "function": "core::cmp::PartialEq::ne",
+    "cause": "missing contract",
+    "reason": "Generic/reference PartialEq forwards to caller equality; requires its effect, not an unconditional primitive comparison contract. No PartialEq effect model is installed.",
+    "sites": [
+      "kernel/src/fs/locks.rs:30:21",
+      "kernel/src/fs/locks.rs:37:21",
+      "kernel/src/fs/locks.rs:45:32",
+      "kernel/src/process/elf.rs:29:8"
+    ]
+  },
+  {
+    "function": "core::cmp::impls::{impl#9}::eq",
+    "cause": "missing contract",
+    "reason": "Generic/reference PartialEq forwards to caller equality; requires its effect, not an unconditional primitive comparison contract. No PartialEq effect model is installed.",
+    "sites": [
+      "kernel/src/fs/cpio.rs:28:12",
+      "kernel/src/fs/mod.rs:279:27",
+      "kernel/src/fs/mod.rs:279:42",
+      "kernel/src/fs/proc.rs:82:20",
+      "kernel/src/fs/proc.rs:172:24"
+    ]
+  },
+  {
+    "function": "core::cmp::impls::{impl#9}::ne",
+    "cause": "missing contract",
+    "reason": "Generic/reference PartialEq forwards to caller equality; requires its effect, not an unconditional primitive comparison contract. No PartialEq effect model is installed.",
+    "sites": [
+      "kernel/src/fs/cpio.rs:12:12",
+      "kernel/src/fs/cpio.rs:12:41",
+      "kernel/src/fs/proc.rs:68:8"
+    ]
+  },
+  {
+    "function": "core::convert::{impl#3}::into",
+    "cause": "missing contract",
+    "reason": "Generic Into/From or residual error conversion may invoke caller code. The earlier unconditional conversion promise was removed; only TryFrom/TryInto array conversion effects are modeled.",
+    "sites": [
+      "kernel/src/vm/mod.rs:56:8"
+    ]
+  },
+  {
+    "function": "core::fmt::Write::write_fmt",
+    "cause": "missing contract",
+    "reason": "Formatting invokes Display/Debug and a sink; alloc formatting also unwraps fmt::Error. No model of the formatting argument vtable, callback success, and sink state.",
+    "sites": [
+      "kernel/src/fs/proc.rs:201:37",
+      "kernel/src/fs/proc.rs:210:33"
+    ]
+  },
+  {
+    "function": "core::fmt::{impl#13}::debug_c_like_enum_write_str",
+    "cause": "missing contract",
+    "reason": "core/fmt/mod.rs:2669 slices names at start_index and unwraps; requires an in-bounds UTF-8 boundary, a nonempty selected name, and panic-free formatting/sink. No string-layout predicate modeled.",
+    "sites": [
+      "kernel/src/error.rs:4:23"
+    ]
+  },
+  {
+    "function": "core::fmt::{impl#13}::debug_struct_field1_finish",
+    "cause": "missing contract",
+    "reason": "core/fmt/mod.rs:2566,2637: space-separated field names are unwrapped once per field. Malformed names panic independently of Debug/sink effects. Name/field cardinality is not modeled.",
+    "sites": [
+      "kernel/src/error.rs:48:23"
+    ]
+  },
+  {
+    "function": "core::intrinsics::discriminant_value",
+    "cause": "Flux limitation",
+    "reason": "Compiler-generated intrinsic without an available MIR effect; no axiom for unreachable/undefined behavior. Derived code must be handled by Flux.",
+    "sites": [
+      "kernel/src/error.rs:4:30",
+      "kernel/src/fs/locks.rs:7:23"
+    ]
+  },
+  {
+    "function": "core::intrinsics::unreachable",
+    "cause": "Flux limitation",
+    "reason": "Compiler-generated intrinsic without an available MIR effect; no axiom for unreachable/undefined behavior. Derived code must be handled by Flux.",
+    "sites": [
+      "kernel/src/fs/locks.rs:7:23"
+    ]
+  },
+  {
+    "function": "core::iter::adapters::enumerate::{impl#1}::fold",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/process/elf.rs:13:8"
+    ]
+  },
+  {
+    "function": "core::iter::adapters::enumerate::{impl#1}::next",
+    "cause": "missing contract",
+    "reason": "Enumerate::next IS contracted, but this instance has an inner iterator (e.g. Take<IterMut>) without finite/remaining/next_ok refinements. Its conditional effect correctly remains unproved.",
+    "sites": [
+      "kernel/src/syscall/misc.rs:217:34"
+    ]
+  },
+  {
+    "function": "core::iter::adapters::filter::{impl#3}::count",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/proc.rs:153:35"
+    ]
+  },
+  {
+    "function": "core::iter::adapters::take::{impl#1}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/syscall/mod.rs:359:31"
+    ]
+  },
+  {
+    "function": "core::iter::adapters::zip::{impl#1}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/syscall/misc.rs:73:34"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::any",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/signal.rs:39:25",
+      "kernel/src/signal.rs:58:5",
+      "kernel/src/syscall/misc.rs:119:25",
+      "kernel/src/syscall/misc.rs:139:16",
+      "kernel/src/vm/mod.rs:185:16",
+      "kernel/src/vm/mod.rs:442:16",
+      "kernel/src/vm/mod.rs:529:24"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::collect",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/file.rs:47:22",
+      "kernel/src/fs/proc.rs:125:21",
+      "kernel/src/sched.rs:41:18",
+      "kernel/src/vm/mod.rs:13:26",
+      "kernel/src/vm/mod.rs:21:30",
+      "kernel/src/vm/mod.rs:563:29",
+      "kernel/src/vm/mod.rs:653:28"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::find",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/file.rs:70:18",
+      "kernel/src/process/mod.rs:113:34",
+      "kernel/src/syscall/mod.rs:39:13"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::find_map",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/process/mod.rs:276:16",
+      "kernel/src/syscall/mod.rs:561:21"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::position",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/signal.rs:178:23"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::sum",
+    "cause": "missing contract",
+    "reason": "Iterator/Sum can invoke caller code and overflow primitive arithmetic; requires a prefix-sum bound and inner next effect. No unbounded arithmetic-sum promise.",
+    "sites": [
+      "kernel/src/time.rs:179:16"
+    ]
+  },
+  {
+    "function": "core::iter::traits::iterator::Iterator::zip",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/syscall/misc.rs:73:34"
+    ]
+  },
+  {
+    "function": "core::ops::function::FnMut::call_mut",
+    "cause": "real obligation",
+    "reason": "Caller-supplied callback must be checked; no unconditional FnMut contract.",
+    "sites": [
+      "kernel/src/fs/file.rs:84:19"
+    ]
+  },
+  {
+    "function": "core::option::{impl#0}::inspect",
+    "cause": "Flux limitation",
+    "reason": "Anonymous impl FnOnce parameter cannot be substituted with a named generic F in extern_spec (E0107); see probes/limitations/anonymous_closure.rs. No unconditional callback promise.",
+    "sites": [
+      "kernel/src/sched.rs:119:9"
+    ]
+  },
+  {
+    "function": "core::option::{impl#0}::is_some_and",
+    "cause": "Flux limitation",
+    "reason": "Anonymous impl FnOnce parameter cannot be substituted with a named generic F in extern_spec (E0107); see probes/limitations/anonymous_closure.rs. No unconditional callback promise.",
+    "sites": [
+      "kernel/src/fs/proc.rs:163:31",
+      "kernel/src/futex.rs:81:20",
+      "kernel/src/syscall/mod.rs:45:12"
+    ]
+  },
+  {
+    "function": "core::option::{impl#3}::cloned",
+    "cause": "missing contract",
+    "reason": "Calls Clone (including user implementations and captured destruction). No Clone effect model is installed for this generic method.",
+    "sites": [
+      "kernel/src/fs/proc.rs:35:19",
+      "kernel/src/fs/proc.rs:116:26",
+      "kernel/src/syscall/misc.rs:104:27"
+    ]
+  },
+  {
+    "function": "core::option::{impl#6}::clone",
+    "cause": "missing contract",
+    "reason": "Calls Clone (including user implementations and captured destruction). No Clone effect model is installed for this generic method.",
+    "sites": [
+      "kernel/src/sched.rs:105:17",
+      "kernel/src/vm/mod.rs:68:5"
+    ]
+  },
+  {
+    "function": "core::panicking::panic",
+    "cause": "real obligation",
+    "reason": "Explicit panic path; deliberately no contract excludes this report.",
+    "sites": [
+      "kernel/src/lib.rs:35:1"
+    ]
+  },
+  {
+    "function": "core::result::{impl#28}::from_residual",
+    "cause": "missing contract",
+    "reason": "Generic Into/From or residual error conversion may invoke caller code. The earlier unconditional conversion promise was removed; only TryFrom/TryInto array conversion effects are modeled.",
+    "sites": [
+      "kernel/src/vm/mod.rs:406:9"
+    ]
+  },
+  {
+    "function": "core::slice::iter::{impl#171}::position",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/vm/mod.rs:422:32"
+    ]
+  },
+  {
+    "function": "core::slice::iter::{impl#178}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/stream.rs:38:29",
+      "kernel/src/syscall/mod.rs:391:27"
+    ]
+  },
+  {
+    "function": "core::slice::iter::{impl#79}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/syscall/mod.rs:560:18"
+    ]
+  },
+  {
+    "function": "core::slice::{impl#0}::chunks_mut",
+    "cause": "missing contract",
+    "reason": "Chunk size must be nonzero; a remaining-length/chunk-index model was not installed. No unconditional contract for the zero-size panic.",
+    "sites": [
+      "kernel/src/syscall/mod.rs:560:18"
+    ]
+  },
+  {
+    "function": "core::slice::{impl#0}::contains",
+    "cause": "missing contract",
+    "reason": "Generic slice equality/search/fill invokes PartialEq or Clone (fill also replaces/drops values). No combined effect/destructor model for this API.",
+    "sites": [
+      "kernel/src/fs/mod.rs:349:30",
+      "kernel/src/signal.rs:61:20",
+      "kernel/src/signal.rs:181:28",
+      "kernel/src/signal.rs:196:48",
+      "kernel/src/syscall/misc.rs:51:26",
+      "kernel/src/syscall/misc.rs:69:55",
+      "kernel/src/syscall/misc.rs:78:16",
+      "kernel/src/syscall/mod.rs:34:13",
+      "kernel/src/syscall/mod.rs:335:32"
+    ]
+  },
+  {
+    "function": "core::slice::{impl#0}::fill",
+    "cause": "missing contract",
+    "reason": "Generic slice equality/search/fill invokes PartialEq or Clone (fill also replaces/drops values). No combined effect/destructor model for this API.",
+    "sites": [
+      "kernel/src/fs/file.rs:190:17",
+      "kernel/src/fs/mod.rs:85:17"
+    ]
+  },
+  {
+    "function": "core::slice::{impl#0}::strip_suffix",
+    "cause": "missing contract",
+    "reason": "Generic slice equality/search/fill invokes PartialEq or Clone (fill also replaces/drops values). No combined effect/destructor model for this API.",
+    "sites": [
+      "kernel/src/process/elf.rs:87:24"
+    ]
+  },
+  {
+    "function": "core::str::iter::{impl#62}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/mod.rs:162:17"
+    ]
+  },
+  {
+    "function": "core::str::iter::{impl#65}::next",
+    "cause": "missing contract",
+    "reason": "No validated finite-state/effect model for this iterator adapter or source (including Clone/Drop, comparison, size_hint and consumer callbacks where used). Filter chains also trigger the reduced projection ICE; generic iterators may be infinite or non-fused.",
+    "sites": [
+      "kernel/src/fs/proc.rs:125:21",
+      "kernel/src/process/mod.rs:179:20"
+    ]
+  },
+  {
+    "function": "core::str::traits::{impl#4}::index",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/proc.rs:230:34"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::parse",
+    "cause": "missing contract",
+    "reason": "Generic FromStr is caller code; requires a FromStr effect model. No unconditional parse contract.",
+    "sites": [
+      "kernel/src/fs/proc.rs:34:14",
+      "kernel/src/fs/proc.rs:55:14",
+      "kernel/src/fs/proc.rs:230:30"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::rsplit",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/proc.rs:125:21",
+      "kernel/src/process/mod.rs:179:20"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::rsplit_once",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/mod.rs:271:26",
+      "kernel/src/syscall/files.rs:61:18"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::split",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/mod.rs:162:17"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::split_once",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/proc.rs:24:22",
+      "kernel/src/fs/proc.rs:30:9",
+      "kernel/src/process/mod.rs:272:32"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::starts_with",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/mod.rs:156:21",
+      "kernel/src/fs/mod.rs:258:19",
+      "kernel/src/fs/proc.rs:46:9",
+      "kernel/src/fs/proc.rs:68:28",
+      "kernel/src/fs/proc.rs:229:22",
+      "kernel/src/syscall/files.rs:17:18",
+      "kernel/src/syscall/mod.rs:144:26"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::strip_prefix",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/proc.rs:24:22",
+      "kernel/src/fs/proc.rs:28:21",
+      "kernel/src/fs/proc.rs:29:42",
+      "kernel/src/fs/proc.rs:52:20",
+      "kernel/src/process/mod.rs:278:23"
+    ]
+  },
+  {
+    "function": "core::str::{impl#0}::trim_end_matches",
+    "cause": "missing contract",
+    "reason": "Pattern/Searcher can invoke caller code; no validated Pattern effect and UTF-8 boundary/remaining-string model. The trait is not treated as universally panic-free.",
+    "sites": [
+      "kernel/src/fs/mod.rs:270:16",
+      "kernel/src/fs/proc.rs:120:21"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::_::{impl#35}::bits",
+    "cause": "missing contract",
+    "reason": "Generated architectural default/bitflag implementation not independently audited through macro expansion; no hardware or generated-layout axiom.",
+    "sites": [
+      "kernel/src/process/mod.rs:232:36"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#10}::clone",
+    "cause": "missing contract",
+    "reason": "FpuContext needs area_size <= 4096 and the initialized XSAVE/FXSAVE layout. Load/save additionally need valid CPU feature/control state, valid user-supplied context bits, and panic-free logging. No invariant covering all byte mutations/hardware paths.",
+    "sites": [
+      "kernel/src/signal.rs:248:9"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#1}::load",
+    "cause": "missing contract",
+    "reason": "FS/GS hardware access needs supported/enabled FSGSBASE or valid MSR context, a valid address on load, and the IRQ guard where required. No hardware-state model; stored new/addr accessors are separately contracted.",
+    "sites": [
+      "kernel/src/process/mod.rs:154:9",
+      "kernel/src/syscall/mod.rs:517:21"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#1}::save",
+    "cause": "missing contract",
+    "reason": "FS/GS hardware access needs supported/enabled FSGSBASE or valid MSR context, a valid address on load, and the IRQ guard where required. No hardware-state model; stored new/addr accessors are separately contracted.",
+    "sites": [
+      "kernel/src/process/mod.rs:142:9"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#26}::default",
+    "cause": "missing contract",
+    "reason": "Generated architectural default/bitflag implementation not independently audited through macro expansion; no hardware or generated-layout axiom.",
+    "sites": [
+      "kernel/src/process/mod.rs:89:17"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#2}::load",
+    "cause": "missing contract",
+    "reason": "FS/GS hardware access needs supported/enabled FSGSBASE or valid MSR context, a valid address on load, and the IRQ guard where required. No hardware-state model; stored new/addr accessors are separately contracted.",
+    "sites": [
+      "kernel/src/process/mod.rs:155:9",
+      "kernel/src/syscall/mod.rs:520:21"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#2}::save",
+    "cause": "missing contract",
+    "reason": "FS/GS hardware access needs supported/enabled FSGSBASE or valid MSR context, a valid address on load, and the IRQ guard where required. No hardware-state model; stored new/addr accessors are separately contracted.",
+    "sites": [
+      "kernel/src/process/mod.rs:143:9"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#31}::default",
+    "cause": "missing contract",
+    "reason": "Generated architectural default/bitflag implementation not independently audited through macro expansion; no hardware or generated-layout axiom.",
+    "sites": [
+      "kernel/src/process/mod.rs:90:17"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#8}::as_bytes",
+    "cause": "missing contract",
+    "reason": "FpuContext needs area_size <= 4096 and the initialized XSAVE/FXSAVE layout. Load/save additionally need valid CPU feature/control state, valid user-supplied context bits, and panic-free logging. No invariant covering all byte mutations/hardware paths.",
+    "sites": [
+      "kernel/src/signal.rs:251:22",
+      "kernel/src/signal.rs:254:18"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#8}::as_bytes_mut",
+    "cause": "missing contract",
+    "reason": "FpuContext needs area_size <= 4096 and the initialized XSAVE/FXSAVE layout. Load/save additionally need valid CPU feature/control state, valid user-supplied context bits, and panic-free logging. No invariant covering all byte mutations/hardware paths.",
+    "sites": [
+      "kernel/src/signal.rs:343:29"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#8}::load",
+    "cause": "missing contract",
+    "reason": "FpuContext needs area_size <= 4096 and the initialized XSAVE/FXSAVE layout. Load/save additionally need valid CPU feature/control state, valid user-supplied context bits, and panic-free logging. No invariant covering all byte mutations/hardware paths.",
+    "sites": [
+      "kernel/src/process/mod.rs:156:9",
+      "kernel/src/signal.rs:300:9",
+      "kernel/src/signal.rs:347:9"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#8}::new",
+    "cause": "missing contract",
+    "reason": "FpuContext needs area_size <= 4096 and the initialized XSAVE/FXSAVE layout. Load/save additionally need valid CPU feature/control state, valid user-supplied context bits, and panic-free logging. No invariant covering all byte mutations/hardware paths.",
+    "sites": [
+      "kernel/src/process/mod.rs:91:18",
+      "kernel/src/signal.rs:299:20",
+      "kernel/src/signal.rs:342:23"
+    ]
+  },
+  {
+    "function": "ostd::arch::cpu::context::{impl#8}::save",
+    "cause": "missing contract",
+    "reason": "FpuContext needs area_size <= 4096 and the initialized XSAVE/FXSAVE layout. Load/save additionally need valid CPU feature/control state, valid user-supplied context bits, and panic-free logging. No invariant covering all byte mutations/hardware paths.",
+    "sites": [
+      "kernel/src/process/mod.rs:144:9"
+    ]
+  },
+  {
+    "function": "ostd::console::early_print",
+    "cause": "missing contract",
+    "reason": "ostd console/mod.rs:12 unwraps write_fmt; requires panic-free formatters, writer returning Ok, initialized serial/CPU lock state. No unconditional formatting effect.",
+    "sites": [
+      "kernel/src/fs/file.rs:220:17",
+      "kernel/src/lib.rs:38:5",
+      "kernel/src/lib.rs:45:13"
+    ]
+  },
+  {
+    "function": "ostd::log::logger::set_max_level",
+    "cause": "missing contract",
+    "reason": "Logger bridge maps into the external log crate; its transitive implementation was not audited. Sequential calls are also required for OSTD/log level coherence.",
+    "sites": [
+      "kernel/src/lib.rs:37:5"
+    ]
+  },
+  {
+    "function": "ostd::mm::frame::{impl#10}::clone",
+    "cause": "missing contract",
+    "reason": "frame/meta.rs:310: last_ref_cnt < i64::MAX excludes overflow path. OSTD abort calls poweroff/logging and may panic; no frame-refcount ghost state or trusted abort axiom.",
+    "sites": [
+      "kernel/src/fs/mod.rs:107:12",
+      "kernel/src/vm/mod.rs:76:5",
+      "kernel/src/vm/mod.rs:341:13",
+      "kernel/src/vm/mod.rs:347:12"
+    ]
+  },
+  {
+    "function": "ostd::mm::io::{impl#2}::atomic_load",
+    "cause": "missing contract",
+    "reason": "mm/io/mod.rs:565: if remaining >= size_of(T), source address must be aligned to align_of(T); PodAtomic implementation must be panic-free. Remaining bytes are modeled, addresses are not.",
+    "sites": [
+      "kernel/src/vm/mod.rs:598:16"
+    ]
+  },
+  {
+    "function": "ostd::mm::io::{impl#6}::atomic_compare_exchange",
+    "cause": "missing contract",
+    "reason": "mm/io/mod.rs:843: if enough bytes, reader and writer must address the same location and it must be aligned to align_of(T); PodAtomic and Eq must be panic-free. No address-equality ghost state.",
+    "sites": [
+      "kernel/src/vm/mod.rs:596:16"
+    ]
+  },
+  {
+    "function": "ostd::mm::page_prop::_::{impl#35}::from_bits_truncate",
+    "cause": "missing contract",
+    "reason": "Generated PageFlags bitflags operators lack a pinned macro-expansion audit; the direct PageProperty::new_user constructor is separately contracted. No generic bitflags dependency retained.",
+    "sites": [
+      "kernel/src/vm/mod.rs:343:17"
+    ]
+  },
+  {
+    "function": "ostd::mm::page_prop::_::{impl#40}::bitor",
+    "cause": "missing contract",
+    "reason": "Generated PageFlags bitflags operators lack a pinned macro-expansion audit; the direct PageProperty::new_user constructor is separately contracted. No generic bitflags dependency retained.",
+    "sites": [
+      "kernel/src/vm/mod.rs:343:17"
+    ]
+  },
+  {
+    "function": "ostd::mm::tlb::{impl#0}::dispatch_tlb_flush",
+    "cause": "missing contract",
+    "reason": "dispatch requires initialized CPU/IPI state and panic-free queue/flush callbacks. sync requires local IRQs enabled when an IPI sender exists (PendingIpis::wait); no pending-IPI state index. See mm/tlb.rs:82,134.",
+    "sites": [
+      "kernel/src/vm/mod.rs:217:9",
+      "kernel/src/vm/mod.rs:337:9"
+    ]
+  },
+  {
+    "function": "ostd::mm::tlb::{impl#0}::sync_tlb_flush",
+    "cause": "missing contract",
+    "reason": "dispatch requires initialized CPU/IPI state and panic-free queue/flush callbacks. sync requires local IRQs enabled when an IPI sender exists (PendingIpis::wait); no pending-IPI state index. See mm/tlb.rs:82,134.",
+    "sites": [
+      "kernel/src/vm/mod.rs:218:9",
+      "kernel/src/vm/mod.rs:338:9"
+    ]
+  },
+  {
+    "function": "ostd::mm::vm_space::{impl#0}::activate",
+    "cause": "missing contract",
+    "reason": "mm/vm_space.rs:129: IRQ guard, initialized CPU locals/page tables, and panic-free destruction/RCU of the previously activated space are required. No old-active-space state model.",
+    "sites": [
+      "kernel/src/process/mod.rs:152:9",
+      "kernel/src/process/mod.rs:166:9"
+    ]
+  },
+  {
+    "function": "ostd::power::poweroff",
+    "cause": "missing contract",
+    "reason": "power.rs:102 calls an injected handler, logging and IPI allocation on fallback; no verified effects/success model for these hooks. Divergence is not assumed to exclude panic.",
+    "sites": [
+      "kernel/src/lib.rs:35:1",
+      "kernel/src/lib.rs:46:13"
+    ]
+  },
+  {
+    "function": "ostd::task::scheduler::enable_preemption_on_cpu",
+    "cause": "missing contract",
+    "reason": "Installs timer callback invoking scheduler/local-runqueue methods. Requires initialized CPU timer/scheduler state and panic-free deferred callbacks; no timer-registration model.",
+    "sites": [
+      "kernel/src/sched.rs:51:5"
+    ]
+  },
+  {
+    "function": "ostd::task::scheduler::info::{impl#0}::set_if_is_none",
+    "cause": "missing contract",
+    "reason": "scheduler/info.rs:39 converts an observed CPU ID with unwrap; requires stored non-sentinel IDs remain below current num_cpus. No cross-CPU initialization/value invariant.",
+    "sites": [
+      "kernel/src/sched.rs:56:19",
+      "kernel/src/sched.rs:61:16"
+    ]
+  },
+  {
+    "function": "ostd::user::{impl#1}::execute",
+    "cause": "missing contract",
+    "reason": "UserMode::execute requires may sleep, panic-free hooks/scheduler/IRQ handling, and handled hardware exceptions. arch context/mod.rs:389 explicitly panics for unhandled exceptions; may sleep alone is insufficient.",
+    "sites": [
+      "kernel/src/process/mod.rs:220:22"
+    ]
+  },
+  {
+    "function": "ostd::util::id_set::Id::as_usize",
+    "cause": "missing contract",
+    "reason": "Open Id trait default forwards through a caller-provided Into<u32>; no blanket effect for arbitrary Id implementations.",
+    "sites": [
+      "kernel/src/sched.rs:57:37"
+    ]
+  },
+  {
+    "function": "spin::once::{impl#4}::call_once",
+    "cause": "missing contract",
+    "reason": "Once::call_once requires a panic-free initializer AND an unpoisoned Once. A prior initializer panic is remembered; no poison-state index is modeled. Once::get is separately contracted.",
+    "sites": [
+      "kernel/src/fs/mod.rs:304:5",
+      "kernel/src/time.rs:156:18"
+    ]
+  },
+  {
+    "function": "zerocopy::FromZeros::new_zeroed",
+    "cause": "missing contract",
+    "reason": "Not core/alloc/OSTD: zerocopy trait defaults include generic layout/size assertions. No audited layout predicates for these blanket traits; do not infer panic-freedom merely from safe Rust.",
+    "sites": [
+      "kernel/src/vm/mod.rs:405:25"
+    ]
+  },
+  {
+    "function": "zerocopy::IntoBytes::as_bytes",
+    "cause": "missing contract",
+    "reason": "Not core/alloc/OSTD: zerocopy trait defaults include generic layout/size assertions. No audited layout predicates for these blanket traits; do not infer panic-freedom merely from safe Rust.",
+    "sites": [
+      "kernel/src/vm/mod.rs:411:26"
+    ]
+  },
+  {
+    "function": "zerocopy::IntoBytes::as_mut_bytes",
+    "cause": "missing contract",
+    "reason": "Not core/alloc/OSTD: zerocopy trait defaults include generic layout/size assertions. No audited layout predicates for these blanket traits; do not infer panic-freedom merely from safe Rust.",
+    "sites": [
+      "kernel/src/vm/mod.rs:406:25"
+    ]
+  }
+]

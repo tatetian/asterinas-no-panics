@@ -38,6 +38,12 @@
   - [Related Work](discussion/related-work.md)
   - [Research Agenda](discussion/research.md)
 
+# Validation
+
+- [A Kernel-Scale Experiment: MiniAsterinas](experiment/README.md)
+  - [Finding the Panics](experiment/bugs.md)
+  - [Proving It Panic-Free](experiment/proof.md)
+
 # Appendix
 
 - [Appendix: Notes and Intermediate Results](appendix/README.md)

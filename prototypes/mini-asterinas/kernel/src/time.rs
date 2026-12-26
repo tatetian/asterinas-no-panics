@@ -30,16 +30,23 @@ pub static IDLE_NS: AtomicU64 = AtomicU64::new(0);
 static WORK: ostd::sync::WaitQueue = ostd::sync::WaitQueue::new();
 
 /// The interrupt only touches IRQ-safe locks and OSTD wakers.
-pub fn init() {
+pub fn init() -> Result<()> {
     now();
     ostd::timer::register_callback_on_cpu(|| {
-        if ostd::task::Task::current().is_some_and(|t| t.data().is::<crate::sched::Idle>()) {
+        let current = ostd::task::Task::current();
+        if let Some(task) = &current
+            && crate::sched::is_idle(task)
+        {
             IDLE_NS.fetch_add(1_000_000, Ordering::Relaxed);
         }
-        if let Some(task) = ostd::task::Task::current()
-            && let Some(t) = task.data().downcast_ref::<Arc<Thread>>()
+        if let Some(task) = &current
+            && let Some(t) = crate::process::thread_of(task)
         {
-            let index = usize::from(!t.in_user.load(Ordering::Relaxed));
+            let index = if t.in_user.load(Ordering::Relaxed) {
+                0
+            } else {
+                1
+            };
             t.cpu[index].fetch_add(1_000_000, Ordering::Relaxed);
             t.process.cpu[index].fetch_add(1_000_000, Ordering::Relaxed);
             if t.process.timer.disable_irq().lock().iter().any(|timer| {
@@ -57,7 +64,10 @@ pub fn init() {
         let now = now();
         let mut queue = DEADLINES.disable_irq().lock();
         while queue.first_key_value().is_some_and(|(key, _)| key.0 <= now) {
-            match queue.pop_first().unwrap().1 {
+            let Some((_, wake)) = queue.pop_first() else {
+                break;
+            };
+            match wake {
                 Wake::Task(waker) => {
                     waker.wake_up();
                     EXPIRED.disable_irq().lock().push(Wake::Task(waker));
@@ -86,12 +96,12 @@ pub fn init() {
                 if timer.deadline == 0 || timer.deadline > now {
                     continue;
                 }
-                timer.deadline = if timer.interval == 0 {
+                let interval = timer.interval;
+                timer.deadline = if interval == 0 {
                     0
                 } else {
                     timer.deadline.saturating_add(
-                        ((now - timer.deadline) / timer.interval + 1)
-                            .saturating_mul(timer.interval),
+                        ((now - timer.deadline) / interval + 1).saturating_mul(interval),
                     )
                 };
                 if timer.signal != 0 {
@@ -100,21 +110,30 @@ pub fn init() {
             }
             arm(&process, &timers);
             drop(timers);
-            for (signal, value) in signals {
-                let thread = crate::process::THREADS
-                    .lock()
-                    .values()
-                    .filter(|t| t.process.pid == process.pid)
-                    .min_by_key(|t| t.signals.lock().mask & (1 << (signal - 1)) != 0)
-                    .cloned();
+            for &(signal, value) in signals.iter() {
+                let thread = {
+                    let threads = crate::process::THREADS.lock();
+                    let mut selected = None;
+                    let mut selected_masked = true;
+                    for candidate in threads.values() {
+                        if candidate.process.pid == process.pid {
+                            let masked = candidate.signals.lock().mask & (1 << (signal - 1)) != 0;
+                            if selected.is_none() || (selected_masked && !masked) {
+                                selected = Some(candidate);
+                                selected_masked = masked;
+                            }
+                        }
+                    }
+                    selected.cloned()
+                };
                 if let Some(thread) = thread {
                     crate::signal::queue(&thread, signal, -2, value);
                 }
             }
         }
     })
-    .spawn()
-    .expect("timer worker");
+    .spawn()?;
+    Ok(())
 }
 
 /// CPU timer clocks: zero is monotonic, one is user time, two is user plus system.
@@ -133,12 +152,12 @@ fn timer_now(process: &crate::process::Process, clock: usize) -> u64 {
 
 /// Keeps one wall-clock queue entry per process, at its earliest timer deadline.
 fn arm(process: &Arc<crate::process::Process>, timers: &[Timer]) {
-    let deadline = timers
-        .iter()
-        .filter(|t| t.clock == 0 && t.deadline != 0)
-        .map(|t| t.deadline)
-        .min()
-        .unwrap_or(0);
+    let mut deadline = 0;
+    for timer in timers.iter() {
+        if timer.clock == 0 && timer.deadline != 0 && (deadline == 0 || timer.deadline < deadline) {
+            deadline = timer.deadline;
+        }
+    }
     let mut queue = DEADLINES.disable_irq().lock();
     queue.retain(|key, _| key.1 != process.pid as u64);
     if deadline != 0 {
@@ -151,10 +170,13 @@ fn arm(process: &Arc<crate::process::Process>, timers: &[Timer]) {
 
 /// Clamps the calibrated counter across CPUs to preserve monotonicity.
 pub fn now() -> u64 {
-    static START: spin::Once<u64> = spin::Once::new();
+    static START: AtomicU64 = AtomicU64::new(0);
     static LAST: AtomicU64 = AtomicU64::new(0);
-    let start = *START.call_once(ostd::arch::read_tsc);
-    let ticks = ostd::arch::read_tsc().saturating_sub(start);
+    let counter = ostd::arch::read_tsc();
+    let start = START
+        .compare_exchange(0, counter, Ordering::Relaxed, Ordering::Relaxed)
+        .map_or_else(|start| start, |_| counter);
+    let ticks = counter.saturating_sub(start);
     let nanos = ((ticks as u128 * 1_000_000_000) / ostd::arch::tsc_freq().max(1) as u128) as u64;
     LAST.fetch_max(nanos, Ordering::Relaxed).max(nanos)
 }
@@ -174,9 +196,9 @@ pub fn clock(id: usize) -> Result<u64> {
     match id {
         0 | 5 => Ok(now() + 1_800_000_000_000_000_000),
         2 | 3 => {
-            let t = crate::process::current();
+            let t = crate::process::current().ok_or(Error(Errno::EINVAL))?;
             let cpu = if id == 2 { &t.process.cpu } else { &t.cpu };
-            Ok(cpu.iter().map(|v| v.load(Ordering::Relaxed)).sum())
+            Ok(cpu[0].load(Ordering::Relaxed) + cpu[1].load(Ordering::Relaxed))
         }
         1 | 4 | 6 | 7 => Ok(now()),
         _ => {
@@ -305,14 +327,19 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             let now = timer_now(&t.process, which);
             let old = {
                 let mut timers = t.process.timer.disable_irq().lock();
-                let old = timers[which];
+                let slot = timers.get_mut(which).ok_or(Error(Errno::EINVAL))?;
+                let old = *slot;
                 if let Some(mut value) = value {
                     if value.deadline != 0 {
                         value.deadline = now.saturating_add(value.deadline);
                     }
                     value.clock = which;
-                    value.signal = [14, 26, 27][which];
-                    timers[which] = value;
+                    value.signal = match which {
+                        0 => 14,
+                        1 => 26,
+                        _ => 27,
+                    };
+                    *slot = value;
                     arm(&t.process, &timers);
                 }
                 old
@@ -415,10 +442,10 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
                 }
             };
             let mut usage = [0u64; 18];
-            for i in 0..2 {
-                let ns = cpu[i].load(Ordering::Relaxed);
-                usage[i * 2] = ns / 1_000_000_000;
-                usage[i * 2 + 1] = ns % 1_000_000_000 / 1000;
+            for (i, counter) in cpu.iter().enumerate() {
+                let ns = counter.load(Ordering::Relaxed);
+                *usage.get_mut(i * 2).ok_or(Error(Errno::EINVAL))? = ns / 1_000_000_000;
+                *usage.get_mut(i * 2 + 1).ok_or(Error(Errno::EINVAL))? = ns % 1_000_000_000 / 1000;
             }
             vm.store(a[1], &usage)?;
         }

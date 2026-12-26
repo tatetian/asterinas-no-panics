@@ -223,7 +223,52 @@ and likewise in `ctx-effects-v2/` for the second iteration. The driver is a
 `rustc_private` program built against the kernel's pinned nightly; it is interposed with
 `RUSTC_WRAPPER` on an ordinary `cargo check` of the kernel.
 
-## H.10 This book
+## H.10 The MiniAsterinas experiment
+
+The [kernel-scale experiment](../experiment/README.md) lives in
+`no-panic/prototypes/mini-asterinas/`. It builds against a pinned Asterinas clone that the
+setup script fetches.
+
+```sh
+cd no-panic/prototypes/mini-asterinas
+scripts/setup.sh                 # clone the pinned Asterinas tree and build its cargo-osdk
+export PATH=$PWD/.osdk/bin:/path/to/qemu/bin:$PATH
+export VDSO_LIBRARY_DIR=/path/to/linux_vdso CARGO_NET_OFFLINE=true
+(cd kernel && cargo osdk build --release)        # the kernel ELF
+
+scripts/build_tests.sh           # build the regression and LTP test programs
+scripts/run.py regression --expect tests/regression.expected
+scripts/run.py ltp --expect tests/ltp.expected
+```
+
+Phase 2, the panics:
+
+```sh
+scripts/repro.py --expect-ok            # every recorded bug survives on the fixed kernel
+scripts/repro.py --kernel OLD_ELF       # an older kernel: shows which programs stop it
+cat panics/summary.md                    # the six bugs, by finding method
+scripts/fuzz.py --kernel target/osdk/mini-asterinas/mini-asterinas-osdk-bin.elf \
+    --seeds 1500 --machines 2 --calls 500
+```
+
+Phase 3, the proof. It needs the patched Flux of [H.5](#h5-flux-on-a-kernel-crate):
+
+```sh
+export FLUX_SRC=/path/to/flux FLUX_SYSROOT=/path/to/flux/sysroot
+proof/setup.sh                   # assembles build/proof from the kernel and the contracts
+cd build/proof
+python3 minicheck.py . --full --out out --timeout 15   # the proof: 0 reports, about 1 minute
+python3 coverage.py              # the functions that were not checked
+python3 mutants.py               # puts known mistakes back; all must be rejected
+python3 canary.py                # the test for contradictory contracts
+cd ../..
+proof/sleep/check.py             # sleeping in atomic mode: no report
+proof/sleep/check.py --mutant    # with bug 5 put back: two reports
+```
+
+`proof/README.md` describes the assumptions; `proof/flux/specs/ledger.json` lists all contracts.
+
+## H.11 This book
 
 ```sh
 cd no-panic
@@ -241,7 +286,7 @@ ablation write-ups, the context-prototype summaries — are written by hand from
 reports and are kept there only because several chapters include them.
 `prototypes/taxonomy/weighted.py` recomputes the weighted census estimates.
 
-## H.11 Disk and time budget
+## H.12 Disk and time budget
 
 | Job | Time | Disk |
 |---|---|---|
@@ -251,3 +296,5 @@ reports and are kept there only because several chapters include them.
 | Flux on a small crate or a filtered module | seconds | — |
 | Pattern suite, both tools | a few minutes | negligible |
 | Ghost-context extraction + analysis | minutes | ~0.5 GB target directory |
+| MiniAsterinas: proof / all mistakes put back / contradiction test | 1 min / 3 min / 3 min | ~2.5 GB |
+| MiniAsterinas: both test suites | 1 min | negligible |

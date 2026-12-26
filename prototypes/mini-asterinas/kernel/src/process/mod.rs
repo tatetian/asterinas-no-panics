@@ -77,9 +77,13 @@ pub struct Thread {
 }
 
 /// Architecture state saved across scheduling and signal delivery.
+///
+/// The verifier checks that `fpu` always holds an image that the processor accepts.
+#[cfg_attr(flux, flux::refined_by())]
 pub struct Arch {
     pub fs: FsBase,
     pub gs: GsBase,
+    #[cfg_attr(flux, flux::field(FpuContext[true]))]
     pub fpu: FpuContext,
 }
 
@@ -125,21 +129,37 @@ impl Thread {
     }
 }
 
-pub fn current() -> Arc<Thread> {
-    try_current().expect("no current thread")
+/// The thread behind a task, or `None` for a task that is not a thread (boot and the workers).
+///
+/// Trusted: Flux cannot give a contract to the methods of `dyn Any`, which only compare type
+/// identifiers.
+#[cfg_attr(flux, flux::trusted)]
+#[cfg_attr(flux, flux::no_panic)]
+pub fn thread_of(task: &Task) -> Option<&Arc<Thread>> {
+    task.data().downcast_ref::<Arc<Thread>>()
 }
 
-/// The running thread, or `None` in a task that is not a thread (boot and the workers).
-pub fn try_current() -> Option<Arc<Thread>> {
-    Task::current()?
-        .data()
-        .downcast_ref::<Arc<Thread>>()
-        .cloned()
+/// The running thread, if the running task is one.
+pub fn current() -> Option<Arc<Thread>> {
+    let task = Task::current()?;
+    let thread = thread_of(&task)?;
+    Some(thread.clone())
+}
+
+/// A resource limit of the running thread. A task that is not a thread has none.
+pub fn limit(index: usize) -> usize {
+    let Some(thread) = current() else {
+        return usize::MAX;
+    };
+    let limits = thread.process.limits.lock();
+    limits
+        .get(index)
+        .map_or(usize::MAX, |limit| limit[0] as usize)
 }
 
 pub fn save(guard: &DisabledLocalIrqGuard) {
     if let Some(task) = Task::current()
-        && let Some(thread) = task.data().downcast_ref::<Arc<Thread>>()
+        && let Some(thread) = thread_of(&task)
     {
         let mut arch = thread.arch.disable_irq().lock();
         arch.fs.save();
@@ -150,9 +170,9 @@ pub fn save(guard: &DisabledLocalIrqGuard) {
 
 pub fn restore(guard: &DisabledLocalIrqGuard) {
     if let Some(task) = Task::current()
-        && let Some(thread) = task.data().downcast_ref::<Arc<Thread>>()
+        && let Some(thread) = thread_of(&task)
     {
-        thread.vm().space.activate(guard);
+        thread.vm().activate(guard);
         let arch = thread.arch.disable_irq().lock();
         arch.fs.load();
         arch.gs.load(guard);
@@ -166,7 +186,7 @@ impl UserModeHooks for Thread {
     }
 
     fn pre_user_run(&self, guard: &DisabledLocalIrqGuard) {
-        self.vm().space.activate(guard);
+        self.vm().activate(guard);
     }
 }
 
@@ -200,6 +220,21 @@ fn spawn(thread: Arc<Thread>, context: UserContext) -> Result<()> {
     Ok(())
 }
 
+/// Reports a fault to the thread that caused it. Returns true if that ended the thread.
+fn raise_fault(thread: &Arc<Thread>, signal: usize, code: i32, addr: usize) -> bool {
+    let blocked = thread.signals.lock().mask & (1 << (signal - 1)) != 0;
+    let ignored = match thread.process.actions.lock().get(signal - 1) {
+        Some(action) => action[0] == 1,
+        None => false,
+    };
+    if blocked || ignored {
+        exit(thread, signal as i32, true);
+        return true;
+    }
+    crate::signal::queue(thread, signal, code, addr);
+    false
+}
+
 /// Alternates user execution with syscall, fault and signal handling.
 fn run(thread: Arc<Thread>, context: UserContext) {
     {
@@ -219,6 +254,15 @@ fn run(thread: Arc<Thread>, context: UserContext) {
                 continue;
             }
         }
+        // IRETQ faults in kernel mode if this address is not canonical. A program can choose it
+        // with a signal frame, a signal handler, an ELF entry point, or a last system call that
+        // ends exactly at the top of user space, so the check is here, where all of them meet.
+        if user.context().rip() >= crate::vm::TOP {
+            if raise_fault(&thread, 11, 128, 0) {
+                break;
+            }
+            continue;
+        }
         thread.in_user.store(true, Ordering::Relaxed);
         let reason = user.execute(&*thread);
         thread.in_user.store(false, Ordering::Relaxed);
@@ -229,7 +273,9 @@ fn run(thread: Arc<Thread>, context: UserContext) {
                 }
             }
             ReturnReason::UserException => {
-                let exception = user.context_mut().take_exception().unwrap();
+                let Some(exception) = user.context_mut().take_exception() else {
+                    continue;
+                };
                 let (signal, code, addr) = match exception {
                     CpuException::PageFault(info) => {
                         let bits = info.error_code.bits();
@@ -255,12 +301,9 @@ fn run(thread: Arc<Thread>, context: UserContext) {
                     CpuException::StackSegmentFault(..) => (7, 128, 0),
                     _ => (11, 128, 0),
                 };
-                let blocked = thread.signals.lock().mask & (1 << (signal - 1)) != 0;
-                if blocked || thread.process.actions.lock()[signal - 1][0] == 1 {
-                    exit(&thread, signal as i32, true);
+                if raise_fault(&thread, signal, code, addr) {
                     break;
                 }
-                crate::signal::queue(&thread, signal, code, addr);
             }
             ReturnReason::KernelEvent => {}
         }
@@ -281,7 +324,7 @@ pub fn boot() -> Result<()> {
         .find_map(|s| s.strip_prefix("init="))
         .unwrap_or("/init");
     let mut args = vec![path.to_string()];
-    args.extend(arguments.split_whitespace().map(ToString::to_string));
+    args.extend(arguments.split_whitespace().map(|word| word.to_string()));
     let (vm, context) = elf::load("/", path, args, vec!["PATH=/bin:/test".to_string()])?;
     let process = Arc::new(Process {
         pid: 1,
@@ -365,91 +408,8 @@ pub fn clone_task(
     };
     let pid = NEXT_PID.fetch_add(1, Ordering::Relaxed);
     let same_process = flags & CLONE_THREAD != 0;
-    let process = if same_process {
-        thread.process.clone()
-    } else {
-        let mut state = thread.process.state.lock().clone();
-        state.status = None;
-        state.event = None;
-        if flags & CLONE_PARENT == 0 {
-            state.exit_signal = (flags & 255) as u32;
-        }
-        Arc::new(Process {
-            pid,
-            cpu: Default::default(),
-            children_cpu: Default::default(),
-            parent: AtomicU32::new(if flags & CLONE_PARENT != 0 {
-                thread.process.parent.load(Ordering::Relaxed)
-            } else {
-                thread.process.pid
-            }),
-            state: Mutex::new(state),
-            vm: SpinLock::new(if flags & CLONE_VM != 0 {
-                thread.vm()
-            } else {
-                thread.vm().fork()?
-            }),
-            files: SpinLock::new(if flags & CLONE_FILES != 0 {
-                thread.files()
-            } else {
-                Arc::new(Mutex::new(thread.files().lock().clone()))
-            }),
-            execing: AtomicU32::new(0),
-            actions: if flags & CLONE_SIGHAND != 0 {
-                thread.process.actions.clone()
-            } else {
-                Arc::new(Mutex::new(*thread.process.actions.lock()))
-            },
-            killed: AtomicI32::new(0),
-            stopped: AtomicBool::new(false),
-            timer: SpinLock::new(vec![Default::default(); 3]),
-            fs: if flags & CLONE_FS != 0 {
-                thread.process.fs.clone()
-            } else {
-                Arc::new(Mutex::new(thread.process.fs.lock().clone()))
-            },
-            subreaper: AtomicBool::new(false),
-            groups: Mutex::new(thread.process.groups.lock().clone()),
-            limits: Mutex::new(*thread.process.limits.lock()),
-        })
-    };
-    let mut arch = {
-        let guard = ostd::irq::disable_local();
-        save(&guard);
-        let arch = thread.arch.disable_irq().lock();
-        Arch {
-            fs: arch.fs,
-            gs: arch.gs,
-            fpu: arch.fpu.clone(),
-        }
-    };
-    if flags & CLONE_SETTLS != 0 {
-        // A non-canonical base would fault WRFSBASE in kernel mode, as arch_prctl(SET_FS) knows.
-        if tls >= crate::vm::TOP {
-            return_errno!(EINVAL);
-        }
-        arch.fs = FsBase::new(tls);
-    }
-    let mut signals = crate::signal::Signals::new();
-    signals.mask = thread.signals.lock().mask;
-    let child = Arc::new(Thread {
-        tid: AtomicU32::new(pid),
-        cpu: Default::default(),
-        in_user: AtomicBool::new(false),
-        blocked: AtomicBool::new(false),
-        process: process.clone(),
-        arch: SpinLock::new(arch),
-        clear_tid: AtomicUsize::new(if flags & CLONE_CHILD_CLEARTID != 0 {
-            ctid
-        } else {
-            0
-        }),
-        robust: AtomicUsize::new(0),
-        pdeath: AtomicU32::new(0),
-        exited: AtomicBool::new(false),
-        signals: SpinLock::new(signals),
-        name: Mutex::new(*thread.name.lock()),
-    });
+    let process = clone_process(thread, pid, flags, same_process)?;
+    let child = clone_thread(thread, &process, pid, flags, ctid, tls)?;
     if flags & CLONE_PARENT_SETTID != 0 {
         thread.vm().store(ptid, &pid)?;
     }
@@ -526,12 +486,16 @@ pub fn exit(thread: &Thread, status: i32, group: bool) {
     *thread.process.vm.lock() = AddressSpace::new();
     thread.process.state.lock().status = Some(status);
     crate::wait::notify();
-    let orphans: Vec<_> = THREADS
-        .lock()
-        .values()
-        .filter(|t| t.process.parent.load(Ordering::Relaxed) == thread.process.pid)
-        .cloned()
-        .collect();
+    let orphans = {
+        let threads = THREADS.lock();
+        let mut orphans = Vec::new();
+        for candidate in threads.values() {
+            if candidate.process.parent.load(Ordering::Relaxed) == thread.process.pid {
+                orphans.push(candidate.clone());
+            }
+        }
+        orphans
+    };
     for child in orphans {
         let signal = child.pdeath.load(Ordering::Relaxed);
         if signal != 0 {
@@ -585,70 +549,21 @@ pub fn wait(
     loop {
         let pgid = thread.process.state.lock().pgid;
         let mut table = PROCESSES.lock();
-        let mut found = false;
-        let mut ready = None;
-        for (&id, process) in table.iter() {
-            if process.parent.load(Ordering::Relaxed) != thread.process.pid
-                || (pid > 0 && id != pid as u32)
-            {
-                continue;
-            }
-            let mut state = process.state.lock();
-            if pid == 0 && state.pgid != pgid || pid < -1 && state.pgid != pid.unsigned_abs() {
-                continue;
-            }
-            if options & WALL == 0 && (state.exit_signal != 17) != (options & WCLONE != 0) {
-                continue;
-            }
-            found = true;
-            if let Some(status) = state.status
-                && (!info || options & WEXITED != 0)
-            {
-                ready = Some((id, status, true));
-                break;
-            }
-            if let Some(status) = state.event
-                && (status == 0xffff && options & WCONTINUED != 0
-                    || status & 255 == 127 && options & WUNTRACED != 0)
-            {
-                if options & WNOWAIT == 0 {
-                    state.event = None;
-                }
-                ready = Some((id, status, false));
-                break;
-            }
-        }
+        let (found, ready) = child_status(&table, thread.process.pid, pid, pgid, options, info);
         if let Some((id, status, reap)) = ready {
-            if address != 0 {
-                if info {
-                    let (code, value) = if status == 0xffff {
-                        (6i32, 18i32)
-                    } else if status & 255 == 127 {
-                        (5, status >> 8)
-                    } else if status & 127 != 0 {
-                        (2, status & 127)
-                    } else {
-                        (1, status >> 8)
-                    };
-                    let mut bytes = [0u8; 128];
-                    bytes[..4].copy_from_slice(&17u32.to_ne_bytes());
-                    bytes[8..12].copy_from_slice(&code.to_ne_bytes());
-                    bytes[16..20].copy_from_slice(&id.to_ne_bytes());
-                    bytes[24..28].copy_from_slice(&value.to_ne_bytes());
-                    thread.vm().write(address, &bytes)?;
-                } else {
-                    thread.vm().store(address, &status)?;
-                }
-            }
+            write_wait_status(thread, address, info, id, status)?;
             if reap && options & WNOWAIT == 0 {
                 if let Some(child) = table.remove(&id) {
-                    for i in 0..2 {
-                        thread.process.children_cpu[i].fetch_add(
-                            child.cpu[i].load(Ordering::Relaxed)
-                                + child.children_cpu[i].load(Ordering::Relaxed),
-                            Ordering::Relaxed,
-                        );
-                    }
+                    thread.process.children_cpu[0].fetch_add(
+                        child.cpu[0].load(Ordering::Relaxed)
+                            + child.children_cpu[0].load(Ordering::Relaxed),
+                        Ordering::Relaxed,
+                    );
+                    thread.process.children_cpu[1].fetch_add(
+                        child.cpu[1].load(Ordering::Relaxed)
+                            + child.children_cpu[1].load(Ordering::Relaxed),
+                        Ordering::Relaxed,
+                    );
                 }
             }
             return Ok(id as usize);
@@ -693,15 +608,16 @@ pub fn exec(t: &Thread, vm: Arc<AddressSpace>) -> Result<()> {
     }
     if t.tid() != t.process.pid {
         let mut threads = THREADS.lock();
-        let thread = threads.remove(&t.tid()).unwrap();
+        let thread = threads.remove(&t.tid()).ok_or(Error(Errno::ESRCH))?;
         t.tid.store(t.process.pid, Ordering::Relaxed);
         threads.insert(t.tid(), thread);
     }
     crate::time::reset(&t.process, false);
     let mut files = t.files().lock().clone();
+    let pid = t.process.pid;
     files.entries.retain(|_, fd| {
         if fd.cloexec {
-            crate::fs::locks::close(t.process.pid, Some(fd.file.node.ino));
+            crate::fs::locks::close(pid, Some(fd.file.node.ino));
         }
         !fd.cloexec
     });
@@ -722,4 +638,189 @@ pub fn exec(t: &Thread, vm: Arc<AddressSpace>) -> Result<()> {
     }
     t.process.execing.store(0, Ordering::Release);
     Ok(())
+}
+
+fn clone_process(
+    thread: &Thread,
+    pid: u32,
+    flags: usize,
+    same_process: bool,
+) -> Result<Arc<Process>> {
+    let process = if same_process {
+        thread.process.clone()
+    } else {
+        let mut state = thread.process.state.lock().clone();
+        state.status = None;
+        state.event = None;
+        if flags & CLONE_PARENT == 0 {
+            state.exit_signal = (flags & 255) as u32;
+        }
+        Arc::new(Process {
+            pid,
+            cpu: Default::default(),
+            children_cpu: Default::default(),
+            parent: AtomicU32::new(if flags & CLONE_PARENT != 0 {
+                thread.process.parent.load(Ordering::Relaxed)
+            } else {
+                thread.process.pid
+            }),
+            state: Mutex::new(state),
+            vm: SpinLock::new(if flags & CLONE_VM != 0 {
+                thread.vm()
+            } else {
+                thread.vm().fork()?
+            }),
+            files: SpinLock::new(if flags & CLONE_FILES != 0 {
+                thread.files()
+            } else {
+                Arc::new(Mutex::new(thread.files().lock().clone()))
+            }),
+            execing: AtomicU32::new(0),
+            actions: if flags & CLONE_SIGHAND != 0 {
+                thread.process.actions.clone()
+            } else {
+                Arc::new(Mutex::new(*thread.process.actions.lock()))
+            },
+            killed: AtomicI32::new(0),
+            stopped: AtomicBool::new(false),
+            timer: SpinLock::new(vec![Default::default(); 3]),
+            fs: if flags & CLONE_FS != 0 {
+                thread.process.fs.clone()
+            } else {
+                Arc::new(Mutex::new(thread.process.fs.lock().clone()))
+            },
+            subreaper: AtomicBool::new(false),
+            groups: Mutex::new(thread.process.groups.lock().clone()),
+            limits: Mutex::new(*thread.process.limits.lock()),
+        })
+    };
+    Ok(process)
+}
+
+fn write_wait_status(
+    thread: &Thread,
+    address: usize,
+    info: bool,
+    id: u32,
+    status: i32,
+) -> Result<()> {
+    if address != 0 {
+        if info {
+            let (code, value) = if status == 0xffff {
+                (6i32, 18i32)
+            } else if status & 255 == 127 {
+                (5, status >> 8)
+            } else if status & 127 != 0 {
+                (2, status & 127)
+            } else {
+                (1, status >> 8)
+            };
+            let mut bytes = [0u8; 128];
+            bytes[..4].copy_from_slice(&17u32.to_ne_bytes());
+            bytes[8..12].copy_from_slice(&code.to_ne_bytes());
+            bytes[16..20].copy_from_slice(&id.to_ne_bytes());
+            bytes[24..28].copy_from_slice(&value.to_ne_bytes());
+            thread.vm().write(address, &bytes)?;
+        } else {
+            thread.vm().store(address, &status)?;
+        }
+    }
+    Ok(())
+}
+
+fn clone_thread(
+    thread: &Thread,
+    process: &Arc<Process>,
+    pid: u32,
+    flags: usize,
+    ctid: usize,
+    tls: usize,
+) -> Result<Arc<Thread>> {
+    let mut arch = {
+        let guard = ostd::irq::disable_local();
+        save(&guard);
+        let arch = thread.arch.disable_irq().lock();
+        Arch {
+            fs: arch.fs,
+            gs: arch.gs,
+            fpu: arch.fpu.clone(),
+        }
+    };
+    if flags & CLONE_SETTLS != 0 {
+        // A non-canonical base would fault WRFSBASE in kernel mode, as arch_prctl(SET_FS) knows.
+        if tls >= crate::vm::TOP {
+            return_errno!(EPERM);
+        }
+        arch.fs = FsBase::new(tls);
+    }
+    let mut signals = crate::signal::Signals::new();
+    signals.mask = thread.signals.lock().mask;
+    let child = Arc::new(Thread {
+        tid: AtomicU32::new(pid),
+        cpu: Default::default(),
+        in_user: AtomicBool::new(false),
+        blocked: AtomicBool::new(false),
+        process: process.clone(),
+        arch: SpinLock::new(arch),
+        clear_tid: AtomicUsize::new(if flags & CLONE_CHILD_CLEARTID != 0 {
+            ctid
+        } else {
+            0
+        }),
+        robust: AtomicUsize::new(0),
+        pdeath: AtomicU32::new(0),
+        exited: AtomicBool::new(false),
+        signals: SpinLock::new(signals),
+        name: Mutex::new(*thread.name.lock()),
+    });
+    Ok(child)
+}
+
+fn child_status(
+    table: &BTreeMap<u32, Arc<Process>>,
+    parent_pid: u32,
+    pid: i32,
+    pgid: u32,
+    options: usize,
+    info: bool,
+) -> (bool, Option<(u32, i32, bool)>) {
+    let mut found = false;
+    let mut ready = None;
+    for (&id, process) in table.iter() {
+        if process.parent.load(Ordering::Relaxed) != parent_pid || (pid > 0 && id != pid as u32) {
+            continue;
+        }
+        let mut state = process.state.lock();
+        if pid == 0 && state.pgid != pgid || pid < -1 && state.pgid != pid.unsigned_abs() {
+            continue;
+        }
+        if options & WALL == 0 && (state.exit_signal != 17) != (options & WCLONE != 0) {
+            continue;
+        }
+        found = true;
+        if let Some((status, reap)) = ready_status(&mut state, options, info) {
+            ready = Some((id, status, reap));
+            break;
+        }
+    }
+    (found, ready)
+}
+
+fn ready_status(state: &mut ProcessState, options: usize, info: bool) -> Option<(i32, bool)> {
+    if let Some(status) = state.status {
+        if !info || options & WEXITED != 0 {
+            return Some((status, true));
+        }
+    }
+    if let Some(status) = state.event {
+        if status == 0xffff && options & WCONTINUED != 0
+            || status & 255 == 127 && options & WUNTRACED != 0
+        {
+            if options & WNOWAIT == 0 {
+                state.event = None;
+            }
+            return Some((status, false));
+        }
+    }
+    None
 }

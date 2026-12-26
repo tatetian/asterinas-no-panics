@@ -1,0 +1,12 @@
+{
+  "projection.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "marker": "projections.rs:402"
+  },
+  "retain_capture.rs": {
+    "exit": 101,
+    "reproduced": true,
+    "marker": "infer.rs:961"
+  }
+}

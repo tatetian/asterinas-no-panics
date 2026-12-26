@@ -12,11 +12,9 @@ pub mod stream;
 
 use core::sync::atomic::{AtomicU64, Ordering};
 
-use spin::Once;
-
 use crate::prelude::*;
 
-static ROOT: Once<Mutex<BTreeMap<String, Arc<Node>>>> = Once::new();
+static ROOT: Mutex<BTreeMap<String, Arc<Node>>> = Mutex::new(BTreeMap::new());
 
 static NEXT_INO: AtomicU64 = AtomicU64::new(1);
 
@@ -91,27 +89,16 @@ impl Node {
         }
         Ok(count)
     }
-
-    /// Reads the whole file, but refuses one larger than `limit` with `EFBIG`.
-    /// The size comes from the file, which a caller can set with `ftruncate`, so an
-    /// executable must be read with a real limit rather than trusting the size.
-    pub fn bytes_capped(&self, limit: usize) -> Result<Vec<u8>> {
-        let size = self.inner.lock().size;
-        if size > limit {
-            return_errno!(EFBIG);
-        }
-        let mut bytes = vec![0; size];
-        self.read(0, &mut bytes)?;
-        Ok(bytes)
-    }
 }
 
 impl Inode {
     pub fn page(&mut self, index: usize) -> Result<UFrame> {
-        if !self.pages.contains_key(&index) {
-            self.pages.insert(index, crate::vm::new_frame()?);
+        if let Some(page) = self.pages.get(&index) {
+            return Ok(page.clone());
         }
-        Ok(self.pages[&index].clone())
+        let page = crate::vm::new_frame()?;
+        self.pages.insert(index, page.clone());
+        Ok(page)
     }
 
     pub fn write(&mut self, offset: usize, buffer: &[u8]) -> Result<usize> {
@@ -150,7 +137,7 @@ impl Inode {
 }
 
 pub fn namespace() -> &'static Mutex<BTreeMap<String, Arc<Node>>> {
-    ROOT.get().unwrap()
+    &ROOT
 }
 
 pub fn normalize(cwd: &str, path: &str) -> Result<String> {
@@ -188,11 +175,12 @@ pub fn lookup(cwd: &str, path: &str, follow: bool) -> Result<(String, Arc<Node>)
     let creds = credentials();
     let trailing_slash = path.ends_with('/');
     let absolute = absolute(cwd, path)?;
-    let mut pending: VecDeque<String> = absolute
-        .split('/')
-        .filter(|s| !s.is_empty())
-        .map(ToString::to_string)
-        .collect();
+    let mut pending = VecDeque::new();
+    for component in absolute.split('/') {
+        if !component.is_empty() {
+            pending.push_back(component.to_string());
+        }
+    }
     let mut resolved: Vec<String> = Vec::new();
     let mut links = 0;
     while let Some(component) = pending.pop_front() {
@@ -227,26 +215,14 @@ pub fn lookup(cwd: &str, path: &str, follow: bool) -> Result<(String, Arc<Node>)
         {
             return Ok((name, node));
         }
-        let node = proc::lookup(&name)?
-            .or_else(|| namespace().lock().get(&name).cloned())
-            .ok_or(Error(Errno::ENOENT))?;
-        let inode = node.inner.lock();
-        if inode.mode & S_IFMT == S_IFLNK && (follow || !pending.is_empty() || trailing_slash) {
-            links += 1;
-            if links > 40 {
-                return_errno!(ELOOP);
-            }
-            resolved.pop();
-            if inode.target.starts_with('/') {
-                resolved.clear();
-            }
-            if inode.target.is_empty() {
-                return_errno!(ENOENT);
-            }
-            for component in inode.target.split('/').filter(|s| !s.is_empty()).rev() {
-                pending.push_front(component.to_string());
-            }
-        }
+        follow_component(
+            &name,
+            follow,
+            trailing_slash,
+            &mut pending,
+            &mut resolved,
+            &mut links,
+        )?;
     }
     let path = alloc::format!("/{}", resolved.join("/"));
     let node = proc::lookup(&path)?
@@ -308,7 +284,6 @@ pub fn create(cwd: &str, path: &str, mode: u32) -> Result<(String, Arc<Node>)> {
 }
 
 pub fn init() -> Result<()> {
-    ROOT.call_once(|| Mutex::new(BTreeMap::new()));
     namespace()
         .lock()
         .insert("/".to_string(), Node::new(S_IFDIR | 0o755));
@@ -349,13 +324,10 @@ pub fn permission(inode: &Inode, uid: u32, gid: u32, requested: u32) -> Result<(
     let shift = if uid == inode.uid {
         6
     } else if gid == inode.gid
-        || ostd::task::Task::current()
-            .and_then(|task| {
-                task.data()
-                    .downcast_ref::<Arc<crate::process::Thread>>()
-                    .map(|t| t.process.groups.lock().contains(&inode.gid))
-            })
-            .unwrap_or(false)
+        || match crate::process::current() {
+            Some(thread) => thread.process.groups.lock().contains(&inode.gid),
+            None => false,
+        }
     {
         3
     } else {
@@ -368,8 +340,41 @@ pub fn permission(inode: &Inode, uid: u32, gid: u32, requested: u32) -> Result<(
 }
 
 fn credentials() -> Option<(u32, u32)> {
-    let task = ostd::task::Task::current()?;
-    let thread = task.data().downcast_ref::<Arc<crate::process::Thread>>()?;
+    let thread = crate::process::current()?;
     let state = thread.process.state.lock();
     Some((state.uid[1], state.gid[1]))
+}
+
+fn follow_component(
+    name: &str,
+    follow: bool,
+    trailing_slash: bool,
+    pending: &mut VecDeque<String>,
+    resolved: &mut Vec<String>,
+    links: &mut usize,
+) -> Result<()> {
+    let node = proc::lookup(name)?
+        .or_else(|| namespace().lock().get(name).cloned())
+        .ok_or(Error(Errno::ENOENT))?;
+    let inode = node.inner.lock();
+    if inode.mode & S_IFMT == S_IFLNK && (follow || !pending.is_empty() || trailing_slash) {
+        *links += 1;
+        if *links > 40 {
+            return_errno!(ELOOP);
+        }
+        resolved.pop();
+        if inode.target.starts_with('/') {
+            resolved.clear();
+        }
+        if inode.target.is_empty() {
+            return_errno!(ENOENT);
+        }
+        for component in inode.target.rsplit('/') {
+            if component.is_empty() {
+                continue;
+            }
+            pending.push_front(component.to_string());
+        }
+    }
+    Ok(())
 }

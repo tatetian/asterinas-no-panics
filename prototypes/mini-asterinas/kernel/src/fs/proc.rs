@@ -10,12 +10,15 @@ use crate::{
 
 /// Physical bytes reported by OSTD's boot map and its installed frame allocator.
 pub fn memory() -> (usize, usize) {
-    let total = ostd::boot::boot_info()
-        .memory_regions
-        .iter()
-        .filter(|r| r.typ() == ostd::boot::memory_region::MemoryRegionType::Usable)
-        .map(|r| r.len())
-        .sum();
+    let mut total = 0usize;
+    for region in ostd::boot::boot_info().memory_regions.iter() {
+        if matches!(
+            region.typ(),
+            ostd::boot::memory_region::MemoryRegionType::Usable
+        ) {
+            total = total.wrapping_add(region.len());
+        }
+    }
     (total, osdk_frame_allocator::load_total_free_size())
 }
 
@@ -76,7 +79,7 @@ pub fn lookup(path: &str) -> Result<Option<Arc<Node>>> {
         }
         "/proc/self" | "/proc/thread-self" => {
             mode = S_IFLNK | 0o777;
-            let t = process::try_current().ok_or(Error(Errno::ENOENT))?;
+            let t = process::current().ok_or(Error(Errno::ENOENT))?;
             alloc::format!(
                 "/proc/{}",
                 if path == "/proc/self" {
@@ -150,11 +153,12 @@ pub fn lookup(path: &str) -> Result<Option<Arc<Node>>> {
                     p.fs.lock().cwd.clone()
                 }
                 "stat" | "status" => {
-                    let threads = process::THREADS
-                        .lock()
-                        .values()
-                        .filter(|t| t.process.pid == p.pid)
-                        .count();
+                    let mut threads = 0;
+                    for thread in process::THREADS.lock().values() {
+                        if thread.process.pid == p.pid {
+                            threads += 1;
+                        }
+                    }
                     let state = p.state.lock();
                     let status = if state.status.is_some() {
                         'Z'
@@ -162,7 +166,7 @@ pub fn lookup(path: &str) -> Result<Option<Arc<Node>>> {
                         'T'
                     } else if thread
                         .as_ref()
-                        .is_some_and(|t| t.blocked.load(Ordering::Relaxed))
+                        .map_or(false, |t| t.blocked.load(Ordering::Relaxed))
                     {
                         'S'
                     } else {
@@ -227,7 +231,9 @@ pub fn lookup(path: &str) -> Result<Option<Arc<Node>>> {
                     text
                 }
                 _ if tail.starts_with("fd/") => {
-                    let fd = tail[3..]
+                    let fd = tail
+                        .strip_prefix("fd/")
+                        .unwrap_or("")
                         .parse::<usize>()
                         .map_err(|_| Error(Errno::ENOENT))?;
                     mode = S_IFLNK | 0o777;
@@ -273,7 +279,7 @@ pub fn entries(path: &str) -> Vec<String> {
     };
     let mut entries: Vec<_> = names.iter().map(|n| n.to_string()).collect();
     if path == "/proc" {
-        entries.extend(process::PROCESSES.lock().keys().map(ToString::to_string));
+        entries.extend(process::PROCESSES.lock().keys().map(|id| id.to_string()));
     }
     if let Ok((_, p, tail)) = owner(path) {
         if tail.is_empty() {
@@ -295,16 +301,14 @@ pub fn entries(path: &str) -> Vec<String> {
             );
         }
         if tail == "task" {
-            entries.extend(
-                process::THREADS
-                    .lock()
-                    .values()
-                    .filter(|t| t.process.pid == p.pid)
-                    .map(|t| t.tid().to_string()),
-            );
+            for thread in process::THREADS.lock().values() {
+                if thread.process.pid == p.pid {
+                    entries.push(thread.tid().to_string());
+                }
+            }
         }
         if tail == "fd" {
-            entries.extend(p.files().lock().entries.keys().map(ToString::to_string));
+            entries.extend(p.files().lock().entries.keys().map(|id| id.to_string()));
         }
     }
     entries

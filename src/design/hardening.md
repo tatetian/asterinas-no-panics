@@ -336,6 +336,12 @@ not implemented.
   longer than ours. The durable form is a generator: one probe per MIR operator, per
   terminator kind, per kind of coercion, and per attribute of the tool, each with a
   run-time witness. It is a deliverable of extension E1.
+* **Contracts are tested for contradictions.** Everything can be proved from contradictory
+  assumptions, so a pair of wrong contracts can make a proof succeed. The test is simple:
+  insert calls to a function that requires `false` at many places in the kernel and check
+  that the verifier rejects each of them. A call that it accepts is at a place that it
+  believes to be unreachable. In the [experiment](../experiment/proof.md#can-we-trust-a-result-of-zero)
+  604 such calls took about two minutes. This finds contradictions, not contracts that are merely wrong.
 * **Proof-carrying upgrades.** A new verifier version is adopted only if the probe suites and
   all seeded-bug suites still pass and the obligation ledger does not *shrink unexpectedly* —
   an obligation that disappears without a corresponding annotation is a red flag for a

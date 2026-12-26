@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 //! Linux error numbers used at the syscall boundary.
 /// Linux error values returned as negative syscall results.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 #[repr(i32)]
 pub enum Errno {
     EPERM = 1,
@@ -45,7 +45,7 @@ pub enum Errno {
 }
 
 /// The kernel error boundary, carrying one Linux errno.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy)]
 pub struct Error(pub Errno);
 
 pub type Result<T> = core::result::Result<T, Error>;

@@ -78,7 +78,9 @@ pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
                 if woken.load(Ordering::Acquire) {
                     break Ok(0);
                 }
-                if deadline.is_some_and(|end| crate::time::now() >= end) {
+                if let Some(end) = deadline
+                    && crate::time::now() >= end
+                {
                     break Err(Error(Errno::ETIMEDOUT));
                 }
                 if crate::signal::pending(t) {

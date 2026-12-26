@@ -34,6 +34,7 @@ def one(source):
     if 'SURVIVED' in text: verdict = 'survived'
     elif stop: verdict = 'PANIC'
     elif code == 65 or 'boot failed' in text: verdict = 'clean-fail'
+    elif code == 0: verdict = 'RESET' # a triple fault: the machine restarts without a message
     else: verdict = f'no verdict (exit {code})'
     ok = (verdict == want) or (want == 'ok' and verdict in ('survived', 'clean-fail'))
     detail = '' if ok and verdict != 'PANIC' else (stop.group(1) if stop else text[-200:]).strip()[:200]
@@ -41,7 +42,7 @@ def one(source):
 sources = [s for s in sorted(glob.glob(a.dir + '/*.c')) if not a.names or os.path.basename(s)[:-2] in a.names]
 with ThreadPoolExecutor(3) as pool: results = list(pool.map(one, sources))
 for r in results: print(f'{r[0]:28} {r[1]:10} {r[2]}')
-if a.expect_panic: sys.exit(any(r[1] != 'PANIC' for r in results))
+if a.expect_panic: sys.exit(any(r[1] not in ('PANIC', 'RESET') for r in results))
 if a.expect_ok:
-    bad = [r for r in results if r[1] == 'PANIC' or r[2].startswith('(wanted')]
+    bad = [r for r in results if r[1] in ('PANIC', 'RESET') or r[2].startswith('(wanted')]
     sys.exit(bool(bad))

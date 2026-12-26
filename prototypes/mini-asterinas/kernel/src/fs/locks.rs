@@ -4,11 +4,22 @@ use super::file::File;
 use crate::{prelude::*, process::Thread};
 
 /// Process locks are released by any close; flock locks by the last description.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy)]
 enum Owner {
     Process(u32),
     Description(usize),
 }
+
+impl PartialEq for Owner {
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Process(a), Self::Process(b)) => *a == *b,
+            (Self::Description(a), Self::Description(b)) => *a == *b,
+            _ => false,
+        }
+    }
+}
+impl Eq for Owner {}
 
 /// An inclusive advisory lock range on one inode.
 #[derive(Clone)]
@@ -57,7 +68,9 @@ fn replace(records: &mut Vec<Record>, new: &Record, unlock: bool) {
         }
         false
     });
-    records.extend(tails);
+    for tail in tails.iter() {
+        records.push(tail.clone());
+    }
     if !unlock {
         records.push(new.clone());
     }
@@ -75,6 +88,106 @@ pub fn call(
     if flags & O_PATH != 0 {
         return_errno!(EBADF);
     }
+    let (kind, start, end, blocking, mut data) = request(t, file, command, address, flock, flags)?;
+    let owner = if flock {
+        Owner::Description(Arc::as_ptr(file) as usize)
+    } else {
+        Owner::Process(t.process.pid)
+    };
+    let new = Record {
+        ino: file.node.ino,
+        owner,
+        start,
+        end,
+        write: kind == 1,
+    };
+    let wait = crate::wait::Registration::new(None);
+    loop {
+        let mut records = RECORDS.lock();
+        let mut conflict = None;
+        for r in records.iter() {
+            if r.ino == new.ino
+                && r.owner != owner
+                && matches!(
+                    (r.owner, owner),
+                    (Owner::Process(_), Owner::Process(_))
+                        | (Owner::Description(_), Owner::Description(_))
+                )
+                && r.end >= start
+                && end >= r.start
+                && (r.write || new.write)
+            {
+                conflict = Some(r);
+                break;
+            }
+        }
+        if !flock && command == F_GETLK {
+            data = if let Some(r) = conflict {
+                [
+                    u64::from(r.write),
+                    r.start as u64,
+                    if r.end == i64::MAX {
+                        0
+                    } else {
+                        (r.end - r.start + 1) as u64
+                    },
+                    if let Owner::Process(pid) = r.owner {
+                        pid as u64
+                    } else {
+                        0
+                    },
+                ]
+            } else {
+                data[0] = (data[0] & !0xffff) | 2;
+                data
+            };
+            drop(records);
+            t.vm().store(address, &data)?;
+            return Ok(0);
+        }
+        let mut waiting = WAITING.lock();
+        waiting.remove(&t.process.pid);
+        let Some(conflict) = conflict.filter(|_| kind != 2) else {
+            replace(&mut records, &new, kind == 2);
+            drop(waiting);
+            drop(records);
+            crate::wait::notify();
+            return Ok(0);
+        };
+        if !blocking {
+            return_errno!(EAGAIN);
+        }
+        if crate::signal::pending(t) {
+            return_errno!(EINTR);
+        }
+        if let Owner::Process(pid) = conflict.owner {
+            let mut cursor = pid;
+            for _ in 0..=waiting.len() {
+                if cursor == t.process.pid {
+                    return_errno!(EDEADLK);
+                }
+                let Some(next) = waiting.get(&cursor) else {
+                    break;
+                };
+                cursor = *next;
+            }
+            waiting.insert(t.process.pid, pid);
+        }
+        drop(waiting);
+        drop(records);
+        wait.wait();
+    }
+}
+
+/// Decode the user lock range before entering the blocking/conflict loop.
+fn request(
+    t: &Thread,
+    file: &File,
+    command: usize,
+    address: usize,
+    flock: bool,
+    flags: usize,
+) -> Result<(u16, i64, i64, bool, [u64; 4])> {
     let mut data = [0u64; 4];
     let (kind, start, end, blocking) = if flock {
         if command & !(1 | 2 | 4 | 8) != 0 {
@@ -127,83 +240,5 @@ pub fn call(
         }
         (kind, start as i64, end as i64, command == F_SETLKW)
     };
-    let owner = if flock {
-        Owner::Description(Arc::as_ptr(file) as usize)
-    } else {
-        Owner::Process(t.process.pid)
-    };
-    let new = Record {
-        ino: file.node.ino,
-        owner,
-        start,
-        end,
-        write: kind == 1,
-    };
-    let wait = crate::wait::Registration::new(None);
-    loop {
-        let mut records = RECORDS.lock();
-        let conflict = records.iter().find(|r| {
-            r.ino == new.ino
-                && r.owner != owner
-                && core::mem::discriminant(&r.owner) == core::mem::discriminant(&owner)
-                && r.end >= start
-                && end >= r.start
-                && (r.write || new.write)
-        });
-        if !flock && command == F_GETLK {
-            data = if let Some(r) = conflict {
-                [
-                    u64::from(r.write),
-                    r.start as u64,
-                    if r.end == i64::MAX {
-                        0
-                    } else {
-                        (r.end - r.start + 1) as u64
-                    },
-                    if let Owner::Process(pid) = r.owner {
-                        pid as u64
-                    } else {
-                        0
-                    },
-                ]
-            } else {
-                data[0] = (data[0] & !0xffff) | 2;
-                data
-            };
-            drop(records);
-            t.vm().store(address, &data)?;
-            return Ok(0);
-        }
-        let mut waiting = WAITING.lock();
-        waiting.remove(&t.process.pid);
-        if kind == 2 || conflict.is_none() {
-            replace(&mut records, &new, kind == 2);
-            drop(waiting);
-            drop(records);
-            crate::wait::notify();
-            return Ok(0);
-        }
-        if !blocking {
-            return_errno!(EAGAIN);
-        }
-        if crate::signal::pending(t) {
-            return_errno!(EINTR);
-        }
-        if let Owner::Process(pid) = conflict.unwrap().owner {
-            let mut cursor = pid;
-            for _ in 0..=waiting.len() {
-                if cursor == t.process.pid {
-                    return_errno!(EDEADLK);
-                }
-                let Some(next) = waiting.get(&cursor) else {
-                    break;
-                };
-                cursor = *next;
-            }
-            waiting.insert(t.process.pid, pid);
-        }
-        drop(waiting);
-        drop(records);
-        wait.wait();
-    }
+    Ok((kind, start, end, blocking, data))
 }

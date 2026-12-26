@@ -43,7 +43,10 @@ pub const PAGE: usize = 4096;
 
 pub const MIN: usize = 0x10000;
 
-pub const TOP: usize = 0x8000_0000_0000;
+/// The end of user space. The page above it is never mapped. If it were, an interrupt right after
+/// its last instruction would save a return address that IRETQ rejects in kernel mode.
+pub const TOP: usize = 0x7fff_ffff_f000;
+const _: () = assert!(TOP == ostd::mm::MAX_USERSPACE_VADDR);
 
 pub fn round(value: usize) -> Result<usize> {
     value
@@ -53,10 +56,10 @@ pub fn round(value: usize) -> Result<usize> {
 }
 
 pub fn new_frame() -> Result<UFrame> {
-    Ok(FrameAllocOptions::new()
+    let frame = FrameAllocOptions::new()
         .alloc_frame()
-        .map_err(|_| Error(Errno::ENOMEM))?
-        .into())
+        .map_err(|_| Error(Errno::ENOMEM))?;
+    Ok(UFrame::from(frame))
 }
 
 /// One mapped interval with permissions and optional file backing.
@@ -211,6 +214,9 @@ impl AddressSpace {
         if start == end {
             return Ok(());
         }
+        if start > end || end > TOP || start % PAGE != 0 || end % PAGE != 0 {
+            return_errno!(EINVAL);
+        }
         let guard = ostd::task::disable_preempt();
         let mut cursor = self.space.cursor_mut(&guard, &(start..end))?;
         cursor.unmap(end - start);
@@ -319,7 +325,7 @@ impl AddressSpace {
             };
             memory.pages.insert(base, Resident { frame, cow });
         }
-        let page = memory.pages.get_mut(&base).unwrap();
+        let page = memory.pages.get_mut(&base).ok_or(Error(Errno::EFAULT))?;
         if page.cow && access & 2 != 0 {
             let frame = new_frame()?;
             let mut bytes = [0; PAGE];
@@ -331,6 +337,16 @@ impl AddressSpace {
         if page.cow {
             prot &= !2;
         }
+        let frame = page.frame.clone();
+        self.map_page(base, &frame, prot)?;
+        Ok(frame)
+    }
+
+    /// Replaces the translation of one page.
+    fn map_page(&self, base: usize, frame: &UFrame, prot: u8) -> Result<()> {
+        if base % PAGE != 0 || base >= TOP {
+            return_errno!(EFAULT);
+        }
         let guard = ostd::task::disable_preempt();
         let mut cursor = self.space.cursor_mut(&guard, &(base..base + PAGE))?;
         cursor.unmap(PAGE);
@@ -338,13 +354,23 @@ impl AddressSpace {
         cursor.flusher().sync_tlb_flush();
         cursor.jump(base)?;
         cursor.map(
-            page.frame.clone(),
+            frame.clone(),
             PageProperty::new_user(
                 PageFlags::from_bits_truncate(prot) | PageFlags::ACCESSED | PageFlags::DIRTY,
                 CachePolicy::Writeback,
             ),
         );
-        Ok(page.frame.clone())
+        Ok(())
+    }
+
+    /// Switches this CPU to the address space.
+    ///
+    /// Trusted: Flux cannot give a contract to a method whose receiver is `&Arc<Self>`. OSTD's
+    /// function needs its per-CPU data to be initialized, and frees no kernel object of ours.
+    #[cfg_attr(flux, flux::trusted)]
+    #[cfg_attr(flux, flux::no_panic)]
+    pub fn activate(&self, guard: &ostd::irq::DisabledLocalIrqGuard) {
+        self.space.activate(guard);
     }
 
     pub fn fault(&self, addr: usize, access: u8) -> Result<()> {
@@ -403,8 +429,10 @@ impl AddressSpace {
 
     pub fn load<T: Pod>(&self, addr: usize) -> Result<T> {
         let mut value = T::new_zeroed();
-        self.read(addr, value.as_mut_bytes())?;
-        Ok(value)
+        match self.read(addr, value.as_mut_bytes()) {
+            Ok(()) => Ok(value),
+            Err(error) => Err(error),
+        }
     }
 
     pub fn store<T: Pod>(&self, addr: usize, value: &T) -> Result<()> {
@@ -420,7 +448,7 @@ impl AddressSpace {
             let mut chunk = vec![0; count];
             self.read(at, &mut chunk)?;
             if let Some(end) = chunk.iter().position(|b| *b == 0) {
-                bytes.extend_from_slice(&chunk[..end]);
+                bytes.extend_from_slice(chunk.get(..end).ok_or(Error(Errno::EFAULT))?);
                 return String::from_utf8(bytes).map_err(|_| Error(Errno::EINVAL));
             }
             bytes.extend_from_slice(&chunk);
@@ -533,7 +561,7 @@ impl AddressSpace {
             || area.end > old_end;
         if flags & (MREMAP_FIXED | MREMAP_DONTUNMAP) == 0 && !occupied {
             memory.split(old);
-            memory.areas.get_mut(&old).unwrap().end = end;
+            memory.areas.get_mut(&old).ok_or(Error(Errno::EFAULT))?.end = end;
             return Ok(old);
         }
         if flags & MREMAP_MAYMOVE == 0 {
@@ -560,11 +588,14 @@ impl AddressSpace {
             return_errno!(EINVAL);
         }
         self.remove_locked(&mut memory, destination, new_end)?;
-        let pages: Vec<_> = memory
-            .pages
-            .range(old..old_end.min(old + new_len))
-            .map(|(&at, page)| (destination + at - old, page.clone()))
-            .collect();
+        let kept = old_end.min(old + new_len);
+        let mut pages = Vec::new();
+        for (&at, page) in memory.pages.range(old..) {
+            if at >= kept {
+                break;
+            }
+            pages.push((destination + at - old, page.clone()));
+        }
         if old_len != 0 {
             if flags & MREMAP_DONTUNMAP != 0 {
                 memory
@@ -577,7 +608,9 @@ impl AddressSpace {
         }
         area.end = new_end;
         memory.areas.insert(destination, area);
-        memory.pages.extend(pages);
+        for (at, page) in pages {
+            memory.pages.insert(at, page);
+        }
         Ok(destination)
     }
 
@@ -631,7 +664,13 @@ impl AddressSpace {
         memory.heap = parent.heap;
         let areas = parent.areas.clone();
         for (&addr, page) in parent.pages.iter_mut() {
-            if !areas.range(..=addr).next_back().unwrap().1.shared {
+            if !areas
+                .range(..=addr)
+                .next_back()
+                .ok_or(Error(Errno::EFAULT))?
+                .1
+                .shared
+            {
                 page.cow = true;
             }
         }
@@ -653,8 +692,13 @@ impl Memory {
         let keys: Vec<_> = self.areas.keys().copied().collect();
         for start in keys {
             if let Some(previous) = last {
-                let left = &self.areas[&previous];
-                let right = &self.areas[&start];
+                let Some(left) = self.areas.get(&previous) else {
+                    last = Some(start);
+                    continue;
+                };
+                let Some(right) = self.areas.get(&start) else {
+                    continue;
+                };
                 let same_file = match (&left.file, &right.file) {
                     (None, None) => true,
                     (Some(a), Some(b)) => {
@@ -668,8 +712,13 @@ impl Memory {
                     && left.shared == right.shared
                     && same_file
                 {
-                    let end = self.areas.remove(&start).unwrap().end;
-                    self.areas.get_mut(&previous).unwrap().end = end;
+                    if let Some(right) = self.areas.remove(&start) {
+                        if let Some(left) = self.areas.get_mut(&previous) {
+                            left.end = right.end;
+                        } else {
+                            self.areas.insert(start, right);
+                        }
+                    }
                     continue;
                 }
             }
@@ -682,8 +731,10 @@ impl Memory {
             if area.end > point {
                 let mut tail = area.clone();
                 tail.offset += point - start;
-                self.areas.get_mut(&start).unwrap().end = point;
-                self.areas.insert(point, tail);
+                if let Some(left) = self.areas.get_mut(&start) {
+                    left.end = point;
+                    self.areas.insert(point, tail);
+                }
             }
         }
     }
