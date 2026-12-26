@@ -1,0 +1,11 @@
+[package]
+name = "mini-asterinas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ostd = { path = "../asterinas/ostd", default-features = false }
+spin = "0.9"
+ostd-pod = { path = "../asterinas/ostd/libs/ostd-pod" }
+osdk-frame-allocator = { path = "../asterinas/osdk/deps/frame-allocator" }

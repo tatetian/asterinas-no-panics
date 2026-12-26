@@ -1,0 +1,4 @@
+# The pinned Rust core library has a cached future-incompatibility report.
+# Keep ordinary compiler warnings enabled.
+[future-incompat-report]
+frequency = "never"

@@ -1,0 +1,12 @@
+project_type = "kernel"
+
+# QEMU loads the kernel, the initramfs and the command line directly.
+# Tests are run by `scripts/run.sh`, not by `cargo osdk run`.
+[boot]
+method = "vmm-direct"
+
+[build]
+strip_elf = true
+
+[qemu]
+args = "-machine q35 -cpu max -m 2G -nic none -nographic -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04"
