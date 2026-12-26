@@ -3,6 +3,7 @@
 use core::sync::atomic::Ordering;
 
 use ostd::arch::cpu::context::{GeneralRegs, UserContext};
+use ostd_pod::Pod;
 
 use crate::{
     prelude::*,
@@ -339,11 +340,16 @@ pub fn sigreturn(t: &Thread, c: &mut UserContext) -> Result<usize> {
         signals.alt.copy_from_slice(&uc[2..5]);
     }
     if uc[28] != 0 {
-        let mut fpu = ostd::arch::cpu::context::FpuContext::new();
-        t.vm().read(uc[28], fpu.as_bytes_mut())?;
+        // Restore only the legacy x87/SSE area from the user image, never a whole XSAVE image:
+        // a corrupt XSAVE header or MXCSR would fault XRSTOR in kernel mode. The extended state
+        // keeps its current value, and the reserved MXCSR bits are cleared.
+        let mut legacy = [0u8; 512];
+        t.vm().read(uc[28], &mut legacy)?;
+        let mxcsr = u32::from_ne_bytes(legacy[24..28].try_into().unwrap()) & 0xffff;
+        legacy[24..28].copy_from_slice(&mxcsr.to_ne_bytes());
         let _guard = ostd::irq::disable_local();
         let mut arch = t.arch.disable_irq().lock();
-        arch.fpu = fpu;
+        *arch.fpu.fxsave_area_mut() = ostd::arch::cpu::context::FxSaveArea::from_bytes(&legacy);
         arch.fpu.load();
     }
     Ok(c.rax())

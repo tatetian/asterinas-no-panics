@@ -92,8 +92,15 @@ impl Node {
         Ok(count)
     }
 
-    pub fn bytes(&self) -> Result<Vec<u8>> {
-        let mut bytes = vec![0; self.inner.lock().size];
+    /// Reads the whole file, but refuses one larger than `limit` with `EFBIG`.
+    /// The size comes from the file, which a caller can set with `ftruncate`, so an
+    /// executable must be read with a real limit rather than trusting the size.
+    pub fn bytes_capped(&self, limit: usize) -> Result<Vec<u8>> {
+        let size = self.inner.lock().size;
+        if size > limit {
+            return_errno!(EFBIG);
+        }
+        let mut bytes = vec![0; size];
         self.read(0, &mut bytes)?;
         Ok(bytes)
     }

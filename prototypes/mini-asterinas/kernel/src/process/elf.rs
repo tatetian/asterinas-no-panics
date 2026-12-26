@@ -8,6 +8,9 @@ use crate::{
     vm::{AddressSpace, round},
 };
 
+/// The largest program image this kernel will read, in bytes (128 MiB).
+const MAX_EXECUTABLE: usize = 128 << 20;
+
 fn word(bytes: &[u8], at: usize, width: usize) -> Result<usize> {
     let data = bytes.get(at..at + width).ok_or(Error(Errno::ENOEXEC))?;
     Ok(data
@@ -162,7 +165,7 @@ pub fn load(
         if mode & S_IFMT != S_IFREG || mode & 0o111 == 0 {
             return_errno!(EACCES);
         }
-        bytes = node.bytes()?;
+        bytes = node.bytes_capped(MAX_EXECUTABLE)?;
         if !bytes.starts_with(b"#!") {
             break;
         }
@@ -199,7 +202,7 @@ pub fn load(
         if mode & S_IFMT != S_IFREG || mode & 0o111 == 0 {
             return_errno!(EACCES);
         }
-        let interpreter = node.bytes()?;
+        let interpreter = node.bytes_capped(MAX_EXECUTABLE)?;
         if interpreter.len() < 64 {
             return_errno!(EIO);
         }

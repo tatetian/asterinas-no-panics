@@ -76,7 +76,7 @@ pub fn lookup(path: &str) -> Result<Option<Arc<Node>>> {
         }
         "/proc/self" | "/proc/thread-self" => {
             mode = S_IFLNK | 0o777;
-            let t = process::current();
+            let t = process::try_current().ok_or(Error(Errno::ENOENT))?;
             alloc::format!(
                 "/proc/{}",
                 if path == "/proc/self" {

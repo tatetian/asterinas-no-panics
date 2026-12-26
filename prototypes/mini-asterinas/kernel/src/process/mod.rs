@@ -126,12 +126,15 @@ impl Thread {
 }
 
 pub fn current() -> Arc<Thread> {
-    Task::current()
-        .unwrap()
+    try_current().expect("no current thread")
+}
+
+/// The running thread, or `None` in a task that is not a thread (boot and the workers).
+pub fn try_current() -> Option<Arc<Thread>> {
+    Task::current()?
         .data()
         .downcast_ref::<Arc<Thread>>()
-        .unwrap()
-        .clone()
+        .cloned()
 }
 
 pub fn save(guard: &DisabledLocalIrqGuard) {
@@ -421,6 +424,10 @@ pub fn clone_task(
         }
     };
     if flags & CLONE_SETTLS != 0 {
+        // A non-canonical base would fault WRFSBASE in kernel mode, as arch_prctl(SET_FS) knows.
+        if tls >= crate::vm::TOP {
+            return_errno!(EINVAL);
+        }
         arch.fs = FsBase::new(tls);
     }
     let mut signals = crate::signal::Signals::new();
@@ -507,9 +514,15 @@ pub fn exit(thread: &Thread, status: i32, group: bool) {
     }
     crate::fs::locks::close(thread.process.pid, None);
     crate::time::reset(&thread.process, true);
-    *thread.process.files.lock() = Arc::new(Mutex::new(FileTable {
-        entries: BTreeMap::new(),
-    }));
+    // Replace the file table, then let the old one drop here, not under the spin lock:
+    // a file's destructor takes a sleeping lock, which must not run in atomic mode.
+    let old_files = core::mem::replace(
+        &mut *thread.process.files.lock(),
+        Arc::new(Mutex::new(FileTable {
+            entries: BTreeMap::new(),
+        })),
+    );
+    drop(old_files);
     *thread.process.vm.lock() = AddressSpace::new();
     thread.process.state.lock().status = Some(status);
     crate::wait::notify();
@@ -692,7 +705,8 @@ pub fn exec(t: &Thread, vm: Arc<AddressSpace>) -> Result<()> {
         }
         !fd.cloexec
     });
-    *t.process.files.lock() = Arc::new(Mutex::new(files));
+    let old_files = core::mem::replace(&mut *t.process.files.lock(), Arc::new(Mutex::new(files)));
+    drop(old_files);
     let exe = vm.inner.lock().exe.clone();
     let name = exe.rsplit('/').next().unwrap_or("").as_bytes();
     *t.name.lock() = [0; 16];
