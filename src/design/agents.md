@@ -17,32 +17,30 @@ Panic freedom is different in three ways.
 
 1. **The specification is fixed.** "No fatal sink is reachable" is not negotiable and
    not written by the agent.
-2. **What the agent writes is a lemma, under four conditions.**
+2. **An annotation is a lemma, under four conditions.** (A *contract* for a library function is not. It is an assumption, goes to the trust ledger, and needs an owner.)
    A precondition that is too strong fails at the callers.
    A postcondition or invariant that is false fails at the definition.
    So a wrong annotation makes the proof fail, and cannot make the theorem hold when it
    does not, provided that
-   (a) the annotation is one of the forms the verifier checks, and not one that tells it
-   what to believe ([R-Annot](hardening.md#the-annotation-surface));
+   (a) the annotation is one of the forms for which a probe shows that the verifier rejects a false
+   use ([R-Annot](hardening.md#the-annotation-surface));
    (b) it does not change the program the verifier sees
    ([R-Same](hardening.md#the-annotation-surface));
    (c) an invariant is established by *every* producer of the type, including the ones
-   outside the verified code ([R-Param, R-Model, R-Fabricate](hardening.md#rules-for-the-refinement-layer));
+   outside the verified code and trusted functions inside it ([R-Param, R-Model, R-Fabricate, R-Excl](hardening.md#rules-for-the-refinement-layer));
    and (d) the callers at which a precondition would fail are being checked, and are not
    in a part of the kernel that is still out of scope
    ([conditional completion](rollout.md#conditional-completion)).
-   Each of the four is a check of the gate or of the manifest. None of them needs
+   Each of the four is to be a check of the gate or of the manifest that needs no
    judgement. Without them the claim is false, and the
-   [refinement-layer probes](hardening.md#refinement-layer-probes) contain an accepted
-   panic for (a) and one for (b).
+   [refinement-layer probes](hardening.md#refinement-layer-probes) contain accepted
+   panics for (a), (b) and (c).
 3. **Feedback is precise, and fast for small crates.**
    The verifier answers with a source location and the unprovable condition. For a
    library crate the answer comes in seconds. For `aster-core`, which is one crate of
-   141,000 lines, an unfiltered run took 7.5 to 10.5 minutes in the experiments, and each
-   of the two finished subsystems needed about 60 runs. The loop's unit of checking must
-   become smaller than that crate: by splitting it, or by a sound incremental mode in the
-   verifier. Until then the cost model counts minutes per iteration, and workers on the
-   same crate share one run.
+   141,000 lines, a complete run took 7.5 to 10.5 minutes in the experiments. An agent does not need a
+   complete run at every step. Of the 57 runs of the scheduler proof, 54 were restricted to the module and took 16 seconds on
+   average. A restricted run trusts what it leaves out, so it is a step and not a verdict. The gate always makes a complete run.
 
 An agent can produce a false "verified" in two ways: by *widening what is trusted*, or by
 *changing what the code does*. The first is observable mechanically. The second is
@@ -140,22 +138,27 @@ The gate is a deterministic program, not a model. For each proposed change it ch
 
 | Check | Purpose |
 |---|---|
-| **G1 Verifier clean.** No open obligation in the changed crates beyond the baseline; no new one anywhere. | The proof holds. |
-| **G2 Trust ledger unchanged**, or changed only in entries the change is explicitly authorised to touch. | No trust was added. |
+| **G1 Verifier clean.** Everything that was proved before is still proved, every body that was checked before is still checked, and nothing is open in the modules that the change claims to finish. This covers both [kinds of records](ledger.md#establishing-a-promise): panic sites and places where a promise must be kept. | The proof holds, and coverage did not shrink. |
+| **G2 Trust ledger unchanged**, or changed only in entries the change is explicitly authorised to touch. The comparison uses the contract with all invariants and definitions written out, because an annotation elsewhere can change what an unchanged line promises. | No trust was added. |
 | **G3 Inertness** for annotation-only changes: the change adds only attributes of the allowed forms (R-Annot); erasing them yields the previous source up to blank lines; the MIR of every body is the same with and without the verifier's `cfg` (R-Same); and the kernel built from the change is identical to the kernel built before it up to source-position constants (made precise below). | Annotations are inert, and the verifier saw the program that is built. |
 | **G4 Test suites pass** for changes that touch code. | Refactorings preserve behaviour as far as tests can tell; these changes additionally go to human review. |
 | **G5 No new divergence.** No new `loop` without exit, no new call to a non-returning function, outside an allow-list. | A panic was not replaced by a hang. |
 | **G6 No swallowed failures.** Heuristic lint on the diff: `unwrap()` replaced by `unwrap_or*`, `if let Some` with an empty `else`, `assert!` deleted, error results dropped. Flagged changes go to review. | A panic was not replaced by silently wrong behaviour. |
-| **G7 Mutants rejected** in the touched modules: at every obligation the change proves, a mechanically derived mutant (the guard negated, the bound shifted by one, the validation removed) is rejected in an unfiltered run. Reported as a mutation score. | The annotations are not vacuous, and the measure does not depend on what the proof's author thought to test. |
-| **G8 Vacuity checks pass** for new invariants. | No inconsistent invariant. |
+| **G7 Mutants rejected** in the touched modules: at every obligation the change proves, a mechanically derived mutant (the guard negated, the bound shifted by one, the validation removed) is rejected in an unfiltered run. Mutants in different functions share a run, since each function is checked by itself, so the number of runs is the largest number of mutants in one function. Reported as a mutation score. It cannot reach 100%, because some mutants are harmless, so the project sets a threshold. | The annotations are not vacuous, and the measure does not depend on what the proof's author thought to test. |
+| **G8 No contradiction.** In every function whose proof changed, `false` cannot be proved at the entry, in any closure, or after any call ([R-Vacuous](hardening.md#notes-on-the-missing-rules)). | No proof is empty. |
+| **G9 No new weak construct.** No new function-pointer type, `dyn` type or interior-mutable field; the compiler's list of types shows them. Adapters around trusted functions and proof-only types are flagged for review. | The change stays within what the verifier handles well. |
+
+The gate runs in CI, from a clean checkout and with pinned tools, and never in the sandbox of a worker. A change to the gate itself, its lists, the baseline, the choice of tests, the tool versions or the CI
+configuration always goes to the owners.
 
 G3 deserves emphasis.
 Annotations are attributes guarded by a configuration flag that is never set in a kernel
 build, so they expand to nothing.
 A change consisting only of annotations must therefore leave the compiled kernel unchanged,
 and "the two images are the same" is a check that needs no judgement.
-For the common case — the proof needed only lemmas — this removes the human from the loop
-entirely while guaranteeing that the kernel's behaviour did not change.
+Where a proof needs only annotations, this removes the human from the loop
+entirely while guaranteeing that the kernel's behaviour did not change. In our experiments that was the exception: two of the eleven pattern
+proofs, and none of the real modules. How often it happens in a loop that runs for a long time is not known.
 
 Binary identity alone is not enough, and an earlier version of this gate had a hole.
 It compares two builds that both have the flag *unset*. The verifier checks a third
@@ -167,7 +170,7 @@ the old source, and passed a change under which the verifier had proved a differ
 program panic-free. The [probe](hardening.md#refinement-layer-probes) is twelve lines
 long. Two of the four parts of G3 exist to close this: the allow-list admits attributes
 and no items, and the MIR comparison relates the program that was verified to the
-program that is built. Only the binary comparison has been tried; the allow-list and
+program that is built. Only a binary comparison has been tried (the annotated kernel against the original one); the allow-list and
 the MIR comparison are specified here and not implemented.
 
 "The same" needs one qualification, which we found by trying it
@@ -189,13 +192,12 @@ Code generation is otherwise untouched.
 The gate therefore establishes inertness in four exact steps:
 
 1. **Form (syntactic).** Every added line is an attribute
-   `#[cfg_attr(flux, flux::A(..))]` with `A` on the allow-list. No item, import, module,
-   or macro is guarded by the flag.
+   `#[cfg_attr(flux, flux::A(..))]` with exactly one payload `A`, which is on the allow-list. No item, import, module,
+   or macro is guarded by the flag, also after macros have been expanded.
 2. **Erasure (textual).** Deleting those attributes from the new source yields the old
    source up to blank lines.
-3. **Same program (MIR).** With the shipping compiler and profile, every body has the
-   same MIR hash with and without the flag.
-4. **Identity (binary).** The kernel built from the new source is bit-identical to the
+3. **Same program (MIR).** Every body has the same MIR hash in the shipping build and in the verifier ([R-Same](hardening.md#the-annotation-surface)).
+4. **Identity (binary).** The loaded parts of the kernel built from the new source are identical to those of the
    kernel built from the new source with annotations *blanked in place* (replaced by white
    space, lines preserved).
 
@@ -204,13 +206,11 @@ nothing else changed except line numbers; steps 1 and 3 show that the verifier's
 the program is the compiler's. That line numbers reach only diagnostics is the
 one residual assumption, and the experiment sizes it: a few constants per change, all
 operands of panic and log messages.
-Alternatively, annotations can be kept in separate specification files, which Flux
-supports (detached specifications). Then the kernel sources contain no text that depends
-on the flag, no line moves, steps 1 to 3 hold trivially, and the two images are identical
-without qualification. The price is that a function and its contract live in different
-files. Given how much the gate has to check to make in-place annotations safe, detached
-specifications are the better default for agent-written changes, with in-place
-annotations for the contracts that people maintain.
+Alternatively, all annotations of a module can be kept in one block at one place, which Flux
+supports (*detached specifications*, `flux::specs! { .. }`). Then no line of kernel code moves, and the qualification about line numbers disappears. The gate has no less to do. The block is
+itself guarded by the flag. It can contain trusted items, so the allow-list must be applied to everything *inside* it. And a specification whose function
+was renamed must be an error and not silently lose its target. The price for the reader is that a function and its contract live in different
+places. For annotations that agents write in bulk, this may still be the better default.
 
 Two of the remaining checks are heuristics and are described as such. G5 and G6 look at
 the shape of a diff. They flag changes for review; they do not show that behaviour was

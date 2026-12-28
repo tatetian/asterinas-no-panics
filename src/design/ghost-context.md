@@ -20,7 +20,7 @@ It is the main extension this design makes to the verifier.
 ## Why contracts are the wrong tool
 
 Suppose we expressed "`MISC_MAJOR` is initialised" as a precondition.
-`hwrng::init_device` needs it. So does everything that calls it: the device-open path,
+The constructor `HwRngDevice::new` needs it. So does everything that calls it: the device-open path,
 the VFS lookup above it, the `open` system call handler, the system call dispatcher.
 The precondition would have to be written on every function on every path from an entry
 point to the reader — hundreds of signatures for one fact, thousands for all of them —
@@ -54,7 +54,8 @@ automatic:
 2. every piece of code that can start on top of a running frame, without a call edge
    from it, is listed in the context protocol, with a statement of what it may do to
    the component ([nested entries](#nested-entries) below);
-3. OSTD preserves the component across a context switch, and restricts access to
+3. OSTD switches tasks only when the preemption count is zero and interrupts are enabled, so that no guard is
+   carried across a switch, and it restricts access to
    thread-local data to task context. Both are trusted facts about OSTD and are recorded
    as such.
 
@@ -63,22 +64,22 @@ For Asterinas we instantiate the model with six components.
 | Component | Kind | Domain | Changed by | Consulted by |
 |---|---|---|---|---|
 | `init` | monotone | set of once-initialised globals | `Once::call_once`, `get_or_init` | `Once::get`, lazy derefs |
-| `phase` | monotone | chain of boot stages | boot sequence | registration functions that cannot fail during boot |
+| `phase` | monotone | chain of boot stages | boot sequence | code that needs a stage to be *reached* (like `init`), and code that needs it *not to be over*, such as `boot_fatal`. The second kind is an [ordering requirement](#surfacing-facts-to-the-refinement-checker) |
 | `task` | thread-local | `NoTask < Kernel < Posix` | fixed per entry point | `Task::current`, `current_thread!`, `as_posix_thread`, `as_thread_local` |
-| `atomic` | thread-local, scoped | set of live atomic-mode guards | creating / dropping preemption, spin-lock, and IRQ guards | `might_sleep` |
+| `atomic` | thread-local, scoped | set of live atomic-mode guards, of kind `preempt` or `irq` | creating / dropping preemption, spin-lock, and IRQ guards | `might_sleep` |
 | `borrow` | thread-local, scoped | per thread-local `RefCell`: free / shared / exclusive | creating / dropping `Ref`, `RefMut` | `borrow`, `borrow_mut` |
 | `level` | thread-local, fixed per entry | `Task < BottomHalf < TopHalf` | fixed per entry class | `CurrentTask::local_data` and everything built on it |
 
-The sixth component was added after review. `Task::current()` returns `Some` inside an
+The sixth component is needed because `Task::current()` returns `Some` inside an
 interrupt handler, so the `task` component cannot tell a handler from the task it
 interrupted. OSTD can: `local_data()` asserts that the interrupt level is task context
 (`ostd/src/task/mod.rs`), which is a context-dependent panic like the others. Primitives
 that reach thread-local data need `level = Task`; the entry classes for handlers provide
 a higher level. The prototype does not have this component.
 
-Two shapes of requirement occur:
+Three shapes of requirement occur:
 
-* **Positive, upward requirements** (`init`, `phase`, `task`):
+* **Positive requirements** (`init`, `phase >= p`, `task`):
   "this fact must hold when I am called".
   They propagate from callee to caller until they reach an entry point, where the context
   protocol must supply them.
@@ -89,13 +90,19 @@ Two shapes of requirement occur:
   They propagate from callee to caller as well, and are checked at every call site against
   the guards that are live there.
 
+A fourth shape exists in the kernel, and the prototype does not have it: a fact that is positive *and* scoped. The futex code reads user
+memory while it holds a spin lock. This is correct, because it does so inside the closure of `with_page_fault_disabled`, and the page-fault
+handler returns at once while that flag is set. To accept such code, the primitive is declared as a *bracket*: it provides the fact
+"page faults are disabled" to the call of its closure and to nothing else. The entry "a page fault may sleep" in a summary then carries the
+condition "unless page faults are disabled". Conditions of this kind only weaken an entry, so the equations below stay monotone.
+
 ## Declaring primitives
 
 Only the primitives that read or change the context are annotated — in OSTD and in a
 handful of kernel modules. Illustrative syntax:
 
 ```rust
-// OSTD: once-initialised cell
+// the crate `spin`: once-initialised cell
 impl<T> Once<T> {
     #[ctx(establishes(init(self)))]
     pub fn call_once(&self, f: impl FnOnce() -> T) -> &T;
@@ -114,6 +121,10 @@ impl<T> Once<T> {
 pub fn current() -> Option<Arc<Task>>;
 ```
 
+`#[ctx(..)]` declares what a primitive does to the context. `#[spec(..)]` is an ordinary refinement signature that mentions a context fact.
+The two kinds of atomic-mode guards, `preempt` and `irq`, are written as one here. They have to be told apart in a few places. Starting a task, for example,
+is allowed with preemption disabled and panics with only interrupts disabled if the new task takes over at once.
+
 Besides these primitives, the only context annotations are effect bounds on a few
 interface traits and the context protocol for entry points, both described below.
 Ordinary kernel functions carry none.
@@ -123,22 +134,26 @@ Ordinary kernel functions carry none.
 For every function instance `f` the analysis computes a **context summary**:
 
 ```text
+ensures(f)   ⊆ Facts          facts that hold whenever f has returned
 needs(f)     ⊆ Facts          positive facts f requires on entry
 forbids(f)   ⊆ GuardKinds     guards that must not be live when f is called
 ```
 
-by the least fixpoint of
+Each is the smallest solution of its equation, computed by repeating the equation from the empty set until nothing changes (a *least
+fixpoint*):
 
 ```text
+ensures(f) = facts established on every path of f to a return, by f itself or by ensures(g) of a callee g
 needs(f)   = prim_needs(f)   ∪  ⋃ { needs(g) \ established_before(f, p)  |  f calls g at p }
 forbids(f) = prim_forbids(f) ∪  ⋃ { forbids(g)                            |  f calls g at p }
 ```
 
-`established_before(f, p)` is a simple forward must-analysis inside `f`
-(which facts were definitely established on every path to `p`);
+`established_before(f, p)` is the set of facts that were definitely established on every path from the start of `f` to `p`, by
+primitives or by the `ensures` of the functions called on the way;
 it matters only in boot code, where initialisation and use interleave.
-Both lattices are finite powersets and both equations are monotone, so the least
-fixpoint exists, the iteration terminates, and no solver is needed.
+`ensures` is computed first, then `needs` with `ensures` fixed, then `forbids`.
+All three range over finite sets and only grow during the iteration, so the
+iteration terminates, and no solver is needed.
 Its cost is that of a dataflow analysis over the instance graph — bounded by the number of
 edges times the number of facts, and in practice much less, since most functions need
 nothing. The prototype's whole-kernel analysis takes five and a half minutes, most of it
@@ -150,6 +165,11 @@ same for every instance: the facts consumed by primitives that `f` calls directl
 through non-generic callees. A fact that only some instances need (because it comes from
 a method of a type parameter) is not assumed in the generic body; it is a requirement on
 the instance's callers and nothing more.
+
+**Where the inference stops.** The [theorem](../overview/theorem.md) trusts OSTD by contract. So the public functions of OSTD have *declared* context
+summaries, recorded in the trust ledger with category `CTX`: whether the function may sleep, and whether it calls a closure argument at once, and in which mode. Kernel code is checked against
+these declarations. The inference also runs over OSTD's bodies, as a cross-check of the declarations. It cannot replace them, because those
+bodies contain `unsafe` code, assembly, and guards that are deliberately forgotten. The prototype has no declarations for OSTD and only infers.
 
 Three choices in how the call graph is built decide whether this is precise enough to be
 useful. We learned them the hard way: the first prototype made the obvious choices and
@@ -186,7 +206,7 @@ modularity matters, and it turns an analysis artefact ("some implementation some
 might sleep") into an interface decision ("may `Inode::ino` sleep?") that kernel
 developers can make once.
 
-**Stored callbacks are entry points for scoped facts, and calls for monotone ones.**
+**Stored callbacks are entry points for scoped and per-entry facts, and calls for monotone ones.**
 A closure boxed and handed to a work queue, a timer, or an interrupt line does not run at
 the point where it is registered. For the scoped components it is a new entry point,
 whose context is what its entry class guarantees (below): the guards live at the
@@ -194,8 +214,16 @@ registration site are irrelevant to it.
 For monotone facts the registration *is* treated as a call:
 `needs(register_site) ⊇ needs(callback) \ established_before`. A callback cannot run
 before it is registered, and a monotone fact that holds then holds whenever it runs. This
-keeps the analysis within the fixpoint above. No separate analysis of "what has been
-initialised at this point of the boot sequence" is needed.
+keeps the analysis within the fixpoint above.
+
+`task` and `level` need care. They are positive, but they are not monotone: they depend on who runs the callback. A closure that is registered by a system call and
+unwraps `as_posix_thread()` must not inherit "this is a POSIX thread" from the system call, because a worker thread will run it.
+
+| Component | At the registration | When the callback starts |
+|---|---|---|
+| `init`, `phase >= p` | counts as a call: the needs flow to the registering function | — |
+| `task`, `level` | nothing flows | provided by the entry class of the code that runs the callback |
+| `atomic`, `borrow` | guards alive at the registration do not matter | provided by the entry class |
 
 **Callbacks that kernel code stores and calls itself have a bound on the storing type.**
 Observer lists, `Box<dyn Fn()>` fields, and notifier chains are called synchronously by
@@ -217,17 +245,29 @@ its methods, and checked at the same coercion.
 ## Checking
 
 **At call sites (scoped components).**
-For each call or drop `f → g` at point `p`, with `live(f, p)` the guard kinds held by
-locals of `f` that are initialised and not yet dropped at `p` — a standard MIR dataflow —
-and not moved into this very call. A local *holds* a guard kind if its type contains a
-guard of that kind anywhere: in a field, an `Option`, a tuple, a closure environment.
-A local whose type hides its contents (`Box<dyn Any>`, a `dyn Trait` without a declared
-"holds no guard" bound, an opaque `impl Trait`) is taken to hold every kind. Erring this
-way costs precision and is what keeps the rule sound:
+For each call or drop `f → g` at point `p`, the rule is:
 
 ```text
 live(f, p) ∩ forbids(g) = ∅
 ```
+
+Here `live(f, p)` is the set of guard kinds held by locals of `f` that *may* be initialised at `p`. If one of two branches
+drops a guard, it still counts after they join. Two cases need care:
+
+* At a call, a local that is moved into the call does not count. The callee owns it as a parameter.
+* At a drop, the dropped local itself *does* count. Its fields are destroyed one after another, and a destructor may run while a guard in a later field is still
+  held:
+
+  ```rust
+  struct Both { cache: Arc<SleepsOnDrop>, g: SpinLockGuard<'static, State> }
+  fn f(b: Both) { }        // drops `cache` first, with the lock held
+  ```
+
+A local *holds* a guard kind if its type contains a guard of that kind anywhere: in a field, a captured variable, or a type argument. So a `Box<Guard>`
+and a `Vec<Guard>` hold the guard.
+A local whose type hides its contents (`Box<dyn Any>`, a `dyn Trait` without a declared
+"holds no guard" bound, an opaque `impl Trait`) is taken to hold every kind. Erring this
+way costs precision and is what keeps the rule sound.
 
 A violation is an open obligation: "call to a function that may sleep while a spin lock is
 held", with the call chain to the primitive as evidence.
@@ -250,39 +290,46 @@ pointers that the kernel injected, and calls them from inside its own primitives
 
 | Injection point | Kernel function | Invoked by OSTD |
 |---|---|---|
-| `inject_post_schedule_handler` | `thread::post_schedule_handler` | after every switch back to a task: inside every primitive that may block or yield |
-| `inject_pre_schedule_handler` | `thread::pre_schedule_handler` | before every switch away: the same primitives |
+| `inject_post_schedule_handler` | `thread::post_schedule_handler` | after every switch back to a task: inside every OSTD function that reaches `switch_to_task`. That includes `Task::start`, `halt_cpu` and `UserMode::execute`, not only functions that wait |
+| `inject_pre_schedule_handler` | `thread::pre_schedule_handler` | before every switch away: the same functions |
 | `inject_user_page_fault_handler` | `thread::exception::page_fault_handler` | when kernel code touches user memory that is not mapped: inside the fallible user-memory readers and writers |
 | `inject_scheduler` | the scheduler's methods | inside every primitive that may block, yield, wake, or spawn; and on timer ticks |
 | `inject_logger` | the kernel's logger | inside every OSTD function that logs |
 | `register_bottom_half_handler_l1/l2` | soft-interrupt dispatch | at the end of interrupt handling |
 | `inject_poweroff_handler`, `inject_restart_handler` | the power-management hooks | inside `poweroff` and `restart` |
+| RCU callbacks | destructors of values that were replaced behind an RCU pointer | at the end of a grace period, on the stack of whichever task switches next |
+| `#[global_heap_allocator]` | the heap allocator | inside every allocation and every release of heap memory |
+| `#[global_frame_allocator]` | the frame allocator | inside every allocation and release of a page frame |
 
-Two of them matter for the `borrow` component today. `post_schedule_handler` borrows the
+Three of them matter for the `borrow` component today. `pre_schedule_handler` saves processor state into three thread-local
+cells and borrows them *exclusively*. Any borrow of such a cell across a call that may switch tasks would make it panic.
+`post_schedule_handler` borrows the
 thread-local `vmar` cell, and so does `page_fault_handler`. If a kernel function held an
 exclusive borrow of that cell across a call that may block, or across a read of user
 memory, the handler's `borrow()` would panic with "already mutably borrowed": the panic
 this component exists to exclude, through an edge the instance graph does not have.
-(This is not a bug in today's kernel. The only exclusive borrow of that cell is a
-temporary that dies in the same statement. The point is that the rule as first written
-would not have caught one.)
+(This is not a bug in today's kernel. The two exclusive borrows of the `vmar` cell are
+temporaries that die in the same statement. The point is that the rule without nested entries
+would not catch one.)
 
 The rule: for each injection point, the context protocol lists the OSTD primitives that
 may invoke the handler synchronously, and the summary of each such primitive *includes
 the handler's summary*. "May block" then forbids an exclusive borrow of `vmar`, and
 "reads user memory" forbids it too, together with whatever else the page-fault handler
-forbids. With these edges added, the frame-local argument holds again. The table covers
-the nine injection functions OSTD has today, and it must be complete: it is condition C5 of the
-[theorem](../overview/theorem.md), and a tenth injection point added to OSTD without a
-row silently breaks the argument. The prototype's protocol classifies the schedule
-handlers as independent entry points, which is right for `atomic` and `init` and wrong
+forbids. With these edges added, the frame-local argument holds again. The table must be complete: this is part of condition C5 of the
+[theorem](../overview/theorem.md), and an injection point without a
+row silently breaks the argument. A table that people maintain is a weak basis. Its first version had only the
+nine functions named `inject_*` or `register_bottom_half_*`, and a review found the last three rows. The table should therefore be computed. A nested entry is a call in OSTD
+whose target is not known statically: a function pointer or trait object loaded from a static, or a symbol without a body. The tool lists these calls, and
+the check is that none is left without a row. The prototype counts such calls (98 through function pointers, 179 to functions without a body) and does not
+assign them. It classifies the schedule
+handlers and RCU callbacks as independent entry points, which is right for `atomic` and `init` and wrong
 for `borrow`, and it does not mention the page-fault handler.
 
 For code that starts *asynchronously* on top of a running frame (interrupt handlers),
 there is no primitive to attach a summary to. For each such entry class and each scoped
 component the protocol must say one of two things: the class cannot start while a guard
-of the component is live, and why (an interrupt handler cannot start while an IRQ guard is
-live); or the class may start at any time, and then its `forbids` must exclude the
+of the component is live, and why; or the class may start at any time, and then its `forbids` must exclude the
 component (an interrupt handler must not sleep) and, for `borrow`, it must not touch the
 cell at all (which `level` enforces for thread-local data).
 
@@ -300,27 +347,47 @@ asynchronous nested entries, and the rule of the previous paragraph would apply:
 exclusive borrow of a cell that a schedule handler reads would have to be held only with
 preemption disabled.
 
-For this to be sound, "a guard value is live in some stack frame" must coincide with the
-run-time state it stands for ("the CPU is in atomic mode", "the cell is borrowed").
-That holds if guards — preemption and lock guards, `Ref` and `RefMut` — do not escape the
-stack discipline. The pattern suite confirmed that this is not a formality: a
+The sleep check needs one fact about the run-time state: *if the CPU is in atomic mode, then a guard is live in some stack
+frame, or the entry class is atomic.* This holds if no guard is leaked. The
+ pattern suite confirmed that this is not a formality: a
 capability-style encoding of atomic mode verified a program that leaks a guard with
 `mem::forget`, after which the real preemption count stays raised.
-The analysis therefore also reports, as obligations, the ways a guard can escape:
-being passed to `mem::forget` / `ManuallyDrop`, and being stored in a heap object or
-static. (Returning a guard to the caller is benign: the function is a guard constructor,
-and the guard is live in the caller's frame from then on.)
+The analysis therefore also reports, as obligations, the ways a guard can escape. These are the operations that end the life of a guard without running its destructor, or
+that hide it: `mem::forget`, `ManuallyDrop::new`, `Box::leak` and similar functions, at a type that contains a guard; an `Rc`, an `Arc` or a `static` whose content contains a
+guard; and turning such a value into a trait object. The check scans the instantiated types and calls in the instance graph. (Returning a guard to the caller is benign: the function is a guard constructor,
+and the guard is live in the caller's frame from then on.) The prototype checks less. It looks for `forget`, `ManuallyDrop`, `Box::new` and `Arc::new` by name and for stores into
+fields, and it does not see a guard inside a `Box` or a `Vec`.
+
+The converse, *if an interrupt guard is live, then interrupts are off*, is not needed for the sleep check, and it is **false**. An interrupt guard remembers whether interrupts were
+enabled when it was created, and restores that state:
+
+```rust
+let g1 = irq::disable_local();   // remembers "enabled"
+let g2 = irq::disable_local();   // remembers "disabled"
+drop(g1);                        // enables interrupts, although g2 is still live
+```
+
+A rule that needs the converse, such as the one for CPU-local cells below, must also require that interrupt guards are dropped in the reverse order of their creation.
+We found this by reading the source and did not run it. It may also matter for OSTD itself, whose `CpuLocal::get_with` takes such a guard as evidence that interrupts are off.
 
 **At entry points (positive components).**
 A small declarative **context protocol** states which facts hold when each class of entry
 point starts executing:
 
 ```text
-entry  syscall_handler      : task = Posix, phase = Running, init ⊇ ALL
+entry  user_thread          : task = Posix, init ⊇ ALL
 entry  kernel_thread(f)     : task = Kernel, init ⊇ init_at(spawn site)
 entry  irq_handler(h)       : atomic ∋ irq, init ⊇ init_at(registration site)
 entry  boot_main            : phase = Boot, init = ∅
 ```
+
+The line `init ⊇ ALL` is a trusted statement, and not a small one. Asterinas initialises itself in four contexts, one after the other: the boot stack, the idle task, the first kernel
+thread, and the first user thread. The last step runs only `if tid == FIRST_POSIX_TID`. For every other user thread the reason is "I descend from a thread that has completed the start-up", which the
+analysis cannot derive. The prototype has six hand-written facts of this kind. A small change of the kernel would remove the need for them: give the first process its own
+task function, `startup(); user_loop()`, and let all others run `user_loop()`. The needs then flow through the spawn sites to the boot code like any others.
+
+The same relay means that the *boot phase* of the [theorem](../overview/theorem.md#fatal-sinks), which is the initial thread up to `finish_boot`, does not contain most of today's initialisation.
+Either that code moves, or the definition is extended to a chain of contexts in which each ends by spawning the next. We prefer the second and have not worked it out.
 
 For each entry point `e` the check is `needs(e) ⊆ provided(e)`.
 For closures spawned or registered during boot, `init_at(site)` is not computed by a
@@ -331,7 +398,7 @@ A callback cannot run before it is registered, so this is both sound and much st
 than assuming callbacks may run "from the first interrupt on".
 
 The protocol is part of OSTD's trusted contract: it describes how OSTD invokes kernel code.
-It is short — the prototype's has about 60 entries — but it is not written once. It changes
+It is short — the prototype's has 46 entries in its first form and about 60 in its last — but it is not written once. It changes
 with every entry point or injection point that OSTD gains, and after the library
 contracts it is the most consequential trusted specification in the design.
 
@@ -341,13 +408,11 @@ Context facts refine each other's effects. The important case:
 `X.call_once(|| init())` runs `init` only if `X` is not yet initialised.
 Where `init(X)` is known to hold, the closure's *body* does not run, so its effects — it
 may allocate, sleep, read other globals — do not occur.
-This cannot be left to inference. "If the fact is known, drop the effects" makes a
-summary shrink when a requirement is added, the equations stop being monotone, and a
-least fixpoint need no longer exist. The choice is therefore a *declaration* on the
-accessor: either `#[ctx(requires(init(X)))]`, in which case the closure's body is dead,
-its effects are not part of the summary, and every caller must provide the fact; or no
-declaration, in which case the accessor may run the initialiser and carries its effects.
-The analysis checks the declaration and does not guess it.
+One must not feed this back into the computation of `needs`. "If the fact is known, drop the effects" would make a
+summary shrink when a requirement is added, and the iteration need no longer end. The prototype avoids this by an order: it computes `init` first and ignores
+the interaction there. The sleep analysis runs afterwards and treats `call_once` on `X` as the mere destruction of the closure wherever `init(X)` is already known to hold.
+At a module boundary, a declaration on the accessor can say the same: with `#[ctx(requires(init(X)))]` the
+closure's body is dead, and every caller must provide the fact.
 The closure *value* is still destroyed: what remains of the call is the drop of the
 closure's captured variables, with whatever effects their destructors have.
 (The same care applies to every combinator that may or may not call its argument:
@@ -377,9 +442,9 @@ fn flush(dev: &Device) {
 }                                      //   prim_forbids = { atomic }
 
 fn update(s: &SpinLock<State>, k: Key) {
-    let g = s.lock();                  //   g: a spin-lock guard, kind `atomic`
+    let mut g = s.lock();              //   g: a spin-lock guard, kind `atomic`
     let e = lookup(k);                 //   (1)
-    g.apply(e);
+    g.apply(&e);
     drop(g);
     flush(e.dev());                    //   (2)
 }
@@ -415,8 +480,8 @@ Note the direction of each summary. `forbids(update) = {atomic}` constrains `upd
 Entry-point checks (`needs(e) ⊆ provided(e)`):
 
 * A system call handler that calls `update` needs `init(TABLE)`; the protocol provides all
-  boot-time facts to system calls, among them `init(TABLE)` because `boot_main` calls
-  `init_table` on every path — fine.
+  boot-time facts to system calls, among them `init(TABLE)`. In this small example, where `boot_main` calls
+  `init_table` on every path, that is easy to see — fine.
 * An interrupt handler registered *before* `init_table` runs, and calling `lookup`,
   is provided only what was established before its registration — **rejected**: the
   interrupt may arrive before the table exists.
@@ -478,7 +543,9 @@ console exists — must not acquire a requirement.
 The seed is therefore the *use*: `needs` is seeded where a context-indexed value flows into
 a conditional panic contract (`get().unwrap()`), which is a local def-use check on MIR.
 The rule is syntactic and over-approximates: a function that unwraps on a path it never
-takes still acquires the requirement. We prefer that to the alternative of asking the
+takes still acquires the requirement. Soundness does not depend on this rule. If a seed is missed, the refinement checker has no
+hypothesis, and the `unwrap` stays open. The rule must also follow the value through functions that return it (`fn table_opt() -> Option<&'static Table>`).
+We prefer that to the alternative of asking the
 refinement checker which hypotheses its proofs consumed, because a solver's proof is
 neither unique nor stable across versions, and what a function requires of its callers
 must not depend on it.
@@ -510,8 +577,9 @@ kernel, may sleep), so only exceptions are written. Bodies are checked against t
 declaration; callers use the declaration and not the inferred summary. Inference keeps
 its role inside a module, where a change and its consequences have one owner.
 How many non-default declarations the kernel needs is not known. The prototype's
-experience with trait methods (31 bounds brought the flagged sites to a stable number) is
-the only evidence, and it is about a different boundary.
+experience with trait methods is
+the only evidence, and it is about a different boundary. There, 31 bounds reduced the flagged sites from 1,285 to 133. Most of the rest wait for a decision
+on 21 more interfaces, so we do not know yet where the number of bounds levels off.
 
 ## Sub-kinds revisited
 
@@ -538,16 +606,20 @@ Where a `ctx: &Context` is already in scope — in all system call handlers — 
 should use `ctx.posix_thread` instead, which needs no verification at all
 ([Catalog](catalog.md)).
 
-**Atomic mode.** Covered by `atomic` with `forbids`. This is the kernel analogue of the
-analysis `klint` performs for Rust code in Linux.
+**Atomic mode.** Covered by `atomic` with `forbids`. The tool `klint` checks the same property for Rust code in Linux. It infers for each function how it changes
+the preemption count and in which range it expects it. The analysis here follows guard values in each frame instead and needs no arithmetic. This works because guards in Rust are
+scoped, and its price is the check that no guard escapes.
 
 **`RefCell` borrows.** Covered by `borrow` with `forbids`, per thread-local cell field:
 `borrow_mut()` on field `F` forbids a live `Ref`/`RefMut` of `F`.
 The same call-site check as for atomic mode applies.
 It finds re-entrancy — a callback invoked under a borrow that borrows again — which is how
 `RefCell` panics arise in practice.
-Cells that are not thread-local are not supported by this component and should not exist
-in kernel code (a `RefCell` is `!Sync`).
+
+CPU-local cells need a second rule. The kernel image has several `RefCell`s in CPU-local variables: the timer callbacks, the lists of deferred work, the queue of completed block requests, and the
+caches of the two allocators. They are reached with an interrupt guard. One has a documented panic: a timer callback must not register another timer callback, because the list is borrowed while it is
+walked. In these cases the cell is identified by its static, a borrow is tracked like any other, and calls that OSTD makes under a borrow forbid that borrow to the callback. An interrupt handler is kept out only if
+interrupt guards are dropped in order, as explained above. The prototype has neither rule.
 
 **Thread lifecycle.** "`file_table` is `Some` until the thread exits."
 This is an ordering requirement in the sense above, not a stable fact.
@@ -567,12 +639,13 @@ The contribution is the combination tailored to verifying a kernel:
   in Iris are the same idea with proofs. What is specific here is that the facts are
   *inferred* and need no interleaving argument, given the list of nested entries;
 * **inferring** requirements as effects over the same instance graph as the panic effect,
-  so that ordinary kernel functions carry no context annotations;
+  so that ordinary kernel functions carry no context annotations. Inferred "may block" summaries exist in Facebook's Infer, and declared ones in Clang's thread-safety analysis and in the
+  interrupt-level annotations of Windows drivers. Specific here are the check that is local to one frame, and the treatment of a registration as a call for monotone facts;
 * **declaring** effect bounds on interface traits, which turns the imprecision of dynamic
   dispatch into a short list of checked interface decisions;
-* **feeding** the inferred facts into a modular refinement checker, so that context-dependent
+* most of all, **feeding** the inferred facts into a modular refinement checker, so that context-dependent
   values (`Option`s returned by `get()` and `current()`) are discharged by the ordinary
-  machinery for contracts.
+  machinery for contracts. This part is not built.
 
 ## Prototype evidence
 
@@ -595,7 +668,7 @@ The contribution is the combination tailored to verifying a kernel:
   outside the model and fall back to contracts.
 * **Function pointers and assembly** are outside the call graph and must be covered by
   declared bounds, like trait objects, or by rows of the nested-entry table.
-* **Not prototyped:** the `level` component, the nested-entry table, bounds on callback
+* **Not prototyped:** the `level`, `task` and `borrow` components, brackets, declared summaries for OSTD, the nested-entry table, bounds on callback
   types and on destructors of trait objects, declared effects on public functions, and
   the conservative treatment of locals with hidden types. The prototype's numbers were
   obtained without them.

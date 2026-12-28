@@ -129,9 +129,11 @@ the two counters**. The proof contains no reasoning about threads at all. The in
 still matters for the queue to return the right data; it no longer matters for the kernel
 to stay up.
 
-This is the pattern we expect to be common. A property that is hard to prove (an
+A property that is hard to prove (an
 invariant across threads) is replaced by a cheap run-time clamp that makes the property
-unnecessary for *this* claim.
+unnecessary for *this* claim. We expect this to be tempting, and it has a price. If the invariant is ever broken, the
+kernel does not stop. It returns wrong data, and nobody notices. So a clamp needs a rule: the invariant is written down with the reason why we believe it, a `debug_assert!` keeps
+checking it in debug builds, and a maintainer accepts what happens in the release build. For `len()`, the `debug_assert!` is still missing.
 
 ### 6. Three methods panic on purpose
 
@@ -261,7 +263,9 @@ instead of byte 0. That returns wrong data but stays inside the buffer for items
 least one byte. For zero-sized items the invariant we stated does not cover it, and that
 is what the verifier reports.
 
-The 24 accepted changes do not panic, and they are of three kinds. Thirteen make the queue
+With 23 of 23 panicking changes reported, the rate at which the verifier misses one is below about 14% (at 95% confidence), for this crate and these kinds of changes.
+
+For none of the 24 accepted changes did the run find a panic. They are of three kinds. Thirteen make the queue
 do the wrong thing: an offset that is wrong but in bounds, a condition that drops data. A
 test of the queue's behaviour notices all thirteen. Four remove a clamp, which matters
 only when a caller passes a wrong count. Seven change nothing in a release build, for
@@ -278,11 +282,11 @@ that state a fact nobody uses). The other two replace the axiom by a *stronger, 
 one, and the verifier accepts them. It has to: it does not check axioms. This is why the
 axiom is tested separately, and why the design counts axioms in the trust ledger.
 
-**Is the checked program the compiled program?** We compared the compiler's intermediate
+**Do the annotations change the program?** We compared the compiler's intermediate
 code (MIR) for every function with and without the verifier's configuration: 51 bodies,
 none differ. A body made to depend on the configuration on purpose is detected. This is a
 first implementation of rule [R-Same](../design/hardening.md) for one crate. It compares
-MIR after normalising names, not machine code.
+MIR after normalising names, not machine code. Both sides were built with the verifier's compiler. The kernel is built with a different one, so this check does not relate the proof to the image.
 
 **Does the final code panic when run?** Three randomised tests of 2.4 million, 2.4 million
 and 0.5 million steps, with the counters set to arbitrary values, and one test of the
@@ -293,9 +297,9 @@ source show findings 1, 2, 3 and 6.
 and so do the 184 unit tests of the core kernel. A fifth test on the host compares the
 queue with a simple model over 1.8 million random steps.
 
-The regression suite needs a careful sentence. On our machine it does not run to the end,
-with or without the change: the virtual machine exits inside one test case of the
-processor-exception tests. Up to that point, the modified and the unmodified kernel
+The regression suite needs a careful sentence. It does not run to its end,
+with or without the change. It stops in a test that returns to an address that is not canonical, which resets the kernel. This is a bug of the kernel, the one that the
+[kernel-scale experiment](../experiment/proof.md) met again later. The test programs came from a newer tree than the kernel, which does not have the fix yet. Up to that point, the modified and the unmodified kernel
 behave identically. Seven runs of the unmodified kernel and eight runs of the modified
 one each complete the same 208 test cases, with 1,752 checks passed and none failed. One
 further run of the modified kernel, the first, on an earlier revision, stopped three test
@@ -357,7 +361,7 @@ needed, as it should be.
 For the rest of the kernel the fix has a visible effect, described in
 [Findings](findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored).
 
-This defect was not found by the 41 probes written to break the verifier
+This defect was not found by the 41 probes that we had written to break the verifier
 ([Soundness Hardening](../design/hardening.md)). Those ran on a host, where panics unwind.
 It was found by a routine step of the method: asking, for each trusted statement, whether
 the proof needs it.

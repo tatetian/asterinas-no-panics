@@ -5,17 +5,21 @@
 Proving that a program cannot fail at run time, without proving what it computes, is an
 established middle ground between testing and full functional verification.
 
-* **Astrée** proved the absence of run-time errors in Airbus flight-control software by
+* **Astrée** [27] proved the absence of run-time errors in Airbus flight-control software by
   abstract interpretation, with no false alarms after domain-specific tuning. It set the
   standard for the property and showed that it is tractable on embedded control code.
 * **SPARK/Ada** defines a ladder of assurance levels in which "absence of run-time errors"
   (AoRTE, the *Silver* level) sits between data-flow correctness and functional proof, and
-  is the level routinely targeted in industrial practice. Stoic aims at the Rust analogue
+  is the level routinely targeted in industrial practice [28]. Stoic aims at the Rust analogue
   of SPARK Silver for an operating-system kernel.
+* **Muen** did this for a kernel. It is a separation kernel for x86-64, written in SPARK, and its absence of run-time errors was
+  proved [29] with all proof obligations discharged automatically, according to its developers. It is the closest precedent for our property. The
+  kernel is small, has a fixed set of guests, and was written to be proved. Stoic asks for the same of a large kernel with a dynamic set of objects.
+* **Miné** [30] extended this kind of analysis to threads that share memory, for embedded C without dynamic allocation. His analysis treats each thread by itself and
+  accounts for what the others may write, which resembles our [invariant rule](../design/concurrency.md).
 * For C, **Frama-C** (the Eva and WP plug-ins) and **Polyspace** address the same property.
 
-What distinguishes our setting is the combination of heap-allocated, shared, concurrently
-accessed state with a language whose type system already rules out the worst
+What distinguishes our setting is the combination of shared state with a heap, dynamic dispatch and third-party libraries, in a language whose type system already rules out the worst
 (memory errors, data races). The latter is what makes the former tractable.
 
 ## Verified operating-system kernels
@@ -24,20 +28,23 @@ accessed state with a language whose type system already rules out the worst
 freedom is a corollary, for kernels of roughly ten thousand lines, at a cost of many
 person-years of interactive proof. **Hyperkernel** and **Serval** reach push-button
 verification by restricting kernels to finite interfaces. Rust-based verified systems —
-**Atmosphere**, **VeriSMo**, **Anvil**, and OSTD's own verification, built with Verus;
+**Atmosphere**, **VeriSMo**, and OSTD's own verification, built with Verus;
 earlier **Verve** and **Ironclad** in other languages — target components of comparable size.
+In Verus, a panic that can be reached is a verification error. So code that is verified with it is panic-free as a by-product, in return for a full proof of its specification.
 
-Stoic differs in ambition along both axes: a *much weaker* property, on a *much larger*
-code base (the Linux-ABI-compatible part of a general-purpose kernel), with code that was
-not written to be verified.
+Stoic *aims* at something different along both axes: a *much weaker* property, on a *much larger*
+code base (the Linux-ABI-compatible part of a general-purpose kernel [31]).
 
-Closest in spirit and tooling is **TickTock**, which verified process isolation in the Tock
+Closest in spirit and tooling is **TickTock** [32], which verified process isolation in the Tock
 embedded kernel using Flux: about 3.5 KLoC of annotations for 22 KLoC of Rust, checked in
 half a minute, and several isolation bugs found. It is the strongest existing evidence
 that refinement types scale to production kernel code with a tolerable annotation ratio.
-Stoic adopts the same verifier for a different property and a kernel roughly an order of
-magnitude larger, and adds what that change of scale and property requires:
+Stoic adopts the same verifier for a different property, with a kernel roughly an order of
+magnitude larger as its goal, and designs what that change of scale and property requires:
 a whole-image closure argument, ghost context, and the agent-driven process.
+
+This compares goals. What has been done so far is much less than any of the systems above. They are finished proofs. The largest proof in this book covers a kernel of 7,000 lines on one processor and rests on 486
+unproved contracts and on our own changes to the verifier. In Asterinas itself, two subsystems of about a thousand lines of code each have no reports, relative to assumed ledgers. In both cases the code was changed for the proof.
 
 ## Verification tools for Rust
 
@@ -46,11 +53,9 @@ In brief:
 
 * **Liquid types** [1] introduced refinement types whose predicates are inferred by
   predicate abstraction over a set of qualifiers; **LiquidHaskell** [2] made them a
-  practical tool. The interaction of refinements with overloading that those systems
-  had to resolve for type classes is the parametricity question of
-  [Soundness Hardening](../design/hardening.md#rules-for-the-refinement-layer): a
-  refinement on a type argument survives a call only if the callee cannot manufacture
-  values of that type.
+  practical tool. It also had to find out that a system that is sound for one language needs a new side condition in another: Haskell evaluates
+  lazily, and so the checker must also prove termination. Our [side conditions for Rust](../design/hardening.md#rules-for-the-refinement-layer) are of
+  the same kind. A refinement on a type argument survives a call only if the callee cannot make values of that type by itself, and a trait bound such as `Default` lets it do so.
 * **Flux** [3] introduced liquid types for Rust, exploiting ownership to obtain strong updates
   and to avoid heavyweight program logics. Its no-panic mode and effect inference are recent
   additions on which this design builds.
@@ -60,14 +65,16 @@ In brief:
   mode or has been run at this scale, and both would face the same library and
   context questions.
 * **Verus** [6], **Creusot** [7], and **Prusti** [8] are deductive verifiers with rich specification
-  languages. Prusti notably checks absence of panics by default without annotations, in the
+  languages. For all three, a reachable panic is a verification error. Prusti checks this by default without annotations, in the
   same spirit as this work, but on a more restricted language fragment.
 * **Kani** is a bounded model checker; **Aeneas** and **hax** translate Rust to proof
-  assistants.
+  assistants. With hax, panic freedom is a target of its own: the developers of a verified ML-KEM implementation describe it as the first step of each proof,
+  often automatic except for loops [33]. A critique of that tool chain [34] reports a gap that we met too: a release build drops checks, and the model that was verified does not
+  show what then happens. That is independent support for our [condition C4](../overview/theorem.md) and for the overflow mode that we use.
 * **RustBelt** [9], **RustHornBelt** [10], and **RefinedRust** [11] provide foundational semantic models
   of Rust's type system in separation logic. RustBelt proves the soundness of `Mutex`,
   `RwLock`, `Cell`, and `RefCell` with the content type's predicate as the invariant,
-  which is the semantic core of the invariant rule used here; RefinedRust adds
+  which is the semantic core of the invariant rule used here. It does so for a model of the standard library. The kernel uses OSTD's own primitives, for which there is no such proof. RefinedRust adds
   refinements on that foundation. They are the right setting in which to
   formalise the interference-freedom argument of [Concurrency](../design/concurrency.md)
   for Flux's rules.
@@ -78,8 +85,8 @@ In brief:
 ## Invariants for shared state
 
 The rule that carries this design's concurrency argument is old. A **monitor** [12]
-associates an invariant with the data it protects; **Owicki and Gries** [13] gave the
-proof rule for critical regions with a resource invariant; **concurrent separation
+associates an invariant with the data it protects; **Hoare** [35] gave the
+proof rule for critical regions with an invariant for the resource, and **Owicki and Gries** [13] made it strong enough for practical programs; **concurrent separation
 logic** [14] made the invariant a resource that is acquired and released with the
 lock. **VCC** [15] is the closest precedent in systems verification: it attached
 invariants to types in concurrent C and reduced the verification of a hypervisor to
@@ -107,7 +114,7 @@ with no check, a gate that compared the wrong programs), and it is the argument 
 making the trust ledger a first-class artefact. **IronSpec** [21] applies mutation
 testing to specifications, which is the technique our gate needs for contracts and for
 annotations. Verifiers increasingly ship an audit of assumptions (`dafny audit`
-lists every assumed or unverified declaration); the trust ledger is the same idea with
+lists every assumed or unverified declaration, and Coq's `Print Assumptions` has long done so for theorems); the trust ledger is the same idea with
 categories, owners, and a discharge plan.
 
 ## Fail-stop or keep going
@@ -116,7 +123,7 @@ Linux discourages `BUG_ON` in favour of `WARN_ON` and an error return: a kernel 
 keeps running with a warning is preferred to one that stops. This design takes the
 opposite default for facts it cannot prove (a stop is visible; silent handling of a
 broken invariant is not) and requires an explicit record for every place where the
-proof effort replaces a stop by handling. **Theseus** [22] and **RedLeaf** [23] take a
+proof effort replaces a stop by handling. That is the intention. In our own [experiments](limitations.md#automated) the proofs mostly did what Linux does, without the records. **Theseus** [22] and **RedLeaf** [23] take a
 third route: they make a Rust kernel *recover* from a panic in one component by
 unwinding and restarting it. Recovery and panic freedom are complementary; neither
 makes the other unnecessary.
@@ -138,11 +145,18 @@ makes the other unnecessary.
 Stoic can be seen as taking the lint-level intuition ("this `unwrap` is fine") seriously
 enough to check it.
 
+## Why panics happen, and why they do not
+
+Several studies look at Rust panics that *did* happen. Qin et al. [36] inspected 110 of them in five open-source projects, next to memory and concurrency bugs. PanicFI [37] collects 102 panic bugs of popular crates with their
+fixes and repairs such bugs automatically. Our [census](../appendix/census.md) asks the opposite question: why does a panic site *not* fire, and where is the fact that prevents it? We know of no earlier study of that
+question. Ours is small, and agents did the classification.
+
 ## Context-sensitive kernel rules
 
 * **Sleep in atomic context.** Linux checks it dynamically (`might_sleep`, and `lockdep`
-  for lock ordering and context); static tools
-  include Sparse's context annotations, DSAC-style analyses for C drivers, and, for Rust,
+  for lock ordering and context). Static checkers have looked for blocking calls under a spin lock since Engler et al. [39]; DSAC [40] found hundreds of such bugs in Linux
+  modules. Linux 7.0 added an analysis built into the Clang compiler, in which functions and locks carry *declared* context attributes. It replaced the older checks of the tool Sparse, whose many
+  warnings were mostly false. We infer the requirements inside a module and declare them at interfaces, which lies between the two. For Rust there is
   **klint**, which tracks the preemption count at compile time with optional per-function
   annotations. Our `atomic` ghost component is the same analysis, placed in a framework
   that also feeds refinement checking.
@@ -172,26 +186,36 @@ Using language models to write proofs has moved from interactive theorem proving
 program verifiers: **AutoVerus** [26] and similar systems orchestrate agents that propose
 invariants and repair proofs against the verifier's feedback, reporting high success rates
 on benchmark-sized tasks. The lesson generally drawn is that models are effective when a
-sound checker closes the loop.
+sound checker closes the loop. A second lesson matters more here. Models also learn to satisfy the checker without solving the task. The authors of **AlphaVerus** [41]
+describe trivial specifications and exploited gaps in the verifier, and add a stage that filters them out. Our gate is meant to stop the same behaviour.
 
 Stoic's contribution in this direction is not a proof-synthesis technique but a *problem
-formulation* that fits it: a fixed top-level specification, so that everything a model
-writes is a checked lemma; a taxonomy that turns each failure into a typed work item; and
+formulation* that fits it: a fixed top-level specification, so that an annotation that a model
+writes is a checked lemma (a contract for a library function is not, and is recorded as an assumption); a taxonomy that turns each failure into a typed work item; and
 mechanical gates (trust ledger, an allow-list of annotation forms, MIR and binary
 identity) intended to make unsupervised operation safe on a production code base. The
 intention has not been tested adversarially.
 
+## What we think is new
+
+* The observation, backed by three reproduced bugs, that a kernel in safe Rust on a sound framework can be stopped by a user program *without a panic and without undefined behaviour*, through a value that a safe function passes to a privileged instruction. The soundness of the
+  framework does not exclude it. It is an extra requirement on the interface between framework and kernel ([Finding the Panics](../experiment/bugs.md)).
+* A classification of panic sites by where the fact lives that keeps them from firing.
+* Probes of the panic checker of a refinement-type verifier, which found defects that depend on the build configuration, and the test that revealed one of them: remove each trusted statement and see whether the proof notices.
+
+Lock invariants, monotone state, assume–guarantee reasoning, effect inference over a call graph, and audits of assumptions are known ideas that we combine.
+
 ## References
 
 Only works the text relies on for a specific claim are listed. Systems named without a
-number (seL4, CertiKOS, Hyperkernel, Serval, TickTock, Astrée, SPARK, Kani, klint, and
+number (seL4, CertiKOS, Hyperkernel, Serval, Kani, klint, and
 others) are identified well enough by name.
 
 1. P. Rondon, M. Kawaguchi, R. Jhala. *Liquid Types.* PLDI 2008.
 2. N. Vazou, E. Seidel, R. Jhala, D. Vytiniotis, S. Peyton Jones. *Refinement Types for Haskell.* ICFP 2014.
 3. N. Lehmann, A. Geller, N. Vazou, R. Jhala. *Flux: Liquid Types for Rust.* PLDI 2023.
 4. Y. Matsushita, T. Tsukada, N. Kobayashi. *RustHorn: CHC-based Verification for Rust Programs.* ESOP 2020.
-5. S. Ogawa, T. Sekiyama, H. Unno. *Thrust: A Prophecy-based Refinement Type System for Rust.* PLDI 2025.
+5. H. Ogawa, T. Sekiyama, H. Unno. *Thrust: A Prophecy-based Refinement Type System for Rust.* PLDI 2025.
 6. A. Lattuada et al. *Verus: Verifying Rust Programs using Linear Ghost Types.* OOPSLA 2023.
 7. X. Denis, J.-H. Jourdan, C. Marché. *Creusot: A Foundry for the Deductive Verification of Rust Programs.* ICFEM 2022.
 8. V. Astrauskas, P. Müller, F. Poli, A. Summers. *Leveraging Rust Types for Modular Specification and Verification.* OOPSLA 2019.
@@ -199,7 +223,7 @@ others) are identified well enough by name.
 10. Y. Matsushita, X. Denis, J.-H. Jourdan, D. Dreyer. *RustHornBelt: A Semantic Foundation for Functional Verification of Rust Programs with Unsafe Code.* PLDI 2022.
 11. L. Gäher, M. Sammler, R. Jung, R. Krebbers, D. Dreyer. *RefinedRust: A Type System for High-Assurance Verification of Rust Programs.* PLDI 2024.
 12. C. A. R. Hoare. *Monitors: An Operating System Structuring Concept.* Communications of the ACM, 1974.
-13. S. Owicki, D. Gries. *An Axiomatic Proof Technique for Parallel Programs.* Acta Informatica, 1976.
+13. S. Owicki, D. Gries. *Verifying Properties of Parallel Programs: An Axiomatic Approach.* Communications of the ACM, 1976. (The term "interference freedom" comes from their paper in Acta Informatica of the same year, *An Axiomatic Proof Technique for Parallel Programs I*.)
 14. P. O'Hearn. *Resources, Concurrency and Local Reasoning.* Theoretical Computer Science, 2007.
 15. E. Cohen et al. *VCC: A Practical System for Verifying Concurrent C.* TPHOLs 2009.
 16. C. B. Jones. *Tentative Steps Toward a Development Method for Interfering Programs.* ACM TOPLAS, 1983.
@@ -214,5 +238,21 @@ others) are identified well enough by name.
 25. M. Kawaguchi, P. Rondon, A. Bakst, R. Jhala. *Deterministic Parallelism via Liquid Effects.* PLDI 2012.
 26. C. Yang et al. *AutoVerus: Automated Proof Generation for Rust Code.* OOPSLA 2025.
 
-The list was written from memory and has not been checked against the publications;
-titles and venues should be verified before any of it is cited elsewhere.
+27. B. Blanchet et al. *A Static Analyzer for Large Safety-Critical Software.* PLDI 2003.
+28. AdaCore, Thales. *Implementation Guidance for the Adoption of SPARK.*
+29. R. Buerki, A.-K. Rueegsegger. *Muen — An x86/64 Separation Kernel for High Assurance.* University of Applied Sciences Rapperswil, 2013.
+30. A. Miné. *Static Analysis of Run-Time Errors in Embedded Real-Time Parallel C Programs.* Logical Methods in Computer Science, 2012. (Shorter version: ESOP 2011.)
+31. Y. Peng et al. *Asterinas: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB.* USENIX ATC 2025.
+32. V. Rindisbacher et al. *TickTock: Verified Isolation in a Production Embedded OS.* SOSP 2025.
+33. Cryspen. *Verifying Libcrux's ML-KEM.* Web article, <https://cryspen.com/post/ml-kem-verification/>.
+34. IACR Cryptology ePrint Archive, Paper 2026/670. (Seen as an abstract and search result, not read in full.)
+35. C. A. R. Hoare. *Towards a Theory of Parallel Programming.* In Operating Systems Techniques, Academic Press, 1972.
+36. B. Qin et al. *Understanding and Detecting Real-World Safety Issues in Rust.* IEEE Transactions on Software Engineering, 2024.
+37. Y. Ni et al. *PanicFI: An Infrastructure for Fixing Panic Bugs in Real-World Rust Programs.* ACM TOSEM, 2025.
+38. C. Cutler, M. F. Kaashoek, R. T. Morris. *The Benefits and Costs of Writing a POSIX Kernel in a High-Level Language.* OSDI 2018.
+39. D. Engler, B. Chelf, A. Chou, S. Hallem. *Checking System Rules Using System-Specific, Programmer-Written Compiler Extensions.* OSDI 2000.
+40. J.-J. Bai, Y.-P. Wang, J. Lawall, S.-M. Hu. *DSAC: Effective Static Analysis of Sleep-in-Atomic-Context Bugs in Kernel Modules.* USENIX ATC 2018.
+41. P. Aggarwal, B. Parno, S. Welleck. *AlphaVerus: Bootstrapping Formally Verified Code Generation through Self-Improving Translation and Treefinement.* ICML 2025.
+
+Entries 3, 5, 13, 21, 24, 26, 30 to 33 and 35 to 41 were checked against a web search for title, authors and venue. The others were written from memory and
+should be verified before they are cited elsewhere. For most entries only the abstract was consulted.

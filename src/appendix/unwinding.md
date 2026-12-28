@@ -81,21 +81,22 @@ inlining, about copies of large values, and about which values may share a stack
 are all possible, and we have no evidence for any one of them. The first instructions of
 the function in both images are saved in `stack/prologues.txt`.
 
-The kernel's own `Makefile` has met the effect before. It gives RISC-V release builds
-16-page stacks, with the comment "Unwinding in RISC-V seems to cost more stack space, so
-we increase the stack size for it. This may need further investigation."
+The kernel's own `Makefile` gives RISC-V release builds 16-page stacks and blames unwinding. That build has no cleanup code either,
+so it is a different effect.
 
 The function is not alone, although it is the extreme case:
 
 | | Today's kernel | Unwinding kernel |
 |---|--:|--:|
-| Functions examined | 9,652 | 10,848 |
+| Functions examined | 10,815 | 12,909 |
+| Functions that reserve 4 KB of stack or more | 27 | 27 |
+| Functions that reserve 8 KB of stack or more | 15 | 14 |
 | Functions that reserve 16 KB of stack or more | 7 | 12 |
 | Largest reservation | 35,448 bytes | 54,120 bytes |
-| Sum of all reservations | 1,022,423 bytes | 1,259,840 bytes |
+| Sum of all reservations | 1,055,951 bytes | 1,323,672 bytes |
 
-Of the 8,883 functions present in both images, 1,373 reserve more stack in the unwinding
-kernel and 709 reserve less. Other large increases are in `NvmeBlockDevice::init` (8,376
+Of the 8,227 functions whose name occurs exactly once in both images, 1,297 reserve more stack in the unwinding
+kernel and 653 reserve less. Other large increases are in `NvmeBlockDevice::init` (8,376
 to 28,808 bytes), `do_execve_no_return` (4,328 to 6,440) and `clone_child` (3,672 to
 5,736).
 
@@ -127,15 +128,18 @@ Both columns are for kernels with 16-page stacks, so that the stack setting does
 enter the comparison. "The image as loaded" is the sum of the sizes in memory of the
 image's loadable segments. It is not the memory the running kernel uses, which also
 includes the kernel stacks and everything allocated at run time. The section and segment
-tables of both images, and their checksums, are in `bench/images/`. "The code is 17% larger" understates it: the kernel as loaded is
+tables of both images, and their checksums, are in `bench/images/`.
+
+The code alone is 16.6% larger. The kernel as loaded is
 20% larger, about 1.25 MB, of which 0.76 MB is code and 0.49 MB is tables.
 
 What the extra code is: the unwinding kernel contains 6,140 places where cleanup code
 hands the panic on to the next function (calls to `_Unwind_Resume`); the kernel without
 unwinding contains none. This counts exits of cleanup code, not pieces of it: several
 pieces can share one exit. The number of call instructions rises from 52,300 to 83,017.
-We did not classify the additional calls; cleanup code consists largely of calls to
-destructors.
+6,784 of the additional calls go to `panic_in_cleanup`, the function that stops the kernel when a destructor lets a panic out during
+unwinding, and 60 to `panic_cannot_unwind`. The kernel without unwinding has neither. We did not classify the rest; cleanup code
+consists largely of calls to destructors.
 
 ### Speed
 
@@ -153,28 +157,26 @@ same stack size (medians 73.25 and 68.10 ns), which is 7.6%. The difference was 
 
 **Second series.** The first series has a flaw that we noticed afterwards. The two
 kernels with 8-page and 16-page stacks are built from the same sources and differ by
-0.7 ns, and we first put that down to the stack size. It is not the stack size: the
-build directory matters. So we built all three configurations in *one* directory, one
+0.7 ns, and we first put that down to the stack size. The
+build directory matters as well. So we built all three configurations in *one* directory, one
 after the other, six runs each. Every run was followed by a run of a fixed reference
 kernel (the 8-page kernel of the first series), to see whether the machine drifted. It
-did not: the reference stayed between 67.1 and 67.8 ns.
+did, a little: the median of the reference was 67.75 ns during the first block and 67.4 to 67.45 ns during the other two.
 
 {{#include generated/unwind-getppid-same-directory.md}}
 
-In one directory, unwinding costs 4.45 ns (72.55 against 68.10 ns), which is 6.5%.
+We therefore compare each run with the reference run that followed it. The median differences are 0.95 ns for 8 pages, 0.65 ns for
+16 pages, and 5.15 ns for unwinding. In one directory, unwinding costs 4.5 ns, which is 6.5%.
 
 **What the two series say together.**
 
 * Unwinding made `getppid` slower by 4.5 to 5.2 ns, or 6.5 to 7.6%, in two independent
   pairs of builds.
-* The same sources built in two directories differ by 0.7 to 1.0 ns, or 1 to 1.4%: the
-  8-page kernel measures 67.4 to 67.8 ns in one directory and 68.6 ns in the other. We
-  did not find out why. Absolute paths of source files are embedded in the image, in the
-  messages of panics, and that may shift the layout of the code. So a difference of
-  about 1 ns between two builds means nothing by itself, and the effect of unwinding is
-  several times larger than that.
-* The stack size has no measurable cost. In one directory the 16-page kernel was, if
-  anything, faster than the 8-page kernel (68.10 against 68.60 ns).
+* The same sources built in two directories differ by 0.7 to 0.95 ns, or 1 to 1.4%. The likely reason is the layout of the code. Cargo
+  puts a hash of the directory into every symbol name, and symbol names influence how the compiler groups and orders functions. So a
+  difference of about 1 ns between two builds means nothing by itself. The effect of unwinding is several times larger, but two
+  pairs of builds are too few to give it an error bar.
+* The stack size has no cost that we can measure: 0.3 ns, which is within the spread of single runs.
 
 What the benchmark does not show: `getppid` does almost nothing, so nearly all of the
 measured time is spent on the way into and out of the kernel. We did not find out which
@@ -263,12 +265,12 @@ not estimates of how often a panic in the kernel would end in each way.
   and reaped, not the whole state of the kernel.)
 * **It does not repair what was half done.** In scenario 5 the first step of the rename
   had already removed the file from its directory. Unwinding released the locks, which
-  made the damaged directory available to everyone else. The lookup by name succeeds only
-  because an older copy of the answer is cached.
+  made the damaged directory available to everyone else. The lookup by name still succeeds. The likely reason is an older copy of the
+  answer in a cache; the test does not check this.
 * **A loop that panics part-way leaves the rest of its work undone.** In scenario 8 the
   kernel takes all expired timers off its list and then runs them one after another. The
   panic in the first discards the other two. Their timeouts are gone: the processes
-  sleep past their deadline, and did so for the four and a half seconds the test waited.
+  sleep past their deadline, and did so until the test ended their wait 4.2 seconds later.
   A signal can still reach them, and `SIGKILL` ended all three. A catch point around each
   timer saves the other two, and the first is still lost. (The test does not record when
   a sleeper wakes. "Woken" means that it had exited when the test looked.)
@@ -291,7 +293,8 @@ in the survey below does so.
 A destructor that panics when no other panic is in flight is an ordinary first panic and
 can be caught.
 
-How exposed is the kernel? A survey of the source (next section) counted 111 destructors
+How exposed is the kernel? The compiler gives an upper bound: at 6,784 places in the unwinding kernel it could not show that a destructor
+called during cleanup does not panic. A survey of the source (next section) counted 111 destructors
 written by hand in the kernel and OSTD, over all architectures and including test code.
 In 44 of them the survey found an operation that could panic, either in the destructor's
 body or in a function it calls: an `unwrap`, an assertion, taking a lock that may sleep,

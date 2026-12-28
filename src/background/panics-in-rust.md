@@ -12,7 +12,7 @@ In this precise sense, **Rust converts memory-safety bugs into panics**.
 A Rust kernel that has eliminated undefined behavior has not eliminated those bugs;
 it has made them fail-stop.
 Panic freedom is therefore the natural next property after memory safety:
-it turns "fail-stop" into "does not fail".
+it removes this way of stopping.
 
 ## What a panic does in Asterinas
 
@@ -23,24 +23,16 @@ Its behavior is, in essence:
 
 * if the kernel is configured to **panic on oops** (the default, `PANIC_ON_OOPS = true`),
   print a diagnostic and a stack trace, then power the machine off;
-* otherwise, unwind the current kernel thread, count an *oops*, and let other threads continue.
+* otherwise, unwind the current thread, count an *oops*, and let other threads continue.
   After 10 000 oopses the next one stops the kernel.
-
-Neither outcome is acceptable in a mission-critical system.
-The first is a total loss of service.
-The second keeps the machine alive but abandons a kernel thread in the middle of whatever it was
-doing: locks are released by unwinding while the data they protect may be half-updated,
-reference counts and accounting may be skewed, and the user process loses its system call.
-Unwinding preserves *memory* safety, provided the unsafe code in OSTD stays sound when a
-panic passes through it; it does not preserve the kernel's *logical* invariants.
-The only robust position is that the panic handler is never reached.
 
 In the kernel as it is built today, only the first outcome can occur. (Even that is not
 guaranteed: the handler takes locks to print its report and has no guard against a panic
 inside itself, so it can fail to reach the power-off.) Nothing in the
 source ever turns `PANIC_ON_OOPS` off. The second outcome also needs the compiler to emit
 cleanup code for unwinding, and a normal build has none: the bare-metal target aborts on
-panic by default, and OSDK asks for unwinding only when it builds unit tests. A release
+panic by default, and OSDK asks for unwinding only when it builds unit tests. (The workspace's `Cargo.toml` does say `panic = "unwind"` for the release profile. That
+line has no effect: Cargo passes a flag to the compiler only for `abort`, and without a flag the target's default applies.) A release
 image we built confirms it. Its section for unwinding cleanup tables
 (`.gcc_except_table`) is empty.
 
@@ -53,45 +45,65 @@ alternative to proving that no panic occurs. The next chapter,
 [Recover from Panics, or Prevent Them?](recover-or-prevent.md), examines that
 alternative with experiments on the kernel.
 
+Neither outcome is what a mission-critical system wants.
+The first is a total loss of service.
+The second would keep the machine alive but abandon a thread in the middle of whatever it was
+doing. Unwinding releases its locks while the data they protect may be half-updated,
+counters that are adjusted by hand may be wrong, and the user process loses its system call.
+Unwinding preserves *memory* safety, provided the unsafe code in OSTD stays sound when a
+panic passes through it; it does not preserve the kernel's *logical* invariants.
+This book therefore aims to make the handler unreachable.
+
 ## The property
 
-> **Panic freedom.** In every execution of the kernel — for every sequence of inputs from user
-> space and from devices, and for every thread interleaving — control never reaches the panic
-> handler or any other fatal sink.
+> **Panic freedom.** In every execution of the kernel, for every input from user space, for devices that behave as
+> the trust ledger says, and for every thread interleaving, control never reaches a fatal sink.
+
+The [theorem](../overview/theorem.md) gives the exact statement. It has exceptions: a boot that cannot continue, and the two sinks that
+the project's assumptions exclude, allocation failure and stack overflow.
 
 A **fatal sink** is one of:
 
 1. the `#[panic_handler]` function, reached through the two functions in `core` that invoke it,
    `core::panicking::panic_fmt` and `core::panicking::panic_nounwind_fmt`;
-2. the abort intrinsic (`core::intrinsics::abort`), which the standard library uses in a handful of
-   places instead of panicking (for example on `Arc` reference-count overflow);
+2. the abort intrinsic (`core::intrinsics::abort_immediate` in the kernel's tool chain; older ones call it `abort`), which the
+   standard library uses in a handful of
+   places instead of panicking (for example when `Arc::clone` overflows the reference count);
 3. OSTD's functions that stop the machine to report a failure. Today that is
    `ostd::panic::abort`, and `ostd::power::poweroff` and `ostd::power::restart` when
    they are called with a failure exit code. A shutdown that user space requested calls
    the same two functions and is not a panic; the
-   [theorem](../overview/theorem.md#fatal-sinks) says how the two cases are told apart.
+   [theorem](../overview/theorem.md#fatal-sinks) says how the two cases are told apart;
+4. a processor exception in kernel mode that is caused by something the kernel asked the processor to do, for example to load
+   an address that is not valid into the register for thread-local storage. The source shows an ordinary call. OSTD's exception
+   handler then stops the machine.
 
-This definition is the anchor of the whole approach, for a reason worth stating explicitly:
+For the first sink, Rust helps in a way that is worth stating explicitly:
 
 > **Funnel principle.** Rust has hundreds of APIs that can panic, and new ones appear in every
 > release. But *every* panic, whatever its origin — an explicit `panic!`, a failed `unwrap`,
 > an out-of-bounds index, a division by zero, a `RefCell` double borrow — is compiled to a call
 > that ends in the single `panic_impl` language item.
-> Enumerating panic sites therefore does not require a list of panicking APIs.
-> It requires a call graph.
+> Finding the places that can panic therefore does not require a list of panicking APIs.
+> It requires a call graph that also contains the calls that the source does not show (S5 and S6 below).
 
-We will rely on a list of APIs only to be *precise* (to say *when* a function panics),
+For the first sink, we rely on a list of APIs only to be *precise* (to say *when* a function panics),
 never to be *complete* (to know *that* it might).
+The principle covers only the first sink. An abort compiles to a trap instruction, which one can find in the binary. The OSTD
+functions of the third sink and the exceptions of the fourth are lists that people maintain, and a list can be incomplete.
 
-## Where panics come from: a taxonomy of sinks
+## Where panics come from: a taxonomy of panic sites
 
-At the level of MIR, the compiler's mid-level IR, a function can reach a fatal sink in
-the following ways, and no others: through an `Assert` terminator (S1), through a call
-(S2–S5; an abort intrinsic is a call in MIR), or through a `Drop` terminator or a
-coroutine resumption (S6). One terminator is left out on purpose: `UnwindTerminate`,
-which aborts when a panic tries to unwind out of a function that must not unwind. It
-needs a panic to have happened first, so a kernel with no panic never reaches it. This is the *mechanism* taxonomy; the next chapter adds the orthogonal
-*justification* taxonomy (why the developer believes the panic cannot fire).
+MIR, the compiler's mid-level IR, represents a function as a graph of blocks. The last instruction of a block, the one that may
+branch or call, is its *terminator*. Safe Rust code can reach a fatal sink through three kinds of terminators: an
+`Assert` (S1), a `Call` or `TailCall` (S2–S5; an abort intrinsic is a call in MIR), and a `Drop` (S6).
+Two terminators are left out on purpose. `InlineAsm` needs `unsafe`, which kernel crates do not use; it matters in the crates
+below them. `UnwindTerminate`
+aborts when a panic tries to unwind out of a function that must not unwind. It
+needs a panic to have happened first, so a kernel with no panic never reaches it.
+
+This taxonomy says by which *mechanism* a panic is reached. The chapter
+[Motivating Examples](motivating-examples.md) adds a second one, which says *why* the developer believes that it is not.
 
 ### S1. Compiler-inserted checks (`Assert` terminators)
 
@@ -116,7 +128,7 @@ get wrong.
 Arithmetic overflow does not *panic* in release builds, but it does *happen*:
 the result wraps around. A proof that a later index is in bounds must therefore not assume
 that `a + 1 > a`. The following function passes a naive check and panics in a release kernel
-when `a == usize::MAX`:
+when `a == usize::MAX` and `v` is not empty:
 
 ```rust
 fn wrap(a: usize, v: &[u8]) -> u8 {
@@ -133,7 +145,7 @@ the [appendix](../appendix/flux-trial.md).
 ### S2. Explicit panics
 
 `panic!`, `unreachable!`, `todo!`, `unimplemented!`, `assert!`, `assert_eq!`, `assert_ne!`,
-`assert_matches!`. They expand to calls to `core::panicking::{panic, panic_fmt, panic_explicit,
+`assert_matches!`. They expand to calls to `core::panicking::{panic, panic_fmt,
 assert_failed, ...}`. `debug_assert!` and friends vanish in release builds.
 
 ### S3. Standard-library functions with a panicking path
@@ -150,7 +162,8 @@ The long tail. A non-exhaustive sample of what kernel code actually uses:
 * `RefCell::{borrow, borrow_mut}`;
 * arithmetic helpers that panic *even in release*: `ilog2`/`ilog10`/`ilog` (on zero),
   `rem_euclid`/`div_euclid`/`next_multiple_of` (zero divisor), `strict_*`, `isqrt` (negative),
-  `clamp` (min > max), and all of `Duration`'s and `Instant`'s operators (`a - b` panics on underflow);
+  `clamp` (min > max), and all of `Duration`'s operators (`a - b` panics on underflow);
+* `Weak::upgrade` and `Arc::downgrade` when the reference count overflows (while `Arc::clone` aborts);
 * `atomic.store(v, Ordering::Acquire)` and other invalid orderings;
 * formatting: `format!` and `to_string` panic if a `Display` implementation returns `Err`;
 * sorting with a comparison that is not a total order (may panic since Rust 1.81);
@@ -177,14 +190,18 @@ implementation is reached.
 
 Code that is not visible as a call in the source but runs anyway:
 
-* **drop glue** — `Drop::drop` implementations run at scope exits and on assignment;
-* **coroutine resumption** — the body of an `async` block runs when it is polled.
-  Asterinas does not use `async` Rust, so this case is forbidden and not verified.
+* **drop glue** — `Drop::drop` implementations run at scope exits and on assignment. When a `Box<dyn Trait>` or an
+  `Arc<dyn Inode>` is dropped, the destructor is also found through a pointer, so the call is implicit and indirect at once.
+  In a kernel with so many trait objects this is common.
+
+(The body of an `async` block also runs implicitly, when it is polled. Asterinas does not use `async` Rust, so this case is
+forbidden and not verified.)
 
 Rust has more implicit calls than these — operator overloading (`Index::index`,
-`Add::add`, `Deref::deref`), `?` (`From::from`), `for` (`Iterator::next`), formatting
-(`Display::fmt`), `Clone::clone`, `PartialEq::eq` — but in MIR those are ordinary `Call`
+`Add::add`, `Deref::deref`), `?` (`From::from`), `for` (`Iterator::next`), `Clone::clone`, `PartialEq::eq` — but in MIR those are ordinary `Call`
 terminators and fall under S3–S5 according to what they resolve to.
+Formatting is different again. `format_args!` stores a pointer to `Display::fmt`, and the library later calls through it. This is an
+indirect call (S5), hidden inside the library.
 Drop glue is different in kind:
 it appears in MIR as a `Drop` terminator, not as a `Call`.
 An analysis that looks only at calls silently misses panics in destructors.
@@ -200,23 +217,26 @@ We found that the stock version of the tool we build on has exactly this gap
   `reserve(n)` panic with "capacity overflow" when `n` elements exceed the largest
   possible allocation, however much memory there is. A length taken from a system call
   argument can trigger this, so explicit size requests remain obligations.
+  This obligation rules out only sizes that no machine could hold. A size that is merely larger than the free memory still
+  stops the kernel, through the excluded sink. Bounding the sizes that a user program chooses is a separate duty, which the
+  theorem does not impose. Our experiment [met this case](../experiment/proof.md#what-the-proof-did-not-say).
 * **Stack overflow.** Out of scope by assumption.
 * **Non-termination and deadlock.** Liveness properties, not panics.
   We do, however, forbid "fixing" a panic by replacing it with an infinite loop
   (see [Trust and the TCB](../design/trust.md)).
-* **Kernel-mode CPU exceptions.** With no undefined behavior, safe kernel code cannot trigger
-  a fault that OSTD does not handle; what OSTD does on an unexpected exception is OSTD's
-  proof obligation, not the kernel's.
+* **Processor exceptions caused by undefined behaviour.** They are excluded by assumption. Exceptions that safe code causes with a bad
+  *value* are not excluded. They are the fourth fatal sink, and an earlier version of this chapter overlooked them. The
+  [kernel-scale experiment](../experiment/proof.md#panics-that-are-not-in-the-code) found three such bugs.
 
 ## How many are there?
 
 The following numbers are for `kernel/core/src` at the commit this design was prototyped on
 (767 files, about 141 KLoC, roughly 7 400 functions).
-They come from three independent measurements, described in the appendix:
-a syntactic count, the verifier's own MIR-level count, and a count on the optimised kernel binary.
+They come from two measurements, described in the appendix: a syntactic count and a count on the optimised kernel binary.
+(The verifier's own count at the level of MIR is in [Appendix B](../appendix/flux-trial.md).)
 
 {{#include ../appendix/generated/census-summary.md}}
 
-The headline: **panic sites are everywhere, but the functions that contain them are a
-minority, and the reasons they cannot fire fall into a small number of recurring classes.**
-The next chapter looks at those classes through real examples.
+In short, a third of the functions contain a call to the panic machinery, and three fifths can reach one through direct calls. Only about a
+third need no reasoning at all. **The reasons why the sites cannot fire fall into a small number of recurring classes.**
+The chapter [Motivating Examples](motivating-examples.md) looks at those classes through real code.

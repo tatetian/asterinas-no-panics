@@ -11,8 +11,8 @@ In no-panic mode it combines two analyses.
 
 ### Analysis 1: panic-effect inference
 
-Flux builds a call graph whose nodes are *monomorphic function instances* reachable from the
-crate being checked — including instances of `core`, `alloc`, and other dependencies when
+Flux builds a call graph. Its nodes are the functions of the crate as they are written and, for everything that they call,
+*monomorphic function instances*, that is, functions with concrete types filled in — including instances of `core`, `alloc`, and other dependencies when
 their MIR is available — and computes the greatest set of functions that provably never
 panic:
 
@@ -27,8 +27,10 @@ Everything else is `MightPanic`, with a reason
 This analysis is purely syntactic about control flow: a bounds check counts as a possible
 panic even if it can never fail. It needs no annotations and no solver.
 Its role is to answer cheaply for the large population of functions that have no panic site
-anywhere beneath them — accessors, conversions, reference counting, most of the formatting
-machinery's leaves.
+anywhere beneath them, such as accessors and conversions.
+
+A generic function of the checked crate is analysed once, as written. So if it calls a trait method on a type parameter, the answer comes from the
+contract on the trait and not from the types with which the function is used.
 
 ### Analysis 2: refinement type checking
 
@@ -57,6 +59,10 @@ required not to panic. Functions do not need individual `#[no_panic]` attributes
 traits need no effect annotations: an implementation of a local trait is itself a function
 of the crate and therefore checked.
 
+The switch is not only a check. It is also a *default promise*. Every item of the crate that has no body for the verifier to
+check is assumed not to panic: a trusted function, a function that a filter leaves out, and a specification for a library function. For this reason,
+specifications belong in separate crates that do not set the switch ([Hardening](hardening.md#refinement-layer-probes)).
+
 ## Configuration for Asterinas
 
 ```toml
@@ -82,7 +88,7 @@ We confirmed that Flux's default mode accepts it. The alternatives:
 
 | Mode | Behaviour | Verdict for our purpose |
 |---|---|---|
-| `none` (default) | unbounded integers, no overflow obligations | **unsound** for release builds |
+| `none` (default) | unbounded integers; the only obligation is that unsigned subtraction does not go below zero | **unsound** for release builds |
 | `strict` | every operation must be proved not to overflow | sound; proves a stronger property than needed and multiplies obligations |
 | `lazy` | the result of an operation is known only if it provably does not overflow; otherwise it is an arbitrary value of the type | **sound; conservative where arithmetic may wrap** |
 
@@ -91,9 +97,9 @@ makes the verifier flag the cases where wrap-around could lead to a panic. It fl
 than those: after an operation that may wrap, the result is unknown even where the
 wrapped value would have been harmless (a masked index, for example), which is what
 extension E8 addresses.
-Seven probes ([Hardening](hardening.md)) confirm it for `+`, `-`, `*`, `<<`, negation, and
-narrowing casts, and two more for signed `MIN / -1` and `MIN % -1`, which panic in
-release builds as well. Right shifts, shift amounts at or above the bit width, casts
+Three probes ([Hardening](hardening.md)) confirm that lazy mode rejects what the default mode accepts, for `+`, `*` and negation. Four more, for unsigned `-`, `<<` and
+two casts, are rejected in every mode. Two more are for signed `MIN / -1` and `MIN % -1`, which panic in
+release builds as well. Signed subtraction, right shifts, shift amounts at or above the bit width, casts
 between signed types, and functions such as `abs`, `pow`, and `next_power_of_two` at
 their boundaries have no probe yet.
 As a side benefit, the errors lazy mode reports on index arithmetic are precisely the
@@ -113,7 +119,7 @@ the gate. [Reproducing the experiments](../appendix/reproduce.md) lists the exac
 invocation used.
 
 **Solver limits.**
-A per-function solver timeout (we used 20 s) turns pathological functions into ordinary
+A timeout for each solver query (we used 20 s; a function can need several) turns pathological functions into ordinary
 `open` obligations rather than hanging the run.
 
 ## Why this scales
@@ -163,17 +169,18 @@ Measured on the core kernel:
 Flux's no-panic mode is recent and was designed for crates far smaller than a kernel.
 The prototypes produced a concrete list of what must be added.
 Items are ordered by how directly the theorem depends on them.
+[Flux: Known Issues and Wish List](../appendix/flux-issues.md) collects the current evidence, upstream matches and version comparisons behind these extensions.
 
 | # | Extension | Why | Size |
 |---|---|---|---|
-| **E1** | **Soundness rules**: for effects, R-Drop, R-FnPtr, R-Unsize, R-NoAsync, R-Intrinsic, designation of additional fatal sinks, reporting of excluded items; for refinements, R-Param, R-Model, R-Fabricate, R-Index; for the build, R-Annot and R-Same. A generated probe suite is part of the deliverable | Without them the theorem does not hold ([Hardening](hardening.md)) | medium; call-graph construction, call checking, an analysis of library MIR for parametricity, and a MIR hash in the driver |
+| **E1** | **Soundness rules**: for effects, R-ClosureBody, R-Drop, R-FnPtr, R-Unsize, R-Asm, R-NoAsync, R-Intrinsic, R-Other, designation of additional fatal sinks, reporting of excluded items; for refinements, R-Vacuous, R-Erase, R-Excl, R-Param, R-Model, R-Fabricate, R-Index; for the build, R-Annot and R-Same. A generated probe suite is part of the deliverable | Without them the theorem does not hold ([Hardening](hardening.md)) | medium; call-graph construction, call checking, an analysis of library MIR for parametricity, and a MIR hash in the driver |
 | **E2** | **Contract-library infrastructure**: specification crates usable for `no_std` / `build-std` targets; a table for intrinsics; effect annotations on trait methods of external traits | Today's bundled specifications are built only for the host's `std`; on the kernel target every `Option::unwrap` is reported as an unknown call ([Contracts](contracts.md)) | medium; mostly packaging — prototyped as path-dependency crates |
 | **E3** | **Ghost context**: declared context components, inferred `needs`/`forbids` summaries on the call graph, hypotheses surfaced to the refinement checker | 22% of sites (class J6) ([Ghost Context](ghost-context.md)) | medium–large; the inference is prototyped outside Flux |
 | **E4** | **Guards as places**: let `*guard`, for designated guard types, be a place of reference kind, with the fold forced where the guard is moved, passed, or dropped | Without it each `*guard` is an unrelated value and lock-protected invariants need a manual rebinding | medium; adds typing rules |
 | **E5** | **Dynamic-type indices**: a built-in index on `dyn Any` values that records the concrete type at the unsizing coercion and is consulted by `downcast*` | Removes the trusted annotations otherwise needed per handle type (class J7) | medium |
-| **E6** | **Robustness**: internal errors on unsupported constructs must become per-function `open` obligations, never abort the run; and the constructs the kernel uses everywhere must be supported | We hit internal errors on closures in trait signatures, calls through `&dyn Fn`, and one crash that stopped the whole crate. 423 of the 950 excluded bodies are one construct, the coercion of `Arc<T>` to `Arc<dyn Trait>`, which every inode and file handle passes through ([Flux trial](../appendix/flux-trial.md)) | ongoing; a precondition for the file-system layer, ranked with E1 |
+| **E6** | **Robustness**: internal errors on unsupported constructs must become per-function `open` obligations, never abort the run; and the constructs the kernel uses everywhere must be supported | We hit internal errors on closures in trait signatures, calls through `&dyn Fn`, and one crash that stopped the whole crate. 423 of the 950 exclusion records are one construct, the coercion of `Arc<T>` to `Arc<dyn Trait>`, which every inode and file handle passes through ([Flux trial](../appendix/flux-trial.md)) | ongoing; a precondition for the file-system layer, ranked with E1 |
 | **E7** | **Ledger output**: machine-readable record per sink terminator with outcome and dependencies | Ledger, ratchet, audit cross-check, agents ([Ledger](ledger.md)) | small |
-| **E8** | **Arithmetic precision**: facts about `&`, `>>`, `%`, `min`, `trailing_zeros`, alignment arithmetic under wrapping semantics | Kernel code indexes with masked and shifted values; lazy mode is conservative about them | small; library of primitive-operation properties |
+| **E8** | **Arithmetic precision**: facts about `&`, `>>`, `%`, `min`, `trailing_zeros`, alignment arithmetic under wrapping semantics | Kernel code indexes with masked and shifted values; lazy mode is conservative about them | small; library of primitive-operation properties. Flux assumes a property and does not check it, so each one needs a proof by a bit-vector solver at every integer width, or a record in the trust ledger |
 
 E2, E6, and E7 are engineering, and so is most of E1.
 E3–E5 are the research contributions of this design; each is specified in its own chapter.

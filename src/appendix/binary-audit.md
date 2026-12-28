@@ -12,6 +12,7 @@ This appendix records the run.
 | SHA-256 | `ac574fe615994e70f1c42944d320d2046ee7a72a3e33302a657cc8f1bab6a53e` |
 | Functions | 10,515 distinct entry addresses (12,338 symbols), plus 311 assembly label regions |
 | `.text` | 4,572,350 bytes |
+| Source and compiler | commit `b995536e3`, `nightly-2026-11-16`; the script decodes x86-64 only |
 
 ## F.2 Panic call sites
 
@@ -35,7 +36,8 @@ always-panicking helper. By kind and by the crate of the *innermost* source line
 The large `core` column is `unwrap`, `expect`, and slice methods *inlined into* kernel
 functions: the check lives in `option.rs`, the reason it is there lives in the kernel.
 Counting by the function that contains the instruction, **4,960 sites are in `aster_core`
-functions**.
+functions**. Of these, 780 are allocation failures (excluded by assumption A3), 557 are overflows of a reference count (excluded by A8), and 3,623 are others.
+In the whole image, 739 of the 866 "other helpers" are such overflows. 185 of the 10,535 sites lie inside the panic machinery itself, where one helper calls the next.
 
 Sites with innermost source in `aster-core`, by module: `fs` 273, `process` 120,
 `context` 81, `syscall` 56, `device` 44, `net` 34, `vm` 17, `sched` 16, others 65.
@@ -52,6 +54,7 @@ thread", "its thread-local cell is not already borrowed".
 | | All functions (10,515) | `aster_core` (4,441) |
 |---|---:|---:|
 | contains a panic call site (excluding allocation failure) | 3,443 (33%) | 1,603 (36%) |
+| the same, also excluding overflow of a reference count | not computed | 1,470 (33%) |
 | can reach a sink through direct calls | 6,978 (66%) | 2,713 (61%) |
 | no direct path to a sink, no indirect call of its own | 2,815 (27%) | 1,608 (36%) |
 | as above, and no callee with indirect calls | 2,309 (22%) | 1,503 (34%) |
@@ -75,7 +78,7 @@ instances), the audit found kernel and OSTD functions of this shape; they are di
 | Every reported transfer target decoded independently from the ELF bytes | 10,535 of 10,535 match |
 | Site census repeated with a separate disassembly parser | identical |
 | Reachability by forward fixpoint vs. reverse breadth-first search | identical sets |
-| 15 sampled sites compared with the source files | all consistent |
+| 15 sampled sites compared with the source files | all consistent. All 15 have their innermost line in `aster-core`, where attribution is easy. No sample was taken from the 437 core-kernel sites without a line, or from inlined library checks |
 | Regression tests of the script | 13 pass |
 
 ## F.6 Limits

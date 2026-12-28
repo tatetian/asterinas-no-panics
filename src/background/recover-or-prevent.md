@@ -7,7 +7,13 @@ A Rust kernel can respond to the possibility of a panic in two ways.
 * **Prevent.** Prove that no panic can happen. This is what the rest of this book is
   about.
 
-The two do not exclude each other. But recovery looks far cheaper to build, and
+A third response hides inside the second. Where a fact cannot be proved, the code can be changed to *handle* its
+failure: it returns an error instead of panicking. The verifier is then satisfied. But an error returned half-way through
+an update leaves the same half-finished state as an unwind, and with less noise. What Reason 1 below says about recovery
+holds for such a site as well. This book counts handled sites separately from proved ones
+([Trust and the TCB](../design/trust.md)), and what this chapter claims for prevention, it claims for proved sites only.
+
+Recovery and prevention do not exclude each other. But recovery looks far cheaper to build, and
 Asterinas has the beginnings of it in its panic handler. So two questions deserve a
 direct answer before anything more expensive is proposed:
 
@@ -89,14 +95,22 @@ their deadline: the first because its timer panicked, the other two because the 
 never reached them, and their timers were no longer on any list. They slept on until we
 killed them.
 
-Both can be repaired. A catch point around each timer saves two of the three sleepers;
+There are general techniques against this. A lock can be *poisoned*: it remembers that its holder panicked, and the
+next user is told. Rust's standard library does this, and it is cheap. It would catch the rename, where both
+directories are locked when the panic strikes. It would not catch the timer loop, whose lock was already released. We
+did not build it. A kernel can also discard all state of a component that failed and start it again, as the
+research systems RedLeaf and Theseus and the embedded kernel Hubris do. This needs isolation between components. A framekernel isolates OSTD from the rest,
+but nothing inside the rest from anything else, so there is no boundary at which to discard. Or it can record every write
+and undo it, which costs time on every write.
+
+Without one of these, each place has to be repaired by itself. For our two examples this is possible. A catch point around each timer saves two of the three sleepers;
 we tried it. A rename can be written so that a panic leaves the old state in place. But
 consider what a complete repair involves. Every loop of this kind has to be found and
 its body wrapped. Every update in several steps has to be rewritten so that it can be
 abandoned half-way. Whoever does this has no tool that says when the list is complete,
 and the code it produces runs only when the kernel is in a state its authors believed
 impossible. This is a site-by-site examination of the kernel, like the one a proof of
-panic freedom needs. The proof ends with the panic gone. The repair ends with its damage
+panic freedom needs. A proof ends with the panic gone. The repair ends with its damage
 limited, as far as somebody thought of it.
 
 The two ways of failing also differ in kind. A kernel that stops fails in a way that is
@@ -113,8 +127,9 @@ itself. That is a separate piece of work.)
 let a second panic propagate while the first is being unwound. If a destructor lets one
 out, code emitted by the compiler terminates the program. We confirmed this in the
 kernel under every recovery design: the machine powers off. The kernel cannot switch
-this off. It can only make sure that no destructor lets a panic out, which is the
-property "does not panic" again, one destructor at a time. A survey of the source found
+this off. It can only make sure that no destructor lets a panic out. Either the destructor cannot panic, or it catches its own
+panic and gives up its work, which leaks what it was about to release. In the unwinding kernel there are 6,784 places where the compiler
+could not exclude that a destructor panics during cleanup, and had to add a call that stops the kernel. A survey of the source found
 111 hand-written destructors in the kernel and OSTD, 44 of which contain an operation
 that could panic. That is a list of places to examine, not a measure of risk: we did
 not determine which of them can fail, and many cannot in a correct kernel.
@@ -127,7 +142,9 @@ cannot overrule that.
 
 **Some code cannot be unwound through.** The function that handles interrupts and faults
 taken while kernel code runs is of a kind that forbids unwinding, and so is the entry
-point of every thread. A panic that reaches such a boundary ends the kernel, unless a
+point of every thread. For interrupts this is more than a matter of declaration. The interrupted code stopped at an arbitrary instruction,
+and the compiler prepares cleanup only at calls. A panic in a handler can be caught at the handler, but it cannot unwind the
+code that was interrupted. A panic that reaches such a boundary ends the kernel, unless a
 catch point has been placed by hand in between. Boot code runs before any catch point
 exists. Unwinding out of the memory allocator is worse: Rust declares it undefined
 behaviour, and nothing in OSTD prevents it. With the recovery as written, a panic in the
@@ -143,8 +160,9 @@ sent to a device cannot be taken back at all.
 **The recovery path has needs of its own.** As implemented, it allocates memory for the
 panic message and for the object it throws, it needs a current thread, and it reads
 tables from the kernel image. A different implementation could set memory aside in
-advance. None can recover a panic in early boot or a failed allocation, which OSTD
-treats as fatal directly.
+advance. None can recover a panic in early boot. A failed allocation is different. OSTD stops the kernel directly, and this is a
+choice: the language allows the handler for failed allocations to panic, so an unwinding kernel could turn
+a failed allocation into the death of one process.
 
 These are limits and obligations. They do not show that recovery is useless. They show
 that "the kernel recovers from panics" can only ever mean "from some panics".
@@ -166,11 +184,11 @@ or controls the arm. A supervisor can start it again, with its state lost and it
 deadline missed. And the kernel cannot tell from the inside whether a panic was of the
 harmless kind, as the rename shows: there the process was also killed cleanly.
 
-Prevention is the only one of the two that removes the failure. Panic freedom does not
+Proof is the only one of the responses that removes the failure. Panic freedom does not
 by itself make every request succeed: a request can still return an error, and this
 book says nothing about deadlocks. It removes this one way of failing.
 
-## Reason 4: unwinding is paid for all the time
+## Reason 4: an unwinding build costs size, stack and, in our test, time
 
 The cleanup code has to be present whether or not a panic ever happens. We compared the
 kernel built with unwinding against the same kernel without it, both with 16-page kernel
@@ -187,7 +205,8 @@ Read these numbers as what a few kernel images did on one machine, in one benchm
 The time for `getppid` comes from two pairs of builds. It needs that care, because the
 same sources built in two different directories already differ by about 1 ns on this
 benchmark. The cost of unwinding, 4.5 to 5.2 ns, is several times that. We did not find
-out which instructions it comes from, and we did not measure longer system calls or
+out which instructions it comes from. The code of `getppid` itself is the same in both images. The loop around it, which contains
+the catch point, is not. We also have too few builds to give the numbers an error bar, and we did not measure longer system calls or
 applications.
 
 *Is a kernel that is 20% larger a problem?* The 1.25 MB by themselves are not. More
@@ -205,9 +224,7 @@ a kernel whose stacks are small and fixed. (That the kernel boots with 16 pages 
 not mean 16 pages are enough: unwinding itself needs stack, at the moment when the
 stack is deepest.)
 
-A proof costs nothing when the kernel runs. It can even make the kernel smaller and
-faster, because a check that is proved never to fail can be removed
-([Research agenda](../discussion/research.md)).
+A proved site costs nothing when the kernel runs. We did not measure what the code changes made for the proofs cost.
 
 ## What about recovering only where it is safe?
 
@@ -226,13 +243,15 @@ We did not build it, so what follows is a judgement, not a result.
   place that can panic inside a region, what has been changed by then. That is reasoning
   about executions the authors believed could not happen. It is the kind of reasoning
   the proofs do, without a tool to check it.
-* *The costs measured above come with the build, not with the catch points.* With the
-  Rust compiler as it is, a kernel image is built to abort or to unwind as a whole.
-  Recovering in few places does not make the cleanup code smaller. A kernel structured
+* *Fewer catch points do not make the image smaller.* With the
+  Rust compiler as it is, a kernel image is built to abort or to unwind as a whole, so the
+  cleanup code is there in any case. For the time, we cannot say whether it is due to the build or to the catch points, because our unwinding
+  kernel has both. A kernel structured
   into separately built parts could do better; Asterinas is not structured that way.
-* *Its value shrinks as the proofs advance.* Every panic that is proved impossible is
-  one that recovery no longer needs to handle. What remains in the end are violations
-  of what the proofs assume, such as faulty hardware. Some of those are local and some
+* *Its value shrinks as the proofs advance, but does not reach zero.* Every panic that is proved impossible is
+  one that recovery no longer needs to handle. What remains in the end is everything that the theorem
+  assumes: enough memory, enough stack, a correct trust ledger, a sound verifier, correct hardware. Running out of memory is the
+  most likely of these, and a user program can cause it. Some of these failures are local and some
   are not, and telling them apart from inside the kernel is hard.
 
 So we do not plan for it. We also do not claim that it could not be worth having, for a
@@ -245,7 +264,7 @@ system with other priorities or during the transition.
    panic is still a failed request.
 2. **The present recovery mode should be removed.** This follows from its state, not
    from the argument about recovery in general. It is switched off in the source.
-   Switched on, the kernel does not boot with its release settings; a thread that
+   Built with unwinding, which it needs, the kernel does not boot with its release stack size; a thread that
    panics in a system call is left neither running nor exited, which blocks whoever
    waits for it; and a panic in the wrong place powers the machine off all the same.
    Code that is not run, and is wrong when run, is a liability, and its presence
@@ -256,7 +275,13 @@ system with other priorities or during the transition.
    this book depends on it, and nothing here rules it out.
 4. **Unwinding stays for unit tests.** The kernel's test runner catches the panic of a
    failing test in order to run the next one. That is a different use, in a different
-   build.
+   build. The difference has a price: unit tests run code that was compiled differently from the code that ships, with other
+   stack sizes and other inlining.
+5. **How the kernel stops remains a design question.** The handler can still be reached when an assumption fails. The stop path
+   should be hardened whatever the proofs achieve.
+
+For comparison: in today's kernel all nine situations end with the machine powered off. The improved recovery did better in six, equally
+in one, and in two it traded the stop for damage that nobody is told about. Our recommendation prefers the stop.
 
 Until the proofs make the panic handler unreachable, the kernel then has one behaviour
 on panic: report and stop.

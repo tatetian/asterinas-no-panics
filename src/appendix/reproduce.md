@@ -1,7 +1,12 @@
 # H. Reproducing the Experiments
 
 All experiments ran on copies of the tree; the main worktree's kernel sources were not
-modified. Paths below are relative to the repository root unless absolute.
+modified.
+
+## H.0 How the two repositories fit together
+
+Clone Asterinas at commit `b995536e3`, and clone the repository of this book into it, as the directory `no-panic`. Paths below are relative to the root of the Asterinas tree unless they are
+absolute. [H.10](#h10-the-miniasterinas-experiment) is the exception. It needs only the repository of this book and fetches its own copy of Asterinas.
 
 ## H.1 Environment
 
@@ -11,6 +16,7 @@ modified. Paths below are relative to the repository root unless absolute.
 | Flux | commit `94a2273` (2026-12-17), installed with its own tool chain `nightly-2026-11-23`; needs the `rust-src` component and the `x86_64-unknown-none` target for that tool chain |
 | Verus | release `0.2026.12.20.7c69201` (Rust 1.100.1) |
 | Solvers | Z3 and liquid-fixpoint as required by Flux |
+| QEMU | 10.2.1. The scripts use KVM if it is there. Without KVM the emulated processor has other features, which matters for the floating-point bugs |
 | Binary tools | `llvm-objdump`, `llvm-nm`, `llvm-readobj` (from the Rust tool chain's `llvm-tools`), GNU `addr2line` |
 | Machine | 8 cores, 31 GiB RAM; the largest job peaks at about 7 GiB |
 
@@ -23,8 +29,7 @@ CARGO_PROFILE_RELEASE_DEBUG=line-tables-only \
 # → target/x86_64-unknown-none/release/asterinas-osdk-bin
 ```
 
-Line tables do not change generated code; they are needed only for attribution in the
-binary audit.
+Line tables are needed only for attribution in the binary audit. They should not change the generated code; we have not compared the two images.
 
 ## H.3 Binary audit
 
@@ -36,9 +41,10 @@ python3 -B no-panic/prototypes/panic-audit/validate_results.py  # independent re
 ## H.4 Source census and taxonomy
 
 ```sh
-cd no-panic/prototypes/taxonomy
-python3 collect_sites.py     # sites.jsonl (all candidates), sample.jsonl (stratified sample)
-python3 summarize.py         # results-*.md from classified-*.jsonl
+# from the root of the Asterinas tree; overwrites sites.jsonl and sample.jsonl (the stratified sample)
+python3 no-panic/prototypes/taxonomy/collect_sites.py
+# results-*.md from classified-*.jsonl
+(cd no-panic/prototypes/taxonomy && python3 summarize.py)
 ```
 
 The classification files `classified-*.jsonl` were produced by agents from `sample.jsonl`.
@@ -105,8 +111,34 @@ cd no-panic/prototypes/flux-census/soundness-probes
 python3 ../scripts/probes.py     # effect layer: runs Flux on each probe, then compiles and runs it
 
 cd no-panic/prototypes/refinement-probes
-python3 run.py                   # refinement layer and the cfg(flux) probe; writes results.md
+python3 run.py                   # refinement layer (28 programs); writes results.md
+ls asm-dependency/                # one more program: inline assembly that calls a function
 ```
+
+### Comparing Flux versions
+
+[Appendix K](flux-issues.md) uses a separate runner that leaves the existing prototype
+logs unchanged. Run from the book directory:
+
+```sh
+python3 prototypes/flux-status/run.py \
+  --baseline /path/to/baseline/sysroot \
+  --latest /path/to/latest/sysroot
+# Optional: --solver-bin /path/to/bin-containing-fixpoint-and-z3
+# Optional: --patched-driver /path/to/patched/flux-driver
+```
+
+The baseline may instead be `flux` on PATH, with `FLUX_SYSROOT` cleared by the runner.
+`FLUX_BASELINE` and `FLUX_LATEST` are the equivalent environment variables. Both versions
+must use `nightly-2026-11-23`; their version strings are checked before the run. The
+optional patched driver is a separate G.14 control and does not replace either result
+column. Source version alone does not establish that the installed driver has the patch.
+
+The runner uses temporary copies, no more than five concurrent checks and a 60-second
+per-example limit. It writes `prototypes/flux-status/results.md` and `results.json`,
+including diagnostics, crash locations and runtime evidence. It stops on missing tools
+and checks both rejection and acceptance controls. See its `README.md` for the tested
+scope and the distinction between host core and an abort-built dependency.
 
 ## H.8 In-place module verification
 
@@ -163,7 +195,7 @@ cd no-panic/prototypes/verified-ring-buffer
 # Apply the changes to a copy of the kernel tree
 git -C <tree> apply "$PWD/patches/ring-buffer.patch" "$PWD/patches/aster-core.patch"
 
-# The verifier, with the fix of flux-assert-fix.patch applied to Flux
+# The verifier, with the fix of flux-assert-fix.patch (in this directory) applied to Flux
 scripts/rbflux.sh /tmp/rb.log && grep summary /tmp/rb.log
 
 # Contract tests, and the randomised tests on a host
@@ -221,7 +253,7 @@ python3 run.py                             # builds the driver, extracts facts, 
 
 and likewise in `ctx-effects-v2/` for the second iteration. The driver is a
 `rustc_private` program built against the kernel's pinned nightly; it is interposed with
-`RUSTC_WRAPPER` on an ordinary `cargo check` of the kernel.
+`RUSTC_WRAPPER` on an ordinary `cargo check` of the kernel. The defaults of `run.py` are paths of our machine. Give your own with `--source` (the Asterinas tree), `--kernel` and `--target`.
 
 ## H.10 The MiniAsterinas experiment
 
@@ -236,7 +268,7 @@ export PATH=$PWD/.osdk/bin:/path/to/qemu/bin:$PATH
 export VDSO_LIBRARY_DIR=/path/to/linux_vdso CARGO_NET_OFFLINE=true
 (cd kernel && cargo osdk build --release)        # the kernel ELF
 
-scripts/build_tests.sh           # build the regression and LTP test programs
+LTP_DIR=/path/to/ltp scripts/build_tests.sh     # without LTP_DIR, only the regression programs are built
 scripts/run.py regression --expect tests/regression.expected
 scripts/run.py ltp --expect tests/ltp.expected
 ```
@@ -246,27 +278,35 @@ Phase 2, the panics:
 ```sh
 scripts/repro.py --expect-ok            # every recorded bug survives on the fixed kernel
 scripts/repro.py --kernel OLD_ELF       # an older kernel: shows which programs stop it
+                                        # sources: commit f439306 (end of Phase 1) or d933d41 (Phase 2) of this repository
 cat panics/summary.md                    # the six bugs, by finding method
-scripts/fuzz.py --kernel target/osdk/mini-asterinas/mini-asterinas-osdk-bin.elf \
-    --seeds 1500 --machines 2 --calls 500
+scripts/fuzz.py --kernel OLD_ELF --seeds 3000 --machines 4 --calls 500   # as in the chapter: the kernel of Phase 1
 ```
 
-Phase 3, the proof. It needs the patched Flux of [H.5](#h5-flux-on-a-kernel-crate):
+Phase 3, the proof. It needs Flux at the revision in `proof/flux/FLUX_REV` (`94a2273`) with the patch `proof/flux/flux.patch`, built as described
+at the end of the [ring-buffer part of H.8](#the-ring-buffer-case-study). The patch contains the one of the ring buffer.
 
 ```sh
 export FLUX_SRC=/path/to/flux FLUX_SYSROOT=/path/to/flux/sysroot
 proof/setup.sh                   # assembles build/proof from the kernel and the contracts
 cd build/proof
-python3 minicheck.py . --full --out out --timeout 15   # the proof: 0 reports, about 1 minute
+python3 minicheck.py . --full --out out --expect expected-open.tsv   # the proof: 216 functions, the 2 open lines, about 4 minutes
 python3 coverage.py              # the functions that were not checked
-python3 mutants.py               # puts known mistakes back; all must be rejected
-python3 canary.py                # the test for contradictory contracts
+python3 mutants.py               # puts 27 mistakes back, one at a time; about 50 minutes
+LIMIT=300 python3 canary.py      # the test for contradictory contracts; names functions in which the solver ran out of time
+LIMIT=300 python3 canary.py --closures     # the same inside closures
+LIMIT=300 python3 canary_groups.py elf kernel/src/process/elf.rs   # the calls of such a function, four at a time (also with --closures)
+python3 probes/run.py            # contracts against small programs that keep or break them
+python3 contract-tests/run.py    # contracts against the real library functions
+python3 specs/audit.py           # do the cited source lines exist?
 cd ../..
-proof/sleep/check.py             # sleeping in atomic mode: no report
-proof/sleep/check.py --mutant    # with bug 5 put back: two reports
+proof/flux/reviews/regress.sh    # the programs of the three reviews of the verifier; lists what is still accepted
+proof/sleep/check.py --work DIR  # sleeping in atomic mode. The line "join" is the result: 0 and 0.
+                                 # The line "declared" uses a cruder rule and reports 296 and 11
+proof/sleep/check.py --work DIR --mutant    # with bug 5 put back: two reports
 ```
 
-`proof/README.md` describes the assumptions; `proof/flux/specs/ledger.json` lists all contracts.
+The requests to the agents are in `briefs/`. `proof/README.md` describes the assumptions; `proof/flux/specs/ledger.json` lists all contracts.
 
 ## H.11 This book
 
@@ -296,5 +336,5 @@ reports and are kept there only because several chapters include them.
 | Flux on a small crate or a filtered module | seconds | — |
 | Pattern suite, both tools | a few minutes | negligible |
 | Ghost-context extraction + analysis | minutes | ~0.5 GB target directory |
-| MiniAsterinas: proof / all mistakes put back / contradiction test | 1 min / 3 min / 3 min | ~2.5 GB |
+| MiniAsterinas: proof / all mistakes put back / contradiction test | 4 min / 50 min / 25 min, and up to 15 min for each call without an answer | ~2.5 GB |
 | MiniAsterinas: both test suites | 1 min | negligible |

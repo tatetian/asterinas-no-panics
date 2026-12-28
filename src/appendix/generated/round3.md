@@ -68,7 +68,10 @@ exclusions. In the terms of [Rollout and CI](../design/rollout.md) the modules a
   used it, and nothing shows they did not;
 * the two modules were verified in different specification environments and under
   different assertion configurations, so their results do not compose as they stand;
-* the specification crates contain 37 `assume_parametric` attributes, each a trusted
+* the runs excluded function bodies elsewhere in the core kernel on which Flux fails, 587 records in the case of IPC. A call to such a body is accepted on trust. The scheduler calls two functions
+  outside its module, and neither is excluded. For IPC we have not checked this. More generally, each result assumes that the rest of the kernel keeps its signatures;
+* the scheduler proof contains at least one closure (`class_rq`) whose body Flux [does not really check](../design/hardening.md#gap-5-closures-that-are-not-passed-to-anyone);
+* the specification crates contain 30 `assume_parametric` attributes, each a trusted
   statement about a library function, and neither ledger lists them
   ([Hardening](../design/hardening.md#refinement-layer-probes));
 * the seeded defects were chosen by the agent that wrote the proof and were run under an

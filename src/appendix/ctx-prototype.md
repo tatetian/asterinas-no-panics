@@ -29,7 +29,7 @@ through a single synthetic node (every closure).
 | Once-initialised globals (all `spin::Once`): total / in `aster_core` | 172 / 85 |
 | Sites that read one and unwrap the result: total / in `aster_core` | 180 / 70 |
 | Functions that (transitively) may sleep | 4,765 |
-| Call sites with an atomic-mode guard live in the frame | 7,037 |
+| Call sites with an atomic-mode guard live in the frame (8,412 with drop sites) | 7,037 |
 
 The boot sequence was reconstructed from the sources: boot-protocol entry, OSTD
 initialisation, application-processor start-up, kernel component stages

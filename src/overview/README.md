@@ -12,9 +12,10 @@ The [Detailed Design](../design/README.md) part then treats each component in de
 
 ## The idea in one paragraph
 
-Every panic in Rust funnels into one function.
-So the set of program points that can panic — the *obligations* — can be enumerated completely
-and mechanically from the compiler's IR.
+Every Rust panic ends in one function.
+So the program points that can panic can be enumerated mechanically from the compiler's IR. Each gives an *obligation*.
+A kernel can also stop in three other ways: an abort, a function of OSTD that stops the machine, and a processor exception in
+kernel mode. For these the design keeps [lists](theorem.md#fatal-sinks).
 Each obligation says "this check never fails", and is justified by a fact that lives in one of
 a few kinds of places: in **values** (locals, arguments, results, fields, lock-protected data),
 in the execution **context** (boot phase, task context, preemption state),
@@ -24,10 +25,11 @@ We use one technique per kind:
 structure**.
 A refinement type checker (Flux) verifies each function modularly against contracts;
 contracts for code outside the kernel proper (`core`, `alloc`, OSTD) form a library.
-Annotations are written by agents and checked by the verifier, so they need not be trusted;
+Annotations are written by agents and checked by the verifier. They need not be trusted, as long as they have one of the checked forms and do not
+change the program that the verifier sees;
 what must be trusted is listed in a ledger that agents cannot extend unnoticed.
 Finally, the kernel binary is audited to check that every panic site it contains corresponds
-to a discharged obligation.
+to an obligation that is proved or explicitly assumed.
 
 ## Terms and units
 
@@ -35,7 +37,7 @@ Four words are easy to confuse, and the experiments count all four.
 
 | Term | Meaning | Counted in |
 |---|---|---|
-| **Panic site** | a MIR terminator through which a function can reach a fatal sink, per monomorphic instance | the image: 10,535 call sites of panic entry points, 4,960 inside `aster-core` functions |
+| **Panic site** | a MIR terminator through which a function can reach a fatal sink, per monomorphic instance | the image, as machine calls after inlining: 10,535 calls of panic entry points, 4,960 of them inside `aster-core` functions. We have no count per MIR terminator |
 | **Obligation** | the proposition "the failure edge of this site is never taken" | one per site |
 | **Record** | a site identified by source location and kind, as the obligation ledger stores it; one record stands for all instances and inlined copies of the site | source: about 1,300 explicit sites in hand-written code (estimated from a sample) |
 | **Diagnostic** | one message of the verifier; a record can produce several, and one missing contract can produce hundreds | verifier runs: 21,476 with no contracts, 14,782 with the contract library, 11,416 distinct open records |
@@ -47,7 +49,7 @@ about generated code, which is 70% of the function bodies.
 "Ledger" also needs a qualifier. The **obligation ledger** lists what must be shown and
 what has been. The **trust ledger** lists what was assumed. The **baseline** is the set of
 open records CI tolerates. The **manifest** ties a result to sources, tools, and ledgers
-([diagram](../design/trust.md#the-tcb-exhaustively)).
+([diagram](../design/trust.md#the-tcb)).
 
 A module's status is one of three ([Rollout](../design/rollout.md#conditional-completion)):
 **clean** (no diagnostic in an unfiltered run), **closed relative to its ledger**
@@ -59,7 +61,7 @@ state assumed). The word "verified" is reserved for the theorem.
 
 | Decision | Choice | Why | Alternatives considered |
 |---|---|---|---|
-| What is a panic? | A call that reaches the `panic_impl` lang item or another fatal sink | Complete by construction; independent of API lists | Enumerating panicking APIs; linting `unwrap` |
+| What is a panic? | A call that reaches the `panic_impl` lang item or another fatal sink | Complete for Rust panics, without a list of APIs. The other sinks are lists in the trust ledger | Enumerating panicking APIs; linting `unwrap` |
 | Where to analyse | MIR, whole kernel image, per monomorphic instance where needed | Checks, drop glue, operator calls are explicit; generics resolved | Source/AST; LLVM IR; machine code only |
 | Core verifier | **Flux** (liquid refinement types), no-panic mode, `check-overflow = "lazy"` | Works on unmodified Rust; infers local invariants; solver-friendly logic; modular; already has a panic effect | Verus, Creusot, Kani, Prusti, a new tool ([comparison](../background/tool-landscape.md)) |
 | Arithmetic model | Operations that may overflow yield an unknown value | Sound for release builds without demanding overflow proofs | Unbounded integers (unsound); mandatory no-overflow proofs (costly) |
@@ -95,27 +97,56 @@ assumption. A third of the sites need facts of more than one kind, and the bound
 between context and structure depends on how one chooses to prove a fact, so the sum of
 the two, 44% ± 6, is more robust than either number.)
 
+Each pillar is shown below on one panic site.
+
 **Refinements for values.**
-Flux checks each function against refined signatures.
-Inside a function, liquid inference finds loop invariants and the types of temporaries.
-At function boundaries, contracts carry preconditions and postconditions.
-On data types, field refinements carry invariants — including for data behind locks.
-Contracts on trait methods cover dynamic dispatch.
+The fact is about a value that the code can name: a length, an index, an `Option`.
+
+```rust
+#[spec(fn(table: &[Entry]{n: n > 0}) -> &Entry)]
+fn last(table: &[Entry]) -> &Entry {
+    &table[table.len() - 1]          // in bounds, because the table is not empty
+}
+```
+
+The annotation is a *refined type*: a slice whose length `n` is greater than zero.
+Inside `last`, the checker proves the index in bounds from it.
+At every call of `last`, it proves that the argument is not empty.
+Inside function bodies, loops included, such facts are inferred and nobody writes them.
+The same notation on a struct field states an invariant of the data, also for data behind a lock.
+([Verifier](../design/verifier.md), [Contracts](../design/contracts.md))
 
 **Effects for context.**
-Facts such as "this global is initialised" or "no spin lock is held" are not written on
-signatures.
-They are computed by fixpoint over the call graph, exactly like the panic effect itself,
-from a small set of annotated primitives in OSTD, effect bounds declared on the kernel's
-interface traits, and a description of the context in which each kind of entry point runs.
-The results are made available to the refinement checker as facts about the calls it sees.
+The fact is about *where* the code runs. No value carries it.
+
+```rust
+static ROOT: Once<Arc<Dentry>> = Once::new();
+
+fn root() -> &'static Arc<Dentry> {
+    ROOT.get().unwrap()              // safe once boot has set ROOT
+}
+```
+
+A precondition "`ROOT` is set" would have to be repeated on every function between a system call and `root`.
+Instead, the tool marks `root` as "reads `ROOT`" and passes the mark to every function that calls it, directly or through other functions.
+Then it checks one place, the boot function: no call before the line that sets `ROOT` may carry the mark.
+"Must not sleep while a spin lock is held" works the same way, with the mark "may sleep" and the check at each region that holds a spin lock.
+([Ghost context](../design/ghost-context.md); the [primer](../background/verification-primer.md#effects-and-whole-program-analysis) walks through both)
 
 **Types for structure.**
-Where the kernel erases a type and then recovers it by a checked downcast,
-or holds a weak pointer and upgrades it with `unwrap`,
-the preferred fix is to stop erasing: an index on the handle type, a typed field,
-an `&Arc<Self>` receiver, an explicit owner argument.
-These are changes a Rust reviewer would welcome irrespective of verification.
+The fact is about what an object really is, or who keeps it alive, after the program has hidden that on purpose.
+
+```rust
+let thread: &Arc<Thread> = tracees.get(&tid)?;
+let posix = thread.as_posix_thread().unwrap();   // a downcast of `dyn Any`: every tracee is a POSIX thread
+```
+
+The kernel hides the type for a good reason: OSTD cannot name the kernel's thread types.
+So the code stays, and an *index* on the handle records what is hidden.
+The map gets the type `BTreeMap<Tid, Arc<Thread[Posix]>>`.
+The checker proves at every insertion that the thread is a POSIX thread, and the downcast of a `Thread[Posix]` is specified to succeed.
+A change to the code is proposed only where the caller already holds the value that the `unwrap` recovers, for example a method that upgrades a `Weak` to its own object while its caller holds the `Arc`.
+([Catalog](../design/catalog.md#j7-structure))
 
 ## The pipeline
 
@@ -135,7 +166,8 @@ flowchart LR
 ```
 
 1. **Enumerate.** Flux, run on every kernel crate in no-panic mode, reports every panic site
-   it cannot discharge. With no annotations at all this already yields the complete work list.
+   it cannot discharge. With no annotations at all this already yields a work list for everything that the tool follows.
+   [Soundness Hardening](../design/hardening.md) says what it does not follow yet.
 2. **Discharge automatically.** Effect inference discharges sites whose callee can never
    panic; liquid inference discharges sites justified locally.
 3. **Discharge with agents.** For what remains, an agent classifies the site, picks the
@@ -153,7 +185,7 @@ flowchart LR
    function unchanged, and leaves the compiled kernel unchanged (identical machine code;
    only line numbers embedded in messages may move).
 5. **Audit.** The release image is disassembled; every panic call site in it must map to a
-   discharged obligation.
+   record that is proved or assumed.
 
 ## What is new
 
@@ -176,14 +208,20 @@ The contributions of this design are in how they are composed and extended for a
 4. A **proof process for agents** in which the only artefacts needing human trust are
    mechanically enumerated, and in which annotation-only changes are checked not to
    change the program: by form, by MIR, and by comparing kernel images.
-5. **Closure relative to a categorised trust ledger**: an assume–guarantee
+5. **Closure relative to a categorised trust ledger**. Proof assistants and verifiers already print the axioms that a proof uses.
+   What is new is the structure of a record, a contract plus side conditions that each have an owner and a plan, and the rule that
+   nothing is exported unaccounted. The result is an assume–guarantee
    decomposition in which a module's proof is closed relative to enumerated library,
    OSTD, and context contracts, so that verification of a large kernel can proceed
    module by module while the whole-image theorem remains a matter of discharging the
    ledger.
-6. A **binary-level audit** that checks coverage on the artefact that ships.
+6. A **binary-level audit** that checks coverage on the artefact that ships. It extends the known trick of checking at link time that no panic symbol
+   remains to single sites and a ledger.
 7. An **evaluation of the state of the art on real kernel code**, including soundness gaps
-   and missing features in the chosen verifier, with a concrete plan to close them.
+   and missing features in the chosen verifier, with a concrete plan to close them. It includes a catalogue of ways in which
+   "no error reported" fails to mean "cannot panic", each with a program that is accepted and panics.
+8. The observation, from a [kernel-scale experiment](../experiment/README.md), that **a Rust kernel can die at a call that Rust considers total**, and a treatment
+   of these stops as part of the property.
 
 ## Status of the prototypes
 

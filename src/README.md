@@ -27,12 +27,15 @@ argument.
 
 ## The proposal in brief
 
-* **One property, fixed in advance.** Every panic in Rust ends in one function.
-  "No panic" is the unreachability of that function from every entry point of the kernel
-  image — a property that needs no functional specification of the kernel.
+* **One property for every function.** The kernel must never reach a *fatal sink*, a point from which it cannot
+  continue. There are four kinds. Every Rust panic ends in one function, so the first kind can be
+  found mechanically, without a list of functions that may panic. The others are an abort, a function of OSTD that stops the
+  machine, and a processor instruction in OSTD that fails on a bad value from the kernel. These are few and are
+  listed by hand, and nobody can yet show that the list of such instructions is complete. The
+  property does not require anyone to write down what the kernel is supposed to compute.
 * **An existing verifier as the engine.** [Flux](https://github.com/flux-rs/flux) is a
   tool that checks, at compile time, conditions attached to Rust types, such as "this
-  index is smaller than that length". It works on ordinary Rust code and needs few
+  index is smaller than that length". It reads ordinary Rust code and needs few
   annotations. It is the best starting point we found, and on its own it is far from
   enough; the [next section](#what-stoic-adds-to-flux) explains why.
 * **Three kinds of facts, three techniques.** The core kernel's hand-written code
@@ -42,15 +45,17 @@ argument.
   *structure* of the object graph in 44% (±6 points; the two halves are of similar size).
   Stoic uses refinement types for the first, inferred effects ("ghost context") for the
   second, and Rust's own types for the third.
-* **Agents write the proofs; a deterministic gate keeps them honest.**
-  Because the property is fixed, an annotation an agent writes is a lemma the verifier
-  checks, provided it is one of the checked forms and does not change the program the
-  verifier sees; the gate enforces both. What must be trusted is listed in a ledger that
-  agents cannot extend unnoticed.
-* **Module by module, against a ledger.** A module is *closed relative to its trust
-  ledger* when its own obligations are proved and everything it assumes about its
-  callees and its context is a categorised record of that ledger. The kernel is verified
-  when the trust ledger contains only the standing assumptions.
+* **Agents do the work, and an automatic gate is to keep them honest.** An agent writes three kinds of things.
+  *Annotations* on kernel code are checked by the verifier, so a wrong one makes the proof fail. *Contracts* for functions
+  of the standard library and OSTD are believed by the verifier, so each is an assumption that people must review.
+  *Changes to the code* are checked by tests and by a person. In our experiments the second and third kind were
+  the larger part of the work. The gate, a program that decides which changes are acceptable, is specified and not built.
+* **Module by module, against a ledger.** Each place that could panic gives one *obligation*, a statement to
+  prove. Each thing that is assumed instead of proved is one record in a list, the *trust ledger*. A module is *closed
+  relative to its trust ledger* when all its obligations are proved from that list. The
+  kernel is verified when the ledger assumes nothing about the kernel's own code. What remains then are the
+  contracts of the libraries and OSTD, probably on the order of a thousand, each tested or reviewed and not proved,
+  and the general assumptions of the project.
 * **A second view.** The source-level proof is cross-checked for coverage by an audit of
   the compiled kernel image.
 
@@ -78,15 +83,20 @@ fail. At every call of `get`, it demands that the caller pass an index that is i
 range, and reports an error where it cannot show that.
 
 Flux checks one function at a time. When a function calls another, Flux looks only at
-the callee's signature. That is what lets it handle a large code base. Flux also has a
+the conditions in the callee's signature. That is what lets it handle a large code base. Flux also has a
 *no-panic mode*, in which a function passes only if everything it calls is known not
-to panic.
+to panic. If nobody has said whether a callee can panic, Flux reads the callee's body to find out.
 
 ### Where Flux stops
 
-We ran Flux on the whole core kernel. It processed the code and reported more than
-21,000 places it could not show to be panic-free. Most of the work lies in six problems
-that Flux does not address. Each of them is a part of Stoic.
+We ran Flux on the whole core kernel. Two obstacles appeared at once. Flux failed on about 980 of the 21,000 function
+bodies, most of them because of one construct that every trait object uses, and these had to be set
+aside. In the others it reported about 21,500 places that it could not show to be panic-free. Two thirds of
+these are calls to library functions about which Flux knows nothing. Somebody has to repair the tool, and somebody has to
+write the missing library contracts.
+
+This is much work, but one knows how to do it. Beyond it there are six problems that Flux does not address. Each of them is
+a part of Stoic.
 
 **1. Flux can report no error for code that panics.**
 Some code runs without a call being written in the source. A destructor runs when a
@@ -96,7 +106,7 @@ run. Stoic lists the extra rules the verifier must enforce, and states precisely
 which conditions "Flux reports nothing" means "the kernel cannot panic". That statement
 is the [theorem](overview/theorem.md).
 
-**2. Half of the reasons why kernel code does not panic are not about values.**
+**2. Almost half of the reasons why kernel code does not panic are not about values.**
 Flux's conditions describe values: an index, a length, an `Option` that is `Some`.
 Much kernel code relies on other kinds of facts:
 
@@ -106,7 +116,7 @@ Much kernel code relies on other kinds of facts:
   while holding one.
 * "This object's parent still exists", so upgrading the back-pointer to it succeeds.
 
-In our sample of the kernel's panic sites, about half are of this kind. For the first
+In our sample of the panic sites that are written out in the kernel's source, 44% are of this kind. For the first
 two, Stoic adds a second analysis, called *ghost context*. It follows the kernel's call
 graph and checks, for example, that every path to a function that needs an initialised
 global runs after the initialisation. For the third, Stoic gives coding patterns that
@@ -116,7 +126,8 @@ express the fact in Rust's own types, so that the `unwrap` disappears.
 Another thread may change shared data between any two steps. Stoic argues why
 one-thread reasoning is still enough: in safe Rust, shared data can only be changed
 through a lock or an atomic, so a condition attached to the data's type holds as long
-as every writer re-establishes it.
+as every writer re-establishes it. This covers conditions on the data behind *one* lock or atomic. Where a condition relates
+two of them, the code has to change.
 
 **4. A proof rests on assumptions, and somebody must keep track of them.**
 Flux cannot look inside the standard library or OSTD. For their functions, a person
@@ -127,7 +138,7 @@ the *trust ledger*, and defines when a module counts as done relative to that li
 **5. Somebody has to write thousands of annotations.**
 Stoic's plan is that AI agents write them. An agent could make the verifier pass by
 changing the kernel's behaviour or by quietly adding an assumption, so every change
-goes through an automatic gate that checks it did neither.
+is to go through an automatic gate that checks it did neither.
 
 **6. The proof is about source code; what runs is a binary.**
 Stoic adds an independent audit of the compiled kernel image. It finds every
@@ -140,18 +151,18 @@ a specification; the next section says which.
 
 ## What the prototypes showed
 
-The design was tested with experiments on the real kernel. The short version has three
-parts.
+The design was tested with experiments, most of them on the real kernel. The short version:
 
 * **It works on real kernel code, in the small.** AI agents took two subsystems of the
   core kernel, the scheduler and System V IPC, of about 1,500 lines each. They added
   annotations and changed code until Flux reported nothing for either. To see whether
-  "nothing" means anything, 18 bugs were planted in the two subsystems; Flux reported
+  "nothing" means anything, the agents that wrote the proofs planted 18 bugs in the two subsystems. Flux reported
   all of them.
 * **The two results rest on assumptions that nobody has checked yet.** Both subsystems
   call into the standard library, OSTD, and the rest of the kernel. What the proofs
-  assume about those callees is written down (for the scheduler: 145 signatures and 11
-  conditions on the execution context) and is not yet proved.
+  assume about those callees is written down and not yet proved. For the scheduler it is 145 statements
+  about the functions that it calls directly, 11 of them conditions on the execution context. Two function bodies of the
+  scheduler and 54 generated ones of IPC were not checked.
 * **One crate was taken all the way, and the verifier's answer was checked.** The
   kernel's ring buffer, the queue behind pipes, terminals and Unix sockets, now passes
   the verifier with 30 lines of annotation. Getting there exposed four ways to make the
@@ -161,20 +172,26 @@ parts.
   fixes are specified in this document and, with one exception, not implemented. The
   exception is a defect that the ring-buffer work found and fixed: in the kernel's build
   configuration, Flux overlooked division and bounds checks inside library functions.
-* **The whole method was applied to a whole kernel.** [MiniAsterinas](experiment/README.md)
-  is a small rewrite of Asterinas: about 6,500 lines of safe Rust and 151 Linux system calls,
-  passing 368 programs of two test suites. Two reviews found five panic bugs in it, and
-  1.5 million random system calls found none. After these were fixed, the verifier checks all
-  functions of the kernel and reports no possible panic, provided that a written list of assumptions
-  about the libraries is true. The work on the proof found a sixth bug that everything before had missed. It
-  also showed two weak points. A kernel can crash without any panic in its code, when it
-  gives the processor a bad value; the design now covers this. And an assumption of the proof, that memory is
+* **The core of the method was applied to a whole small kernel.** [MiniAsterinas](experiment/README.md)
+  is a rewrite of Asterinas in about 7,000 lines of safe Rust, made by an AI agent for this experiment. It has 151 Linux
+  system calls, runs on one processor, and passes 368 programs of two test suites. Two reviews found five panic
+  bugs in it, and 1.5 million random system calls found none. After these were fixed, the verifier checks 216 functions, all but
+  three, and reports two lines, which are listed as open. The result rests on 486 contracts for library and OSTD functions, which
+  are assumed, and on a version of Flux with about forty changes of ours.
+  It took [three attempts](experiment/proof.md#three-attempts). The first reached "no report" by replacing every `unwrap` with an error return, which proves nothing; we threw it away.
+  The second allowed only changes that stand on their own and left 52 lines open. The third improved the tool until none was open.
+  Then a planted mistake showed that one contract asked for too little, which reopened two lines,
+  and three reviews found 34 ways to make the improved tool accept a program that panics. These are repaired; nobody can say that they were the last.
+  Of the kernel's 23 `unwrap`s and `expect`s, 5 are now proved as written and 14 were removed by rewriting the code around them.
+  The work on the proof found a sixth bug that everything before had missed. It
+  also showed two weak points of the design. A kernel can crash without any panic in its code, when it
+  gives the processor a bad value; the theorem now counts this. And an assumption of the proof, that memory is
   abundant, had hidden a mistake with which a program could still stop the kernel.
 
 So **no part of Asterinas has been verified** in the sense of the
 [theorem](overview/theorem.md). Within Asterinas, the ring buffer comes closest: its proof rests on a
-written list of 30 assumptions. The 21 that are an axiom or describe library and OSTD
-functions were each tested or reviewed by a second party. None is proved. The experiments show that the approach is feasible and
+written list of 30 entries. The 21 that are an axiom or describe library and OSTD
+functions were each tested or reviewed by a second party, and one of them is known to promise more than was checked. None is proved. The experiments show that the approach is feasible and
 where the remaining work is.
 
 ### The experiments one by one
@@ -194,25 +211,28 @@ with the stack size that release builds use. A recovery limited to regions desig
 it might do better; we did not build one. ([J](appendix/unwinding.md))
 
 **Why does kernel code not panic today?**
-We sampled 165 panic sites from the core kernel, out of about 1,300, and wrote down
-for each the reason it cannot fire. About half of the reasons are facts about values.
+AI agents read a sample of 165 panic sites from the core kernel, out of about 1,300 that are written out in its source, and
+recorded for each the reason it cannot fire. About half of the reasons are facts about values.
 About half are facts about the execution context or the shape of the object graph.
-For 3% of the sites there is no reason: they are bugs, or they depend on unchecked
-input. ([A](appendix/census.md))
+For about 3% of the sites there is no reason. Most of these stop a boot that cannot go on, which is intended. The rest, perhaps ten sites,
+are bugs or unfinished code. ([A](appendix/census.md))
 
 **Which verifier handles kernel code best?**
 We wrote 20 small programs, each isolating one kernel idiom, and tried them in Flux
-and in Verus, a second verifier for Rust. Flux proved 18 and Verus 11. Each tool had one
-attempt, so this is an indication and not a ranking. ([C](appendix/pattern-suite.md))
+and in Verus, a second verifier for Rust. Counted by the same rule, the two tools tie. Both proved the 11 patterns that are mostly
+about values. Neither proved the 7 about context and structure as the kernel writes them, and both proved
+replacements for them. Flux needed fewer annotations and Verus fewer changes to the code. We chose Flux for other reasons,
+above all because it infers loop invariants and gives useful answers before anyone has written a contract. ([C](appendix/pattern-suite.md))
 
 **Can Flux process the whole core kernel?**
-Yes. It checks about 21,000 functions in 7 to 11 minutes and 7 GB of memory. Two
-thirds of the functions pass with no annotation at all. About 950 functions had to be
-skipped because of bugs in Flux. ([B](appendix/flux-trial.md))
+Yes, after about 980 function bodies were set aside because Flux fails on them. It then checks about 21,000 bodies in
+6.5 minutes and 7 GB of memory, or in 7.5 to 10.5 minutes with part of a contract library. Two thirds of the bodies pass with
+no annotation at all. But macros generate seven in ten of these bodies. Of the 6,100 functions written
+by hand, about half pass, even with the contract library. ([B](appendix/flux-trial.md))
 
 **How much does knowledge about library functions help?**
-Without it, Flux must assume that every library call may panic. Signatures for 291
-library functions removed about 30% of its reports. About 11,400 remain.
+Flux can often read the body of a library function and see that it does not panic, which removed 30% of the reports. Signatures for 291
+library functions removed another 31%. About 14,800 reports remain, for 11,400 distinct places.
 ([B](appendix/flux-trial.md))
 
 **Can facts about the execution context be inferred automatically?**
@@ -222,11 +242,11 @@ does not yet model the handlers that OSTD runs in the middle of a thread, such a
 page-fault handler. ([E](appendix/ctx-prototype.md))
 
 **Can real modules be verified without rewriting them?**
-This is the experiment with the scheduler and IPC. When the agents were told to assume
+Not yet. In the experiment with the scheduler and IPC, both modules reached zero reports, but about a fifth of the scheduler's
+lines changed on the way. When the agents were told to assume
 nothing, they got stuck, because the missing facts were about functions outside the
-module. Once they could record such facts as explicit assumptions, both modules reached
-zero reports. About a fifth of the scheduler's lines changed on the way. Both modified
-kernels boot and pass the regression tests that the original passes.
+module. Once they could record such facts as explicit assumptions, the reports went to zero. Both modified
+kernels boot, and in the regression suite they pass the same test cases as the original, up to the one where all three stop.
 ([D](appendix/verified-modules.md))
 
 **Can one crate be finished, and is the verifier right about it?**
@@ -237,6 +257,11 @@ on purpose when a caller passed a wrong count. Then we tested the proof instead 
 code. Of 49 injected bugs, the verifier reported 25. Running all 49 under random
 operations made 23 of those 25 panic, and none of the 24 it accepted. The same exercise
 uncovered a defect in Flux itself. ([I](appendix/ring-buffer.md))
+
+**Does the method work on a whole kernel?**
+On a small one, with the reservations above. The result covers 216 functions in one run of three and a half minutes, and leaves two lines open.
+It needed changes to Flux. Three reviews of those changes found 34 holes, in them and in Flux itself, and no review came back empty; the numbers here are from after the repairs. It has not been shown
+for more than one processor, or for a kernel that cannot be rewritten where the proof asks for it. ([Validation](experiment/README.md))
 
 **Do annotations change the kernel?**
 In the case we tested, no: the machine code with and without annotations is identical,
@@ -249,14 +274,16 @@ them in the core kernel. Matching them against the proof has not been done.
 ([F](appendix/binary-audit.md))
 
 **Can Flux's answer be trusted for this property?**
-Not yet. We wrote 41 small programs that try to get a panic past it. Six were accepted
-and panic when run. A seventh gap, which the 41 programs could not see because they ran
+Not yet. We wrote 54 small programs that try to get a panic past it. Seventeen were accepted
+and panic when run. Ten show gaps in Flux itself, six use an annotation that Flux believes without checking it, and one shows the verifier
+a different program than the compiler. The most serious gap concerns some closures, whose bodies Flux does not really check. One more gap, which the 54 programs could not see because they ran
 on a development machine and not in the kernel's configuration, turned up later and is
 fixed. ([Soundness Hardening](design/hardening.md),
 [G.14](appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored))
 
 **Did the work find bugs in the kernel?**
-A few: the sleeping hazard above, several internal functions that panic on inputs
+Yes. The most serious are two ways in which a user program can stop the kernel by handing it a value that the processor rejects, one through `clone` and one through `sigreturn`. We found both in the small kernel, reproduced them
+there, and then saw the same code in Asterinas, where we have not reproduced them. There are also the sleeping hazard above, several internal functions that panic on inputs
 their current callers happen not to pass, the problems in the ring buffer, and two
 arithmetic mistakes in the scheduler that are not panics. ([G](appendix/findings.md))
 
@@ -283,9 +310,9 @@ systems, and none with formal verification.
 ## Scope and status
 
 The design targets the *core kernel*, `kernel/core/src`, and states what extends to the rest
-of the image. It is a design, not a completed verification: the prototypes exercise each
-component on real code, at whole-kernel scale where the question is scalability and on
-individual modules where the question is proof effort. No kernel source was changed;
+of the image. It is a design, not a completed verification. The prototypes exercise the verifier, the context
+analysis, the ledgers and the census of the binary on real code. The gate, the check that the verified program is the built one, and
+most of the stricter rules exist only as specifications. No kernel source was changed;
 all experiments ran on copies, and the patches they produced are kept with the prototypes.
 
 The design was revised after an external review that found three errors of substance:

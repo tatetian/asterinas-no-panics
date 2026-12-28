@@ -33,7 +33,8 @@ constructs is reasonable policy at trust boundaries (system call argument parsin
 ## Alt-2. Trust the optimiser: link-time panic detection
 
 *Idea.* The technique of the `no-panic` crate: make every panic path reference an undefined
-symbol, so that linking fails unless the optimiser removed all of them.
+symbol, so that linking fails unless the optimiser removed all of them. (The crate does this for one function at a
+time and needs a build that unwinds. In a kernel that aborts on panic, the panic handler itself would reference the symbol.)
 
 *Assessment.* Attractive because it checks the final binary and needs no verifier.
 The binary audit quantifies why it cannot be the method: after full optimisation, 36% of
@@ -43,7 +44,9 @@ and compiler versions — a proof that breaks when a function grows past an inli
 threshold is not a proof.
 
 *Role in Stoic.* The same idea, turned from a gate into an observation, *is* the binary
-audit; and with proof-directed elision it could become the gate for verified functions.
+audit. If the compiler could drop each check that was proved, this could become the gate for verified functions
+([Research Agenda](research.md)). But the verifier would then be part of the argument for memory safety, so it is not part of this
+design.
 
 ## Alt-3. Whole-program abstract interpretation
 
@@ -61,8 +64,8 @@ industrial precedent for exactly this property. The obstacles are specific to th
   **object-graph structure** (J7). Inferring a relational invariant of a heap data
   structure shared between threads is the hard problem of the field. Precision collapses,
   and a single lost invariant produces alarms at every use.
-* **No modularity**: every change re-analyses the kernel, and a false alarm can only be
-  fixed by tuning the analyser, not by stating a fact.
+* **No place to state a fact**: a false alarm can only be removed by tuning the analyser, and not by stating a
+  fact at the place where it holds.
 * **No Rust tool** of this kind is maintained at the required level (MIRAI was the closest).
 
 *Role in Stoic.* The parts of the problem where whole-program inference shines are done
@@ -94,30 +97,31 @@ for the kernel too, and prove panic freedom as the weakest functional specificat
 component whose *functional* correctness matters, they are the right choice.
 For panic freedom of the whole kernel they are the wrong trade:
 
-* **Annotation burden.** Without inference, every loop needs an invariant and every function
-  on a path needs a contract. Published proof-to-code ratios for verified systems code in
-  such tools are well above 1:1; for a property as shallow as panic freedom over 140 KLoC,
-  this is the difference between an overlay and a rewrite.
-* **Library coverage and idiom support.** In our pattern suite, Verus verified 11 of 20
-  kernel panic patterns; the other nine were blocked by missing support or specifications
-  for `RefCell`, `Any`, `Weak`, `Mutex`, statics with interior mutability, and formatting
-  ([Pattern suite](../appendix/pattern-suite.md)). These are not exotic in a kernel.
-  Verus's own model for shared mutable state (ghost permissions and tokens) is powerful but
-  requires code to be written for it.
-* **Code must be written in the tool's dialect.** Of the 11 verified patterns, one verified
-  with annotations alone; seven needed ghost proof code or changes to the executable code;
-  three needed additional trusted library contracts. None verified as-is.
+* **Annotations and their upkeep.** Every loop needs an invariant and every function that verified code
+  calls needs a contract. In our [pattern suite](../appendix/pattern-suite.md), on the eleven patterns that both tools
+  proved, Verus needed 199 lines of specification and Flux 81. Agents can write these lines, so the number alone does not
+  decide. What inference saves is upkeep: an inferred invariant follows a change to the loop, and a written one has to be repaired.
+  We have not measured upkeep.
+* **No answer until everything has a specification.** Verus says nothing about a crate until every library function it calls
+  has a contract. Flux reads library bodies, and two thirds of the core kernel's function bodies pass without a contract.
+* **Shared state needs the tool's own style.** For the patterns about values, Verus changed *less* executable code than
+  Flux (85 lines against 218). For `RefCell`, locks and thread-local state it proved only versions that pass
+  permissions through the code. Flux did not prove the original code either. Its replacements are plain Rust.
 * **Solver unpredictability.** Quantified verification conditions bring instability that
   agents can work around but that makes CI gating harder.
 * **Whole-crate panic freedom needs configuration.** In verified Verus code every
   panicking operation carries a precondition, so panic freedom of verified functions is
-  what Verus proves. As measured, default contracts permit unwinding, and the stronger
-  no-unwind mode has gaps in the bundled library specifications; a caller dropping a
-  value with a panicking destructor was accepted. Flux in its default mode has the same
-  kind of gap, and we score the two tools alike on this point.
+  what Verus proves. Default contracts permit unwinding: a caller that drops a value with a
+  panicking destructor was accepted. The strict mode rejects it, but the bundled library does not yet have the
+  contracts that this mode needs. This is a gap in a library and could be closed. On this point Verus is ahead of
+  Flux, whose no-panic mode misses such destructors.
 
-*Role in Stoic.* OSTD's verification (in Verus) and Stoic meet at OSTD's API: its panic
-contracts should be exported from the Verus specifications. Selected kernel data structures
+*Role in Stoic.* OSTD's verification (in Verus) and Stoic meet at OSTD's API. It would be attractive to derive the
+contracts that Stoic assumes for OSTD from the Verus proofs. Three things are needed. The Verus signature
+must say that the function does not unwind under a condition P. The proof must have been run with that clause, which the
+default mode does not require. And the condition in the Flux contract must imply P, which has to be checked, because the
+two languages differ and only simple conditions translate. Until this holds for a function, its contract remains an
+assumption in the [trust ledger](../design/trust.md). Selected kernel data structures
 with intricate invariants may warrant a deeper proof in such a tool, exported to Stoic as a
 contract.
 
@@ -128,8 +132,8 @@ panic becomes an error value, and prove that the error is never returned.
 
 *Assessment.* Offers the strongest foundations (a small proof kernel). The translations
 target a functional subset: interior mutability, trait objects, and concurrency — the bulk
-of kernel idiom — are outside it or modelled axiomatically. Proofs are interactive;
-agents are improving at them, but the gap to push-button SMT on kernel-sized code is large.
+of kernel idiom — are outside it or modelled axiomatically. Proofs are interactive in Lean and
+Coq and need many annotations in F\*; agents are improving at both, but the gap to push-button SMT on kernel-sized code is large.
 
 ## Alt-7. Design a new verifier
 
@@ -143,8 +147,7 @@ aim at the same property. The parts that are new in this design (hardening rules
 context, guards as places, dynamic-type indices) are additive.
 A new tool would spend its first years re-reaching Flux's baseline.
 
-The task statement explicitly allows inventing a tool. We invent the smallest thing that
-is missing.
+We invent the smallest thing that is missing.
 
 ## Alt-8. Change the language: an effect system for panics in Rust
 
@@ -152,7 +155,7 @@ is missing.
 community.
 
 *Assessment.* It would be the ideal carrier for the *unconditional* part of the property
-and would make the contract library's tier 0–1 unnecessary. It does not exist, and an
+and would make the inferred and unconditional parts of the contract library unnecessary. It does not exist, and an
 effect system alone cannot discharge conditional panics (`unwrap` on a value that is
 `Some`): the interesting cases need the value reasoning that refinement types provide.
 Flux's `no_panic`/`no_panic_if` is such an effect system, implemented outside the language.
@@ -193,17 +196,32 @@ TCB.
 Stoic keeps the source-level proof and adds the binary-level *audit* as the check on the
 compilation path.
 
+## Alt-11. Test and fuzz
+
+*Idea.* Run the kernel with many inputs and fix what crashes.
+
+*Assessment.* This finds panics and proves nothing. It is also weaker than one might expect on a kernel that already passes its
+tests: in our [experiment](../experiment/README.md), 1.5 million random system calls found none of six panic bugs, because each needs
+an unusual preparation. Fuzzers guided by coverage are better than our simple one.
+
+*Role in Stoic.* Tests check what the proof assumes. They run contracts against the real library functions and check the
+verdicts of the verifier by running the code it rejects or accepts.
+
 ## Summary
+
+The row for Stoic describes the design. What is implemented is listed in the
+[Design Overview](../overview/README.md).
 
 | Alternative | Sound | Scales | Automated | Expressive | Verdict |
 |---|---|---|---|---|---|
 | Alt-1 Lint bans | no | yes | yes | — | policy at boundaries; triage signal |
-| Alt-2 Link-time detection | yes (when it passes) | yes | yes | no | basis of the audit |
+| Alt-2 Link-time detection | yes (when it passes), if it covers every fatal sink | yes | yes | no | basis of the audit |
 | Alt-3 Abstract interpretation | yes | not for heap + concurrency | yes | limited by invariant inference | used for effects only |
 | Alt-4 Bounded model checking | within bounds | no | harness-level | yes, bit-precise | contracts, witnesses |
-| Alt-5 Full deductive verification | yes | modular but costly | low without inference | high, in its dialect | OSTD; selected structures |
+| Alt-5 Full deductive verification | yes | modular but costly | agents, without inference | high, in its own style | OSTD; selected structures |
 | Alt-6 Proof-assistant translation | yes, foundational | no | low | functional subset | not used |
 | Alt-7 New tool | — | — | — | — | not justified |
 | Alt-8 Language effect | partial | yes | yes | unconditional only | does not exist |
 | Alt-9 Recovery | n/a | yes | yes | n/a | not a substitute; measured in Appendix J |
+| Alt-11 Testing | no | yes | yes | — | validates assumptions |
 | **Stoic** | modulo trust ledger | yes, modular | inference + agents | idiomatic Rust; limits stated | proposed |

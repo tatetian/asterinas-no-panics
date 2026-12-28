@@ -1,11 +1,12 @@
 # Motivating Examples
 
-This chapter looks at real panic sites from `kernel/core/src` and asks, for each,
+This chapter looks at panic sites from the kernel, and at small models where the real site would need too much context. It asks, for each,
 *why does the developer believe it cannot fire, and where does that belief live?*
 The answer determines what a verifier must be able to do.
 All "verified" claims in this chapter were checked with the prototype tool chain
 (Flux in no-panic mode with wrapping-sound arithmetic); the full files are in
-`prototypes/patterns/`.
+`prototypes/patterns/` and, for the models of this chapter, in `prototypes/patterns/flux/book-examples/`.
+The attributes are written in two styles, `#[spec(..)]` here and `#[flux::sig(..)]` elsewhere. They mean the same.
 
 ## A taxonomy of justifications
 
@@ -39,13 +40,17 @@ We sampled 246 of the 1 981 syntactic panic-site candidates in non-test code of
 `kernel/core/src` (stratified by kind), and had agents read the surrounding code and
 classify each one. 165 turned out to be real panic sites.
 
+The table gives shares of the *sample*. The sample was stratified, so the shares in the kernel differ slightly: context and
+structure together are 43% of the sample and an estimated 44% of the explicit panic sites of the kernel
+([Appendix A](../appendix/census.md)).
+
 {{#include ../../prototypes/taxonomy/results-class.md}}
 
 Two lessons stand out.
 
 * **Only about one site in nine is justified locally.**
-  A tool limited to intraprocedural reasoning — including the optimiser of the compiler —
-  cannot discharge the rest.
+  A tool that sees one function at a time, together with what the compiler has inlined into it, cannot
+  discharge the rest.
 * **More than four sites in ten are justified by context or structure**, not by any value
   that a contract could mention directly:
 
@@ -81,10 +86,13 @@ if (flags & FEXTRA) != 0 {
 }
 ```
 
-The indices are only as good as the checks before them — here there are none,
-and a truncated gzip header makes the kernel panic during boot
-([finding F1](../appendix/findings.md)).
-A local guard fixes it, and liquid inference then proves the accesses safe with no annotation.
+The indices are only as good as the checks before them. Here there are none. The comment above the function says that it
+panics on an incomplete header, and no caller makes sure that the header is complete, so
+a truncated gzip header makes the kernel panic during boot
+([finding G.1](../appendix/findings.md)).
+A local guard turns this into a site of class J1. The verifier then proves the accesses safe with no annotation. The
+dispatch of system calls is an example where the kernel already has the guard: it compares the number with the
+length of the table before it uses the number as an index (pattern P01).
 
 Local reasoning has one trap that is specific to our setting.
 In release builds `pos + 1` *wraps*, so the following guard is not sufficient:
@@ -96,7 +104,9 @@ fn at(a: usize, v: &[u8]) -> u8 {
 }
 ```
 
-A verifier that models integers as mathematical integers accepts this function.
+A verifier that models integers as mathematical integers accepts this function. Flux does so in its default
+configuration, which is why the design fixes the configuration for the whole crate. Many other verifiers take a third
+route: they demand a proof that the addition does not overflow.
 Run in the mode we prescribe (`check-overflow = "lazy"`), Flux rejects it:
 when an operation may overflow, its result is treated as unknown.
 Getting the arithmetic model right is a soundness requirement, not a detail.
@@ -136,9 +146,9 @@ pub fn nblocks(dev: &dyn BlockDevice, bytes: usize) -> usize {
 }
 ```
 
-The contract is stated once, on the trait.
-Every implementation is checked against it, whether or not it repeats the annotation;
-an implementation that returns `0` is rejected.
+The contract is stated on the trait, and Flux checks every implementation against it.
+An implementation that returns `0` is rejected. Today each implementation has to repeat the annotation. One that does not
+is rejected even if its body is correct, because its own signature promises less than the trait's.
 (In the pattern suite this example needed one trusted item: constructing the trait object
 runs into the tool's weakness with unsizing coercions.)
 
@@ -179,7 +189,7 @@ pub struct SigNum {
 The verifier then checks every place that constructs a `SigNum` (privacy makes this a
 module-local check) and may assume the range wherever a `SigNum` is used.
 In the distilled pattern the whole chain — from a raw `u8` supplied by user space, through
-`try_from`, to the array access — verifies with three lines of annotation. In the real
+`try_from`, to the array access — verifies with three lines of annotation and one rewritten condition. In the real
 kernel the same proof took six, and left work at the type's other users
 ([Walk-through](../overview/walkthrough.md)).
 
@@ -267,7 +277,7 @@ Where the kernel already passes a context object — every system call handler r
 OSTD's sleep-in-atomic check belongs here too:
 
 ```rust
-// ostd/src/task/atomic_mode.rs
+// ostd/src/task/atomic_mode.rs (simplified)
 pub fn might_sleep() {
     if preempt_count != 0 || !is_local_irq_enabled { panic!("This function might break atomic mode ...") }
 }
@@ -296,24 +306,32 @@ self.fs.upgrade().unwrap()
 
 * The threads stored in the PID table, in a process's task list, in a tracer's tracee map
   are all POSIX threads — but their static type is `Arc<Thread>` with a `dyn Any` payload.
-* A dentry created by `Arc::new_cyclic` holds a `Weak` to itself;
-  as long as someone can call a method on it, the upgrade succeeds.
+* A dentry created by `Arc::new_cyclic` holds a `Weak` to itself. The upgrade succeeds in every method that is
+  called through a live `Arc`. It fails during construction, during `drop`, and for a value that was moved out of its
+  `Arc`. The developer relies on none of these happening.
 * An inode holds a `Weak` back-pointer to its file system,
   and "the file system outlives its inodes' operations".
 
 These are statements about types that were erased and about who keeps whom alive.
 One in five panic sites is of this kind, too.
-We handle them with three techniques, in order of preference
-([Catalog](../design/catalog.md)):
+The erasure itself is not a defect. OSTD cannot name the kernel's thread type, the set of
+file systems is open, and a `Weak` back-pointer is what keeps two objects from holding each
+other alive forever.
+We handle these sites with three techniques, listed by how much they change the code
+([Catalog](../design/catalog.md#j7-structure)). The first keeps the code and adds trusted signatures.
+The second changes the code and adds no trust. It applies only where the caller already
+holds the value that the `unwrap` recovers:
 
 1. **Refinement indices on handles.**
    Give `Thread` a ghost index recording its payload kind; then
    `BTreeMap<Tid, Arc<Thread[Posix]>>` states "all entries are POSIX threads" with no
    quantifier, and `as_posix_thread` is specified to return `Some` for such handles.
-2. **Types.** Make the fact static: store `Arc<ProcFs>` instead of downcasting an
-   `Arc<dyn FileSystem>`; take `self: &Arc<Self>` instead of upgrading a self-`Weak`;
-   pass the owner as an argument instead of upgrading a back-pointer.
-   These refactorings are idiomatic Rust and remove the panic site altogether.
+2. **Types, where the erasure is incidental.** A procfs inode can store a typed pointer to
+   `ProcFs` instead of downcasting an `Arc<dyn FileSystem>`. A method whose callers all hold
+   the `Arc` can take `self: &Arc<Self>` instead of upgrading a self-`Weak`. A path walk can
+   pass the parent it just came through instead of upgrading a back-pointer.
+   Such a change removes the panic site. It does not fit where the caller has nothing to pass,
+   and the catalog says for each pattern when that is.
 3. **Certified idioms.** For a few recurring shapes (the self-`Weak` made by `new_cyclic`),
    a small, separately justified rule with syntactic side conditions.
 
@@ -348,6 +366,7 @@ In the sample, 4% of the sites were of class J9; the agents judged six of the 16
 3. It must model **release-build arithmetic** faithfully.
 4. It must turn J8 and J9 sites into explicit, reviewable decisions rather than silently
    accepting or rejecting them.
-5. And everything must work on Rust as the kernel writes it.
+5. It must accept the kernel's Rust as input. Where a proof needs the code to change, the change must be ordinary Rust
+   that a maintainer would accept on its own merits.
 
 The next chapter surveys existing tools against these requirements.

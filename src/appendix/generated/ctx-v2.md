@@ -4,9 +4,9 @@
 **What changed.**
 The driver walks *monomorphic instances* from the non-generic functions of the 45 crates,
 substituting type arguments and resolving callees as the code generator would
-(165,135 instances; 359,701 call sites, 27,766 drop sites; the 1,596 generic trait calls
-that iteration 1 resolved by class hierarchy are now all exact, as are 7,792 closure
-calls). Implementations reachable through a trait object are collected at the places
+(165,135 instances; 359,701 call sites, 27,766 drop sites). No generic trait call is left unresolved, and 7,792 closure
+calls are exact. (Of the 1,596 generic trait calls of iteration 1, 793 have a counterpart among the instances, and 744 of these are exact in every
+instance.) Implementations reachable through a trait object are collected at the places
 where a concrete type is coerced to `dyn Trait`.
 The whole-program "may be called in atomic mode" fixpoint is gone; only the frame-local
 rule is checked. A guard moved into a call is not counted as live in the caller.
@@ -41,16 +41,20 @@ non-sleeping and let every other interface default to "may sleep".
 The 1,285 flagged sites are then not warnings about code; they are **questions about
 interfaces**: is a `Scheduler::enqueue` implementation allowed to sleep? a `Clock`? a
 logger? Seven interfaces account for 86% of them.
-Answering the obvious ones takes minutes and converges quickly:
+Answering the obvious ones takes minutes and removes most of the sites:
 
-| Protocol | Interfaces declared non-sleeping | Flagged sites (all / `aster_core`) | Implementations violating a declared bound, among the added interfaces |
+| Protocol | Interfaces declared non-sleeping | Flagged sites (all / `aster_core`) | Implementations of the added interfaces that may sleep |
 |---|---:|---:|---:|
 | initial | 15 | 1,285 / 675 | — |
 | + scheduler, logger, clock, frame allocator, observer, APIC, network interface, socket-option accessors | 26 | 439 / 159 | 0 with a concrete path to `might_sleep` |
 | + frame metadata `on_drop`, `log::Log`, console `send`, TCP congestion control, timer callbacks | 31 | **133 / 79** | 0 |
 
 Each declaration is checked: every implementation of the 16 added interfaces is free of
-paths to `might_sleep`. Of the 133 sites that remain, 117 end at 37 methods of 21
+paths to `might_sleep`. The added bounds also say "needs no initialised global", and 16 implementations of the added interfaces fail that half.
+
+**The bounds are not all met.** In the declared treatment, a result about a caller holds only if every implementation meets the bound of its method. The runs
+report 855 to 862 implementations that do not. Most of them (756 of 857 in the first run) need a global that the boot facts do not provide; the other 101 break a bound that was written
+explicitly. The numbers of this treatment are therefore conditional. Of the 133 sites that remain, 117 end at 37 methods of 21
 interfaces still undecided (`Inode::ino`, `Inode::fs`, `FileSystem::sb`, `VirtioTransport`
 methods, …) — the first three being exactly the decision behind the inotify hazard.
 
@@ -77,7 +81,7 @@ system). Logging such a value while holding a spin lock would panic.
 
 | Unwrapping reads of once-initialised globals | Iteration 1 | join | declared |
 |---|---:|---:|---:|
-| Proved initialised (of 180) | 48 | 90 | 97 |
+| Discharged (of 180); in the last column on condition that the bounds are met | 48 | 90 | 97 |
 | … in `aster_core` (of 70) | 12 | 38 | 45 |
 
 Precision doubled. The agent's classification of the 83 that remain under the declared
@@ -94,7 +98,11 @@ No initialisation-order bug was confirmed.
 naming registration functions (thread spawn, work queues, IRQ lines, timers, softirqs,
 RCU), 6 naming functions whose execution in atomic mode is OSTD's contract
 (scheduler and timer callbacks), and a handful of anchors for the boot sequence.
-Extraction and all three analyses take five and a half minutes.
+Extraction and all three analyses take five and a half minutes with a warm build cache; the inference alone takes 104 seconds.
+
+**Conditions of the measurement.** The kernel was built with the `dev` profile, not as a release image. The analysis starts from all non-generic functions of the workspace, which is
+more than the linker keeps. None of the 98 calls through function pointers is resolved, and 174 places with inline assembly and 179 functions without a body end the graph. So
+handlers that OSTD calls through a pointer are not seen from their call sites.
 
 **A finding about OSTD.** The soundness of the frame-local rule requires that a guard
 value be live exactly while its effect on the CPU lasts. The escape analysis reported

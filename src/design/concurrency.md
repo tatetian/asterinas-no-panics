@@ -29,7 +29,7 @@ four forms.
 | Form of fact | Example | Why another thread cannot falsify it |
 |---|---|---|
 | About an owned value or a value behind `&mut` | `v.len() > 0` for `v: &mut Vec<T>` | `&mut` is exclusive: no one else has access |
-| About a value behind `&` to a type without interior mutability | `s.len() == n` for `s: &[u8]` | The referent is immutable while borrowed |
+| About the part of a value behind `&` that no interior-mutability primitive wraps | `s.len() == n` for `s: &[u8]`; `q.capacity` for a `q: &Queue` whose other fields are locks | That part is immutable while borrowed |
 | A **type invariant** of data behind an interior-mutability primitive | "the `Table` in this `SpinLock` is non-empty" | Every writer, in every thread, re-establishes the invariant before releasing access |
 | A **ghost-context** fact | "`X` is initialised", "no atomic guard is held" | Monotone; or local to the current thread, with every nested entry on that thread listed in the context protocol and OSTD preserving the state across switches |
 
@@ -44,7 +44,7 @@ The fourth is the subject of [Ghost Context](ghost-context.md).
 ## Interior mutability is the only frontier
 
 In safe Rust, the *only* way to mutate through a shared reference is an interior-mutability
-primitive. The kernel uses a closed set of them:
+primitive. The kernel uses these:
 
 | Primitive | Access pattern | Invariant discipline |
 |---|---|---|
@@ -53,7 +53,11 @@ primitive. The kernel uses a closed set of them:
 | `Cell<T>`, `RefCell<T>` | `get`/`set`, `borrow`/`borrow_mut` | as for locks; these types are `!Sync`, so interference is limited to re-entrancy |
 | `Once<T>`, lazy statics | write once, then read | invariant on `T`; plus the monotone `init` fact |
 | RCU-protected pointers | read snapshot, replace | invariant on the pointee type |
-| CPU-local cells | per-CPU access with preemption disabled | invariant on the content type |
+| CPU-local cells | access from the same CPU under an interrupt guard; from other CPUs if the content is `Sync` | invariant on the content type |
+| Page frames, user memory | bytes are read and written through `&self`, by any thread | none: a read yields arbitrary bytes (rule R-Fabricate) |
+
+The set must be closed, and this can be checked. The tool lists every type in the image that contains an `UnsafeCell` and is defined outside the kernel crates.
+Each must have a contract of one of these kinds, or carry no refinement. Kernel crates cannot define a new primitive, since that needs `unsafe`.
 
 For each, the rule is the same and requires no concurrent program logic:
 
@@ -111,7 +115,7 @@ The fold is forced, and the invariant checked, at each of these points:
   drop at the end of the scope;
 * the drop of an owned value, since its destructor assumes the invariant
   ([R-Drop](hardening.md#the-hardened-rule-set-effects); a probe confirms Flux checks this);
-* `mem::forget` of the guard, which leaves the lock held and the content unreachable;
+* `mem::forget` of the guard, which leaves the lock held;
   the guard-escape report of the context analysis flags it.
 
 This is sound because:
@@ -180,9 +184,8 @@ current thread, on its stack, and so do the handlers OSTD invokes during a task 
 and on a page fault. Three things keep the thread-local context facts sound, and all
 three are trusted facts about OSTD or rows of the context protocol:
 
-* OSTD preserves thread-local ghost state (the preemption-guard count, the current task)
-  across context switches: the count a task observes when it resumes is the one it had
-  when it was switched out;
+* OSTD switches tasks only when the preemption count is zero and interrupts are enabled (`switch_to_task` checks it), so no
+  guard is ever carried across a switch;
 * OSTD restricts access to a task's local data to task context, with a run-time check
   that the `level` component of the ghost context turns into an obligation;
 * every handler that can run nested inside a frame is listed, with the primitives that
@@ -195,6 +198,10 @@ An invariant on the value of a single atomic is preserved by every `store` and o
 every `load` under any ordering, including `Relaxed`:
 orderings affect *which* stored value a load returns, never *whether* it is a stored value.
 Since the rule assumes nothing about recency, weak orderings cost nothing.
+
+One premise is hidden here. The argument goes: each store is in range because the loads before it were. This needs that no value appears out of thin air, that is, that no load reads a
+store that itself depends on that load. Formal models of these atomics differ on this point. The repaired ones guarantee it, and it holds on every implementation we know of. We count it
+as part of assumption A2.
 
 ## Guards as places
 
@@ -221,6 +228,7 @@ passed, or dropped. This adds typing rules; it is not only information.
 The designation is a trusted statement about the guard type ("its `Deref` is a pure projection
 to a stable location") and belongs in the contract library next to the lock's specification.
 This is extension E4 in [The Verifier](verifier.md).
+Its evidence and workaround are also indexed as [FW3](../appendix/flux-issues.md#fw3).
 
 ## Support matrix
 
@@ -243,19 +251,23 @@ where and with what trusted pieces);
 | `RefCell` borrow state | scoped `borrow` component, per cell identity | `borrow_mut` while a `Ref` of the same cell is live in the frame or forbidden by a callee | `Ref`/`RefMut` as guard types | **S** — pattern P10 needed a trusted adapter; cells are identified by the field they are stored in, and a cell that is not a field of thread-local state has no identity and is rejected |
 | `Ref::map`, guard projections, guards in aggregates, partially moved guards | a local is live for every guard kind its type may contain; a type that hides its content counts as containing all | — | — | **O** — the prototype uses whole-local liveness for visible types and does not yet treat erased types conservatively |
 | Guard returned to the caller | live in the caller from the return on | — | — | **S** |
-| Guard leaked (`mem::forget`, `ManuallyDrop`), stored in the heap or a static | reported as an escape | every escape outside OSTD | OSTD's own three deliberate leaks | **D** — escape report in the second context prototype |
+| Guard leaked (`mem::forget`, `ManuallyDrop`), stored in the heap or a static | reported as an escape | every escape outside OSTD | OSTD's own three deliberate leaks | **S** — the second context prototype reports `forget`, `ManuallyDrop`, `Box::new` and `Arc::new` by name, and stores into fields; it misses other ways into the heap |
 | Atomic mode: spin locks, preemption and IRQ guards | scoped `atomic` component | a call that may sleep with a guard live | `might_sleep`, guard types | **D** — context prototype (found a real violation); not integrated with Flux |
-| Interrupt and softirq handlers, timer callbacks | entry class `atomic`; facts of the registration site | handlers that may sleep or need later-initialised globals | registration API list | **D** — context prototype |
-| Handlers injected into OSTD (schedule hooks, page-fault handler, logger) | nested entries: the invoking primitive's summary includes the handler's | an exclusive borrow of a thread-local cell held across a primitive whose handler borrows it | the list of injection points and invoking primitives | **S** — added after review; the prototype treats the schedule hooks as independent entries |
+| Interrupt and softirq handlers, timer callbacks | entry class `atomic`; facts of the registration site | handlers that may sleep or need later-initialised globals | registration API list | **D** for the 13 registration functions listed by hand; handlers that OSTD calls through function pointers are not resolved |
+| Handlers injected into OSTD (schedule hooks, page-fault handler, logger) | nested entries: the invoking primitive's summary includes the handler's | an exclusive borrow of a thread-local cell held across a primitive whose handler borrows it | the list of injection points and invoking primitives | **S** — the prototype treats the schedule hooks as independent entries |
 | Access to thread-local data from a handler | `level` component | `local_data` outside task context | OSTD's interrupt-level tracking | **S** |
 | Preemption and migration between two statements | nothing is assumed across them except invariants and stable context facts | value facts about shared state carried across | — | **S** — inherent in the rule |
 | Per-CPU data | invariant on the content type | — | — | **O** for initialisation: the `init` fact has no CPU index |
 | RCU-protected pointers | invariant on the pointee | — | RCU read/replace contracts | **S** |
-| `Once`, lazy statics | invariant on the content; monotone `init` fact | reads that unwrap before initialisation on some path | `call_once`/`get` contracts | **D** — context prototype, about half of the readers discharged |
+| `Once`, lazy statics | invariant on the content; monotone `init` fact | reads that unwrap before initialisation on some path | `call_once`/`get` contracts | **D** — context prototype, about half of the readers discharged, on condition that implementations meet their declared bounds |
 | Stored callbacks (`Box<dyn Fn>`, work items) | declared bound on the field or parameter type that stores the callback; closure checked at the coercion | callbacks exceeding the bound | — | **S**; **G** in stock Flux for function pointers (E1); boxing a function with a refined parameter crashes the tool |
 | Destructors | drop glue is a call; `Arc` drop may run the destructor | destructors that panic; sleeping destructors reachable under a lock | — | **G** in stock Flux: panicking destructors are accepted (E1). **D** for the separate context analysis, which does follow drop glue. "Not the last reference" is **O** |
 | `async` / coroutines | forbidden by R-NoAsync; Asterinas does not use `async` Rust | any coroutine in a checked crate | — | **G** in stock Flux until the check is added |
-| Lock-free protocols relating several objects | not supported by the invariant rule | anything relying on them for a panic condition | — | **O** — restructure or escalate |
+| Lock-free protocols relating several objects | not supported by the invariant rule | anything relying on them for a panic condition | — | **O** — restructure or escalate. An instance: the lists of deferred work panic when a node is inserted twice, and a separate atomic flag prevents it |
+
+The callback row describes the baseline: newer Flux fixes ordinary Box unsizing,
+but the refined boxed callback still crashes at invocation
+([FC2–FC3](../appendix/flux-issues.md#fc2)).
 
 ## Summary of what is trusted here
 
@@ -267,7 +279,7 @@ where and with what trusted pieces);
 * For every external type given an invariant: that the list of its producers and
   mutators is complete, and that its indices do not depend on state mutable through a
   shared reference (`MODEL`).
-* OSTD preserving thread-local context across switches, and restricting thread-local
+* OSTD never switching tasks in atomic mode, and restricting thread-local
   data to task context.
 * The list of nested entries in the context protocol.
 

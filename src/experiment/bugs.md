@@ -6,12 +6,14 @@ for ways to make it panic anyway.
 ## The methods
 
 **A random tester** issues system calls with random and boundary values from a user program and watches
-the console for a panic. It ran 1.5 million calls over many boots.
+the console for a panic. It ran 3,000 sequences of up to 500 calls each. A sequence ends early if it kills its own process or
+takes more than two seconds.
 
 **Two reviews** were done by two AI agents that did not see each other's results. Both had the same
 instructions: read every line and find every input that can panic the kernel. The instructions listed the
-usual causes of panics and the rule against sleeping in the wrong place. They did not mention
-processor exceptions.
+usual causes of panics and the rule against sleeping in the wrong place. Two patterns were named explicitly: an allocation whose
+size the program chooses, and a destructor that takes a sleeping lock while a spin lock is held. Bugs 3 and 5 below
+are of these two kinds. The instructions did not mention processor exceptions.
 
 A reviewer's claim is only a claim. For every reported bug that a program can trigger, we wrote a small C
 program and checked that it stops the old kernel and does not stop the fixed one. The
@@ -52,7 +54,7 @@ The [next chapter](proof.md) adds a sixth bug, which was still in the kernel at 
 
 ## Which method found which
 
-| Bug | Random tester | Review 1 | Review 2 |
+| Bug | Our random tester | Review 1 | Review 2 |
 |---|---|---|---|
 | 1. thread-local base | | found | found |
 | 2. floating-point image | | found | found |
@@ -61,13 +63,13 @@ The [next chapter](proof.md) adds a sixth bug, which was still in the kernel at 
 | 5. file table under a spin lock | | missed | found |
 | 6. return address (next chapter) | | missed | missed |
 
-The random tester found nothing. The tester itself works: when we put the exact `clone` call of bug 1
-into its sequence, it reported the panic at once. But bugs 1 to 3 each need a specific preparation that
-random arguments almost never produce, such as a signal frame changed in one field. Bug 4 cannot be
-reached from a running program, and bug 5 needs two threads to collide.
+The random tester found nothing. This says little about random testing in general, because ours is simple. It
+is a program of 176 lines that knows nothing about the structure of arguments. Its list of system calls leaves out `clone`, `vfork` and
+`sigreturn`, so bug 1, and bugs 2 and 6 through a changed signal frame, were out of its reach. It also keeps files
+small, which hides bug 3. When we put the exact `clone` call of bug 1 into its sequence, it reported the panic at
+once. Bug 4 cannot be reached from a running program, and bug 5 needs two threads to collide.
 
-A kernel that already passes its tests has few panics left on common paths. The remaining ones need unusual
-inputs, and these are exactly the inputs that random testing rarely tries.
+A fair comparison would use a tester that has descriptions of the system calls, such as syzkaller. We have not run one.
 
 The reviews did well. Both found bugs 1 and 2 although nobody had told them to look for processor
 exceptions. But only one reported bug 5, and both missed bug 6, which is of the same kind as bugs 1 and 2.
@@ -90,3 +92,7 @@ These are not only mistakes of a small kernel. The missing check of bug 1 is in 
 fix on a development branch (commit `fbfac8260`). From reading the code, the `sigreturn` of Asterinas also
 loads the user's floating-point image without cleaning it. We have not reproduced either on
 Asterinas itself.
+
+Bug 6 is in Asterinas too, and it was known there before this experiment. A fix inside OSTD exists on a development
+branch (commit `cb61eea7d`), and its message says that the bug reset the machine. The fix is six days older than the
+experiment.

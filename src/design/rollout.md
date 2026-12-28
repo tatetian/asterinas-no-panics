@@ -13,8 +13,7 @@ Annotations are tool attributes behind a configuration flag,
 `#[cfg_attr(flux, flux::sig(..))]`. The flag is set only when the compiler is run by
 Flux, so in a normal build the attribute does not exist: no new dependency, no macro
 expansion, no change in generated code. The gate checks this, by the four steps of
-[G3](agents.md#gate). Annotations that agents write are better kept in detached
-specification files, which leave the kernel sources untouched.
+[G3](agents.md#gate).
 
 **Per-crate opt-in.**
 Verification is switched on in each crate's manifest:
@@ -65,7 +64,7 @@ flowchart LR
     PR["Pull request"] --> V["Verifier on changed crates<br/>and their dependents"]
     V --> OL["Obligation ledger"]
     V --> TL["Trust ledger"]
-    OL --> R{"New open obligations<br/>vs. baseline?"}
+    OL --> R{"Anything lost that<br/>was proved before?"}
     TL --> T{"Trust ledger<br/>changed?"}
     R -->|yes| AG["Agent proposes annotations<br/>on the PR"]
     AG --> V
@@ -76,15 +75,18 @@ flowchart LR
 ```
 
 **Ratchet.**
-The baseline file lists the ids of obligations that are currently `open`.
-A pull request fails if its ledger contains an `open` obligation that is not in the
-baseline. It may *remove* entries from the baseline, never add them — except through a
-reviewed change to the baseline file itself, which is how a justified regression
-(a new feature that lands before its proof) is made visible.
+The obvious rule is "a pull request may not add an open obligation". An earlier version of this design had it, and it does not work:
+
+* *Progress would fail.* If a better contract library ends a time-out in one function, all the obligations that the time-out had hidden appear. In our trial of the ratchet, that was 13 new ones, against 694 that went away.
+* *A loss would pass.* If a function drops out of the checked set, its open obligations disappear, and the list gets shorter.
+* *It would hit everybody.* The core kernel has one open obligation for every 12 lines. Nearly every new feature would need an exception.
+
+So the ratchet holds on to what was *shown*. The baseline records, for each module that takes part, which function bodies are checked and free of open obligations, and, once the verifier reports them, which obligations
+are proved. A pull request fails if something leaves this set. A new open obligation is reported and does not fail. The rule applies to modules that have been *enrolled*, which is
+a decision of their maintainers. Elsewhere the result is only shown.
 
 This gives the property that matters during a long rollout:
-**the kernel never gets further from panic freedom**, and modules that reached zero stay
-at zero.
+**an enrolled module never loses a proof.** The claim about the whole kernel is made for a release, whose [manifest](#the-verification-manifest) must close. Between releases, the main branch may contain features that wait for their proof.
 
 **Cost.**
 The refinement check is modular, so the gate re-checks only changed crates and their
@@ -116,8 +118,9 @@ image whose manifest does not close:
 | Tool chain | compiler version and hash, Flux version and hash, solver versions, all flags | a different compiler is a different program |
 | Configuration | target, features, `cfg` set, profile settings (`debug_assertions`, `overflow-checks`, panic strategy, LTO) for the verification run *and* for the image build | they must agree, except for the documented proof-only `cfg(flux)` |
 | Dependency closure | version and hash of every crate in the image; for each, its set (V, S, or T) | coverage, C1 |
-| Same program | for every body in a verified crate, the hash of its MIR with and without the verifier's `cfg`, under the shipping compiler and profile; the two must be equal | C4 |
+| Same program | for every body that the verifier, the inference or the context analysis read, the hash of its MIR in the analysis and in the shipping build; the two must be equal ([R-Same](hardening.md#the-annotation-surface)) | C4 |
 | Side conditions | for every `assume_parametric`, modelled external type, and trait implementation that library code relies on: inferred, or the ledger record that assumes it | C5 |
+| Dead under the theorem | functions that are reachable only from the panic handler | C1 |
 | Nested entries | every OSTD injection point, with the primitives that may invoke its handler | C3, C5 |
 | Instance inventory | the monomorphic instances in the image, each with its set and proof status | per-instance coverage |
 | Specification environment | one contract library for the whole image, identified by content hash; per contract, its hash and the verifier-reported set of bodies that consumed it (including trait-level and type-level models, not only direct callees) | what was assumed, and that every module assumed the *same* thing |
@@ -162,7 +165,7 @@ The prototypes produce pieces of this — source hashes, instance inventories, e
 lists, an image audit — but not the manifest itself, and they fall short of its rules in
 five ways we know of. The verification runs used a different profile and a newer
 compiler than the image build ([The Verifier](verifier.md)). No MIR comparison was made.
-The side conditions of C5 were not recorded: the 37 parametricity assumptions of the
+The side conditions of C5 were not recorded: the 30 parametricity assumptions of the
 round-3 specification crates are in no ledger. The two completed modules of
 [Appendix D](../appendix/verified-modules.md) were verified in *different* specification
 environments: of 53 contracts that both ledgers name, 35 differ in wording — most
@@ -173,9 +176,13 @@ calls, not reported by the verifier. Their results therefore do not yet compose.
 ## Rollout plan
 
 The order is chosen so that each phase produces something useful on its own and reduces
-the risk of the next.
+the risk of the next. The [table](verifier.md#required-extensions) in the chapter on the verifier explains the extensions E1 to E8.
 
 ### Phase 0 — Foundations
+
+Only a part of this phase blocks everything else: the output of the ledger, the allow-list, the CI job in report-only mode, and a verifier that runs on the kernel's compiler. The repairs of Flux block Phase 3 and can
+proceed next to Phases 1 and 2. The [ring buffer](../appendix/ring-buffer.md) shows that a small crate can be brought to zero reports without them. If a repair is not accepted by Flux's developers, there is a second choice for each: carry a patch, forbid the
+construct in the kernel, or keep the affected functions on the list of exclusions.
 
 * Upstream or carry the soundness fixes (E1), the refinement-layer rules (R-Param,
   R-Model, R-Fabricate, R-Index), and the robustness fixes (E6) needed for the
@@ -197,7 +204,7 @@ Verify the small, self-contained libraries under `kernel/libs` — decoders, rin
 bit maps, id allocators, range sets, intrusive containers' safe wrappers.
 They are where the taxonomy's value classes (J1–J5) dominate, where annotations are few,
 and where the contract library gets exercised.
-Our prototype did the first of these ([Verified modules](../appendix/verified-modules.md)).
+Our prototype did the first of these ([Appendix D](../appendix/verified-modules.md)).
 
 *Exit criterion:* no open record in the leaf crates; ratchet enforcing.
 
@@ -279,8 +286,8 @@ conditions by the ghost-context analysis, for which a module's context condition
 precise work order; formatting and generic-effect conditions by the bounds on the traits
 concerned. A condition used by many modules is discharged once.
 The theorem holds for the image when every module is closed without debt, every side
-condition is discharged or is one of the standing assumptions (tool chain, environment,
-validated library contracts), and the manifest closes.
+condition is discharged or is one of the assumptions of the [theorem](../overview/theorem.md) (tool chain, environment) or a
+validated library contract, and the manifest closes.
 
 The third round of our prototype ([Appendix D](../appendix/verified-modules.md)) attempts
 this for two subsystems. By the definitions above, both are clean; neither
@@ -315,7 +322,7 @@ constraints of the [theorem](../overview/theorem.md#the-trust-ledger-as-a-parame
 
 ### Phase 5 — Steady state
 
-* Ratchet with an empty baseline.
+* All modules are enrolled, and every release has a manifest that closes.
 * Verifier upgrades gated on the probe and mutant suites.
 * Optional: proof-directed check elision.
 
@@ -328,7 +335,7 @@ extrapolate honestly. What the data does support is a statement of what the effo
 | Work | Proportional to | Indication from the census |
 |---|---|---|
 | Contract library | distinct library functions on panic paths | hundreds; front-loaded |
-| Value invariants (J2–J5) | data types with invariants | about half of all sites; annotations only |
+| Value invariants (J2–J5) | data types with invariants | about half of all sites; annotations and local changes to the code (a fifth of the lines in the scheduler) |
 | Handle indices and typed refactors (J7) | handle types and back-pointers | 23% of sites, concentrated on a few dozen types |
 | Context (J6) | primitives and entry classes | 22% of sites, a few dozen declarations |
 | Escalations (J8, J9, real bugs) | actual defects and unvalidated inputs | about 3% of sites, plus what the proofs uncover |
@@ -346,8 +353,8 @@ that the amount of *deciding* left to maintainers is the main unknown of the pro
 | Risk | Mitigation |
 |---|---|
 | Flux is a research tool with a small team; our extensions may not be accepted upstream | Keep extensions additive and small; E3 and the audit work as external tools; the contract library and annotations are plain data, portable to another refinement checker |
-| Verifier crashes or timeouts block CI | Robustness requirement E6: failures become per-function open obligations; solver timeout; ratchet tolerates baseline entries |
-| Tool-chain pin drift between Flux and the kernel | Move both together; audit cross-check |
+| Verifier crashes or timeouts block CI | Robustness requirement E6: failures become per-function open obligations; solver timeout; the ratchet does not count them as losses unless they were proved before |
+| The kernel cannot move to a compiler that Flux does not support | The project ports Flux to each new compiler before the kernel moves, with our extensions on top. What that costs per upgrade is unknown. In our experiments the two compilers were a week apart |
 | Annotation rot | Annotations are checked on every change; a stale annotation is a failing build, not a silent lie |
 | Agents optimise for "accepted" | Deterministic gate; allow-list of annotation forms; MIR and binary identity for annotation-only changes; trust-ledger ownership; mechanical mutants; a list of constructs agents may not introduce; the export condition. Not yet addressed by evidence: an adversarial evaluation in which agents are asked to obtain "verified" for seeded panicking code |
 | A proof breaks when someone else's code changes | Declared effects at boundaries; discharge records keyed by hashes. How often proofs break under ordinary development is unmeasured |

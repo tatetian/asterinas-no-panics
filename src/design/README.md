@@ -33,10 +33,11 @@ Conventions used throughout:
   sink classes, and T1–T12 are rows of the TCB table. Upper-case names such as `LIB`,
   `CTX`, `PARAM` are categories of trust-ledger conditions; `A3` and `A8` among them are
   the conditions that fall under the assumptions of the same name. Q1–Q9 in the
-  [Research Agenda](../discussion/research.md) are open questions, G.1–G.12 in
+  [Research Agenda](../discussion/research.md) are open questions, G.1–G.15 in
   [Appendix G](../appendix/findings.md) are findings, and P01–P20 are the patterns of
   [Appendix C](../appendix/pattern-suite.md).
-* Annotation syntax. Code blocks mix three kinds of notation, and it matters which is which:
+* Annotation syntax. Each notation in a code block has one of three statuses, and it matters which: it works today, it works today but is
+  a trusted statement, or it is proposed.
 
   | Notation | Status | Meaning |
   |---|---|---|
@@ -44,6 +45,8 @@ Conventions used throughout:
   | `T[n]`, `T[@n]`, `T{v: p}` | works today | `T[n]`: a `T` whose index is exactly `n`; `@n` *binds* a name for the index of an argument so the rest of the signature can use it; `T{v: p}`: some `T` whose index satisfies `p` |
   | `#[flux::refined_by(n: int)]`, `#[flux::field(..)]`, `#[flux::invariant(..)]` | works today | indices of a data type, the refined type of a field, a condition every value of the type satisfies |
   | `#[flux::no_panic]`, `#[flux::no_panic_if(..)]` | works today | panic effect of a function |
+  | `#[flux::qualifier(..)]`, `#[flux::variant(..)]` | works today | a hint for the inference of loop invariants; the refined type of an enum variant |
+  | `#[flux::constant(..)]`; `axiom` and `property` inside `flux::defs! {..}` | works today | the value of a constant; a fact about arithmetic. Both are believed and **not** checked: every use is an entry of the trust ledger |
   | `#[flux::trusted]`, `#[flux::opaque]`, `#[flux::extern_spec]` | works today | body not checked / fields hidden / contract for a function of another crate — every use is an entry of the trust ledger |
   | `#[flux::assume_parametric(T)]` | works today | on an external function: refinements on the type argument `T` pass through it unchanged. A trusted statement that the function creates no `T`; every use is an entry of the trust ledger (category `PARAM`) |
   | `AtomicU8[lo, hi]` | works today as a model in a specification crate | an atomic whose stored value is in `lo..=hi`; `Atomic<usize{v: v > 0}>` in prose means the same thing and is not Flux syntax |

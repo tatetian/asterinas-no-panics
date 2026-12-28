@@ -4,7 +4,7 @@ This chapter follows one small piece of the core kernel through the whole proces
 discovery, triage, annotation, verification, the gate, and what happens later when someone
 changes the code. The example is real — signal numbers and the per-process table of signal
 dispositions — and the annotations shown are the ones the prototype applied in place
-([Verified modules](../appendix/verified-modules.md)).
+([Appendix D](../appendix/verified-modules.md)).
 
 The chapter describes the process as designed. The prototype got through part of it:
 the three array-index obligations were discharged as shown, the module as a whole was not
@@ -75,7 +75,7 @@ getting a machine to check it.
 The verifier is run on the crate in no-panic mode. For these files, the obligation ledger
 lists, among others:
 
-| Site | Sink | Unproved condition |
+| Site | [Kind of site](../background/panics-in-rust.md#where-panics-come-from-a-taxonomy-of-panic-sites) | Unproved condition |
 |---|---|---|
 | `SigDispositions::get`, `self.map[idx]` | S1 bounds check | `idx < 64` |
 | `SigDispositions::set`, `self.map[idx]` | S1 bounds check | `idx < 64` |
@@ -104,14 +104,14 @@ The triage agent groups obligations by root cause.
 
 ```rust
 #[flux::refined_by(n: int)]
-#[flux::invariant(1 <= n && n <= 64)]
+#[flux::invariant(1 <= n && n <= MAX_RT_SIG_NUM)]
 pub(crate) struct SigNum {
     #[flux::field(u8[n])]
     sig_num: u8,
 }
 
 impl SigNum {
-    #[flux::sig(fn(n: u8{1 <= n && n <= 64}) -> SigNum[n])]
+    #[flux::sig(fn(n: u8{1 <= n && n <= MAX_RT_SIG_NUM}) -> SigNum[n])]
     pub(crate) const fn from_u8(sig_num: u8) -> Self { /* unchanged */ }
 
     #[flux::sig(fn(&SigNum[@n]) -> u8[n])]
@@ -128,7 +128,7 @@ Read aloud: *a `SigNum` carries a number `n` between 1 and 64; `as_u8` returns e
 `n`; `from_u8` may only be called with such a number; `num_to_idx` returns exactly `n - 1`.*
 
 Six lines. In the source they are wrapped in `cfg_attr(flux, ..)`, so the ordinary compiler
-never sees them.
+never sees them. (The prototype wrote the number 64 where this listing names the constant. Step 8 shows why the name is better.)
 
 ## Step 4 — Verification
 
@@ -147,14 +147,14 @@ The verifier is run again. What it now checks, function by function:
 
 This last failure is typical. The proof is not wrong; a library fact is missing.
 There are two ways forward: add the contract for `contains` to the contract library
-(the right fix, done once, benefits every range check in the kernel), or write the check as
+(done once, it benefits every range check in the kernel, but it is one more trusted statement about a library function), or write the check as
 two comparisons (the prototype's choice, a one-line refactoring).
 Either way the constructor then verifies.
 
 Two things have happened that no test could show:
 
 1. **Every** way of creating a `SigNum` has been checked to respect the range — including
-   any constructor someone adds next year.
+   any constructor someone adds next year. (This holds under the side conditions C5 of the [theorem](theorem.md#statement).)
 2. **Every** use of a `SigNum` may rely on the range. The file that defines the
    disposition table did not need to know how signal numbers are validated.
 
@@ -180,13 +180,14 @@ No reasoning about threads is involved: the invariant holds at every instant bec
 write preserves it ([Concurrency](../design/concurrency.md)).
 This step is not free of trust: `AtomicU8` is a library type, and "an atomic whose stores
 are all in a range yields loads in that range" is a contract on its `new`, `load`, and
-`store` that the prototype had to *declare*. It is a small, obviously true model — and an
+`store` that the prototype had to *declare*. It is a small, plausible model — and an
 entry in the trust ledger, valid only as long as every other way of writing the atomic
 (`swap`, `fetch_add`, …) is either specified likewise or unused, and as long as no
 generic function is allowed to put a value of its own making into the cell. The
 [hardening rules](../design/hardening.md#rules-for-the-refinement-layer) for models
 and for parametricity make both conditions checkable; the prototype relied on them
-without checking them. (`AtomicU8[0, 64]` is this book's shorthand; the prototype
+without checking them. The kernel uses `AtomicU8` in 15 files, with several other ways of writing it, so a complete model needs a dozen
+contracts and not three. A type of the kernel's own around the atomic would keep the model small. (`AtomicU8[0, 64]` is this book's shorthand; the prototype
 writes the two bounds as indices of a specification type.)
 
 **Loops over the table.** Two functions build signal numbers from array positions:
@@ -215,7 +216,7 @@ With the invariant in place that comparison becomes load-bearing: remove it, and
 verifier objects. (The prototype did not reach these sites; they lie outside the three
 files it was scoped to.)
 
-So six annotation lines on one type produced: three proofs, one small trusted model, two
+So six annotation lines on one type and one on its atomic variant produced: three proofs, one small trusted model, two
 open obligations waiting for a library contract, and one new obligation in another file
 that documents — and will check — a promise previously made in prose.
 This is typical, and it is why the ledger counts obligations rather than files.
@@ -244,14 +245,16 @@ The gate, as designed, checks:
   obligations of Step 5 are recorded as `open`, so the change is accepted only under a
   ratchet that allows *known* open obligations to remain while forbidding new unknown ones
   ([Rollout](../design/rollout.md)).
-* **Trust ledger**: one new entry, the range-refined model of `AtomicU8`. New trust needs
+* **Trust ledger**: one new group of entries, the range-refined model of `AtomicU8`. New trust needs
   an owner's approval; this is the part of the change a human looks at.
-* **Binary identity**: with the one-line refactoring split off, the annotation-only
+* **Annotations change nothing**: the change adds only attributes of the allowed forms. Erasing them gives back the old source. Every
+  function body has the same MIR with and without the verifier's flag (condition C4 of the theorem). And the built image is identical. Only the last
+  of these was run. Without the others, an item behind the verifier's flag could make the verifier check a different constant from the one that the kernel
+  uses ([Hardening](../design/hardening.md#refinement-layer-probes)). For the last check, with the one-line refactoring split off, the annotation-only
   commit was built and compared with the original kernel image: the 4.6 MB of machine code
   are identical byte for byte, and the only difference in the loaded image is three line
   numbers inside panic messages, shifted by the inserted lines
-  ([details](../design/agents.md#gate)). The annotations do not change behaviour, and the
-  gate can check that without a human.
+  ([details](../design/agents.md#gate)).
 * **The refactored line** (`contains` → two comparisons) goes to ordinary code review.
 * **Seeded bugs**: rejected, as above.
 
@@ -262,7 +265,7 @@ model of the atomic.
 ## Step 8 — Later
 
 Months later a developer adds a third class of signals and changes `MAX_RT_SIG_NUM` to 96
-without resizing the table. CI reports:
+without resizing the table. A `SigNum` may now be 96, and the CI reports an error at each use of the table, the first one here:
 
 ```text
 error[E0999]: assertion might fail: possible out-of-bounds access
@@ -271,6 +274,10 @@ error[E0999]: assertion might fail: possible out-of-bounds access
 30 |         self.map[idx]
    |         ^^^^^^^^^^^^^
 ```
+
+We ran this change on a cut-down copy of the code (`prototypes/patterns/flux/walkthrough/`). It also shows why the annotation should name the
+constant. If the annotation says 64, the error appears in `try_from`, which now lets 65 through. That is a correct error at a less
+helpful place.
 
 Before Stoic this was a kernel panic on the first `sigaction(70, ..)` from user space —
 if a test happened to cover it. Now it is a failed check on the pull request, in the

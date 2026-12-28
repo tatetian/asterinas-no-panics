@@ -18,8 +18,12 @@ today's verifier reports what it could not prove and does not emit what it did
 ## What it does
 
 Input: the release kernel ELF, built as usual plus line tables
-(`CARGO_PROFILE_RELEASE_DEBUG=line-tables-only`, which does not change generated code).
+(`CARGO_PROFILE_RELEASE_DEBUG=line-tables-only`). Line tables should not change the code. The audit has to show that, by comparing the loaded parts of this file with those of the image that ships.
+We have not done so.
 
+0. **Match the image against the list of functions** (not built). Every function symbol and every piece of assembly in the image must be in the manifest's list of function instances, with the set to
+   which it belongs. The symbol names identify the instance. Without this step the audit finds sinks and not *code*: a forgotten
+   function that contains no panic call of its own would go unnoticed.
 1. **Identify the sinks.**
    Seed with the panic machinery by symbol path: `core::panicking::*`,
    `core::option::unwrap_failed`, `core::result::unwrap_failed`,
@@ -27,7 +31,7 @@ Input: the release kernel ELF, built as usual plus line tables
    the panic handler, OSTD's abort. Then discover *wrappers* — outlined cold functions all of
    whose paths end in a known sink — by a least fixpoint over each function's control flow.
 2. **Find every transfer to a sink.**
-   Disassemble all executable sections; record each `call`/`jmp` whose target is a sink;
+   Disassemble all executable sections; record each `call`, `jmp` or conditional jump whose target is a sink;
    classify by sink kind.
 3. **Attribute to source.**
    Map each site's address through DWARF to its *inline stack*: the innermost frame says
@@ -35,7 +39,8 @@ Input: the release kernel ELF, built as usual plus line tables
    caused it.
 4. **Build the direct call graph** and compute, per function: contains a site; can reach a
    sink; contains indirect transfers.
-5. **Cross-check against the obligation ledger** (below).
+5. **List the instructions that can fault** (below; not built).
+6. **Cross-check against the obligation ledger** (below; not built).
 
 The prototype (`prototypes/panic-audit/panic_audit.py`: about 800 lines of Python over the
 standard LLVM binutils and `addr2line`, no other dependencies) processes the 37 MB kernel ELF
@@ -53,7 +58,7 @@ For the current kernel (before any verification):
 | `Option::unwrap` failure | 2,638 | 184 |
 | explicit panic (`panic!`, `unreachable!`, `assert!` expansions, …) | 2,001 | 112 |
 | `Result::unwrap`/`expect` failure | 1,265 | 23 |
-| other (outlined assertion helpers, etc.) | 866 | 123 |
+| other (outlined assertion helpers, etc.; 739 of them are reference-count overflows, excluded by assumption A8) | 866 | 123 |
 | `Option::expect` failure | 504 | 50 |
 | `RefCell` borrow failure | 467 | 22 |
 | bounds check | 440 | 76 |
@@ -79,7 +84,7 @@ arithmetic and array bounds would address a minority of the problem.
 4,960 sites sit in functions owned by `aster_core`, but only 706 have their innermost source
 line in `aster-core`; the rest are checks inside `core`/`alloc` functions inlined into kernel
 code. The kernel's obligations are therefore largely *preconditions of library calls*,
-which is what the contract library is for.
+which is what the contract library is for. Of the 4,960, 780 are allocation failures and 557 reference-count overflows, which the theorem excludes by assumption. That leaves 3,623.
 
 **The optimiser is not a verifier.**
 After full optimisation with thin LTO, 36% of `aster_core` functions still directly contain
@@ -95,7 +100,12 @@ Once the verifier produces a ledger of proved records, the audit becomes a consi
 check between two views of the same program. This section is design: it has not been
 executed.
 
-For every site `s` found in the binary, with kernel source location `loc(s)` and kind `k(s)`:
+**Matching a site to a record.** The obvious key is the source line from the debug information. The data say that it is not good enough. Of the 4,960 sites in core-kernel functions, 437 have no kernel line at all, and
+the others share 2,033 combinations of file, line and kind; one combination has 212 sites. Two better keys are in the binary. The *symbol name* identifies the function instance, with its type arguments. And every
+panic call passes the address of a constant with file, line and *column*. So `loc(s)` below means the pair of the two, and debug information is used only as a fallback. (For this, the audited image must keep these constants,
+which the identity check of the [gate](agents.md#gate) removes.)
+
+**Sites in verified functions.** For every site `s` whose inline frames include a function of the verified set **V**, with location `loc(s)` and kind `k(s)`:
 
 | Ledger says about `loc(s)` | Audit verdict |
 |---|---|
@@ -114,8 +124,25 @@ The last row is the valuable one. It fires for
 * code outside the verified set that was assumed panic-free by a wrong contract —
   the site is in a library function for which the ledger expected none.
 
-For sites whose kernel frame lies in a *verified* function, an additional, stronger check is
-available: every site must correspond to a `proved` or `assumed` record of that function.
+**All other sites.** About a third of the 10,535 sites (3,418) have no frame in a kernel crate. They lie in library functions and in OSTD, for which the ledger has no record per site. There the rule is per function:
+
+| The function is | The binary must show | Otherwise |
+|---|---|---|
+| summarised (**S**): Flux inferred that it has no sink anywhere below it | no direct path to a sink, except those excluded by A3 and A8 | the inference is wrong |
+| trusted (**T**), with the contract "never panics" | the same, or a reason for each remaining site in its record | the contract is wrong, or the reason was not written down |
+| trusted, with a condition | sites are expected; they are counted | — |
+
+The first row needs no ledger of proved records, only the list of functions that Flux has inferred to be safe. It could be run today. We believe that it would have found the
+[defect in Flux](../appendix/findings.md#g14-verifier-built-in-checks-in-library-bodies-were-ignored) that a proof stumbled on by luck.
+
+### Instructions that fault
+
+The fourth kind of [fatal sink](../overview/theorem.md#fatal-sinks) is an exception in kernel mode. It is not a call, and nothing in the source shows it. The image shows it, because the audit decodes every instruction.
+Only a fixed set of instructions can fault depending on their operand or on the state of the processor. In the measured image we counted, among others, 26 `wrmsr`, 18 `rdmsr`, 15 moves to control registers, 2 `iretq`, and one each of `sysretq`,
+`wrfsbase`, `wrgsbase`, `xrstor64` and `xsetbv`. That is a list that a person can read.
+
+The rule: each such instruction maps to a `FAULT` record of the [trust ledger](trust.md#instructions-that-fault-t15), which says where the operand comes from and why it cannot be a bad one. The same holds for each of the 290 division instructions that is not preceded by a check. An instruction without
+a record fails the audit. This turns "we hope that we have found all such functions" into a finite check. The table of instructions is needed once per architecture.
 
 ### Residual sites and elision
 
@@ -141,23 +168,20 @@ The audit is evidence, not proof, and its limits should be stated:
   instructions in the image but does not yet classify them (most are the unreachable
   filler the compiler emits after a call that does not return; those from the abort
   intrinsic are fatal sinks and need records like any other site);
+* a call of `ostd::power::poweroff` or `restart` is a sink only with a failure code. The audit can list these calls and cannot decide them;
 * the allocation category mixes two sinks: of its 1,798 sites, 1,099 call the
-  out-of-memory handler and 697 go through `raw_vec::handle_error`, which also reports
+  out-of-memory handler and 696 go through `raw_vec::handle_error`, which also reports
   capacity overflow — excluded for amortised growth, an obligation for explicit size
   requests (assumption A3). The binary cannot tell these apart; the source-level contracts
   on `with_capacity` and `reserve` carry the obligation;
-* records are matched by source position, so two monomorphic instances of one generic
-  function are not distinguished, nor several checks that come from one macro
-  invocation, nor a site that was proved from a different site on the same line;
 * it cannot see that the verifier checked a different program from the one that was
   built, when the difference adds no sink: a constant that differs under the verifier's
   `cfg` changes which values reach a bounds check and leaves the check where it was.
   That is condition C4, established by comparing MIR;
 * sink discovery is by name and local control-flow analysis; a new panic entry point in a
-  future tool chain must be added (the audit reports all non-returning functions it cannot
-  classify, to make this visible);
-* it says nothing about faults, hangs, or stack overflow;
-* inline attribution depends on debug information being accurate.
+  future tool chain must be added (the audit must report all non-returning functions it cannot
+  classify, to make this visible; the prototype does not);
+* it says nothing about hangs or stack overflow, and nothing about page faults on ordinary memory accesses.
 
 Its value is that its failure modes are largely *unrelated* to the verifier's:
 it is a check of coverage on the artefact that ships, by a tool that shares no code with

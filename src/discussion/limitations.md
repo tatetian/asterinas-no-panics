@@ -1,8 +1,7 @@
 # Limitations
 
 This chapter states what the design does not achieve, where the evidence is thin, and what
-could go wrong. It is organised by the four criteria, followed by limits of the property
-itself.
+could go wrong. It starts with the property itself, goes through the four goals (sound, expressive, automated, systematic), and ends with scale and threats to validity.
 
 ## Limits of the property
 
@@ -13,7 +12,7 @@ happen.
 
 **Panic freedom is not availability.**
 The theorem says nothing about deadlock, livelock, unbounded loops, or starvation.
-The gate's divergence check keeps the *proof effort* from turning panics into hangs,
+The gate flags new loops without an exit and new calls that never return, which makes it harder for the *proof effort* to turn panics into hangs,
 but pre-existing hangs are out of scope. Termination and deadlock freedom are separate
 properties with separate techniques (lock-order analysis is a natural next effect in the
 ghost-context framework).
@@ -23,7 +22,8 @@ Memory exhaustion and stack overflow are assumed away (A3, A4).
 In today's kernel both end in a panic or a fault.
 The assumption about memory can also hide a mistake: in the
 [kernel-scale experiment](../experiment/proof.md#what-the-proof-did-not-say), a program could exhaust the memory of a
-kernel with a finished proof, at no cost to itself. A deployment that needs the full
+kernel with a finished proof, at no cost to itself. More generally, the proof accepts an allocation whose size a user program chooses, as long as the size does not overflow. No check in this design
+flags such sizes. (Biscuit [38] shows that the memory needed by each system call can be bounded by a static analysis.) A deployment that needs the full
 guarantee must address them: fallible allocation in the kernel's own containers, and a
 stack-depth analysis — for which the call graph built here is the starting point, with
 recursion and dynamic dispatch as the hard parts.
@@ -36,10 +36,11 @@ and firmware as well. That was wrong. A privileged instruction also raises an ex
 kernel gives it a bad value, and that value can come from a user program. The
 [kernel-scale experiment](../experiment/proof.md) found three such bugs, and the theorem now
 counts these exceptions as fatal.
-What remains is the question whether the list of such instructions is complete. No tool checks it.
-OSTD has a limited number of assembly blocks and of wrappers for special instructions, so they can be
-listed mechanically, and a reviewer can state for each which values it rejects. This has been done
-only for the four functions that MiniAsterinas uses.
+What remains is the question whether the list of such instructions is complete. Reading OSTD's assembly does not settle it, because
+OSTD also executes privileged instructions through third-party crates (`x86`, `x86_64`). The [binary audit](../design/binary-audit.md#instructions-that-fault) can settle it, since it
+decodes every instruction of the image. That part of the audit is specified and not built. For each instruction there are two remedies. One is a
+precondition that the kernel must prove, as in the experiment. The other is a fix-up in OSTD that turns the exception into an error, as Linux does when it restores a bad floating-point state.
+The second needs no proof in the kernel. So far the list has been made by hand, for one architecture, and only for the four functions that MiniAsterinas uses.
 
 **Fixing can change behaviour.**
 Where the proof effort finds that a site can fire, the fix is a design decision:
@@ -53,8 +54,8 @@ that verification cannot assess.
 
 **The theorem is a sketch with unchecked premises.**
 [The theorem chapter](../overview/theorem.md) states five conditions and gives a proof
-sketch. Two of the conditions (same program, side conditions of the proof rules) are
-checked by no tool today, and were absent from this design until a review pointed out
+sketch. None of the conditions is checked completely today. Two of them (same program, side conditions of the proof rules) are
+checked by no tool at all, and were absent from this design until a review pointed out
 that the theorem did not follow without them. The proof itself has not been written.
 A reader should treat the theorem as the specification of what must be established.
 
@@ -78,7 +79,7 @@ trait objects, or the panic effect.
 **The invariant rule depends on statements about library code that were not recorded.**
 A refinement on the content of a lock or a container is an invariant only if the
 library functions in between are parametric in that content. The experiments told the
-verifier so 37 times with `assume_parametric`, on `lock`, `deref`, `Arc::clone`,
+verifier so 30 times with `assume_parametric`, on `lock`, `deref`, `Arc::clone`,
 `BTreeMap::get`, and others. Those we inspected are true. None is in a ledger, no rule
 of the experiments would have rejected a false one, and a false one makes the verifier
 accept a division by zero. The same goes for external types given a range model
@@ -94,8 +95,8 @@ and not implemented. No adversarial evaluation of the gate has been made.
 **The interference-freedom argument is informal.**
 [Concurrency](../design/concurrency.md) argues that refinement typing over safe Rust is
 sound under preemption and SMP without a concurrency logic. The idea is the classical
-lock invariant, and its soundness for Rust's primitives is established in RustBelt; what
-is not established is its soundness for this tool's rules. The argument here is prose,
+lock invariant. RustBelt proves it for a model of the standard library's primitives. The kernel uses OSTD's own locks, RCU and per-CPU cells, for which no such proof exists. Nor is it
+established for this tool's rules, or for atomics with relaxed ordering, whose behaviour is not a simple interleaving of threads. The argument here is prose,
 and the review found it incomplete in two places (the side conditions above, and
 handlers that run nested on a thread's stack). Formalising it is listed in the
 research agenda.
@@ -109,12 +110,13 @@ This deserves a systematic test generated from MIR's operator list.
 **Contracts for OSTD and `core` are assumptions until proved.**
 A single wrong conditional contract can invalidate many proofs.
 Differential testing finds wrong contracts only on tested inputs.
-This is not hypothetical: three contracts that we or the tool's authors had written down
+This is not hypothetical: before the kernel-scale experiment, three contracts that we or the tool's authors had written down
 as true turned out false within this project (the self-`Weak` idiom without its
 `try_unwrap` condition; `Formatter::debug_struct` as never panicking; a finite-size model
 for all iterators). Each was caught by a different party — a reviewer, an agent told to
 cite sources, an agent told to distrust imports — and none by a mechanism that exists
-as a tool today.
+as a tool today. The [kernel-scale experiment](../experiment/proof.md) added more: the first contract for `FsBase::new` said "never panics" and hid a real bug,
+and tests found others that were too loose.
 
 **The ghost-context mechanism is specified but not implemented in the verifier.**
 The prototype implements the analysis separately; the bridge to the refinement checker
@@ -136,15 +138,19 @@ destructor may sleep *if* this was the last reference — cannot be decided by a
 analysis at all, because the deciding fact is about ownership.
 
 **Certified idioms are paper proofs.**
-Each is small, but each is trusted.
+A checker verifies the conditions of an idiom at each use. That the conditions suffice is argued on paper, and trusted. The checkers have not been built.
 
 **Compiler-level gaps.**
 The verifier and the code generator consume the same MIR at a *similar* stage, but not at
 an identical one: optimisations after the verifier's snapshot could, in the presence of a
-compiler bug, change panic behaviour. A2 covers this formally; the audit covers it
-practically.
+compiler bug, change panic behaviour. A2 covers this formally. The audit notices only the case in which the difference adds a sink that no record
+accounts for.
 
 ## Expressive
+
+[Flux: Known Issues and Wish List](../appendix/flux-issues.md) is the consolidated
+inventory of tool limits, examples and upstream status. The consequences for this
+design are discussed below.
 
 **Facts that liquid types cannot state.**
 Refinements are quantifier-free. Universally quantified properties of collection contents
@@ -188,8 +194,8 @@ improvement, but it is the tool dictating code structure.
 There is no hand-written `unsafe` in any kernel crate. There is macro-generated `unsafe`
 in them (the `Pod` derives, for example), OSTD and the third-party crates contain
 `unsafe` and assembly, and for all of those the refinement checker treats raw pointer
-operations as opaque. Assumption A1 covers their soundness; the task statement grants
-it for OSTD, and this design extends it to the rest of the image. The lint that forbids
+operations as opaque. Assumption A1 covers their soundness; the project started from it
+for OSTD, and this design extends it to the rest of the image. The lint that forbids
 `unsafe` is not set in ten library crates under `kernel/libs`, and a lint can be
 overridden locally, so the absence of `unsafe` is a property the gate must check and
 not one the build guarantees.
@@ -208,7 +214,7 @@ rewrote the instructions: first "assume nothing" (agents stop at their callees),
 step is mechanical — it is what triage and the catalog are for — but the prototypes did
 not mechanise it.
 The two modules were chosen because they are value-dominated. Nothing here shows
-convergence on the central subsystems — the VFS, the process and thread structures —
+that the method reaches the central subsystems — the VFS, the process and thread structures —
 where one type's invariant touches hundreds of functions, where context and structure
 dominate, and where typed refactorings need taste.
 
@@ -245,8 +251,14 @@ replaces a visible halt by a code path that runs only when an invariant is alrea
 broken. For a mission-critical setting, masking a broken invariant can be worse than
 stopping. The design answers with a rule (agents may not introduce such handling
 without escalation), a ledger status (*handled dynamically*, with a counted warning),
-and a per-module budget. None of this has been exercised, and the gate's lint for
-swallowed failures is a heuristic.
+and a per-module budget.
+
+This is not hypothetical. It is how our first proofs were obtained. In the [first attempt](../experiment/proof.md#three-attempts) on MiniAsterinas all 23 `unwrap` and `expect` calls were removed, and
+none was proved. Most became an error return or a default. Two of the error returns left the kernel in a half-finished state, and we noticed
+that only when a reviewer of this book pointed at it. We threw that proof away and did it again under a rule that forbids such changes;
+the later attempts are the ones the book reports. In the ring buffer, a clamp replaced an invariant between two threads. The rule, the ledger status and
+the budget were not applied in either case. The gate's lint for
+swallowed failures is a heuristic and has not been built.
 
 **Inferred effects are not modular.**
 A new `assert!` or a new `Mutex::lock` in a helper changes the inferred effect of every
@@ -256,7 +268,7 @@ analysis runs on the whole image for every change.
 
 **The loop is slow on the crate that matters.**
 `aster-core` is one crate. An unfiltered run took 7.5 to 10.5 minutes, each finished
-module needed about 60 runs, and a filtered run trusts what it leaves out.
+module needed about 60 runs (most of them restricted to the module), and a restricted run trusts what it leaves out.
 
 **Refactorings need human review.**
 Behaviour preservation of a refactoring is checked by tests, not proved, and the
@@ -288,9 +300,8 @@ sites that a pattern search finds in hand-written source: it excludes panics ins
 callees, overloaded operators, OSTD API conditions, drop glue, and all generated code,
 which is 70% of the function bodies. No site failed to fit a class, which says little,
 since the last class takes whatever does not fit. A third of the sites carry a second
-class, and an independent
-re-reading of 35 of them found several that need facts from more than one class, and a
-few where the stated justification was a plausible story rather than an argument.
+class (54 of 165). A second agent, which saw the first agent's label, disagreed on
+8 of the 165. A second classification that does not see the first has not been done.
 The estimate that about 35 sites can fire rests on six sampled sites; its sampling
 interval is roughly 5 to 65, and the agents' judgement errs toward "cannot fire".
 Classes with small counts (J8: one site) are under-explored: the sample was stratified by
@@ -310,9 +321,9 @@ added. The audit is designed to notice the second; the first relies on review of
 ## Scale
 
 **We did not verify Asterinas.**
-The largest proof covers [MiniAsterinas](../experiment/README.md), a kernel of 6,500 lines that is a
-smaller rewrite of it, and it is conditional on trusted kernel functions and contracts. In Asterinas itself
-the largest artefacts are two subsystems of about 1,500 lines each, with no diagnostics
+The largest proof covers [MiniAsterinas](../experiment/README.md), a kernel of 7,000 lines that is a
+smaller rewrite of it. It leaves two lines open. It is conditional on trusted kernel functions and contracts, and it was obtained with a verifier that we changed ourselves, in which every one of three reviews found holes, and that does not check the destructors of other crates. In Asterinas itself
+the largest artefacts are two subsystems of 1,545 and 1,282 lines (1,053 and 943 without blank lines and comments), with no diagnostics
 relative to their ledgers — some 2% of `kernel/core/src` — and neither is verified in the
 sense of the theorem.
 The whole-crate run establishes that the tool *processes* `aster-core` and at what cost; it
@@ -323,11 +334,23 @@ does not establish the cost of *closing* its obligations.
 current implementation. Caching summaries across crates is an obvious optimisation that
 does not exist yet.
 
+**What the kernel-scale experiment does not show.** It is our strongest evidence, so its limits matter most.
+
+* MiniAsterinas runs on *one processor*. The argument about concurrency, which needs evidence most, was not tested.
+* Of the three pillars, the experiment used refinement types and one context analysis, for sleeping in atomic mode. The other context facts are assumed contracts. The two functions that depend on the dynamic type of an
+  object are trusted.
+* One assumed context fact is really a fact about the kernel: "the scheduler has a task to run whenever OSTD asks". By the rules of this design it is an `INV`, and the count of assumed kernel facts is not zero.
+* No part of the gate ran, and neither did the comparison of the verified with the built program, or the binary audit.
+* The kernel, the reviews, the contracts and the proof all come from AI agents. The two reviews had the same instructions. When both miss a bug, that says little about what a person would have found.
+* The random tester is simple. That it found nothing says little about fuzzing.
+* The kernel is new, written in one style, and has no drivers, no on-disk file system and no network stack.
+* The contracts were written by agents that knew the bugs found before.
+
 ## Threats to validity
 
 For a reader weighing the numbers in this book:
 
-* **One code base, one commit.** Every measurement is of Asterinas at one commit. Nothing
+* **One code base, one commit.** Every measurement is of Asterinas at one commit, except the kernel-scale experiment, which is about a kernel written for it. Nothing
   shows that the distribution of justifications, or the behaviour of the tool, carries
   over to another kernel or to this one a year from now.
 * **Agents classified the census.** No kernel maintainer checked the classes. A second
@@ -340,7 +363,7 @@ For a reader weighing the numbers in this book:
   idioms that Flux could parse. The comparison between Flux and Verus is one agent run
   per tool and is an operational result.
 * **The modules were chosen for being tractable.** The scheduler and System V IPC are
-  dominated by value facts. The method's two other pillars have no end-to-end evidence.
+  dominated by value facts. The context analysis has one end-to-end result, on MiniAsterinas and for one kind of fact. The treatment of structure facts has none.
 * **Tool versions.** Every number depends on one Flux commit (`94a2273`) with the local
   patches listed in [Appendix H](../appendix/reproduce.md), and on a compiler one week
   newer than the kernel's.
@@ -351,8 +374,8 @@ For a reader weighing the numbers in this book:
   attribute, and the whole-kernel count of diagnostics rises by less than one percent.
   The whole-kernel tables were not regenerated.
 * **One crate, taken all the way.** The ring-buffer study
-  ([Appendix I](../appendix/ring-buffer.md)) is the only place where the verifier's
-  answers were compared with execution. It is 494 lines, chosen by us, and its proof
+  ([Appendix I](../appendix/ring-buffer.md)) is the only place where *every* answer of the verifier
+  was compared with execution. It is 494 lines, chosen by us, and its proof
   needs no reasoning about concurrency or execution context.
 * **The orchestrator was a person.** Between rounds, a person read the results and
   rewrote the brief. The loop as designed has not run unattended.

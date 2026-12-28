@@ -1,11 +1,12 @@
 # G. Findings
 
-The task statement says that verification "may find panicking bugs, and kernel developers
-can fix these bugs". Even at prototype scale, the work surfaced candidates.
+A proof of panic freedom should also find panics. Even at prototype scale, the work surfaced candidates.
 They are recorded here for triage.
 
-**Status of these findings.** Each was established by reading the source (and, where noted,
-by executing the extracted logic on the host). None was reproduced on a booted kernel.
+**The most serious ones are at the end**, in [G.15](#g15-kernel-and-ostd-processor-exceptions-caused-by-user-programs), because they were found last: they are the only ones that an ordinary program can use to stop the machine.
+
+**Status of these findings.** Findings G.1 to G.10 were established by reading the source (and, where noted,
+by executing the extracted logic on the host). None of them was reproduced on a booted kernel. Findings G.11 to G.14 were established by running the tools.
 Some are intentional fail-stops. They are listed because, under the property this book is
 about, each is a reachable call to the panic handler that must be either removed,
 converted to an error, or accepted as an explicit assumption.
@@ -22,7 +23,7 @@ converted to an error, or accepted as an explicit assumption.
 The function documents its panic ("Panics if `buf` contains an invalid or incomplete gzip
 header"), so this is a known fail-stop on boot-loader-supplied data rather than an
 oversight. Under the design's policy for J8 it should become a boot error returned to the
-caller — which already returns `Result` — and reported through the single boot-fatal exit.
+caller — which already returns `Result` — and reported through the single boot-fatal exit, with the cause "malformed initramfs".
 The four triggers were reproduced by running the extracted parsing logic on the host.
 
 ## G.2 Kernel: panics the code itself flags as unresolved (J9)
@@ -35,8 +36,8 @@ The four triggers were reproduced by running the extracted parsing logic on the 
 
 `get_parent_inode` carries the comment *"FIXME: What if parent inode is evicted? How can I
 find it?"*; it looks the parent up by hash in a table from which inodes are removed on
-eviction. Whether eviction of a parent while a child is in use is reachable depends on the
-inode cache's policy; the code does not rule it out.
+eviction. Whether a parent can be evicted while a child is in use depends on the
+inode cache's policy. We have not investigated it.
 
 ## G.3 Kernel: constructor preconditions beyond the documented one
 
@@ -53,8 +54,14 @@ inputs on a 64-bit target:
 Whether any is reachable depends on callers (pipes, PTYs, TTYs, evdev, Unix stream
 sockets): if a capacity can be influenced from user space — a pipe-size `fcntl`, for
 instance — the second and third matter. A fallible constructor was written and verified in
-isolation (`prototypes/verified-modules/proposals/ring-buffer-fallible.patch`); migrating
-the callers is a design decision and was not attempted.
+isolation (`prototypes/verified-modules/proposals/ring-buffer-fallible.patch`).
+
+The later [case study](ring-buffer.md) took the whole crate to zero reports and checked the callers at 8 of 9 sites. It found two more problems:
+
+| Where | Problem |
+|---|---|
+| `commit_write(&self, ..)` | the method takes a shared reference, so two threads can call it at once and break the invariant of the queue |
+| `commit_read`, `commit_write`, `skip` | each asserts that the count passed by the caller is small enough, and the panic is not documented |
 
 ## G.4 Kernel and OSTD: functions that panic unconditionally
 
@@ -73,7 +80,7 @@ panic entry point.
 The census classified several `unwrap`/`expect` calls in `kernel/core/src/init.rs` and
 `kernel/core/src/fs/mod.rs` as intentional: failure to initialise components, to open the
 console, or to spawn the init process ends the boot. They are legitimate, and under the
-design they move to the audited boot-fatal exit.
+design they move to the audited boot-fatal exit, each with a cause from a fixed list: "a component failed to start", "no console", "no init process".
 
 ## G.6 OSTD: undocumented panic conditions
 
@@ -96,7 +103,7 @@ Three operations call `Inode` methods while holding it:
 |---|---|
 | `inotify.rs:187` (`add_watch`) | `inode.fs()` |
 | `inotify.rs:219` (`remove_watch`) | `inode.fs()` |
-| `inotify.rs:394`, `:399` (`fdinfo` formatting, iterating `watch_map.lock()`) | `inode.fs().sb()`, `inode.ino()` |
+| `inotify.rs:394` (two calls), `:399` (`fdinfo` formatting, iterating `watch_map.lock()`) | `inode.fs().sb()`, `inode.ino()` |
 
 For most file systems these are field reads. For exFAT they are not:
 
@@ -176,65 +183,34 @@ by the proof effort and reproduced.
 
 ## G.11 Verifier: soundness gaps
 
-| Tool | Finding | Evidence |
-|---|---|---|
-| Flux (`94a2273`), no-panic mode | Implicit drop of a value whose `Drop` implementation (in another crate) panics is accepted | `prototypes/patterns/flux/soundness/`, `prototypes/flux-census/soundness-probes/drop_external.rs` |
-| Flux | Call through a function pointer is accepted, including a pointer initialised to an external panicking function | `soundness-probes/fn_pointer_*.rs` |
-| Flux | `panic!` inside an `async` block, and awaiting an external panicking future, are accepted | `soundness-probes/async_*.rs` |
-| Flux | With an include filter, bodies outside the filter are assumed panic-free callees (the crate-wide default applies to them although they are not checked) | `prototypes/verified-modules/REPORT.md` |
-| Flux | Default overflow mode (`none`) accepts a function that panics after wrap-around in a release build | this book, [The Verifier](../design/verifier.md) |
-| Flux | With `panic = "abort"`, a call to a library function that has no contract is accepted although the function's body contains a built-in check that can fail (division by zero, index out of bounds). Found later than the others, and fixed; see [G.14](#g14-verifier-built-in-checks-in-library-bodies-were-ignored) | `prototypes/verified-ring-buffer/flux-assert-fix.patch`, `results/logs/extension-probe.log` |
-| Verus (`0.2026.12.20`) | A caller dropping a value with an unverified panicking destructor verifies, also with `--no-cheating`; functions may unwind by default | `prototypes/patterns/verus/logs/probe_drop*.log` |
+Flux accepted panicking programs through external destructors, function pointers,
+three closure uses, async bodies, and refined fields borrowed as trait objects. Assembly
+in dependencies also escaped the fatal-stop check. The complete inventory, evidence
+paths, controls, option traps and results on both versions are in
+[Flux: Known Issues and Wish List](flux-issues.md). The abort-mode library-check defect
+and its local fix remain documented in [G.14](#g14-verifier-built-in-checks-in-library-bodies-were-ignored).
 
-The fourth and fifth are behaviours of options, not defects, but they are traps for anyone
-reading "0 errors" as "cannot panic". Each accepted program of the first five rows was
-compiled and run, and panicked.
-
-The refinement-layer probes (`prototypes/refinement-probes/`), written after the
-review, add two entries of a different kind. Neither is a defect in Flux's checking of
-what it is told; both are ways of telling it something false without anything noticing.
+These two findings are outside that Flux inventory:
 
 | Where | Finding | Evidence |
 |---|---|---|
-| Flux, `assume_parametric` | With the contract `no_panic` + `assume_parametric(T)` on `core::mem::take`, a function that takes a refined field (leaving `T::default()`, here 0, behind) and then divides by it is accepted. Nothing checks that a function so annotated creates no value of `T`. The round-3 specification crates use the attribute 37 times, on functions for which it is true | `p04_take_assume_parametric.rs`; without the contract the same program is rejected (`p03_mem_take.rs`) |
-| This design's gate | A constant redefined under `#[cfg(flux)]` shadows a glob import in the build the verifier sees and does not exist in the build that ships. The verifier proves an index in bounds for the value 64; the kernel runs with 96. The first version of the gate (erasure plus binary identity) passes such a change | `p01_cfg_shadow.rs` |
-| Flux, robustness | Coercing a function with a refined parameter to `Box<dyn Fn>` is an internal error (`flux-refineck/src/checker.rs`) | `p08_boxed_closure_refined.rs` |
-
-The other twelve probes of that suite are rejected, among them: a generic helper that
-overwrites a refined field with `T::default()`, a derived `Default` and a `static`
-initialiser that violate a field refinement, an owned value whose invariant is broken
-before its destructor runs, a function with a refined parameter coerced to an `fn`
-pointer, an implementation stricter than its trait called through `dyn`, and signed
-`MIN / -1`.
-
-A different kind of problem, in the specifications shipped with Flux rather than in the
-checker: `Iterator::next` is specified with a finite, strictly decreasing size for
-*every* iterator. The retained control (`prototypes/contract-ablation/repros/iterator-control/`)
-shows that a valid infinite iterator is rejected under this model and verifies without
-it. That is an incorrect contract, not an accepted panic; whether a client can exploit it
-to have a panicking program accepted was not tested.
+| Verus (`0.2026.12.20`) | A caller dropping a value with an unverified panicking destructor verifies, also with `--no-cheating`; functions may unwind by default | `prototypes/patterns/verus/logs/probe_drop*.log` |
+| This design's gate | A constant redefined under `#[cfg(flux)]` shadows a glob import in the verifier's build and is absent from the shipping build. The verifier uses 64; the kernel uses 96. Erasure plus binary identity passes the change. This is not a Flux defect | `prototypes/refinement-probes/p01_cfg_shadow.rs` |
 
 ## G.12 Verifier: robustness
 
-Flux internal errors encountered on kernel code, each with the location in Flux's source
-where it fails. Reproducers are under `prototypes/flux-census/repros/` and in the pattern
-suite's `experiments/`.
-
-| Construct | Symptom |
-|---|---|
-| Coercion `Arc<T>` → `Arc<dyn Trait>` (also redundant auto-trait coercions) | internal error in subtyping (`flux-infer/src/infer.rs`) |
-| Calling through `&dyn Fn(..)` | assertion failure in `flux-infer` |
-| Lending iterator with a generic associated type (`CpioDecoder::next`) | projection normalisation failure |
-| `bitflags`-generated forwarding methods | associated-type mismatch (356 generated items) |
-| `impl Iterator + '_` return type capturing a lifetime (`SigDispositions::iter`) | failure while lowering the opaque type |
-| Extern specs with a refined associated sort on a reference type | sort mismatch reaching the fixpoint solver instead of a specification error |
-| One 300-line function of bit tests (`fill_feature_info`), and the generated system call dispatcher | solver timeout / very long solving time |
-| Macro-generated code from external crates | include filters match it unintentionally |
+Trait-object coercions and calls, iterator projections, opaque return types, generated
+forwarding methods and ill-sorted specifications caused internal errors. Large functions
+also exhausted the solver. [The complete inventory](flux-issues.md#crashes-and-unsupported-code)
+gives the examples, exact source locations, workarounds and upstream matches. It also
+separates crashes from missing contract support and filter behavior.
 
 In the whole-crate run, {{#include generated/exclusion-count.md}} items had to be excluded
-to let the run complete.
+to let the run complete. These measurements are for `94a2273`. The newer version fixes an
+isolated Box-to-trait-object coercion, but Arc coercions and the boxed callback example
+still crash, at the locations recorded in [FC1–FC3](flux-issues.md#fc1).
 
-## G.13 This design: errors found by review
+## G.13 This design: errors found by review and by experiment
 
 An external review of this document, by a reader acting as a verification researcher,
 found errors in the design itself. They are listed here because a design that reports
@@ -244,12 +220,16 @@ the tool's defects should report its own.
 |---|---|---|
 | The theorem did not follow from its premises: the trust ledger was unconstrained, and conditions on parametricity, closed models, fabrication of values, and "verified program = shipped program" were missing | a ledger assuming everything satisfied every condition; an accepted panic was constructible within the stated rules | theorem restated relative to a constrained ledger, with conditions C4 and C5 ([Theorem](../overview/theorem.md)) |
 | The gate compared two builds that the verifier never saw | an item under `cfg(flux)` passes the gate while the verifier checks a different program | allow-list of attribute forms and a MIR comparison ([Agents](../design/agents.md#gate)); not implemented |
-| The invariant rule relied on `assume_parametric`, which the book never mentioned | 37 unrecorded trusted statements; a false one is an accepted panic | rules R-Param, R-Model, R-Fabricate, R-Index ([Hardening](../design/hardening.md#rules-for-the-refinement-layer)); not implemented |
+| The invariant rule relied on `assume_parametric`, which the book never mentioned | 30 unrecorded trusted statements; a false one is an accepted panic | rules R-Param, R-Model, R-Fabricate, R-Index ([Hardening](../design/hardening.md#rules-for-the-refinement-layer)); not implemented |
 | The frame-local rule for scoped context facts ignored handlers that OSTD calls on the current thread's stack | a borrow held across a blocking call or a user-memory access would not be flagged, although the schedule and page-fault handlers borrow the same cell | nested-entry table and an interrupt-level component ([Ghost Context](../design/ghost-context.md#nested-entries)); not prototyped |
 | Inferred effects were described as modular | parallel workers and unrelated edits interfere through them | declared effects at module boundaries ([Ghost Context](../design/ghost-context.md#declared-effects-at-boundaries)) |
 | "Behaviour-preserving" code changes had never been run | — | both modified kernels now boot and pass the regression tests the baseline passes (`prototypes/boot-test/`) |
 
-None of these errors corresponds to a known bug in today's kernel. The only exclusive
+| The list of fatal stops had only panics, aborts and deliberate shutdowns. It left out exceptions raised by privileged instructions | three bugs of the [kernel-scale experiment](../experiment/proof.md) would have passed a complete proof under the first theorem | a fourth kind of fatal stop ([Theorem](../overview/theorem.md#fatal-sinks)); a list of such instructions taken from the image ([Audit](../design/binary-audit.md#instructions-that-fault)), not implemented |
+| "Memory is abundant" was used without asking who chooses the size of an allocation | a program could stop a kernel with a finished proof by naming a huge file | the assumption is stated more narrowly ([Contracts](../design/contracts.md)); allocation sizes chosen by a user are still not flagged |
+| Contracts that the inference confirms were to be merged without review | a true effect with a false statement about the result would have been trusted | every contract needs an owner ([Contracts](../design/contracts.md#who-writes-it)) |
+
+The first six rows do not correspond to a known bug in today's kernel; for the seventh, see [G.15](#g15-kernel-and-ostd-processor-exceptions-caused-by-user-programs). The only exclusive
 borrow of the cell in the fourth row is a temporary that dies in its statement.
 
 ## G.14 Verifier: built-in checks in library bodies were ignored
@@ -277,6 +257,10 @@ proof fails without it. Removing "`usize::div_ceil` does not panic" changed noth
 although `div_ceil` divides. Two probes then confirmed the cause: calls to
 `i64::rem_euclid(n, d)` and `u32::div_ceil(n, d)`, with no contract and no constraint on
 `d`, were accepted in the kernel's configuration and rejected on a host.
+
+The 27 December comparison still finds this defect in both installed executables;
+the separately built patched driver rejects the control. See [FS10](flux-issues.md#fs10)
+for the distinction between source version, installed driver and host-library configuration.
 
 **The fix** replaces one case of one `match` in Flux: count every built-in check, whatever its unwind action
 (`prototypes/verified-ring-buffer/flux-assert-fix.patch`). The fixed verifier is
@@ -324,8 +308,21 @@ scheduler and three in IPC, all to `fmt::Arguments::from_str`. Its body contains
 a reminder that the verifier must run on exactly the configuration that ships
 ([R-Same](../design/hardening.md)).
 
-**Why the probes missed it.** The 41 probes of [Soundness Hardening](../design/hardening.md)
-run on a host, with the default panic strategy. The defect exists only under
+**Why the probes missed it.** The 41 probes that [Soundness Hardening](../design/hardening.md) had at that time
+ran on a host, with the default panic strategy. The defect exists only under
 `panic = "abort"`. Probes must run in the configuration of the product. The check that
 did find it, "does the proof need each thing it trusts?", costs one verifier run per
 contract and is now part of the method ([Trust and the TCB](../design/trust.md)).
+
+## G.15 Kernel and OSTD: processor exceptions caused by user programs
+
+These came out of the [kernel-scale experiment](../experiment/bugs.md). A user program supplies a value, the kernel passes it to a safe function of OSTD, and OSTD puts it into a privileged instruction that rejects it. The
+processor raises an exception in kernel mode, and the kernel stops. There is no panic in the source and no undefined behaviour.
+
+| Way in | Instruction | MiniAsterinas | Asterinas at the commit of this book |
+|---|---|---|---|
+| `clone` with `CLONE_SETTLS` and an address that is not canonical | writing the thread-local base register | reproduced, fixed | the check is missing (`kernel/core/src/process/clone.rs:709`; `arch_prctl` has it). A fix exists on a development branch (`fbfac8260`) |
+| `sigreturn` with a corrupt floating-point image | restoring the floating-point registers | reproduced, fixed | the image is installed without being cleaned (`kernel/core/src/syscall/rt_sigreturn.rs:49`). We know of no fix |
+| `sigreturn` or `clone` with a return address that is not canonical | the return to user mode | reproduced, fixed | known to the developers; a fix inside OSTD exists on a development branch (`cb61eea7d`) |
+
+For Asterinas, the first two rows come from reading the source. We have not reproduced them there. They should be fixed first, before anything else in this appendix.

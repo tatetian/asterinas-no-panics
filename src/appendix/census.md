@@ -43,8 +43,8 @@ panic sites** in the core kernel.
 {{#include ../../prototypes/taxonomy/results-class.md}}
 
 The sample is stratified with unequal sampling fractions: rare syntactic kinds are
-over-sampled (all four `todo!` candidates are in the sample, against one `unwrap` in
-eight). Shares *of the sample* therefore over-state classes that are common among rare
+over-sampled (all four `todo!` candidates and four of 19 `panic!`s are in the sample, against one in seven to nine of
+the others). Shares *of the sample* therefore over-state classes that are common among rare
 kinds. Weighting each site by the inverse of its sampling fraction
 (`prototypes/taxonomy/weighted.py`) gives the estimate for the population of about 1,310
 sites:
@@ -84,11 +84,14 @@ code are outside it.
   under J5, J6, or J7 depends in part on how one would prove it.
 * **`unwrap` on `Option` alone is 47% of the sample.** Bounds checks are 13%.
 * **About 3% of the sites were judged able to fire or possibly able to fire**
-  (weighted; 4% of the sample). Extrapolated, that is on the order of 35 sites in the core
-  kernel needing a code change. The estimate rests on six sampled sites: its sampling
-  interval is 5 to 65, and since the judgement errs toward "cannot fire" the true
-  number is more likely above 35 than below it — before counting the ones a real proof
-  would uncover that plausible reasoning does not. This is an estimate of *defects*, not of human effort:
+  (weighted; 4% of the sample). Extrapolated, that is about 35 sites in the core
+  kernel. The estimate rests on six sampled sites, and its sampling interval is 6 to 65. The six are of two kinds:
+  * *Three stop a boot that cannot continue*, for example because the first program cannot be started. They stand for about 25 of the 35. They are deliberate, and the theorem
+    [allows](../overview/theorem.md#fatal-sinks) them once they are marked as such.
+  * *Three can fire while the kernel runs*: one `unwrap` in exFAT and two unfinished pieces of code. They stand for about 10 of the 35 and
+    need a code change. With so few observations the true number could be as low as 3 or several times 10.
+
+  The judgement errs toward "cannot fire", so the true numbers are more likely higher than lower. They also say nothing about human effort:
   a site that cannot fire may still need a refactoring or a trusted contract that a person
   has to approve.
 
@@ -102,7 +105,7 @@ class assignments were consistent with the definitions. Two systematic biases sh
 expected: agents tend to accept a plausible "cannot happen" argument (so "can fire" is a
 lower bound), and the boundary between J5, J6, and J7 is sometimes a matter of how one
 would choose to prove the fact.
-The 95% intervals in the tables reflect sampling error only, not classification error.
+The 95% intervals in the tables reflect sampling error only, not classification error. So the split "53% values, 44% context and structure" is best read as "about half and half".
 For the individual classes they are Wilson intervals on an effective sample size, which
 behave sensibly for classes with one or a few sites; for the two combined rows and for
 the population size they come from the stratified estimator
@@ -128,8 +131,8 @@ source line in `aster-core`.
 Flux's whole-crate run ([Appendix B](flux-trial.md)) reports every call whose panic freedom
 it cannot establish: 21,476 diagnostics without contracts, 14,782 with the contract
 library, which correspond to 11,416 distinct open records. Without contracts the list is
-dominated by missing library knowledge; our estimate of the part that would remain with
-a complete library is of the order of 4,500.
+dominated by missing library knowledge. Of the 14,782, at least 4,400 state a condition on the kernel's own code or context, so they would remain with a
+complete library. For another 7,900 the effect of the callee is unknown. Some of those will remain too.
 
 ## A.5 Reconciling the three numbers
 
@@ -137,16 +140,15 @@ a complete library is of the order of 4,500.
 |---|---:|---|
 | Source, syntactic | ≈ 1,300 | panic-capable expressions written in `kernel/core/src` |
 | Verifier, with the contract library | 11,416 records (14,782 diagnostics) | calls to possibly panicking functions and unproved checks, per generic function body, including macro-generated code |
-| Verifier, estimated with a complete library | ≈ 4,500 | the same, without the calls that only lack a contract |
+| Verifier, known to remain with a complete library | ≥ 4,400 diagnostics | a lower bound: conditions on kernel code and context |
 | Binary | 4,960 | call instructions to panic entry points inside `aster_core` functions after inlining and monomorphisation |
 
 The source count is the smallest because one written expression can hide several checks
 (`a[i..j]` has two; `x.lock().items[k].unwrap()` has more), because macro-generated and
 derived code is not written in the source, and because panics inside *callees* —
 `Vec::remove`, `split_at`, OSTD functions — are invisible to a syntactic scan.
-The verifier's estimate and the binary agree in order of magnitude although they count
-different things (generic bodies versus monomorphic instances; before versus after
-optimisation), which is some reassurance that neither is missing a large population.
+The verifier and the binary count different things (generic bodies and monomorphic instances, before and after
+optimisation), so the similar size of two of these numbers means nothing.
 
 The number that matters for effort is none of these: it is the number of distinct
 *facts* — invariants, contracts, context requirements — needed to discharge them, which the
@@ -156,7 +158,7 @@ taxonomy suggests is far smaller, since one fact typically discharges many sites
 
 The classes J1–J9 say where a justifying fact lives. Whether a quantifier-free
 refinement checker can *state* it, let alone prove it, depends on its logical form.
-After the review, a fourth agent re-read all 165 sites and assigned each a form
+After an external review of this book, a fourth agent re-read all 165 sites and assigned each a form
 (`prototypes/taxonomy/form.jsonl`; brief in `prototypes/briefs/`). Where two forms
 applied, it was told to choose the one that is hardest to state.
 
