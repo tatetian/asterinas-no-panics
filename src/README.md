@@ -1,6 +1,8 @@
 # Stoic: Proving Panic Freedom for the Asterinas Kernel
 
-> *A design document, backed by prototypes.*
+> *This is the chief thing: Be not perturbed …*
+>
+> — Marcus Aurelius, Stoic philosopher, *Meditations* 8.5 (translated by George Long)
 
 Asterinas is a Linux-compatible kernel written in Rust on the *framekernel* architecture:
 all `unsafe` code is confined to a small framework, OSTD, and the rest of the kernel —
