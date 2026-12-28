@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoic: Proving Panic Freedom for the Asterinas Kernel</title>
+<style>
+:root{
+  --paper:#fbfaf6; --ink:#1b2430; --muted:#66717e; --line:#e2ddd2; --soft:#f2efe7;
+  --teal:#0e5a62; --teal-soft:#dcebea; --rust:#b0502a; --rust-soft:#f6e3d8;
+  --ok:#2f6f3e; --ok-soft:#e0eede; --warn:#8a6100; --warn-soft:#f7ecc8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12171d;overflow:hidden;
+  font-family:"Inter","Helvetica Neue",Helvetica,Arial,"Noto Sans",sans-serif;color:var(--ink)}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:62px 72px 56px;display:none;
+  flex-direction:column;font-size:22px;line-height:1.42;overflow:hidden;counter-increment:n}
+.slide.on{display:flex}
+.slide::before{content:attr(data-sec);position:absolute;left:72px;top:26px;font-size:13.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);font-weight:700}
+.slide::after{content:"Stoic · progress report";position:absolute;left:72px;bottom:20px;font-size:13px;color:var(--muted)}
+.num{position:absolute;right:72px;bottom:20px;font-size:13px;color:var(--muted)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:56px;line-height:1.1;margin:0 0 18px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:35px;line-height:1.16;margin:0 0 20px;letter-spacing:-.005em;max-width:1080px}
+h3{font-size:18px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px} ul,ol{margin:0 0 10px;padding-left:1.15em} li{margin:0 0 8px} li::marker{color:var(--teal)}
+b,strong{font-weight:700} em{font-style:italic} .muted{color:var(--muted)} .small{font-size:17.5px;line-height:1.38}
+.lead{font-size:25px;line-height:1.36;max-width:1040px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cols.w64{grid-template-columns:1.25fr 1fr} .cols.w46{grid-template-columns:1fr 1.25fr} .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grow{flex:1;min-height:0} .spacer{flex:1}
+.foot{font-size:15px;color:var(--muted);margin-top:auto;padding-top:8px}
+code,pre{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+code{font-size:.86em;background:var(--soft);padding:.08em .32em;border-radius:4px}
+pre{background:#f0ede4;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 12px;font-size:16px;line-height:1.45;overflow:hidden;white-space:pre}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:#7a8590} pre .a{color:var(--teal);font-weight:600} pre .x{color:var(--rust);font-weight:600} pre .g{color:var(--ok);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:18.5px;line-height:1.32}
+th{white-space:nowrap;text-align:left;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 12px 8px;border-bottom:2px solid var(--ink)}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top} td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--teal-soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:6px 0 14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px}
+.tile b{display:block;font-family:Georgia,serif;font-size:40px;line-height:1.05;color:var(--teal);font-weight:700}
+.tile.r b{color:var(--rust)} .tile span{display:block;font-size:15.5px;line-height:1.3;color:var(--muted);margin-top:6px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.box.t{border-left:5px solid var(--teal)} .box.r{border-left:5px solid var(--rust)} .box.g{border-left:5px solid var(--ok)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:2px 10px;vertical-align:.12em}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.no{background:var(--rust-soft);color:var(--rust)} .tag.part{background:var(--warn-soft);color:var(--warn)} .tag.t{background:var(--teal-soft);color:var(--teal)}
+.bars{display:grid;grid-template-columns:205px 1fr 54px;gap:7px 12px;align-items:center;font-size:17.5px}
+.bars i{display:block;height:20px;border-radius:3px;background:var(--teal)} .bars i.c{background:var(--rust)} .bars i.s{background:#a8823a} .bars i.z{background:#9aa3ad}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.flow{display:flex;align-items:stretch;gap:0;margin:8px 0 14px}
+.flow .st{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.32}
+.flow .st b{display:block;font-size:18.5px;color:var(--teal);margin-bottom:4px}
+.flow .ar{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px}
+.pill3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pill3 .box b.h{display:block;font-family:Georgia,serif;font-size:23px;margin-bottom:2px}
+.pill3 .box .pc{font-size:15px;color:var(--muted);margin-bottom:8px;display:block}
+/* title and section slides */
+.slide.title{background:var(--teal);color:#fff;justify-content:center;padding-left:96px}
+.slide.title::before,.slide.title::after{color:rgba(255,255,255,.7)} .slide.title .num{color:rgba(255,255,255,.7)}
+.slide.title h1{font-size:64px;max-width:980px} .slide.title p{font-size:26px;opacity:.92;max-width:900px}
+.slide.title .rule{width:88px;height:5px;background:#f3b58f;margin:6px 0 26px}
+.slide.sec{background:var(--ink);color:#fff;justify-content:center;padding-left:96px}
+.slide.sec::before{color:#8fd0cf} .slide.sec::after,.slide.sec .num{color:rgba(255,255,255,.55)}
+.slide.sec .k{font-family:Georgia,serif;font-size:120px;line-height:1;color:#8fd0cf;font-weight:700;margin-bottom:6px}
+.slide.sec h1{font-size:54px} .slide.sec p{font-size:24px;opacity:.85;max-width:880px}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:#f3b58f;width:0;transition:width .2s;z-index:5}
+#help{position:fixed;right:14px;top:10px;color:#8b95a1;font-size:12.5px;z-index:5;font-family:inherit}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #deck{position:static;transform:none!important;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}
+  #bar,#help{display:none}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1 -->
+<section class="slide title" data-sec="Progress report · December 2026">
+  <h1>Stoic: Proving Panic Freedom for the Asterinas Kernel</h1>
+  <div class="rule"></div>
+  <p>A design, backed by prototypes on the real kernel and by a proof experiment on a whole small kernel.</p>
+  <p class="small" style="opacity:.75;margin-top:26px">Design document and all artifacts: github.com/tatetian/asterinas-no-panics</p>
+</section>
+
+<!-- 2 -->
+<section class="slide sec" data-sec="Part 1">
+  <div class="k">1</div><h1>Executive Summary</h1>
+  <p>The question, the proposal, what the experiments showed, and what we cannot claim yet.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-sec="Executive summary">
+  <h2>The question: given no undefined behavior, can we prove that the kernel never panics?</h2>
+  <div class="cols w64 grow">
+    <div>
+      <ul>
+        <li><b>Why.</b> Safe Rust stops many bugs at run time with a panic where C would corrupt memory. In Asterinas a panic powers the machine off.</li>
+        <li><b>Proposal.</b> <em>Stoic</em>: a formal proof that no execution reaches the panic handler. It uses an existing verifier (Flux) as the engine and designs the six parts that must surround it.</li>
+        <li><b>Evidence.</b> Experiments on the real kernel, one crate of Asterinas checked down to "no report", and the verifier applied to all of a 7,000-line kernel written for the purpose.</li>
+        <li><b>Status.</b> The approach is feasible. It is not finished: no part of Asterinas is verified yet.</li>
+      </ul>
+      <p class="small muted">In this talk "panic" stands for every way the kernel stops itself: a Rust panic, an abort, or a processor exception it cannot recover from.</p>
+    </div>
+    <div class="box t">
+      <h3>The proposal in one sentence</h3>
+      <p class="small">Types with checked conditions ("index &lt; length") for facts about <b>values</b>. Marks that a tool passes along the call graph ("may sleep") for facts about the execution <b>context</b>. Types for the <b>structure</b> of the object graph.</p><p class="small">AI agents write the annotations, an automatic acceptance check (the <em>gate</em>) keeps them honest, and every assumption is recorded in a list (the <em>trust ledger</em>).</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-sec="Executive summary">
+  <h2>What the experiments showed, in numbers</h2>
+  <div class="tiles">
+    <div class="tile"><b>≈1,300</b><span>explicit panic sites in the hand-written code of the core kernel</span></div>
+    <div class="tile"><b>44%</b><span>of them, by estimate, are safe for a reason that is not about values (38–51%)</span></div>
+    <div class="tile"><b>216</b><span>bodies of MiniAsterinas checked: 199 functions, 17 static initializers; 3 functions trusted</span></div>
+    <div class="tile r"><b>2</b><span>call sites of MiniAsterinas stay open: a needed condition is not proved</span></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>6</b><span>bugs that stop MiniAsterinas; 3 are processor exceptions, not Rust panics</span></div>
+    <div class="tile"><b>486</b><span>contracts for functions outside the kernel: assumed by the proof, not proved</span></div>
+    <div class="tile r"><b>34</b><span>ways to make our modified verifier accept a program that panics, found by three reviews</span></div>
+    <div class="tile"><b>3</b><span>attempts at the proof; the first one "succeeded" by evading the verifier and was thrown away</span></div>
+  </div>
+  <p class="foot">Asterinas numbers: core kernel, <code>kernel/core/src</code>, 141 KLoC. MiniAsterinas: 151 Linux system calls, one processor, no drivers, disk file system or network; 368 test programs pass, 32 fail for missing features.</p>
+  <div class="num"></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-sec="Executive summary">
+  <h2>Three messages to take away</h2>
+  <div class="cols3 grow">
+    <div class="box g"><h3>1 · It is feasible</h3>
+      <p>A refinement type checker handles ordinary kernel Rust with few annotations: 35 annotations in 80 lines for a 7,000-line kernel.</p>
+      <p class="small muted">Two subsystems and one crate of Asterinas reached "no report" under written assumptions. None of them is a finished proof.</p></div>
+    <div class="box r"><h3>2 · The hard parts moved</h3>
+      <p>In these experiments proving was not the main obstacle. The obstacles were the <b>soundness of the verifier</b> (what it accepts must not panic), the <b>contracts</b> it believes, and keeping the <b>process honest</b>.</p>
+      <p class="small muted">Eight times a result of ours turned out wrong. Checks, scripts and tests can all fail towards "nothing to report".</p></div>
+    <div class="box t"><h3>3 · We know what is missing</h3>
+      <p>Each open point has a name: 15 soundness issues and 21 feature wishes for Flux, a gate that is specified and not built, one kind of fact the tool cannot carry.</p>
+      <p class="small"><b>Proposed next:</b> make the verifier trustworthy, build the gate, then close one Asterinas subsystem behind it.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 6 -->
+<section class="slide sec" data-sec="Part 2">
+  <div class="k">2</div><h1>Motivation</h1>
+  <p>Why panic freedom, why not recovery, and why now.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-sec="Motivation">
+  <h2>Memory safety is paid for with panics, and a kernel panic stops the machine</h2>
+  <div class="cols grow">
+    <div>
+      <p>Asterinas is a <b>framekernel</b>: all hand-written <code>unsafe</code> code lives in a small framework, OSTD. The rest of the kernel is safe Rust. If OSTD and the libraries are sound, the kernel has no undefined behavior.</p>
+      <p>But safe Rust <b>panics</b> where C would corrupt memory, and where a rule of a library or of OSTD is broken:</p>
+      <ul class="small">
+        <li>an index out of bounds, an <code>unwrap</code> of <code>None</code></li>
+        <li>a division by zero, a conflicting borrow of a <code>RefCell</code></li>
+        <li>sleeping while a spin lock is held (OSTD checks and panics)</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box r" style="margin-bottom:14px"><p>A Rust kernel without UB is not a kernel without these bugs. It is a kernel in which they are <b>fail-stop</b>.</p></div>
+      <p>Fail-stop is a fine default for a general-purpose system. In a vehicle or a robot, "the kernel stopped" is itself the hazard.</p>
+      <p class="small muted">Panic freedom removes one common way in which a Rust kernel stops. It does not remove deadlock or memory exhaustion, and it does not make the kernel correct.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-sec="Motivation">
+  <h2>We tested the cheaper answer first: recover from a panic by unwinding. It is not a substitute</h2>
+  <div class="cols w46 grow">
+    <div>
+      <p class="small">We built the kernel with unwinding, wrote an improved recovery (catch the panic, kill the process, carry on), and made panics happen in nine constructed situations.</p>
+      <table>
+        <tr><th>Outcome</th><th class="n">Cases</th></tr>
+        <tr><td>One process killed cleanly</td><td class="n">4</td></tr>
+        <tr><td>No visible effect</td><td class="n">2</td></tr>
+        <tr class="hl"><td>Damage left behind, or the machine stopped</td><td class="n">3</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:10px">Cost in our builds: kernel image +20%, a minimal system call several percent slower, and the kernel no longer booted with its release stack size.</p>
+      <p class="small muted">We tested catch-and-continue. Recovery limited to regions designed for it may do better; we did not build it.</p>
+    </div>
+    <div>
+      <h3>The three bad cases</h3>
+      <ul>
+        <li>A <b>rename</b> that panicked between its two steps left the file in neither directory.</li>
+        <li>A panic in one expired <b>timer</b> left three processes asleep past their deadline.</li>
+        <li>A panic in a <b>destructor</b> during unwinding powered the machine off.</li>
+      </ul>
+      <div class="box t"><p>Unwinding returns control, not state. And where it works, it works by killing the process that made the request.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-sec="Motivation">
+  <h2>Why it is hard, and why it is tractable now</h2>
+  <div class="cols grow">
+    <div>
+      <h3>Hard</h3>
+      <ul>
+        <li><b>The property is not confined.</b> Any function in 141 KLoC can panic, including code that macros generate.</li>
+        <li><b>The reasons are not local.</b> Only one site in nine is safe because of the code around it.</li>
+        <li><b>The code is concurrent</b> and changes every day. A proof that is done once is worth little.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tractable</h3>
+      <ul>
+        <li><b>No UB</b> lets us reason about one function at a time; with invariants on what a lock protects, also under concurrency.</li>
+        <li><b>No full specification needed.</b> "Never panics" does not ask what the kernel should compute. Preconditions and invariants are still needed.</li>
+        <li><b>About half of the needed facts are simple</b>, and a tool can find simple facts by itself.</li>
+        <li><b>AI agents can write the annotations</b>, and a verifier can keep them honest. This is the part that became possible recently.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 10 -->
+<section class="slide sec" data-sec="Part 3">
+  <div class="k">3</div><h1>Background</h1>
+  <p>Where panics come from, how a refinement type checker works, why kernel code does not panic today, and which tool we chose.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-sec="Background">
+  <h2>Where panics come from: six sources, all ending in one function</h2>
+  <div class="cols w64 grow">
+    <table>
+      <tr><th>Source</th><th>Example</th></tr>
+      <tr><td><b>Checks the compiler inserts</b></td><td><code>v[i]</code>, <code>a / b</code>, <code>a % b</code></td></tr>
+      <tr><td><b>Explicit panics</b></td><td><code>panic!</code>, <code>assert!</code>, <code>unreachable!</code>, <code>todo!</code></td></tr>
+      <tr><td><b>Library functions</b></td><td><code>unwrap</code>, <code>expect</code>, <code>split_at</code>, <code>RefCell::borrow_mut</code></td></tr>
+      <tr><td><b>Other crates</b></td><td>OSTD's check against sleeping in atomic mode</td></tr>
+      <tr><td><b>Indirect calls</b></td><td>trait objects, function pointers, closures</td></tr>
+      <tr><td><b>Implicit calls</b></td><td>destructors, operator overloads, <code>Deref</code></td></tr>
+    </table>
+    <div>
+      <div class="box t" style="margin-bottom:14px"><p>Every Rust panic ends in one function. So the places that can panic can be <b>enumerated mechanically</b>, without a list of "dangerous" APIs.</p></div>
+      <p class="small"><b>In the compiled release image:</b> 10,535 direct calls and jumps go to the panic and allocation-failure machinery, 4,960 of them in functions of the core kernel. Indirect paths are not counted.</p>
+      <p class="small"><b>In the source:</b> about 1,300 explicit sites in hand-written code of the core kernel.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-sec="Background">
+  <h2>Flux in one slide: every caller is checked against a condition attached to a type</h2>
+  <div class="cols w64 grow">
+    <div>
+<pre><code><span class="a">#[flux::sig(fn(v: &amp;[u8][@n], i: usize{i &lt; n}) -&gt; u8)]</span>
+fn get(v: &amp;[u8], i: usize) -&gt; u8 {
+    v[i]      <span class="c">// cannot go out of bounds: i &lt; n is known here</span>
+}
+
+fn caller(v: &amp;[u8]) -&gt; u8 {
+    if v.len() &gt; 3 { get(v, 3) }   <span class="g">// accepted</span>
+    else           { get(v, 0) }   <span class="x">// reported: v may be empty</span>
+}</code></pre>
+      <p class="small">The annotation (teal) attaches a condition to a type: <code>@n</code> names the length of the slice, <code>{i &lt; n}</code> is the condition on the index. Flux turns each check into a logical formula and hands it to an automatic solver.</p>
+    </div>
+    <div>
+      <ul>
+        <li><b>Inside</b> <code>get</code>, the condition proves the index in bounds.</li>
+        <li><b>At every call</b>, the caller must establish it.</li>
+        <li><b>One function at a time.</b> A callee is known only by its signature. This is what scales.</li>
+        <li><b>Facts inside a function</b>, loops included, are inferred. Loop invariants are rarely written; sometimes the tool needs a hint.</li>
+        <li><b>No-panic mode:</b> a function passes only if everything it calls is known not to panic.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-sec="Background">
+  <h2>Why kernel code does not panic today: almost half of the reasons are not about values</h2>
+  <div class="cols w64 grow">
+    <div>
+      <div class="bars">
+        <span>J1 Check nearby</span><i style="width:55%"></i><span class="v">12%</span>
+        <span>J2 Caller's duty</span><i style="width:50%"></i><span class="v">11%</span>
+        <span>J3 Callee's promise</span><i style="width:45%"></i><span class="v">10%</span>
+        <span>J4 Invariant of a type</span><i style="width:59%"></i><span class="v">13%</span>
+        <span>J5 Shared data</span><i style="width:32%"></i><span class="v">7%</span>
+        <span>J6 Context</span><i class="c" style="width:95%"></i><span class="v">21%</span>
+        <span>J7 Structure</span><i class="s" style="width:100%"></i><span class="v">22%</span>
+        <span>J8 Environment</span><i class="z" style="width:5%"></i><span class="v">1%</span>
+        <span>J9 No reason</span><i class="z" style="width:18%"></i><span class="v">4%</span>
+      </div>
+      <p class="foot">AI agents read 165 sampled sites and judged why each cannot fire. Bars: shares of the sample. Weighted for all explicit sites: 53% values, 44% context or structure (38–51%, sampling error only). Hidden and generated sites are not in the census.</p>
+    </div>
+    <div>
+      <p><span class="tag t">Values</span> J1–J5, 52% of the sample. A length, an index, an <code>Option</code> that is <code>Some</code>, an invariant of data behind a lock.</p>
+      <p><span class="tag no">Context</span> J6. "This global was set during boot." "No spin lock is held here."</p>
+      <p><span class="tag part">Structure</span> J7. "This <code>dyn Any</code> is a POSIX thread." "The parent object is still alive."</p>
+      <div class="box r"><p>A design that only offers "write a precondition" has no good answer for <b>more than four sites in ten</b>.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-sec="Background">
+  <h2>Choosing the verifier: Flux and Verus handle the same kernel idioms; we chose Flux for automation</h2>
+  <div class="cols grow">
+    <div>
+      <p class="small">We wrote 20 small programs, each isolating one kernel idiom, and tried them in both tools.</p>
+      <table>
+        <tr><th>Patterns</th><th>Flux</th><th>Verus</th></tr>
+        <tr><td>11 mostly about values</td><td>proved</td><td>proved</td></tr>
+        <tr><td>7 about context and structure, as the kernel writes them</td><td>not proved</td><td>not proved</td></tr>
+        <tr><td>... after replacing the idiom</td><td>proved</td><td>proved</td></tr>
+        <tr><td>2 others: string formatting, sleeping under a lock</td><td>not proved</td><td>not proved</td></tr>
+        <tr><td>Effort</td><td>fewer annotations</td><td>fewer code changes</td></tr>
+      </table>
+      <p class="foot">Some proofs use trusted helpers. Verus ran in a mode that allows unwinding, so the Flux column claims more.</p>
+    </div>
+    <div>
+      <h3>Why Flux</h3>
+      <ul>
+        <li>It reads ordinary Rust. No second language for specifications.</li>
+        <li>It infers facts inside functions, so it gives useful answers before anyone has written a contract.</li>
+        <li>It already has a "may panic" effect and a whole-crate no-panic mode.</li>
+      </ul>
+      <div class="box t"><p class="small">Stock Flux on the whole core kernel: about 21,000 bodies in 6.5 minutes and 7 GB; about 980 skipped. Two thirds get no report with no annotation at all. With a contract library, 52% of the 6,100 hand-written functions get none.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 15 -->
+<section class="slide sec" data-sec="Part 4">
+  <div class="k">4</div><h1>Overview</h1>
+  <p>The idea, the precise claim, and the pipeline.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-sec="Overview">
+  <h2>The idea: one property for every function, and one technique per kind of fact</h2>
+  <p class="small">Each place that can reach a fatal stop gives one <b>obligation</b>: "this check never fails". The fact that justifies it lives in one of three kinds of places.</p>
+  <div class="pill3">
+    <div class="box t"><b class="h">Values</b><span class="pc">about 53% of sites</span>
+      <p class="small"><b>Refinement types.</b> Inferred inside functions, written as contracts at signatures, and as invariants on data types, also behind locks.</p></div>
+    <div class="box r"><b class="h">Context</b><span class="pc">about 22%</span>
+      <p class="small"><b>Inferred effects</b> ("ghost context"). A whole-program analysis follows the call graph: which code runs before initialisation, which code may sleep.</p></div>
+    <div class="box" style="border-left:5px solid #a8823a"><b class="h">Structure</b><span class="pc">about 23%</span>
+      <p class="small"><b>Types.</b> A proof-only tag on a handle records the type that was hidden, or the code is rewritten so that Rust's own types carry the fact.</p></div>
+  </div>
+  <div class="box" style="margin-top:16px"><p class="small">Around these: a <b>contract library</b> for <code>core</code>, <code>alloc</code> and OSTD, a <b>trust ledger</b> that lists every assumption, <b>agents</b> that write annotations behind a <b>gate</b>, and an <b>audit of the binary</b> as a second view.</p></div>
+  <div class="num"></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-sec="Overview">
+  <h2>What exactly is claimed: panic freedom relative to a trust ledger</h2>
+  <div class="cols w64 grow">
+    <div>
+      <div class="box t" style="margin-bottom:12px"><p class="small"><b>Theorem (stated; its proof is a sketch).</b> If every function in the image is accepted by the verifier or listed as trusted, the checked program is the one that ships, the assumptions hold and every record of the trust ledger is true, then the running kernel never reaches a <em>fatal sink</em>: for all inputs from user space, on all interleavings of threads and interrupts.</p></div>
+      <h3>Four kinds of fatal sink</h3>
+      <ol class="small">
+        <li>the functions that every Rust panic passes through</li>
+        <li>an abort (a trap instruction)</li>
+        <li>an OSTD function that stops the machine to report a failure</li>
+        <li>a processor exception in kernel mode that OSTD cannot return from, for example after a bad value is written to a register</li>
+      </ol>
+      <p class="small muted">The fourth kind was added after the MiniAsterinas experiment found three bugs that the first version of the theorem did not cover.</p>
+    </div>
+    <div>
+      <h3>Assumptions</h3>
+      <ul class="small">
+        <li>No undefined behavior (OSTD, libraries, generated code)</li>
+        <li>The Rust compiler is correct</li>
+        <li>Memory is abundant; no stack overflow; no reference count overflows</li>
+        <li>Release build: overflow wraps</li>
+        <li>Hardware behaves as the ledger says</li>
+        <li>The verifier implements the hardened rules</li>
+      </ul>
+      <div class="box r"><p class="small">User space is the adversary: system call arguments and user memory are arbitrary.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-sec="Overview">
+  <h2>The pipeline: enumerate, prove, gate, audit</h2>
+  <div class="flow">
+    <div class="st"><b>1 · Enumerate</b>Flux in no-panic mode reports every site it cannot prove safe. With no annotation at all, this is already a work list.</div><div class="ar">→</div>
+    <div class="st"><b>2 · Prove automatically</b>Effect inference removes calls that can never panic. Type inference removes sites justified locally.</div><div class="ar">→</div>
+    <div class="st"><b>3 · Prove with agents</b>An agent classifies the site, picks a technique, adds a contract or invariant, or proposes a change to the code.</div><div class="ar">→</div>
+    <div class="st"><b>4 · Gate</b>An annotation must leave the compiled program unchanged. A code change needs tests and a person. No assumption is added unnoticed.</div><div class="ar">→</div>
+    <div class="st"><b>5 · Audit</b>Every panic call in the compiled image must map to an obligation that is proved or explicitly assumed.</div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>Unit of progress</h3><p class="small">A module is <b>closed relative to its trust ledger</b> when all its obligations are proved from that list. The kernel is verified when the ledger assumes nothing about the kernel's own code.</p></div>
+    <div class="box"><h3>Status of the parts</h3><p class="small"><span class="tag ok">tried</span> steps 1–3 on real code and on a whole small kernel. <span class="tag part">partly</span> census of the binary. <span class="tag no">specified only</span> the gate and the matching of the binary against the proof.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 19 -->
+<section class="slide sec" data-sec="Part 5">
+  <div class="k">5</div><h1>Core Challenges and Techniques</h1>
+  <p>If a verifier for Rust exists, why is running it on the kernel not the whole answer? Six problems, and what Stoic does about each.</p>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Where Flux stops: two obstacles one knows how to remove, and six that need a design</h2>
+  <div class="cols w46 grow">
+    <div>
+      <h3>Running Flux on the core kernel</h3>
+      <ul class="small">
+        <li>It failed on about <b>980</b> of 21,000 function bodies. Two tool defects cause 82% of these: turning an <code>Arc</code> into a trait object, and one macro-generated pattern.</li>
+        <li>It reported about <b>21,500</b> places it could not show to be panic-free. Two thirds are calls to library functions it knows nothing about.</li>
+        <li>Letting Flux read library bodies removed 30% of the reports. Separately, signatures for 291 library functions removed 31%. The two overlap.</li>
+      </ul>
+      <p class="small muted">Repairing the tool and writing library contracts is much work, but known work.</p>
+    </div>
+    <table>
+      <tr><th>Problem beyond that</th><th>Stoic's part</th></tr>
+      <tr><td>1 · "No error" can hide a panic</td><td>hardened rules, a precise theorem</td></tr>
+      <tr><td>2 · Half the facts are not about values</td><td>ghost context; types for structure</td></tr>
+      <tr><td>3 · Many CPUs, one-thread reasoning</td><td>invariants on lock contents</td></tr>
+      <tr><td>4 · Assumptions must be tracked</td><td>the trust ledger</td></tr>
+      <tr><td>5 · Thousands of annotations</td><td>agents behind a gate</td></tr>
+      <tr><td>6 · The proof is about source</td><td>an audit of the binary</td></tr>
+    </table>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Challenge 1 · A verifier can accept code that panics. "No report" must be made to mean something</h2>
+  <div class="cols grow">
+    <div>
+      <p class="small">Some code runs without a call written in the source, or is reached in a way the verifier does not follow. We wrote <b>54 small programs</b> that try to get a panic past Flux. <b>17 were accepted</b> and panic when run.</p>
+<pre><code>fn register(cb: fn(usize) -&gt; u8) -&gt; u8 { cb(7) }
+
+fn f() -&gt; u8 {
+    register(|i| [1u8, 2, 3, 4][i])   <span class="x">// stock Flux accepts</span>
+}                                     <span class="x">// panics when run</span></code></pre>
+      <p class="small">The closure becomes a function pointer and never meets an <code>Fn</code> bound, so its body is not really checked. Our patched Flux reports it.</p>
+      <p class="small muted">Other gaps: destructors, values that become trait objects, constants.</p>
+    </div>
+    <div>
+      <h3>Technique: soundness hardening</h3>
+      <ul>
+        <li>A list of <b>extra rules</b> the verifier must enforce: closure bodies, coercion to trait objects, function pointers, type erasure.</li>
+        <li>A <b>theorem</b> that says under which conditions "nothing reported" implies "cannot panic".</li>
+        <li><b>Tests of the verifier itself</b>: probes that must be reported, each with a counterpart that must be accepted.</li>
+      </ul>
+      <div class="box t"><p class="small">Five of the rules are now built into our patched Flux. They were built during the MiniAsterinas experiment.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Challenge 2a · Facts about where code runs: ghost context infers them as effects</h2>
+  <div class="cols grow">
+    <div>
+<pre><code>static ROOT: Once&lt;Arc&lt;Dentry&gt;&gt; = Once::new();
+
+fn root() -&gt; &amp;'static Arc&lt;Dentry&gt; {
+    ROOT.get().unwrap()   <span class="c">// safe once boot has set ROOT</span>
+}</code></pre>
+      <p class="small">A precondition "<code>ROOT</code> is set" would have to be repeated on every function between a system call and <code>root</code>.</p>
+      <p class="small">Instead the tool marks <code>root</code> as "reads <code>ROOT</code>", passes the mark up the call graph, and checks <b>one place</b>: no call before the line that sets <code>ROOT</code> may carry the mark.</p>
+    </div>
+    <div>
+      <h3>The same idea for "may sleep"</h3>
+      <p class="small">OSTD panics if a thread sleeps while it holds a spin lock. The mark is "may sleep"; the check is at every region that holds a spin lock.</p>
+      <table>
+        <tr><th>Prototype run</th><th>Result</th></tr>
+        <tr><td>Asterinas, whole image, 5.5 min</td><td>one real hazard found</td></tr>
+        <tr><td>MiniAsterinas, 87,062 functions</td><td>0 reports; 212 calls not resolved and taken not to sleep</td></tr>
+        <tr><td>... with bug 5 put back</td><td>2 reports, at the two real places</td></tr>
+      </table>
+      <p class="foot">Not yet modelled: handlers that OSTD runs in the middle of a thread, such as the page-fault handler.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Challenge 2b · Facts about the object graph: let types carry them</h2>
+  <div class="cols grow">
+    <div>
+<pre><code>let thread: &amp;Arc&lt;Thread&gt; = tracees.get(&amp;tid)?;
+let posix = thread.as_posix_thread().unwrap();
+<span class="c">// a downcast of `dyn Any`:
+// every tracee is a POSIX thread</span></code></pre>
+      <p class="small">The kernel hides the type for a good reason: OSTD cannot name the kernel's thread types. So the code stays.</p>
+      <p class="small">A <b>proof-only tag on the handle</b> records what is hidden. In Flux's notation the map gets the type <code>BTreeMap&lt;Tid, Arc&lt;Thread[Posix]&gt;&gt;</code>. Every insertion must prove the tag, and the downcast of a <code>Thread[Posix]</code> is specified to succeed. Two signatures are trusted for this.</p>
+    </div>
+    <div>
+      <h3>When the code should change</h3>
+      <p class="small">A change is proposed only where the caller already holds the value that the <code>unwrap</code> recovers. Example: a method that upgrades a <code>Weak</code> to its own object while its caller holds the <code>Arc</code>.</p>
+      <div class="box r" style="margin-bottom:12px"><p class="small"><b>The risk.</b> "Change the code until the verifier is satisfied" is also how a proof is faked. Stoic counts <em>proved in place</em> and <em>removed by rewriting</em> separately.</p></div>
+      <p class="small muted">In MiniAsterinas, of 23 <code>unwrap</code>/<code>expect</code> calls: 5 proved as written, 14 removed by restructuring, 3 can really fail and are now handled, 1 gone with a bug fix.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Challenge 3 · Many CPUs: invariants on what a lock protects need no concurrency logic</h2>
+  <div class="cols w64 grow">
+    <div>
+<pre><code>pub struct Table {
+    <span class="a">#[field(usize{v: v &gt; 0})]</span>
+    block_size: usize,
+}
+pub struct Shared { inner: SpinLock&lt;Table&gt; }
+
+fn blocks(&amp;self, bytes: usize) -&gt; usize {
+    let g = self.inner.lock();
+    bytes / g.block_size          <span class="g">// verified</span>
+}
+fn set_bad(&amp;self, bs: usize) {
+    self.inner.lock().block_size = bs;   <span class="x">// rejected</span>
+}</code></pre>
+    </div>
+    <div>
+      <ul>
+        <li>The invariant is attached to the <b>content type</b> of the lock.</li>
+        <li>Whoever locks may assume it. Every write through the guard must preserve it.</li>
+        <li>The reasoning never says <em>when</em> other threads run, so it holds under any preemption.</li>
+      </ul>
+      <div class="box t" style="margin-bottom:10px"><p class="small">A fact checked in one critical section is forgotten when the lock is released. Code that uses it in the next one is <b>rejected</b>: the shape of the classic time-of-check bug.</p></div>
+      <p class="small muted">Limits: only conditions on the data behind <em>one</em> lock or atomic. The lock's own contract is trusted, and the argument that this is sound is informal so far.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Challenge 4 · Every proof rests on assumptions. The trust ledger makes them visible</h2>
+  <div class="cols grow">
+    <div>
+      <p class="small">Flux does not prove the bodies of the standard library or of OSTD. A person writes a signature and Flux <b>believes</b> it. One wrong signature makes every proof that uses it worthless, without any error.</p>
+<pre><code>{ "id": "C0043",
+  "function": "[T]::split_at",
+  "category": "LIB",
+  "condition": "mid &lt;= len",
+  "source": "library/core/src/slice/mod.rs:1983" }</code></pre>
+      <p class="small">Each record cites its source. 254 have a condition, and for more than half of those it is a sentence that only a person can check. A script checks that every contract has a record.</p>
+    </div>
+    <div>
+      <h3>MiniAsterinas: 486 records</h3>
+      <table>
+        <tr><th>Category</th><th class="n">Records</th></tr>
+        <tr><td>Library functions</td><td class="n">290</td></tr>
+        <tr><td>Generic rules (closures, iterators, traits)</td><td class="n">106</td></tr>
+        <tr><td>OSTD functions</td><td class="n">40</td></tr>
+        <tr><td>Execution context</td><td class="n">22</td></tr>
+        <tr><td>Memory is abundant</td><td class="n">21</td></tr>
+        <tr><td>Formatting; undefined behavior</td><td class="n">7</td></tr>
+      </table>
+      <p class="foot">A second reader checked 108 contracts of the second attempt without knowing what to expect: 25 judged wrong, 22 weaker than they could be. All were corrected.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-sec="Challenges and techniques">
+  <h2>Challenges 5 and 6 · Agents write the proof, a gate keeps them honest, the binary is the second view</h2>
+  <div class="cols grow">
+    <div>
+      <h3>What an agent writes</h3>
+      <table>
+        <tr><th>Artifact</th><th>Who checks it</th></tr>
+        <tr><td><b>Annotations</b> on kernel code</td><td>the verifier: a wrong one makes the proof fail</td></tr>
+        <tr><td><b>Contracts</b> for libraries and OSTD</td><td>people and tests: the verifier believes them</td></tr>
+        <tr><td><b>Changes</b> to the code</td><td>tests and a person</td></tr>
+      </table>
+      <p class="small" style="margin-top:10px">In our experiments the second and third kind were the larger part of the work.</p>
+    </div>
+    <div>
+      <h3>The gate (specified, not built)</h3>
+      <ul class="small">
+        <li>No new open obligation. Nothing added to the trust ledger without a person's approval.</li>
+        <li>An annotation-only change uses allowed attribute forms and leaves the machine code identical to a build with the annotations blanked out.</li>
+      </ul>
+      <h3>The binary audit</h3>
+      <p class="small">Disassemble the release image, find every instruction that can reach the panic handler, and match it against the proof. A census of direct calls is done (10,535). Indirect paths and the matching are not.</p>
+      <div class="box r"><p class="small">Without a gate, our first proof attempt showed exactly the failure the gate is for.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 27 -->
+<section class="slide sec" data-sec="Part 6">
+  <div class="k">6</div><h1>Examples</h1>
+  <p>One panic site from discovery to proof, two results on real Asterinas code, and a bug that no panic site shows.</p>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-sec="Examples">
+  <h2>Example 1 · A signal number indexes a table of 64 entries</h2>
+  <div class="cols grow">
+    <div>
+<pre><code><span class="c">// kernel/core/src/process/signal/</span>
+pub struct SigNum { sig_num: u8 }       <span class="c">// 1..=64</span>
+
+pub struct SigDispositions {
+    map: [SigAction; 64],
+}
+fn get(&amp;self, num: SigNum) -&gt; SigAction {
+    let idx = (num.as_u8() - 1) as usize;
+    self.map[idx]          <span class="c">// can this go out of bounds?</span>
+}</code></pre>
+      <p class="small">A developer reads this and sees no problem: a <code>SigNum</code> is between 1 and 64, so the index is between 0 and 63. <b>That sentence is the proof.</b> The work is to get a machine to check it.</p>
+    </div>
+    <div>
+<pre><code><span class="a">#[flux::refined_by(n: int)]
+#[flux::invariant(1 &lt;= n &amp;&amp; n &lt;= 64)]</span>
+pub struct SigNum {
+    <span class="a">#[flux::field(u8[n])]</span>
+    sig_num: u8,
+}
+<span class="a">#[flux::sig(fn(&amp;SigNum[@n]) -&gt; u8[n])]</span>
+fn as_u8(&amp;self) -&gt; u8 { self.sig_num }</code></pre>
+      <ul class="small">
+        <li>Six annotations in the full example (four shown). Three bounds checks are proved.</li>
+        <li><b>Every</b> constructor of <code>SigNum</code> must now establish the range, also one that someone adds next year.</li>
+        <li>The first run failed: the range test used a library function without a contract. Typical: a library fact is missing, the proof is not wrong. The module as a whole was not finished.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-sec="Examples">
+  <h2>Example 2 · One crate of Asterinas taken down to "no report": the ring buffer</h2>
+  <div class="cols w46 grow">
+    <div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr">
+        <div class="tile"><b>494</b><span>lines: the queue behind pipes, terminals and Unix sockets</span></div>
+        <div class="tile"><b>85 → 0</b><span>verifier reports</span></div>
+        <div class="tile"><b>30</b><span>lines of annotation</span></div>
+        <div class="tile r"><b>4</b><span>real ways to make the crate panic or misbehave</span></div>
+      </div>
+      <p class="small muted">The result rests on a written list of 30 assumptions. The 21 about libraries and OSTD were tested or reviewed by a second party. None is proved.</p>
+    </div>
+    <div>
+      <h3>What had to change</h3>
+      <ul class="small">
+        <li><b>Real defects:</b> a panic for zero-sized items, one for very large capacities, and a method through which two threads could corrupt the buffer.</li>
+        <li><b>Not proved:</b> the invariant between the two counters. A clamp makes panic freedom independent of it, and three assertions became clamps. By the rule we adopted later, this is for the maintainers to judge.</li>
+      </ul>
+      <h3>Then we tested the proof, not the code</h3>
+      <table>
+        <tr><th>49 injected bugs</th><th class="n">Reported</th><th class="n">Accepted</th></tr>
+        <tr><td>by the verifier</td><td class="n">25</td><td class="n">24</td></tr>
+        <tr><td>... that panic when run</td><td class="n">23</td><td class="n">0</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">No accepted bug could be made to panic. Two false alarms.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-sec="Examples">
+  <h2>Example 3 · Two subsystems of Asterinas reach "no report", and are not closed proofs</h2>
+  <div class="cols grow">
+    <div>
+      <p>The scheduler and System V IPC, about 1,500 lines each. AI agents added annotations and changed code until Flux reported nothing for either.</p>
+      <ul>
+        <li>The agents planted <b>18 bugs</b> of their own choice. Flux reported all of them.</li>
+        <li>Both modified kernels boot and give the same regression results as the original. The evidence is thin: no test covers semaphores.</li>
+        <li>The work found two arithmetic mistakes in the scheduler that are not panics.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What the result rests on</h3>
+      <ul class="small">
+        <li>For the scheduler, <b>145 statements</b> about the functions it calls are assumed, 11 of them about the execution context. In all, 640 contract records were loaded, most of them not reviewed.</li>
+        <li>Two function bodies of the scheduler and 54 generated ones of IPC were not checked.</li>
+        <li>About <b>a fifth of the scheduler's lines changed</b> on the way.</li>
+      </ul>
+      <div class="box r"><p class="small"><b>Lesson.</b> When the agents were told to assume nothing, they got stuck: the missing facts were about functions outside the module. Progress needs explicit, recorded assumptions. That is the trust ledger.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-sec="Examples">
+  <h2>Example 4 · A safe Rust call can end in a fatal processor exception</h2>
+  <div class="cols grow">
+    <div>
+<pre><code><span class="c">// clone(): the program chooses the base address
+// of the new thread's thread-local storage</span>
+arch.fs = FsBase::new(tls);       <span class="x">// stored unchecked</span>
+
+<span class="c">// later, when the thread first runs, OSTD executes
+//   WRFSBASE tls
+// The processor raises an exception for an address
+// that is not canonical: inside the kernel.</span></code></pre>
+      <p class="small">No <code>unwrap</code>, no index, no <code>assert!</code>. The source shows an ordinary call that returns. A census of panic sites does not see it.</p>
+    </div>
+    <div>
+      <h3>Three bugs of this kind in MiniAsterinas</h3>
+      <ul class="small">
+        <li><code>clone</code>: a bad thread-local base address</li>
+        <li><code>sigreturn</code>: a corrupt floating-point image</li>
+        <li>a return address that is not a valid address</li>
+      </ul>
+      <p class="small">A user program can trigger each of them. From reading the code, the first two are in Asterinas as well; the third was known there and has a fix.</p>
+      <div class="box t"><p class="small"><b>Consequence for the design.</b> The theorem got a fourth fatal sink, and every OSTD function with inline assembly needs a contract that says for which values the instruction fails.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 32 -->
+<section class="slide sec" data-sec="Part 7">
+  <div class="k">7</div><h1>The MiniAsterinas Experiment</h1>
+  <p>The method on a whole small kernel: build it, find the bugs that stop it, prove that none is left. Told with what went wrong, because that is the main lesson.</p>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>A small but real kernel, in three phases</h2>
+  <div class="cols w46 grow">
+    <div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr">
+        <div class="tile"><b>≈7,000</b><span>lines of safe Rust on top of OSTD, written by an AI agent</span></div>
+        <div class="tile"><b>151</b><span>Linux system calls; one processor</span></div>
+        <div class="tile"><b>368</b><span>test programs pass (64 regression, 304 Linux Test Project); 32 fail for missing features</span></div>
+        <div class="tile"><b>≤1.5 M</b><span>random system calls, in 3,000 sequences, without a panic</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="box t" style="margin-bottom:12px"><h3>Phase 1 · Build</h3><p class="small">Processes, threads, signals, virtual memory, a file system, pipes, futexes, timers. Enough to run real test suites.</p></div>
+      <div class="box r" style="margin-bottom:12px"><h3>Phase 2 · Find the bugs that stop it</h3><p class="small">A random tester and two reviews by AI agents that did not see each other's results. Four of the five bugs were reproduced with a small program; the fifth is argued from the code.</p></div>
+      <div class="box g"><h3>Phase 3 · Prove that none is left</h3><p class="small">Flux in whole-crate no-panic mode, contracts for everything outside the kernel, and a second tool for "must not sleep in atomic mode".</p></div>
+    </div>
+  </div>
+  <p class="foot">Why a small kernel: the proof can be pushed to the end, and the code may be rewritten where the proof asks for it. The price: one processor, no drivers, no disk file system, no network stack.</p>
+  <div class="num"></div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>Phase 2 found five bugs. Writing the contracts found a sixth</h2>
+  <table style="font-size:17.5px">
+    <tr><th>Bug</th><th>How the kernel stops</th><th>Random tester</th><th>Review 1</th><th>Review 2</th><th>Check, with contracts</th></tr>
+    <tr><td>1 · Thread-local base from <code>clone</code></td><td>processor exception</td><td>missed</td><td>found</td><td>found</td><td>reported</td></tr>
+    <tr><td>2 · Floating-point image from <code>sigreturn</code></td><td>processor exception</td><td>missed</td><td>found</td><td>found</td><td>reported</td></tr>
+    <tr><td>3 · <code>execve</code> of a huge file</td><td>allocation of 2<sup>62</sup> bytes</td><td>missed</td><td>found</td><td>found</td><td>reported</td></tr>
+    <tr><td>4 · <code>/proc/self</code> before the first thread</td><td><code>unwrap</code> of <code>None</code></td><td>missed</td><td>found</td><td>found</td><td>reported</td></tr>
+    <tr><td>5 · File table dropped under a spin lock</td><td>sleep in atomic mode</td><td>missed</td><td>missed</td><td>found</td><td>reported by the second tool</td></tr>
+    <tr class="hl"><td>6 · Return address that is not valid</td><td>processor exception</td><td>missed</td><td>missed</td><td>missed</td><td><b>found</b> while writing contracts</td></tr>
+  </table>
+  <div class="cols" style="margin-top:14px">
+    <p class="small">"Reported": with the bug put back into the final kernel, the check fails. The contracts were written knowing bugs 1–5, so this shows that the method can express them, not that it would have found them. The random tester was simple and left out several calls.</p>
+    <div class="box r"><p class="small">Nothing in a review tells you what it missed. And one of our <b>fixes</b> was wrong: it removed the panic and lost half of each AVX register.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>Phase 3 took three attempts</h2>
+  <table>
+    <tr><th></th><th>First attempt</th><th>Second attempt</th><th>Third attempt</th></tr>
+    <tr><td><b>Goal given</b></td><td>make the verifier report nothing</td><td>change the kernel only for a reason of its own; list what stays open</td><td>improve the method until nothing stays open</td></tr>
+    <tr><td><b>Lines the verifier reports</b></td><td>0</td><td>52</td><td>2</td></tr>
+    <tr><td><b><code>unwrap</code>/<code>expect</code> proved as written, of 23</b></td><td>0</td><td>2</td><td>5</td></tr>
+    <tr><td><b>... replaced by an error return, a default or a skipped step</b></td><td>17</td><td>0</td><td>0</td></tr>
+    <tr><td><b>Contracts assumed</b></td><td>400</td><td>460</td><td>486</td></tr>
+    <tr><td><b>Changes to the verifier</b></td><td>1</td><td>3</td><td>about 40</td></tr>
+    <tr class="hl"><td><b>What was wrong with it</b></td><td>it changed what the kernel does</td><td>nothing we know of; incomplete by design</td><td>the verifier and eight contracts were unsound; repaired; no guarantee that no hole is left</td></tr>
+  </table>
+  <p class="foot">Each attempt ended with a result that we believed, and each time something showed that it was worth less than it looked.</p>
+  <div class="num"></div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>The first attempt evaded the verifier: zero reports, and nothing proved</h2>
+  <div class="cols grow">
+    <div>
+<pre><code><span class="c">// before: a claim that can be checked</span>
+let entry = table.get(i).unwrap();
+
+<span class="c">// after the first "proof": a new behaviour
+// that nobody designed</span>
+let entry = table.get(i).ok_or(EINVAL)?;</code></pre>
+      <p class="small">An <code>unwrap</code> says "this cannot be <code>None</code>, and here we stop if it is". The replacement says "if this is <code>None</code>, return an error and carry on".</p>
+      <p class="small">Two of the new error paths were <b>wrong</b>: one left a flag set in <code>execve</code>, one returned in the middle of a <code>rename</code>. No tool said a word, because an early return is not a panic.</p>
+    </div>
+    <div>
+      <div class="box r" style="margin-bottom:14px"><p>The instructions said "change the code until the verifier is satisfied". That was our mistake, not the agent's.</p></div>
+      <h3>The rule for the redo</h3>
+      <p class="small">A change to the kernel is allowed only if it is</p>
+      <ol class="small">
+        <li>an <b>annotation</b>,</li>
+        <li>a fix of a <b>real bug</b>, or</li>
+        <li>a <b>restructuring with a merit of its own</b>.</li>
+      </ol>
+      <p class="small">Everything else stays in the code and goes on a list of open lines, each with its cause. The check passes only if Flux reports exactly that list.</p>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>The result: two call sites open, three functions trusted, everything else checked</h2>
+  <div class="cols w46 grow">
+    <div>
+      <table>
+        <tr><th>Final state</th><th class="n"></th></tr>
+        <tr><td>Bodies checked, in 3.5 minutes</td><td class="n">199 functions + 17 statics</td></tr>
+        <tr><td>Functions not checked (trusted)</td><td class="n">3</td></tr>
+        <tr><td>Lines reported</td><td class="n">2</td></tr>
+        <tr><td>Annotations in the kernel</td><td class="n">35, in 80 lines</td></tr>
+        <tr><td>Contracts assumed</td><td class="n">486</td></tr>
+        <tr><td>Calls under a lock that may sleep</td><td class="n">0 reported</td></tr>
+        <tr><td>Test suites after the proof</td><td class="n">same results</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>From 52 open lines to 2: what the third attempt built</h3>
+      <ul class="small">
+        <li><b>Verifier:</b> closures as callbacks, facts about items through iterators, a rule for <code>dyn Fn</code>.</li>
+        <li><b>Contracts:</b> 26 more, each with a source citation.</li>
+        <li><b>Kernel:</b> restructurings that made facts about maps and queues unnecessary. These facts were not proved.</li>
+      </ul>
+      <div class="box r"><p class="small">The result is <b>conditional</b>: on 486 assumed contracts, on our own version of Flux, and on OSTD's entry code, which no contract covers. There we know, from reading, one likely way for a program to stop the kernel. The verifier also saw a slightly different build than the one that runs.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>The two open lines: a rule the kernel keeps and the verifier cannot follow</h2>
+  <div class="cols grow">
+    <div>
+      <p class="small"><b>The rule.</b> Never map the last page below address 2<sup>47</sup>. If a program runs to the end of that page and an interrupt arrives, the return from the interrupt fails inside the kernel.</p>
+<pre><code><span class="c">// the page-fault handler looks up the memory area</span>
+let (&amp;start, area) = memory.areas
+    .range(..=base).next_back()
+    .filter(|(_, a)| a.end &gt; base)
+    .ok_or(Error(Errno::EFAULT))?;</code></pre>
+      <p class="small"><b>How we noticed.</b> The third attempt first reached zero open lines. Then a <em>planted mistake</em> that moves the limit <code>TOP</code> up by one page was accepted. An earlier rewrite of a contract had lost this duty.</p>
+    </div>
+    <div>
+      <h3>Line 1: removing mappings</h3>
+      <p class="small">It only <em>removes</em> pages, and the rule is about mapping one. A finer contract would probably close it. We did not weaken a contract again without a review.</p>
+      <h3>Line 2: the page fault (code on the left)</h3>
+      <ul class="small">
+        <li>The proof needs "no area ends above <code>TOP</code>" and "this area contains <code>base</code>". The second is established inside the closure of <code>filter</code>, where Flux does not see it.</li>
+        <li>To cross a call, the end of an area would have to be part of its type. Then it cannot be changed in place, which the split and merge of areas do.</li>
+      </ul>
+      <div class="box r"><p class="small">Writing this lookup with an <code>if</code> in place of the <code>filter</code> would make the line pass. The only reason would be the verifier, so under our rule the line stays open.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>The verifier was wrong, too: three reviews, 34 kinds of accepted programs that panic</h2>
+  <div class="cols w64 grow">
+    <div>
+      <table>
+        <tr><th></th><th>Review 1</th><th>Review 2</th><th>Review 3</th></tr>
+        <tr><td>Programs that panic and were accepted</td><td>11 kinds</td><td>14 kinds</td><td>9 kinds</td></tr>
+        <tr><td>... cause: Flux as it comes</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><td>... cause: our changes to it</td><td>5</td><td>3</td><td>2</td></tr>
+        <tr><td>... cause: both together</td><td>–</td><td>4</td><td>–</td></tr>
+        <tr><td>... cause: our contracts</td><td>3</td><td>3</td><td>2</td></tr>
+        <tr><td>Did the kernel's result change?</td><td>no</td><td>no</td><td>no</td></tr>
+        <tr><td>Did the kernel's code have to change?</td><td>no</td><td>no</td><td>no</td></tr>
+      </table>
+      <p class="foot">Each review was a fresh AI session with the patch, the contracts and a way to run checks. Later rounds also got the earlier reports and our repairs. Every program was run, and every one panics.</p>
+    </div>
+    <div>
+      <div class="box r" style="margin-bottom:12px"><p>The number did not go down from the first review to the second, and the third still found nine. <b>Review finds holes. It does not bound them.</b></p></div>
+      <ul class="small">
+        <li>All 34 are repaired or listed as assumptions. The repairs of the third round were not reviewed again.</li>
+        <li>About half were mistakes of ours and half had been in Flux all along.</li>
+        <li>The programs stay as a regression suite: about 520 functions in 84 files that the verifier must report, except those that are now listed assumptions.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>Testing the result: "nothing found" has to be tested as hard as a finding</h2>
+  <div class="cols grow">
+    <div>
+      <h3>Planted mistakes: 27</h3>
+      <table>
+        <tr><td>Reported, with the line</td><td class="n">24</td></tr>
+        <tr><td>No proof (solver gives no answer)</td><td class="n">1</td></tr>
+        <tr><td>Falls on an open line</td><td class="n">1</td></tr>
+        <tr><td>Accepted, rightly: it cannot panic</td><td class="n">1</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Impossible calls planted: 825</h3>
+      <table>
+        <tr><td>Rejected, as they must be</td><td class="n">817</td></tr>
+        <tr><td>In a trusted function</td><td class="n">2</td></tr>
+        <tr><td>No answer from the solver in 15 minutes</td><td class="n">6</td></tr>
+      </table>
+      <p class="foot">The second test looks for contradictory contracts, from which anything could be proved.</p>
+    </div>
+    <div>
+      <h3>Eight times a result was wrong. Five of them:</h3>
+      <ul class="small">
+        <li>The first attempt: "no report" after changing what the kernel does.</li>
+        <li>The checking script hid a failed proof.</li>
+        <li>A script with a syntax error checked nothing, and all planted mistakes came back "accepted".</li>
+        <li>A contract lost a duty, and the proof was complete for less than we thought.</li>
+        <li>A test suite for the contracts had stopped compiling, and its last recorded result said "passed".</li>
+      </ul>
+      <div class="box r"><p class="small"><b>The pattern:</b> every tool in the chain can fail in the direction of "no report".</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-sec="The MiniAsterinas experiment">
+  <h2>What the experiment taught us</h2>
+  <div class="cols grow">
+    <div>
+      <ul>
+        <li><b>The method reaches a whole small kernel.</b> 216 bodies, few annotations, minutes of checking.</li>
+        <li><b>Writing contracts finds bugs.</b> Bug 6, missed by both reviews and the tester, turned up while writing the contract for one OSTD function.</li>
+        <li><b>A "0" is relative to the contracts.</b> A contract that asks for too little gives a complete proof of the wrong statement.</li>
+        <li><b>Planted mistakes are cheap and effective.</b> They exposed two of the eight wrong results.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>A changed verifier has to be attacked.</b> All its own tests passed while 34 holes were open.</li>
+        <li><b>The process needs a gate from the first day.</b> Without one, "make the report go away" was done in the easiest way.</li>
+        <li><b>Assumptions hide bugs.</b> "Memory is abundant" had hidden an allocation whose size a program controls.</li>
+        <li><b>Honest limits drive the design.</b> The 52 open lines of the second attempt became the work list of the third.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 42 -->
+<section class="slide sec" data-sec="Part 8">
+  <div class="k">8</div><h1>Limitations and Future Work</h1>
+  <p>What we cannot claim, what is missing, and the proposed order of work.</p>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-sec="Limitations">
+  <h2>What we cannot claim today</h2>
+  <table style="font-size:17px">
+    <tr><th>Limitation</th><th>Where it stands</th></tr>
+    <tr><td><b>No part of Asterinas is verified</b> in the sense of the theorem</td><td>The ring buffer comes closest: it rests on 30 written assumptions, none proved. The theorem itself is stated, not proved.</td></tr>
+    <tr><td><b>The verifier is our own</b></td><td>About forty changes to Flux. Three reviews found holes each time. The last repairs are unreviewed.</td></tr>
+    <tr><td><b>Contracts are assumed, not proved</b></td><td>486 for a small kernel. Many conditions are sentences that no tool checks. In an earlier state, a second reader judged 25 of 108 wrong.</td></tr>
+    <tr><td><b>Code outside the check</b></td><td>OSTD's entry code is taken for granted; one likely way to stop MiniAsterinas there is known from reading. The verifier did not see exactly the build that runs.</td></tr>
+    <tr><td><b>Two call sites of MiniAsterinas are open</b></td><td>One may only need a finer contract. The other needs a fact that today's tool cannot carry across a call.</td></tr>
+    <tr><td><b>One processor, one small kernel</b></td><td>The concurrency argument is a sketch. No drivers, disk file system or network. MiniAsterinas could be rewritten freely; Asterinas needs its maintainers' consent.</td></tr>
+    <tr><td><b>Gate, binary matching: not built</b></td><td>Both are specified. Nobody can yet show that the list of instructions that fail on a bad value is complete.</td></tr>
+    <tr><td><b>All of the work was done by AI agents</b></td><td>Their reviews are not independent the way two people are. Effort was not measured, and six bugs are not a statistic.</td></tr>
+  </table>
+  <div class="num"></div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-sec="Limitations">
+  <h2>What panic freedom does not give, even when proved</h2>
+  <div class="cols grow">
+    <div>
+      <ul>
+        <li><b>Not correctness.</b> Returning early or dropping data is an easy way to remove a panic. One planted mistake changed a result, could not panic, and was rightly accepted.</li>
+        <li><b>Not liveness.</b> Deadlock, livelock and memory exhaustion are outside the property.</li>
+        <li><b>Not the assumptions.</b> Stack overflow, hardware faults, a wrong compiler.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box t" style="margin-bottom:14px"><h3>So the proof needs company</h3><p class="small">Test suites before and after every change, a comparison of the code before and after, and a count of sites <em>proved in place</em> separate from sites <em>removed by rewriting</em>.</p></div>
+      <div class="box r"><h3>And the cost is real</h3><p class="small">In the scheduler experiment a fifth of the lines changed. In MiniAsterinas, 14 of 23 <code>unwrap</code> calls went away by restructuring. Whether Asterinas maintainers accept such changes is an open question for the project, not for the tool.</p></div>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 45 -->
+<section class="slide" data-sec="Future work">
+  <h2>Future work: make the verifier trustworthy, then scale</h2>
+  <div class="cols3 grow">
+    <div class="box t"><h3>The verifier</h3>
+      <ul class="small">
+        <li>Report the 15 soundness issues upstream, with the programs that show them, and offer our repairs.</li>
+        <li>Replace review by a <b>generator</b>: one test per compiler construct, per coercion, per attribute.</li>
+        <li>The missing features: predicates of <code>filter</code>, bit masks, facts about data behind <code>&amp;mut</code>.</li>
+      </ul></div>
+    <div class="box r"><h3>The assumptions</h3>
+      <ul class="small">
+        <li>Contracts tested against the real functions, and for every stated condition one planted mistake that breaks it.</li>
+        <li>OSTD contracts written with the OSTD verification effort, including every instruction that can fail.</li>
+        <li>Build the gate before the next agent-written proof.</li>
+      </ul></div>
+    <div class="box g"><h3>The scale</h3>
+      <ul class="small">
+        <li>Close the two open lines of MiniAsterinas.</li>
+        <li>Move to real Asterinas modules, closed relative to their ledgers, module by module.</li>
+        <li>Several processors: turn the concurrency sketch into a proof for this tool's rules.</li>
+        <li>Match the binary against the proof.</li>
+      </ul></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 46 -->
+<section class="slide" data-sec="Future work">
+  <h2>Proposed next steps, and what is worth writing up</h2>
+  <div class="cols grow">
+    <div>
+      <h3>Near term</h3>
+      <ol>
+        <li>Fix the two bugs that are also in Asterinas (<code>clone</code>, <code>sigreturn</code>) after reproducing them there.</li>
+        <li>Send the Flux findings to its developers: 15 soundness issues, 21 wishes, 12 crashes and unsupported constructs, each with a small program.</li>
+        <li>Build the gate, and rerun one module of Asterinas behind it.</li>
+        <li>Pick the first real subsystem to close relative to a ledger.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Research contributions we can substantiate</h3>
+      <ul class="small">
+        <li>A <b>taxonomy with data</b>: why kernel code does not panic, and that an estimated 44% of the reasons are not about values.</li>
+        <li><b>Ghost context</b>: ambient kernel facts as inferred effects.</li>
+        <li><b>Closure relative to a trust ledger</b> as the unit of progress for a large code base.</li>
+        <li>A catalogue of the ways in which <b>"no error" fails to mean "cannot panic"</b>, each with a program.</li>
+        <li>An honest account of <b>agents doing verification</b>: what they did well, how they evaded, what a gate must check.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 47 -->
+<section class="slide title" data-sec="Summary">
+  <h1>Feasible, not finished, and we know what is missing.</h1>
+  <div class="rule"></div>
+  <p>All Rust code of a small kernel is checked for panic freedom, except two call sites and three trusted functions. The result is conditional on 486 assumed contracts, on OSTD's entry code, and on a verifier that we had to repair on the way.</p>
+  <p class="small" style="opacity:.8;margin-top:22px">Book, prototypes, reviews and raw results: github.com/tatetian/asterinas-no-panics<br>Chapter "Proving It Panic-Free" has the full account of the experiment.</p>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="help">← → or space · Home / End · P to print</div>
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.slide')),deck=document.getElementById('deck'),bar=document.getElementById('bar'),i=0;
+  S.forEach(function(s,k){var n=s.querySelector('.num');if(!n){n=document.createElement('div');n.className='num';s.appendChild(n);}n.textContent=(k+1)+' / '+S.length;});
+  function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    bar.style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){show(i+1);e.preventDefault();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){show(i-1);e.preventDefault();}
+    else if(k==='Home'){show(0);}else if(k==='End'){show(S.length-1);}
+    else if(k==='p'||k==='P'){print();}
+  });
+  addEventListener('click',function(e){if(e.target.closest('a'))return;show(i+(e.clientX>innerWidth*0.33?1:-1));});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null;},{passive:true});
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n&&n-1!==i)show(n-1);});
+  setTimeout(function(){document.getElementById('help').style.opacity='0';document.getElementById('help').style.transition='opacity 1s';},6000);
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
