@@ -7,31 +7,36 @@ use crate::{
     process::{self, Thread},
 };
 
+#[cfg_attr(
+    flux,
+    flux::qualifiers(crate::hints::AtMost2, crate::hints::AtMost3, crate::hints::AtLeast3)
+)]
 pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let vm = t.vm();
     match n {
         115 | 116 => {
+            let [size, list, ..] = a;
             if n == 116 {
                 if t.process.state.lock().uid[1] != 0 {
                     return_errno!(EPERM);
                 }
-                if a[0] > 65536 {
+                if size > 65536 {
                     return_errno!(EINVAL);
                 }
                 let mut groups = Vec::new();
-                for i in 0..a[0] {
-                    groups.push(vm.load::<u32>(a[1] + i * 4)?);
+                for i in 0..size {
+                    groups.push(vm.load::<u32>(list + i * 4)?);
                 }
                 *t.process.groups.lock() = groups;
                 return Ok(0);
             }
             let groups = t.process.groups.lock();
-            if a[0] != 0 {
-                if a[0] < groups.len() {
+            if size != 0 {
+                if size < groups.len() {
                     return_errno!(EINVAL);
                 }
                 for (i, group) in groups.iter().enumerate() {
-                    vm.store(a[1] + i * 4, group)?;
+                    vm.store(list + i * 4, group)?;
                 }
             }
             Ok(groups.len())
@@ -46,6 +51,7 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             } as usize)
         }
         105 | 106 | 113 | 114 | 117 | 119 => {
+            let [real_or_id, effective_id, saved_id, ..] = a;
             let mut state = t.process.state.lock();
             let root = state.uid[1] == 0;
             let ids = if [106, 114, 119].contains(&n) {
@@ -57,13 +63,13 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             let requested = match n {
                 105 | 106 => {
                     if root {
-                        [a[0]; 3]
+                        [real_or_id; 3]
                     } else {
-                        [usize::MAX, a[0], usize::MAX]
+                        [usize::MAX, real_or_id, usize::MAX]
                     }
                 }
-                113 | 114 => [a[0], a[1], usize::MAX],
-                _ => [a[0], a[1], a[2]],
+                113 | 114 => [real_or_id, effective_id, usize::MAX],
+                _ => [real_or_id, effective_id, saved_id],
             };
             for id in requested {
                 if id as u32 != u32::MAX && !root && !old.contains(&(id as u32)) {
@@ -76,7 +82,8 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
                 }
             }
             if [113, 114].contains(&n)
-                && (a[0] as u32 != u32::MAX || a[1] as u32 != u32::MAX && a[1] as u32 != old[0])
+                && (real_or_id as u32 != u32::MAX
+                    || effective_id as u32 != u32::MAX && effective_id as u32 != old[0])
             {
                 ids[2] = ids[1];
             }
@@ -87,19 +94,20 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
                 let state = t.process.state.lock();
                 if n == 118 { state.uid } else { state.gid }
             };
-            vm.store(a[0], &ids[0])?;
-            vm.store(a[1], &ids[1])?;
-            vm.store(a[2], &ids[2])?;
+            for i in 0..3 {
+                vm.store(a[i], &ids[i])?;
+            }
             Ok(0)
         }
         109 | 121 | 124 => {
-            if n == 109 && (a[0] as i32) < 0 {
+            let [requested_pid, requested_pgid, ..] = a;
+            if n == 109 && (requested_pid as i32) < 0 {
                 return_errno!(EINVAL);
             }
-            let pid = if a[0] == 0 {
+            let pid = if requested_pid == 0 {
                 t.process.pid
             } else {
-                a[0] as u32
+                requested_pid as u32
             };
             let process = process::PROCESSES
                 .lock()
@@ -107,8 +115,12 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
                 .cloned()
                 .ok_or(Error(Errno::ESRCH))?;
             if n == 109 {
-                let pgid = if a[1] == 0 { pid } else { a[1] as u32 };
-                if (a[1] as i32) < 0 {
+                let pgid = if requested_pgid == 0 {
+                    pid
+                } else {
+                    requested_pgid as u32
+                };
+                if (requested_pgid as i32) < 0 {
                     return_errno!(EINVAL);
                 }
                 let sid = t.process.state.lock().sid;
@@ -150,14 +162,17 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
         }
         97 | 160 | 302 => {
             let (resource, new, old) = if n == 302 {
-                if a[0] != 0 && a[0] != t.process.pid as usize {
+                let [pid, resource, new_limit, old_limit, ..] = a;
+                if pid != 0 && pid != t.process.pid as usize {
                     return_errno!(ESRCH);
                 }
-                (a[1], a[2], a[3])
+                (resource, new_limit, old_limit)
             } else if n == 97 {
-                (a[0], 0, a[1])
+                let [resource, rlim, ..] = a;
+                (resource, 0, rlim)
             } else {
-                (a[0], a[1], 0)
+                let [resource, rlim, ..] = a;
+                (resource, rlim, 0)
             };
             if resource >= 16 {
                 return_errno!(EINVAL);
@@ -182,6 +197,7 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             Ok(0)
         }
         99 => {
+            let [info, ..] = a;
             let mut data = [0u64; 14];
             data[0] = crate::time::now() / 1_000_000_000;
             let (total, free) = crate::fs::proc::memory();
@@ -189,66 +205,72 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             data[5] = free as u64;
             data[10] = process::PROCESSES.lock().len() as u64;
             data[13] = 1;
-            vm.store(a[0], &data)?;
+            vm.store(info, &data)?;
             Ok(0)
         }
         135 => {
+            let [persona, ..] = a;
             let mut state = t.process.state.lock();
             let old = state.personality;
-            if a[0] as u32 != u32::MAX {
-                state.personality = a[0] as u32;
+            if persona as u32 != u32::MAX {
+                state.personality = persona as u32;
             }
             Ok(old as usize)
         }
-        157 => match a[0] {
-            36 => {
-                t.process.subreaper.store(a[1] != 0, Ordering::Release);
-                Ok(0)
-            }
-            37 => {
-                vm.store(
-                    a[1],
-                    &u32::from(t.process.subreaper.load(Ordering::Acquire)),
-                )?;
-                Ok(0)
-            }
-            15 => {
-                let mut name = [0u8; 16];
-                for i in 0..15 {
-                    let byte = vm.load(a[1] + i)?;
-                    name[i] = byte;
-                    if byte == 0 {
-                        break;
-                    }
+        157 => {
+            let [op, value_or_addr, ..] = a;
+            match op {
+                36 => {
+                    t.process
+                        .subreaper
+                        .store(value_or_addr != 0, Ordering::Release);
+                    Ok(0)
                 }
-                *t.name.lock() = name;
-                Ok(0)
-            }
-            16 => {
-                vm.store(a[1], &*t.name.lock())?;
-                Ok(0)
-            }
-            1 => {
-                if a[1] > 64 {
+                37 => {
+                    vm.store(
+                        value_or_addr,
+                        &u32::from(t.process.subreaper.load(Ordering::Acquire)),
+                    )?;
+                    Ok(0)
+                }
+                15 => {
+                    let mut name = [0u8; 16];
+                    for (i, byte) in name.iter_mut().take(15).enumerate() {
+                        *byte = vm.load(value_or_addr + i)?;
+                        if *byte == 0 {
+                            break;
+                        }
+                    }
+                    *t.name.lock() = name;
+                    Ok(0)
+                }
+                16 => {
+                    vm.store(value_or_addr, &*t.name.lock())?;
+                    Ok(0)
+                }
+                1 => {
+                    if value_or_addr > 64 {
+                        return_errno!(EINVAL);
+                    }
+                    t.pdeath.store(value_or_addr as u32, Ordering::Relaxed);
+                    Ok(0)
+                }
+                2 => {
+                    vm.store(value_or_addr, &t.pdeath.load(Ordering::Relaxed))?;
+                    Ok(0)
+                }
+                _ => {
                     return_errno!(EINVAL);
                 }
-                t.pdeath.store(a[1] as u32, Ordering::Relaxed);
-                Ok(0)
             }
-            2 => {
-                vm.store(a[1], &t.pdeath.load(Ordering::Relaxed))?;
-                Ok(0)
-            }
-            _ => {
-                return_errno!(EINVAL);
-            }
-        },
+        }
         309 => {
-            if a[0] != 0 {
-                vm.store(a[0], &0u32)?;
+            let [cpu, node, ..] = a;
+            if cpu != 0 {
+                vm.store(cpu, &0u32)?;
             }
-            if a[1] != 0 {
-                vm.store(a[1], &0u32)?;
+            if node != 0 {
+                vm.store(node, &0u32)?;
             }
             Ok(0)
         }

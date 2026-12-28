@@ -12,7 +12,7 @@ assert collections.Counter(ids)==collections.Counter(r['id'] for r in rows)
 assert len(set(ids))==len(ids)
 for r in rows:
  assert set(r)=={'id','function','category','condition','source','note'}
- assert r['category'] in {'LIB','OSTD','FMT','GEN','MEM','CTX'}
+ assert r['category'] in {'LIB','OSTD','FMT','GEN','MEM','CTX','UB'}
  for ref in r['source'].split('; '):
   file,lineno=ref.rsplit(':',1)
   if file.startswith('library/'):p=sysroot/file

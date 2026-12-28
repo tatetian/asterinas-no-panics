@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 //! VMAs and resident pages. The VM mutex serializes faults, COW and VMA edits.
+use alloc::collections::btree_map::Entry;
+
 use ostd::mm::{CachePolicy, FrameAllocOptions, PageFlags, PageProperty, VmSpace};
 use ostd_pod::Pod;
 
@@ -56,10 +58,10 @@ pub fn round(value: usize) -> Result<usize> {
 }
 
 pub fn new_frame() -> Result<UFrame> {
-    let frame = FrameAllocOptions::new()
+    Ok(FrameAllocOptions::new()
         .alloc_frame()
-        .map_err(|_| Error(Errno::ENOMEM))?;
-    Ok(UFrame::from(frame))
+        .map_err(|_| Error(Errno::ENOMEM))?
+        .into())
 }
 
 /// One mapped interval with permissions and optional file backing.
@@ -214,9 +216,6 @@ impl AddressSpace {
         if start == end {
             return Ok(());
         }
-        if start > end || end > TOP || start % PAGE != 0 || end % PAGE != 0 {
-            return_errno!(EINVAL);
-        }
         let guard = ostd::task::disable_preempt();
         let mut cursor = self.space.cursor_mut(&guard, &(start..end))?;
         cursor.unmap(end - start);
@@ -312,20 +311,22 @@ impl AddressSpace {
                 return_errno!(ENXIO);
             }
         }
-        if !memory.pages.contains_key(&base) {
-            let (frame, cow) = if let Some(file) = &area.file {
-                (
-                    file.inner
-                        .lock()
-                        .page((area.offset + base - start) / PAGE)?,
-                    !area.shared,
-                )
-            } else {
-                (new_frame()?, false)
-            };
-            memory.pages.insert(base, Resident { frame, cow });
-        }
-        let page = memory.pages.get_mut(&base).ok_or(Error(Errno::EFAULT))?;
+        let page = match memory.pages.entry(base) {
+            Entry::Occupied(resident) => resident.into_mut(),
+            Entry::Vacant(vacant) => {
+                let (frame, cow) = if let Some(file) = &area.file {
+                    (
+                        file.inner
+                            .lock()
+                            .page((area.offset + base - start) / PAGE)?,
+                        !area.shared,
+                    )
+                } else {
+                    (new_frame()?, false)
+                };
+                vacant.insert(Resident { frame, cow })
+            }
+        };
         if page.cow && access & 2 != 0 {
             let frame = new_frame()?;
             let mut bytes = [0; PAGE];
@@ -337,16 +338,6 @@ impl AddressSpace {
         if page.cow {
             prot &= !2;
         }
-        let frame = page.frame.clone();
-        self.map_page(base, &frame, prot)?;
-        Ok(frame)
-    }
-
-    /// Replaces the translation of one page.
-    fn map_page(&self, base: usize, frame: &UFrame, prot: u8) -> Result<()> {
-        if base % PAGE != 0 || base >= TOP {
-            return_errno!(EFAULT);
-        }
         let guard = ostd::task::disable_preempt();
         let mut cursor = self.space.cursor_mut(&guard, &(base..base + PAGE))?;
         cursor.unmap(PAGE);
@@ -354,23 +345,13 @@ impl AddressSpace {
         cursor.flusher().sync_tlb_flush();
         cursor.jump(base)?;
         cursor.map(
-            frame.clone(),
+            page.frame.clone(),
             PageProperty::new_user(
                 PageFlags::from_bits_truncate(prot) | PageFlags::ACCESSED | PageFlags::DIRTY,
                 CachePolicy::Writeback,
             ),
         );
-        Ok(())
-    }
-
-    /// Switches this CPU to the address space.
-    ///
-    /// Trusted: Flux cannot give a contract to a method whose receiver is `&Arc<Self>`. OSTD's
-    /// function needs its per-CPU data to be initialized, and frees no kernel object of ours.
-    #[cfg_attr(flux, flux::trusted)]
-    #[cfg_attr(flux, flux::no_panic)]
-    pub fn activate(&self, guard: &ostd::irq::DisabledLocalIrqGuard) {
-        self.space.activate(guard);
+        Ok(page.frame.clone())
     }
 
     pub fn fault(&self, addr: usize, access: u8) -> Result<()> {
@@ -429,10 +410,8 @@ impl AddressSpace {
 
     pub fn load<T: Pod>(&self, addr: usize) -> Result<T> {
         let mut value = T::new_zeroed();
-        match self.read(addr, value.as_mut_bytes()) {
-            Ok(()) => Ok(value),
-            Err(error) => Err(error),
-        }
+        self.read(addr, value.as_mut_bytes())?;
+        Ok(value)
     }
 
     pub fn store<T: Pod>(&self, addr: usize, value: &T) -> Result<()> {
@@ -448,7 +427,7 @@ impl AddressSpace {
             let mut chunk = vec![0; count];
             self.read(at, &mut chunk)?;
             if let Some(end) = chunk.iter().position(|b| *b == 0) {
-                bytes.extend_from_slice(chunk.get(..end).ok_or(Error(Errno::EFAULT))?);
+                bytes.extend_from_slice(&chunk[..end]);
                 return String::from_utf8(bytes).map_err(|_| Error(Errno::EINVAL));
             }
             bytes.extend_from_slice(&chunk);
@@ -560,8 +539,10 @@ impl AddressSpace {
             .any(|(&b, a)| b < end && a.end > old_end && b >= old_end)
             || area.end > old_end;
         if flags & (MREMAP_FIXED | MREMAP_DONTUNMAP) == 0 && !occupied {
+            // `area` is the part of the mapping that starts at `old`.
             memory.split(old);
-            memory.areas.get_mut(&old).ok_or(Error(Errno::EFAULT))?.end = end;
+            area.end = end;
+            memory.areas.insert(old, area);
             return Ok(old);
         }
         if flags & MREMAP_MAYMOVE == 0 {
@@ -588,14 +569,11 @@ impl AddressSpace {
             return_errno!(EINVAL);
         }
         self.remove_locked(&mut memory, destination, new_end)?;
-        let kept = old_end.min(old + new_len);
-        let mut pages = Vec::new();
-        for (&at, page) in memory.pages.range(old..) {
-            if at >= kept {
-                break;
-            }
-            pages.push((destination + at - old, page.clone()));
-        }
+        let pages: Vec<_> = memory
+            .pages
+            .range(old..old_end.min(old + new_len))
+            .map(|(&at, page)| (destination + at - old, page.clone()))
+            .collect();
         if old_len != 0 {
             if flags & MREMAP_DONTUNMAP != 0 {
                 memory
@@ -608,9 +586,7 @@ impl AddressSpace {
         }
         area.end = new_end;
         memory.areas.insert(destination, area);
-        for (at, page) in pages {
-            memory.pages.insert(at, page);
-        }
+        memory.pages.extend(pages);
         Ok(destination)
     }
 
@@ -662,14 +638,14 @@ impl AddressSpace {
         memory.areas = parent.areas.clone();
         memory.brk = parent.brk;
         memory.heap = parent.heap;
-        let areas = parent.areas.clone();
-        for (&addr, page) in parent.pages.iter_mut() {
-            if !areas
-                .range(..=addr)
-                .next_back()
-                .ok_or(Error(Errno::EFAULT))?
-                .1
-                .shared
+        let Memory { areas, pages, .. } = &mut *parent;
+        for (&start, area) in areas.iter() {
+            if area.shared {
+                continue;
+            }
+            for (_, page) in pages
+                .range_mut(start..)
+                .take_while(|(addr, _)| **addr < area.end)
             {
                 page.cow = true;
             }
@@ -687,18 +663,13 @@ impl AddressSpace {
 }
 
 impl Memory {
+    /// Joins neighbouring areas that describe one mapping.
     fn merge(&mut self) {
-        let mut last = None;
-        let keys: Vec<_> = self.areas.keys().copied().collect();
-        for start in keys {
-            if let Some(previous) = last {
-                let Some(left) = self.areas.get(&previous) else {
-                    last = Some(start);
-                    continue;
-                };
-                let Some(right) = self.areas.get(&start) else {
-                    continue;
-                };
+        let mut merged: BTreeMap<usize, Vma> = BTreeMap::new();
+        for (start, right) in core::mem::take(&mut self.areas) {
+            if let Some(mut last) = merged.last_entry() {
+                let previous = *last.key();
+                let left = last.get_mut();
                 let same_file = match (&left.file, &right.file) {
                     (None, None) => true,
                     (Some(a), Some(b)) => {
@@ -712,29 +683,22 @@ impl Memory {
                     && left.shared == right.shared
                     && same_file
                 {
-                    if let Some(right) = self.areas.remove(&start) {
-                        if let Some(left) = self.areas.get_mut(&previous) {
-                            left.end = right.end;
-                        } else {
-                            self.areas.insert(start, right);
-                        }
-                    }
+                    left.end = right.end;
                     continue;
                 }
             }
-            last = Some(start);
+            merged.insert(start, right);
         }
+        self.areas = merged;
     }
 
     fn split(&mut self, point: usize) {
-        if let Some((&start, area)) = self.areas.range(..point).next_back() {
+        if let Some((&start, area)) = self.areas.range_mut(..point).next_back() {
             if area.end > point {
                 let mut tail = area.clone();
                 tail.offset += point - start;
-                if let Some(left) = self.areas.get_mut(&start) {
-                    left.end = point;
-                    self.areas.insert(point, tail);
-                }
+                area.end = point;
+                self.areas.insert(point, tail);
             }
         }
     }

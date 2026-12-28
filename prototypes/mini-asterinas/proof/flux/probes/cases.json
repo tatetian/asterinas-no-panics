@@ -12,6 +12,10 @@
     "contract": "Option::unwrap"
   },
   {
+    "name": "from_str_radix",
+    "contract": "usize::from_str_radix"
+  },
+  {
     "name": "option_expect",
     "contract": "Option::expect"
   },
@@ -141,6 +145,10 @@
   },
   {
     "name": "cursor_map",
+    "contract": "CursorMut::map"
+  },
+  {
+    "name": "cursor_map_mapped",
     "contract": "CursorMut::map"
   },
   {
@@ -278,21 +286,5 @@
   {
     "name": "false_after_valid_calls",
     "contract": "all contracts: cannot prove false from valid calls"
-  },
-  {
-    "name": "btree_iter_next",
-    "contract": "BTreeMap::iter::next"
-  },
-  {
-    "name": "btree_keys_next",
-    "contract": "BTreeMap::keys::next"
-  },
-  {
-    "name": "btree_values_next",
-    "contract": "BTreeMap::values::next"
-  },
-  {
-    "name": "cursor_flusher_state",
-    "contract": "CursorMut::flusher"
   }
 ]

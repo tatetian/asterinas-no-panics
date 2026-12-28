@@ -28,6 +28,7 @@ pub struct FsContext {
 }
 
 /// Process-wide resources retained in the PID table until reaping.
+#[cfg_attr(flux, flux::refined_by())]
 pub struct Process {
     pub pid: u32,
     pub cpu: [AtomicU64; 2],
@@ -40,6 +41,9 @@ pub struct Process {
     pub actions: Arc<Mutex<[[usize; 4]; 64]>>,
     pub killed: AtomicI32,
     pub stopped: AtomicBool,
+    /// The three interval timers (real, virtual, profiling), then the POSIX timers.
+    /// The verifier checks that the first three are always there.
+    #[cfg_attr(flux, flux::field(SpinLock<Vec<crate::time::Timer>{n: n >= 3}>))]
     pub timer: SpinLock<Vec<crate::time::Timer>>,
     pub fs: Arc<Mutex<FsContext>>,
     pub subreaper: AtomicBool,
@@ -130,31 +134,16 @@ impl Thread {
 }
 
 /// The thread behind a task, or `None` for a task that is not a thread (boot and the workers).
-///
-/// Trusted: Flux cannot give a contract to the methods of `dyn Any`, which only compare type
-/// identifiers.
-#[cfg_attr(flux, flux::trusted)]
-#[cfg_attr(flux, flux::no_panic)]
 pub fn thread_of(task: &Task) -> Option<&Arc<Thread>> {
     task.data().downcast_ref::<Arc<Thread>>()
 }
 
-/// The running thread, if the running task is one.
-pub fn current() -> Option<Arc<Thread>> {
+/// The running thread, or `None` in a task that is not a thread (boot and the workers).
+///
+/// Code that runs on behalf of a thread does not ask: it is given the thread as a parameter.
+pub fn try_current() -> Option<Arc<Thread>> {
     let task = Task::current()?;
-    let thread = thread_of(&task)?;
-    Some(thread.clone())
-}
-
-/// A resource limit of the running thread. A task that is not a thread has none.
-pub fn limit(index: usize) -> usize {
-    let Some(thread) = current() else {
-        return usize::MAX;
-    };
-    let limits = thread.process.limits.lock();
-    limits
-        .get(index)
-        .map_or(usize::MAX, |limit| limit[0] as usize)
+    thread_of(&task).cloned()
 }
 
 pub fn save(guard: &DisabledLocalIrqGuard) {
@@ -172,7 +161,7 @@ pub fn restore(guard: &DisabledLocalIrqGuard) {
     if let Some(task) = Task::current()
         && let Some(thread) = thread_of(&task)
     {
-        thread.vm().activate(guard);
+        thread.vm().space.activate(guard);
         let arch = thread.arch.disable_irq().lock();
         arch.fs.load();
         arch.gs.load(guard);
@@ -186,7 +175,7 @@ impl UserModeHooks for Thread {
     }
 
     fn pre_user_run(&self, guard: &DisabledLocalIrqGuard) {
-        self.vm().activate(guard);
+        self.vm().space.activate(guard);
     }
 }
 
@@ -220,14 +209,29 @@ fn spawn(thread: Arc<Thread>, context: UserContext) -> Result<()> {
     Ok(())
 }
 
+/// Takes the exception that made the last `execute` return.
+///
+/// Trusted: the signature says that there is one exactly if `execute` returned
+/// `ReturnReason::UserException`, which is what OSTD's documentation promises. The verifier
+/// cannot follow this fact through the `&mut UserContext` that `context_mut` hands out.
+#[cfg_attr(flux, flux::trusted)]
+#[cfg_attr(flux, flux::no_panic)]
+#[cfg_attr(
+    flux,
+    flux::sig(fn(user: &mut UserMode[@u]) -> Option<CpuException>[u.exc] ensures user: UserMode)
+)]
+fn take_exception(user: &mut UserMode) -> Option<CpuException> {
+    user.context_mut().take_exception()
+}
+
 /// Reports a fault to the thread that caused it. Returns true if that ended the thread.
+#[cfg_attr(
+    flux,
+    flux::sig(fn(thread: &Arc<Thread>, signal: usize{1 <= signal && signal <= 64}, code: i32, addr: usize) -> bool)
+)]
 fn raise_fault(thread: &Arc<Thread>, signal: usize, code: i32, addr: usize) -> bool {
     let blocked = thread.signals.lock().mask & (1 << (signal - 1)) != 0;
-    let ignored = match thread.process.actions.lock().get(signal - 1) {
-        Some(action) => action[0] == 1,
-        None => false,
-    };
-    if blocked || ignored {
+    if blocked || thread.process.actions.lock()[signal - 1][0] == 1 {
         exit(thread, signal as i32, true);
         return true;
     }
@@ -250,7 +254,7 @@ fn run(thread: Arc<Thread>, context: UserContext) {
         {
             let wait = crate::wait::Registration::new(None);
             if thread.process.stopped.load(Ordering::Acquire) && !crate::signal::pending(&thread) {
-                wait.wait();
+                wait.wait(&thread);
                 continue;
             }
         }
@@ -273,9 +277,7 @@ fn run(thread: Arc<Thread>, context: UserContext) {
                 }
             }
             ReturnReason::UserException => {
-                let Some(exception) = user.context_mut().take_exception() else {
-                    continue;
-                };
+                let exception = take_exception(&mut user).unwrap();
                 let (signal, code, addr) = match exception {
                     CpuException::PageFault(info) => {
                         let bits = info.error_code.bits();
@@ -324,7 +326,7 @@ pub fn boot() -> Result<()> {
         .find_map(|s| s.strip_prefix("init="))
         .unwrap_or("/init");
     let mut args = vec![path.to_string()];
-    args.extend(arguments.split_whitespace().map(|word| word.to_string()));
+    args.extend(arguments.split_whitespace().map(ToString::to_string));
     let (vm, context) = elf::load("/", path, args, vec!["PATH=/bin:/test".to_string()])?;
     let process = Arc::new(Process {
         pid: 1,
@@ -434,7 +436,7 @@ pub fn clone_task(
     if flags & CLONE_VFORK != 0 {
         let wait = crate::wait::Registration::new(None);
         while process.state.lock().status.is_none() && Arc::ptr_eq(&process.vm.lock(), &shared_vm) {
-            wait.wait();
+            wait.wait(thread);
         }
     }
     Ok(pid as usize)
@@ -486,16 +488,12 @@ pub fn exit(thread: &Thread, status: i32, group: bool) {
     *thread.process.vm.lock() = AddressSpace::new();
     thread.process.state.lock().status = Some(status);
     crate::wait::notify();
-    let orphans = {
-        let threads = THREADS.lock();
-        let mut orphans = Vec::new();
-        for candidate in threads.values() {
-            if candidate.process.parent.load(Ordering::Relaxed) == thread.process.pid {
-                orphans.push(candidate.clone());
-            }
-        }
-        orphans
-    };
+    let orphans: Vec<_> = THREADS
+        .lock()
+        .values()
+        .filter(|t| t.process.parent.load(Ordering::Relaxed) == thread.process.pid)
+        .cloned()
+        .collect();
     for child in orphans {
         let signal = child.pdeath.load(Ordering::Relaxed);
         if signal != 0 {
@@ -535,6 +533,10 @@ pub fn exit(thread: &Thread, status: i32, group: bool) {
 }
 
 /// Registers before inspecting child exit and job-control events.
+#[cfg_attr(
+    flux,
+    flux::qualifiers(crate::hints::AtMost2, crate::hints::AtMost3, crate::hints::AtLeast3)
+)]
 pub fn wait(
     thread: &Thread,
     pid: i32,
@@ -554,16 +556,13 @@ pub fn wait(
             write_wait_status(thread, address, info, id, status)?;
             if reap && options & WNOWAIT == 0 {
                 if let Some(child) = table.remove(&id) {
-                    thread.process.children_cpu[0].fetch_add(
-                        child.cpu[0].load(Ordering::Relaxed)
-                            + child.children_cpu[0].load(Ordering::Relaxed),
-                        Ordering::Relaxed,
-                    );
-                    thread.process.children_cpu[1].fetch_add(
-                        child.cpu[1].load(Ordering::Relaxed)
-                            + child.children_cpu[1].load(Ordering::Relaxed),
-                        Ordering::Relaxed,
-                    );
+                    for i in 0..2 {
+                        thread.process.children_cpu[i].fetch_add(
+                            child.cpu[i].load(Ordering::Relaxed)
+                                + child.children_cpu[i].load(Ordering::Relaxed),
+                            Ordering::Relaxed,
+                        );
+                    }
                 }
             }
             return Ok(id as usize);
@@ -581,12 +580,12 @@ pub fn wait(
         if crate::signal::pending(thread) {
             return_errno!(EINTR);
         }
-        wait.wait();
+        wait.wait(thread);
     }
 }
 
 /// Commits exec only after other threads have released their old user state.
-pub fn exec(t: &Thread, vm: Arc<AddressSpace>) -> Result<()> {
+pub fn exec(t: &Arc<Thread>, vm: Arc<AddressSpace>) -> Result<()> {
     {
         let _threads = THREADS.lock();
         t.process
@@ -604,20 +603,20 @@ pub fn exec(t: &Thread, vm: Arc<AddressSpace>) -> Result<()> {
         {
             break;
         }
-        wait.wait();
+        wait.wait(t);
     }
     if t.tid() != t.process.pid {
+        // The calling thread becomes the leader: it moves to the key of the process.
         let mut threads = THREADS.lock();
-        let thread = threads.remove(&t.tid()).ok_or(Error(Errno::ESRCH))?;
+        threads.remove(&t.tid());
         t.tid.store(t.process.pid, Ordering::Relaxed);
-        threads.insert(t.tid(), thread);
+        threads.insert(t.tid(), t.clone());
     }
     crate::time::reset(&t.process, false);
     let mut files = t.files().lock().clone();
-    let pid = t.process.pid;
     files.entries.retain(|_, fd| {
         if fd.cloexec {
-            crate::fs::locks::close(pid, Some(fd.file.node.ino));
+            crate::fs::locks::close(t.process.pid, Some(fd.file.node.ino));
         }
         !fd.cloexec
     });
@@ -640,6 +639,10 @@ pub fn exec(t: &Thread, vm: Arc<AddressSpace>) -> Result<()> {
     Ok(())
 }
 
+#[cfg_attr(
+    flux,
+    flux::qualifiers(crate::hints::AtMost2, crate::hints::AtMost3, crate::hints::AtLeast3)
+)]
 fn clone_process(
     thread: &Thread,
     pid: u32,

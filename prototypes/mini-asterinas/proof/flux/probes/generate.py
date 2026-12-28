@@ -13,10 +13,15 @@ def pair(name,good,bad,contract,sig='',args='',generics=''):
  cases.append(dict(name=name,contract=contract))
  pos.append(f'{sig}\npub fn {name}{generics}({args}) {{ {good} }}\n')
  neg.append(f'{sig}\npub fn {name}{generics}({args}) {{ {bad} }}\n')
-head += "struct BadIndex; impl core::ops::Index<BadIndex> for [u8] {type Output=u8; fn index(&self,_:BadIndex)->&u8 {panic!()}} impl core::ops::IndexMut<BadIndex> for [u8] {fn index_mut(&mut self,_:BadIndex)->&mut u8 {panic!()}}\n"
+# The implementations below are declared as "may panic" and are not checked themselves. A local implementation that
+# is checked gets its report at its own body, and then the call is not reported a second time; these probes are
+# about the call.
+MAY='#[flux_attrs::trusted] #[flux_attrs::no_panic_if(false)] '
+head += "struct BadIndex; impl core::ops::Index<BadIndex> for [u8] {type Output=u8; "+MAY+"#[flux_attrs::sig(fn(&[u8], BadIndex) -> &u8)] fn index(&self,_:BadIndex)->&u8 {panic!()}} impl core::ops::IndexMut<BadIndex> for [u8] {"+MAY+"#[flux_attrs::sig(fn(&mut [u8], BadIndex) -> &mut u8)] fn index_mut(&mut self,_:BadIndex)->&mut u8 {panic!()}}\n"
 pair('array_index_callback','let a=[0u8;2]; let _=&a[0];','let a=[0u8;2]; let _=&a[BadIndex];','array::index')
 pair('array_index_mut_callback','let mut a=[0u8;2]; let _=&mut a[0];','let mut a=[0u8;2]; let _=&mut a[BadIndex];','array::index_mut')
 pair('option_unwrap','Some(1u8).unwrap();','None::<u8>.unwrap();','Option::unwrap')
+pair('from_str_radix','let _=usize::from_str_radix("1",16);','let _=usize::from_str_radix("1",37);','usize::from_str_radix')
 pair('option_expect','Some(1u8).expect("x");','None::<u8>.expect("x");','Option::expect')
 pair('result_unwrap','Ok::<u8,u8>(1).unwrap();','Err::<u8,u8>(1).unwrap();','Result::unwrap')
 pair('result_expect','Ok::<u8,u8>(1).expect("x");','Err::<u8,u8>(1).expect("x");','Result::expect')
@@ -38,11 +43,17 @@ for ty,intty in [('AtomicBool','bool'),('AtomicU8','u8'),('AtomicU32','u32'),('A
 for op,name in [('/','div'),('%','rem')]:pair(name,f'let _=a {op} 2u64;',f'let _=a {op} 0u64;','&u64::'+name,args='a:&u64')
 for typ,mut in [('VmReader',''),('VmWriter','mut ')]:
  pair(typ.lower()+'_skip',f'let mut a=[0u8;2]; let mut v=ostd::mm::{typ}::from(&{mut}a[..]); v.skip(2);',f'let mut a=[0u8;2]; let mut v=ostd::mm::{typ}::from(&{mut}a[..]); v.skip(3);',typ+'::skip')
-csig='#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096]) ensures c:ostd::mm::vm_space::CursorMut)]'
+# The cursor's indices are: start, current, end of its range, and the range lo..hi that it has unmapped.
+csig='#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096,0,0]) ensures c:ostd::mm::vm_space::CursorMut)]'
 for name,g,b in [('jump','c.jump(0);','c.jump(1);'),('unmap','c.unmap(4096);','c.unmap(8192);')]:
  pair('cursor_'+name,g,b,'CursorMut::'+name,csig,'c:&mut ostd::mm::vm_space::CursorMut')
-pair('cursor_map','c.map(f,p);','c.unmap(4096); c.map(f,p);','CursorMut::map','#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096], ostd::mm::UFrame, ostd::mm::PageProperty) ensures c:ostd::mm::vm_space::CursorMut)]','c:&mut ostd::mm::vm_space::CursorMut,f:ostd::mm::UFrame,p:ostd::mm::PageProperty')
-pair('cursor_create','s.cursor_mut(g,&(0..4096));','s.cursor_mut(g,&(0..0));','VmSpace::cursor_mut',args='s:&ostd::mm::VmSpace,g:&ostd::task::DisabledPreemptGuard')
+msig=lambda idx: f'#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[{idx}], ostd::mm::UFrame, ostd::mm::PageProperty) ensures c:ostd::mm::vm_space::CursorMut)]'
+margs='c:&mut ostd::mm::vm_space::CursorMut,f:ostd::mm::UFrame,p:ostd::mm::PageProperty'
+pair('cursor_map','c.map(f,p);','c.unmap(4096); c.map(f,p);','CursorMut::map',msig('0,0,4096,0,4096'),margs)
+# The slot must lie in the range that this cursor unmapped: mapping over a mapped page panics in OSTD.
+pair('cursor_map_mapped','c.unmap(4096); if c.jump(0).is_ok() { c.map(f,p); }','c.map(f,p);','CursorMut::map',msig('0,0,4096,0,0'),margs)
+# A bad range returns Err. The duty that is left to the caller: the range ends below the last page of user space.
+pair('cursor_create','s.cursor_mut(g,&(0..4096));','s.cursor_mut(g,&(0x7fff_ffff_f000..0x8000_0000_0000));','VmSpace::cursor_mut',args='s:&ostd::mm::VmSpace,g:&ostd::task::DisabledPreemptGuard')
 # Callback effects are also preconditions; the call itself must be diagnosed.
 for name,g,b,contract in [
  ('option_map','Some(1u8).map(|| 2u8)','Some(1u8).map(|| panic!())','Option::map')]:pass
@@ -73,7 +84,7 @@ pair('range_next','let mut r=0usize..2; r.next();',"let mut r='a'..'z'; r.next()
 pair('div_ceil','let _=u64::MAX.div_ceil(2);','let _=1u64.div_ceil(0);','u64::div_ceil')
 pair('enumerate_next','let a=[1u8;2]; let mut e=a.iter().enumerate(); e.next();','e.next();','Enumerate::next',args="e:&mut core::iter::Enumerate<core::iter::Repeat<u8>>")
 # A custom conversion does not inherit array conversion's panic-freedom.
-head += 'struct BadConversion; impl TryFrom<u8> for BadConversion { type Error=(); fn try_from(_:u8)->Result<Self,()> { panic!() } }\n'
+head += 'struct BadConversion; impl TryFrom<u8> for BadConversion { type Error=(); '+MAY+'#[flux_attrs::sig(fn(u8) -> Result<BadConversion,()>)] fn try_from(_:u8)->Result<Self,()> { panic!() } }\n'
 pair('try_into','let _:Result<[u8;2],_>=(&[0u8;2][..]).try_into();','let _:Result<BadConversion,_>=1u8.try_into();','TryInto::try_into')
 pair('try_from','let _=<[u8;2]>::try_from(&[0u8;2][..]);','let _=T::try_from(1u8);','TryFrom::try_from model',generics='<T:TryFrom<u8>>')
 # Effect gating on the blanket implementation must not hide a panicking provider.

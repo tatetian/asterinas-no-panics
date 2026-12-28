@@ -883,7 +883,7 @@
     "id": "C0111",
     "function": "Enumerate::next",
     "category": "GEN",
-    "condition": "audited finite inner iterator; count + remaining <= stored limit <= usize::MAX (type invariant); inner next is panic-free",
+    "condition": "inner next is panic-free; the counter wraps in a release build. For an audited finite inner iterator the count and the number of items left are exact; for any other nothing is said about the result",
     "source": "library/core/src/iter/adapters/enumerate.rs:79",
     "note": "remaining is the number of future Some results for the supported slice/primitive-range iterators. Unknown implementations are excluded by finite=false. Count stays unchanged on None."
   },
@@ -939,7 +939,7 @@
     "id": "C0118",
     "function": "Vec::push",
     "category": "MEM",
-    "condition": "amortised growth succeeds; allocator is panic-free",
+    "condition": "amortised growth succeeds; allocator is panic-free; the item type has a size (checked): a vector of zero-sized items can reach usize::MAX items",
     "source": "library/alloc/src/vec/mod.rs:965; library/alloc/src/raw_vec/mod.rs:524",
     "note": ""
   },
@@ -1061,7 +1061,7 @@
     "category": "GEN",
     "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
     "source": "library/alloc/src/collections/btree/map.rs:731",
-    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+    "note": "Some exactly if the key is present (integer keys)."
   },
   {
     "id": "C0134",
@@ -1069,7 +1069,7 @@
     "category": "GEN",
     "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
     "source": "library/alloc/src/collections/btree/map.rs:1020",
-    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+    "note": "Some exactly if the key is present (integer keys). Keys and size are unchanged."
   },
   {
     "id": "C0135",
@@ -1077,7 +1077,7 @@
     "category": "GEN",
     "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
     "source": "library/alloc/src/collections/btree/map.rs:993",
-    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+    "note": "True exactly if the key is present (integer keys)."
   },
   {
     "id": "C0136",
@@ -1085,7 +1085,7 @@
     "category": "GEN",
     "condition": "Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free",
     "source": "library/alloc/src/collections/btree/map.rs:1143",
-    "note": "No membership or cardinality promise; malformed Ord implementations are outside this conditional contract."
+    "note": "Removes the key from the set; Some exactly if it was present (integer keys)."
   },
   {
     "id": "C0137",
@@ -1093,7 +1093,7 @@
     "category": "GEN",
     "condition": "stable lawful Ord consistent with the stored tree and discarded K destructor are panic-free; allocator operations panic-free; amortised growth succeeds",
     "source": "library/alloc/src/collections/btree/map.rs:1059; library/alloc/src/collections/btree/map.rs:1515",
-    "note": ""
+    "note": "Adds the key to the set; Some exactly if it was present (integer keys)."
   },
   {
     "id": "C0138",
@@ -1429,15 +1429,15 @@
     "category": "OSTD",
     "condition": "x86_64; 4096-byte pages; valid cursor invariants",
     "source": "asterinas/ostd/src/mm/vm_space.rs:314; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105",
-    "note": ""
+    "note": "start..end is the range the cursor locks; current is its position; lo..hi is a range that this cursor has unmapped and not mapped again. No other cursor can map into it: the cursor holds the page-table locks of its whole range."
   },
   {
     "id": "C0180",
     "function": "VmSpace::cursor_mut",
     "category": "OSTD",
-    "condition": "aligned, non-empty range within lower 47-bit user half; G::as_atomic_mode_guard panic-free; CPU-local and page-table state initialized",
+    "condition": "G::as_atomic_mode_guard panic-free; CPU-local and page-table state initialized; a frame for each new page-table node can be allocated (OSTD stops with `expect` if not); the guard type converts to an atomic-mode guard without panicking",
     "source": "asterinas/ostd/src/mm/vm_space.rs:114; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105",
-    "note": "Bounds are conservative: invalid ranges return Err. No Ok guarantee."
+    "note": "cursor/mod.rs:113-118 returns Err for an empty range, a range outside the page table and an unaligned range, so a cursor that exists has a valid one. The precondition is not about a panic of this function. The page table of a user space covers the last page below 2^47, and OSTD would map it. A program that runs to the end of that page makes the processor save the return address 2^47, which IRETQ rejects in kernel mode when OSTD returns from an interrupt without asking the kernel. So the kernel must never ask for a cursor that reaches into the last page (MAX_USERSPACE_VADDR = 2^47 - 4096)."
   },
   {
     "id": "C0181",
@@ -1467,25 +1467,25 @@
     "id": "C0184",
     "function": "CursorMut::jump",
     "category": "OSTD",
-    "condition": "page-aligned address within original cursor range",
+    "condition": "page-aligned address (cursor/mod.rs:269 asserts it)",
     "source": "asterinas/ostd/src/mm/vm_space.rs:349; asterinas/ostd/src/mm/page_table/cursor/mod.rs:268",
-    "note": "Conservative in-range precondition excludes Err case."
+    "note": "An address outside the cursor range returns Err before anything changes (line 270)."
   },
   {
     "id": "C0185",
     "function": "CursorMut::unmap",
     "category": "OSTD",
-    "condition": "page-aligned length <= remaining cursor range; TLB/RCU initialized; frame metadata destructors and cross-CPU callbacks panic-free",
+    "condition": "page-aligned length <= remaining cursor range; TLB/RCU initialized; frame metadata destructors and cross-CPU callbacks panic-free; the TLB flush, the inter-processor interrupt and the deferred free that follow do not panic (not audited)",
     "source": "asterinas/ostd/src/mm/vm_space.rs:475; asterinas/ostd/src/mm/page_table/cursor/mod.rs:195",
-    "note": "May skip past requested end over absent subtrees; do not promise exact advancement."
+    "note": "May skip past requested end over absent subtrees; do not promise exact advancement. Afterwards the n bytes from the old position are unmapped."
   },
   {
     "id": "C0186",
     "function": "CursorMut::map",
     "category": "OSTD",
-    "condition": "current 4096-byte slot is unmapped; slot within cursor range; page-table frame allocation available and panic-free",
+    "condition": "page-table frame allocation available and panic-free; a frame for each new page-table node can be allocated",
     "source": "asterinas/ostd/src/mm/vm_space.rs:373; asterinas/ostd/src/mm/page_table/cursor/mod.rs:429",
-    "note": "Unmapped state is a ledger obligation, not inferred from numeric ghost indices."
+    "note": "Both documented panics are preconditions now: the slot is inside the cursor range, and it lies in the range this cursor unmapped, so it is not mapped."
   },
   {
     "id": "C0187",
@@ -2059,7 +2059,7 @@
     "id": "C0258",
     "function": "UserMode model",
     "category": "OSTD",
-    "condition": "rip mirrors the saved user return address",
+    "condition": "rip mirrors the saved user return address; exc says that a CPU exception is stored in the context",
     "source": "asterinas/ostd/src/user.rs:63",
     "note": ""
   },
@@ -2091,9 +2091,9 @@
     "id": "C0262",
     "function": "UserMode::execute",
     "category": "CTX",
-    "condition": "the return address is canonical, or IRETQ faults in kernel mode; the caller may sleep; the hooks, which are checked with this crate, are panic-free; no machine check, NMI or reserved exception vector; the page below 2^47 is never mapped, so that OSTD can also return after an interrupt",
+    "condition": "the return address is canonical, or IRETQ faults in kernel mode; the caller may sleep; the hooks, which are checked with this crate, are panic-free; no machine check, NMI or reserved exception vector; the page below 2^47 is never mapped, so that OSTD can also return after an interrupt; not in atomic mode; the hook of the user context before the switch does not panic; the processor raises only faults and traps (OSTD panics on an exception of another class)",
     "source": "asterinas/ostd/src/user.rs:90; asterinas/ostd/src/arch/x86/cpu/context/mod.rs:361",
-    "note": ""
+    "note": "OSTD stores the exception in the context just before it returns UserException (arch/x86/cpu/context/mod.rs, execute)."
   },
   {
     "id": "C0263",
@@ -2173,7 +2173,7 @@
     "category": "LIB",
     "condition": "none",
     "source": "asterinas/ostd/src/cpu/id.rs:33",
-    "note": ""
+    "note": "There is at least one CPU."
   },
   {
     "id": "C0273",
@@ -2181,7 +2181,7 @@
     "category": "LIB",
     "condition": "none",
     "source": "asterinas/ostd/src/cpu/id.rs:67",
-    "note": ""
+    "note": "Reads a u32."
   },
   {
     "id": "C0274",
@@ -2315,9 +2315,9 @@
     "id": "C0290",
     "function": "Iterator::collect",
     "category": "MEM",
-    "condition": "next is panic-free; B is a standard collection; the number of items is bounded by data already in memory",
+    "condition": "next is panic-free; the collection is one whose from_iter is known not to panic (from_iter_ok); the iterator promises at most 2^48 items (bounded), or its exact count is at most 2^48; an item is smaller than 32 KiB (checked through fits). no slice, vector or deque of more than 2^48 zero-sized items is iterated",
     "source": "library/core/src/iter/traits/iterator.rs:2103",
-    "note": ""
+    "note": "The collection is told how many items there are, if the iterator is one whose count is exact."
   },
   {
     "id": "C0291",
@@ -2453,7 +2453,7 @@
     "category": "GEN",
     "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
     "source": "library/core/src/str/mod.rs:2024",
-    "note": ""
+    "note": "Some if the pattern is sure to occur in the text."
   },
   {
     "id": "C0308",
@@ -2573,7 +2573,7 @@
     "category": "LIB",
     "condition": "valid safe-library iterator state",
     "source": "library/core/src/slice/iter.rs:1674",
-    "note": ""
+    "note": "Every chunk has at most chunk_size elements."
   },
   {
     "id": "C0323",
@@ -2589,7 +2589,7 @@
     "category": "GEN",
     "condition": "the callback is panic-free",
     "source": "library/core/src/slice/iter/macros.rs:372",
-    "note": ""
+    "note": "The position counts the elements that the search consumed before the hit, so it is below the number that were left."
   },
   {
     "id": "C0325",
@@ -2629,7 +2629,7 @@
     "category": "GEN",
     "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
     "source": "library/alloc/src/collections/btree/map.rs:886",
-    "note": ""
+    "note": "Some exactly if the map is not empty."
   },
   {
     "id": "C0330",
@@ -2637,7 +2637,7 @@
     "category": "GEN",
     "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
     "source": "library/alloc/src/collections/btree/map.rs:824",
-    "note": ""
+    "note": "Some exactly if the map is not empty."
   },
   {
     "id": "C0331",
@@ -2653,7 +2653,7 @@
     "category": "GEN",
     "condition": "the callback and the destructors of removed entries are panic-free; Ord of the key is panic-free (integers, tuples of integers, String)",
     "source": "library/alloc/src/collections/btree/map.rs:1206",
-    "note": ""
+    "note": "Only removes keys."
   },
   {
     "id": "C0333",
@@ -2731,7 +2731,7 @@
     "id": "C0342",
     "function": "Vec::extend_from_slice",
     "category": "MEM",
-    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records); the source is already in memory",
+    "condition": "the Clone implementation of the item is panic-free (Arc, integers, String and plain records); the source is already in memory; the item type has a size (checked): a vector of zero-sized items can reach usize::MAX items",
     "source": "library/alloc/src/vec/mod.rs:3729",
     "note": ""
   },
@@ -2765,7 +2765,7 @@
     "category": "LIB",
     "condition": "none",
     "source": "library/alloc/src/collections/vec_deque/mod.rs:2244",
-    "note": ""
+    "note": "Some exactly if the queue is not empty."
   },
   {
     "id": "C0347",
@@ -2851,7 +2851,7 @@
     "id": "C0357",
     "function": "slice::join",
     "category": "MEM",
-    "condition": "the pieces are already in memory, so their total length fits in isize",
+    "condition": "the total length of the joined pieces fits in isize. This is an assumption about the data and is not checked: the pieces may share memory, so that they exist does not bound their sum",
     "source": "library/alloc/src/slice.rs:615",
     "note": ""
   },
@@ -3059,7 +3059,7 @@
     "id": "C0383",
     "function": "Vec::extend",
     "category": "MEM",
-    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory",
+    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the argument promises at most 2^48 items (bounded) and an item is smaller than 16 KiB, both checked; no slice, vector or deque of more than 2^48 zero-sized items is iterated",
     "source": "library/alloc/src/vec/mod.rs:4302",
     "note": ""
   },
@@ -3075,7 +3075,7 @@
     "id": "C0385",
     "function": "VecDeque::extend",
     "category": "MEM",
-    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory",
+    "condition": "into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the argument promises at most 2^48 items (bounded) and an item is smaller than 16 KiB, both checked; no slice, vector or deque of more than 2^48 zero-sized items is iterated",
     "source": "library/alloc/src/collections/vec_deque/mod.rs:4024",
     "note": ""
   },
@@ -3190,5 +3190,701 @@
     "condition": "none",
     "source": "asterinas/ostd/src/mm/frame/mod.rs:330",
     "note": ""
+  },
+  {
+    "id": "C0400",
+    "function": "usize::from_str_radix",
+    "category": "LIB",
+    "condition": "2 <= radix <= 36",
+    "source": "library/core/src/num/mod.rs:1700",
+    "note": ""
+  },
+  {
+    "id": "C0401",
+    "function": "Ord::exact",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:957",
+    "note": "True only where two values are equal in the order exactly when their refinement indices are equal."
+  },
+  {
+    "id": "C0402",
+    "function": "Borrow::key",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/borrow.rs:157",
+    "note": "The index of the owned key that a borrowed key stands for. Uninterpreted unless an implementation defines it."
+  },
+  {
+    "id": "C0403",
+    "function": "Borrow<T> for T",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/borrow.rs:210",
+    "note": ""
+  },
+  {
+    "id": "C0404",
+    "function": "BTreeMap model",
+    "category": "LIB",
+    "condition": "keys is the set of the indices of the keys present, and is used only for integer keys, whose index is their value (Ord::exact); len is the number of entries",
+    "source": "library/alloc/src/collections/btree/map.rs:189",
+    "note": ""
+  },
+  {
+    "id": "C0405",
+    "function": "BTreeMap::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map.rs:659",
+    "note": ""
+  },
+  {
+    "id": "C0406",
+    "function": "BTreeMap::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map.rs:2842",
+    "note": ""
+  },
+  {
+    "id": "C0407",
+    "function": "BTreeMap::is_empty",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map.rs:2861",
+    "note": ""
+  },
+  {
+    "id": "C0408",
+    "function": "BTreeMap::index",
+    "category": "LIB",
+    "condition": "the key is present, which only an integer key can show; Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:2659",
+    "note": ""
+  },
+  {
+    "id": "C0409",
+    "function": "VecDeque model",
+    "category": "LIB",
+    "condition": "len is the number of elements",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:104",
+    "note": ""
+  },
+  {
+    "id": "C0410",
+    "function": "VecDeque::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:851",
+    "note": ""
+  },
+  {
+    "id": "C0411",
+    "function": "VecDeque::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:1809",
+    "note": ""
+  },
+  {
+    "id": "C0412",
+    "function": "VecDeque::is_empty",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:1827",
+    "note": ""
+  },
+  {
+    "id": "C0413",
+    "function": "Iterator::count",
+    "category": "GEN",
+    "condition": "next is panic-free; the items and what the callback captures are dropped without panicking",
+    "source": "library/core/src/iter/traits/iterator.rs:224",
+    "note": ""
+  },
+  {
+    "id": "C0414",
+    "function": "Iterator::sum",
+    "category": "GEN",
+    "condition": "next is panic-free; the items and what the callback captures are dropped without panicking; S is a primitive integer, whose sum wraps in a release build",
+    "source": "library/core/src/iter/traits/iterator.rs:3715",
+    "note": ""
+  },
+  {
+    "id": "C0415",
+    "function": "Iterator::min",
+    "category": "GEN",
+    "condition": "next is panic-free; the items and what the callback captures are dropped without panicking; Ord of the item is panic-free (integers)",
+    "source": "library/core/src/iter/traits/iterator.rs:3320",
+    "note": ""
+  },
+  {
+    "id": "C0416",
+    "function": "Iterator::min_by_key",
+    "category": "GEN",
+    "condition": "next is panic-free; the items and what the callback captures are dropped without panicking; Ord of the key is panic-free (integers, bool)",
+    "source": "library/core/src/iter/traits/iterator.rs:3410",
+    "note": ""
+  },
+  {
+    "id": "C0417",
+    "function": "Iterator::fold",
+    "category": "GEN",
+    "condition": "next is panic-free; the items and what the callback captures are dropped without panicking",
+    "source": "library/core/src/iter/traits/iterator.rs:2694",
+    "note": ""
+  },
+  {
+    "id": "C0418",
+    "function": "PartialEq::ne",
+    "category": "GEN",
+    "condition": "eq of the type is panic-free: this default method only negates it. Every eq of the kernel is itself checked, and the others are those of integers, str, arrays and tuples of them",
+    "source": "library/core/src/cmp.rs:278",
+    "note": ""
+  },
+  {
+    "id": "C0419",
+    "function": "core::intrinsics::unreachable",
+    "category": "UB",
+    "condition": "never executed: reaching it is undefined behaviour, which is assumed absent. Derived comparisons of enums contain it",
+    "source": "library/core/src/intrinsics/mod.rs:651",
+    "note": "Not a panic. Covered by the assumption of no undefined behaviour."
+  },
+  {
+    "id": "C0420",
+    "function": "Formatter::debug_struct_field1_finish",
+    "category": "FMT",
+    "condition": "every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic",
+    "source": "library/core/src/fmt/mod.rs:2566",
+    "note": ""
+  },
+  {
+    "id": "C0421",
+    "function": "Formatter::debug_c_like_enum_write_str",
+    "category": "FMT",
+    "condition": "every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic; called by derive(Debug) with its own table of names",
+    "source": "library/core/src/fmt/mod.rs:2669",
+    "note": ""
+  },
+  {
+    "id": "C0422",
+    "function": "ReturnReason model",
+    "category": "OSTD",
+    "condition": "exc is true exactly for UserException",
+    "source": "asterinas/ostd/src/user.rs:110",
+    "note": ""
+  },
+  {
+    "id": "C0423",
+    "function": "String model",
+    "category": "LIB",
+    "condition": "s is the text; no contract here states it, so it is only ever an unknown",
+    "source": "library/alloc/src/string.rs:357",
+    "note": ""
+  },
+  {
+    "id": "C0424",
+    "function": "Borrow<str> for String",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/str.rs:239",
+    "note": ""
+  },
+  {
+    "id": "C0425",
+    "function": "Filter::count",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/filter.rs:135",
+    "note": ""
+  },
+  {
+    "id": "C0426",
+    "function": "usize::from(bool)",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/convert/num.rs:119",
+    "note": ""
+  },
+  {
+    "id": "C0427",
+    "function": "slice::first_chunk",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/slice/mod.rs:349",
+    "note": "Some exactly if the slice has at least N elements."
+  },
+  {
+    "id": "C0428",
+    "function": "BTreeMap::first_entry",
+    "category": "GEN",
+    "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:852",
+    "note": "The entry may remove its key, so afterwards the map has at most the keys it had."
+  },
+  {
+    "id": "C0429",
+    "function": "OccupiedEntry::key",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:385",
+    "note": ""
+  },
+  {
+    "id": "C0430",
+    "function": "OccupiedEntry::get",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:547",
+    "note": ""
+  },
+  {
+    "id": "C0431",
+    "function": "OccupiedEntry::remove",
+    "category": "GEN",
+    "condition": "the allocator of the map is panic-free; an entry exists only for a key that is present",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:651",
+    "note": ""
+  },
+  {
+    "id": "C0432",
+    "function": "OccupiedEntry::into_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:605",
+    "note": ""
+  },
+  {
+    "id": "C0433",
+    "function": "OccupiedEntry::get_mut",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:578",
+    "note": ""
+  },
+  {
+    "id": "C0434",
+    "function": "VacantEntry::insert",
+    "category": "GEN",
+    "condition": "the allocator of the map is panic-free; Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map/entry.rs:426",
+    "note": ""
+  },
+  {
+    "id": "C0435",
+    "function": "spin::Once::call_once",
+    "category": "GEN",
+    "condition": "the initializer is panic-free, so the cell is never poisoned; the relax strategy only spins; the cell is not poisoned (with panic=abort no earlier panic is survived); the relax strategy does not panic",
+    "source": "registry/spin-0.9.9/src/once.rs:173",
+    "note": ""
+  },
+  {
+    "id": "C0436",
+    "function": "MemoryRegionType::eq",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/boot/memory_region.rs:13",
+    "note": "Derived for an enum without fields."
+  },
+  {
+    "id": "C0437",
+    "function": "CpuId model",
+    "category": "OSTD",
+    "condition": "a CpuId is below ostd::cpu::num_cpus(), which does not change once the kernel runs (the documented invariant of the type)",
+    "source": "asterinas/ostd/src/cpu/id.rs:15",
+    "note": ""
+  },
+  {
+    "id": "C0438",
+    "function": "Id::as_usize bound",
+    "category": "OSTD",
+    "condition": "Into<u32> of the identifier is panic-free (CpuId: a field read)",
+    "source": "asterinas/ostd/src/util/id_set.rs:55",
+    "note": ""
+  },
+  {
+    "id": "C0439",
+    "function": "Id for CpuId",
+    "category": "LIB",
+    "condition": "none",
+    "source": "asterinas/ostd/src/cpu/id.rs:94",
+    "note": ""
+  },
+  {
+    "id": "C0440",
+    "function": "slice::Iter::find",
+    "category": "GEN",
+    "condition": "the callback is panic-free",
+    "source": "library/core/src/slice/iter/macros.rs:338",
+    "note": ""
+  },
+  {
+    "id": "C0441",
+    "function": "PinCurrentCpu::current_cpu",
+    "category": "OSTD",
+    "condition": "the CPU-local variable that holds the number is initialised, which OSTD does before it runs any task",
+    "source": "asterinas/ostd/src/cpu/id.rs:128",
+    "note": ""
+  },
+  {
+    "id": "C0442",
+    "function": "ControlFlow model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/control_flow.rs:89",
+    "note": "go is true for Continue."
+  },
+  {
+    "id": "C0443",
+    "function": "Result::branch",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/result.rs:2181",
+    "note": "Ok continues, Err breaks: the two arms of the match in the source."
+  },
+  {
+    "id": "C0444",
+    "function": "Option::branch",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/option.rs:2875",
+    "note": "Some continues, None breaks."
+  },
+  {
+    "id": "C0445",
+    "function": "BTreeMap::range_mut",
+    "category": "GEN",
+    "condition": "the start of the range is not above its end; Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:1483",
+    "note": "The values can change through the iterator, the set of keys cannot."
+  },
+  {
+    "id": "C0446",
+    "function": "BTreeMap::RangeMut::next_back",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/collections/btree/map.rs:2551",
+    "note": ""
+  },
+  {
+    "id": "C0447",
+    "function": "PartialOrd::le",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/cmp.rs:1459",
+    "note": "le is meaningful only where total is true."
+  },
+  {
+    "id": "C0448",
+    "function": "RangeInclusive model",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/range.rs:361",
+    "note": "The two bounds it was built with."
+  },
+  {
+    "id": "C0449",
+    "function": "RangeInclusive::new",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/ops/range.rs:399",
+    "note": ""
+  },
+  {
+    "id": "C0450",
+    "function": "RangeInclusive::contains",
+    "category": "GEN",
+    "condition": "the comparison of the two types is panic-free (integers, char); the range has not been used as an iterator (iteration is by value, or forgets the bounds)",
+    "source": "library/core/src/ops/range.rs:538",
+    "note": "Exact for integers; for other types only panic freedom."
+  },
+  {
+    "id": "C0451",
+    "function": "VecDeque::Iter::fold",
+    "category": "GEN",
+    "condition": "the callback is panic-free",
+    "source": "library/alloc/src/collections/vec_deque/iter.rs:124",
+    "note": ""
+  },
+  {
+    "id": "C0452",
+    "function": "Enumerate::fold",
+    "category": "GEN",
+    "condition": "the inner iterator and the callback are panic-free",
+    "source": "library/core/src/iter/adapters/enumerate.rs:129",
+    "note": ""
+  },
+  {
+    "id": "C0453",
+    "function": "Chain::try_fold",
+    "category": "GEN",
+    "condition": "both inner iterators and the callback are panic-free; the result type is Option or Result, whose Try functions do not panic",
+    "source": "library/core/src/iter/adapters/chain.rs:100",
+    "note": ""
+  },
+  {
+    "id": "C0454",
+    "function": "slice::strip_suffix",
+    "category": "GEN",
+    "condition": "the element comparison is panic-free; the pattern is a slice or an array, the only implementations of the unstable trait SlicePattern",
+    "source": "library/core/src/slice/mod.rs:2749",
+    "note": ""
+  },
+  {
+    "id": "C0455",
+    "function": "DoubleEndedIterator::back_ok",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/traits/double_ended.rs:44",
+    "note": "True where next_back is known not to panic."
+  },
+  {
+    "id": "C0456",
+    "function": "Split::back_ok",
+    "category": "GEN",
+    "condition": "the pattern is a char, a &str, a &String or char::is_whitespace, whose searchers do not panic; a closure that can panic is not allowed",
+    "source": "library/core/src/str/iter.rs:574",
+    "note": ""
+  },
+  {
+    "id": "C0457",
+    "function": "Filter::back_ok",
+    "category": "GEN",
+    "condition": "the inner iterator and the predicate are panic-free",
+    "source": "library/core/src/iter/adapters/filter.rs:170",
+    "note": ""
+  },
+  {
+    "id": "C0458",
+    "function": "Rev::next",
+    "category": "GEN",
+    "condition": "the inner iterator is panic-free from the back",
+    "source": "library/core/src/iter/adapters/rev.rs:52",
+    "note": ""
+  },
+  {
+    "id": "C0459",
+    "function": "String::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:1914",
+    "note": "string_len is not defined further: it only relates len to as_bytes."
+  },
+  {
+    "id": "C0460",
+    "function": "String::as_bytes",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:1489",
+    "note": ""
+  },
+  {
+    "id": "C0461",
+    "function": "From::from_ok",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/convert/mod.rs:588",
+    "note": "True where the conversion is known not to panic."
+  },
+  {
+    "id": "C0462",
+    "function": "From<T> for T",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/convert/mod.rs:787",
+    "note": "The identity."
+  },
+  {
+    "id": "C0463",
+    "function": "Into::into",
+    "category": "GEN",
+    "condition": "the conversion From<T> for U is panic-free",
+    "source": "library/core/src/convert/mod.rs:769",
+    "note": ""
+  },
+  {
+    "id": "C0464",
+    "function": "Result::from_residual",
+    "category": "GEN",
+    "condition": "the conversion of the error, From<E> for F, is panic-free",
+    "source": "library/core/src/result.rs:2194",
+    "note": ""
+  },
+  {
+    "id": "C0465",
+    "function": "TakeWhile::next",
+    "category": "GEN",
+    "condition": "the inner iterator and the predicate are panic-free; the item that ends the sequence is dropped without panicking (references and integers here)",
+    "source": "library/core/src/iter/adapters/take_while.rs:44",
+    "note": ""
+  },
+  {
+    "id": "C0466",
+    "function": "BTreeMap::last_entry",
+    "category": "GEN",
+    "condition": "Ord of the key is panic-free (integers, tuples of integers, String)",
+    "source": "library/alloc/src/collections/btree/map.rs:935",
+    "note": "As first_entry."
+  },
+  {
+    "id": "C0467",
+    "function": "BTreeMap::IntoIter::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state; freeing an emptied node does not panic",
+    "source": "library/alloc/src/collections/btree/map.rs:1982",
+    "note": ""
+  },
+  {
+    "id": "C0468",
+    "function": "BTreeMap::RangeMut::next",
+    "category": "LIB",
+    "condition": "valid safe-library iterator state",
+    "source": "library/alloc/src/collections/btree/map.rs:2524",
+    "note": ""
+  },
+  {
+    "id": "C0469",
+    "function": "usize::next_multiple_of",
+    "category": "LIB",
+    "condition": "the divisor is nonzero (the function panics otherwise) and the result does not wrap around",
+    "source": "library/core/src/num/uint_macros.rs:3915",
+    "note": ""
+  },
+  {
+    "id": "C0470",
+    "function": "str::len",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/str/mod.rs:155",
+    "note": "str_len is the length function of the theory of strings; for a literal the solver computes it."
+  },
+  {
+    "id": "C0471",
+    "function": "str::as_bytes",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/str/mod.rs:515",
+    "note": ""
+  },
+  {
+    "id": "C0472",
+    "function": "Option::filter",
+    "category": "GEN",
+    "condition": "the predicate is panic-free; a rejected value is dropped without panicking (references here)",
+    "source": "library/core/src/option.rs:1576",
+    "note": ""
+  },
+  {
+    "id": "C0473",
+    "function": "String::deref",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/alloc/src/string.rs:2942",
+    "note": "The same text."
+  },
+  {
+    "id": "C0474",
+    "function": "String::from(&str)",
+    "category": "LIB",
+    "condition": "the text is already in memory",
+    "source": "library/alloc/src/string.rs:3350",
+    "note": "The same text."
+  },
+  {
+    "id": "C0475",
+    "function": "String::push_str",
+    "category": "LIB",
+    "condition": "both texts are already in memory",
+    "source": "library/alloc/src/string.rs:1130",
+    "note": "The text grows by the argument."
+  },
+  {
+    "id": "C0476",
+    "function": "Pattern::occurs",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/str/pattern.rs:103",
+    "note": "A condition under which the pattern is found; false means that nothing is known."
+  },
+  {
+    "id": "C0477",
+    "function": "Map",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/adapters/map.rs:61",
+    "note": "left: the items that the inner iterator had left when the Map was made."
+  },
+  {
+    "id": "C0478",
+    "function": "FromIterator::collected",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/traits/collect.rs:134",
+    "note": "What is known about a collection made from n items; exact says that n is the true count."
+  },
+  {
+    "id": "C0479",
+    "function": "Iterator::map",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/iter/traits/iterator.rs:849",
+    "note": "Stores the iterator and the callback; calls neither."
+  },
+  {
+    "id": "C0480",
+    "function": "VmSpace::activate",
+    "category": "CTX",
+    "condition": "local interrupts stay disabled (the guard); the address space that was active before may be dropped here, and dropping it does not panic",
+    "source": "asterinas/ostd/src/mm/vm_space.rs:129; asterinas/ostd/src/mm/page_table/mod.rs:334",
+    "note": ""
+  },
+  {
+    "id": "C0481",
+    "function": "intrinsics::type_id_eq",
+    "category": "LIB",
+    "condition": "none",
+    "source": "library/core/src/intrinsics/reflection.rs:38",
+    "note": "Compares 16 bytes."
+  },
+  {
+    "id": "C0482",
+    "function": "Iterator::bounded",
+    "category": "LIB",
+    "condition": "no slice, vector or deque of more than 2^48 zero-sized items is iterated",
+    "source": "library/core/src/iter/traits/iterator.rs:189",
+    "note": "bounded(): the lower size hint of the iterator is at most 2^48. Stated for iterators over data in memory and for adapters whose hint is 0 (filter, filter_map, take_while, split) or at most that of the inner iterator."
+  },
+  {
+    "id": "C0483",
+    "function": "VecDeque::from_iter",
+    "category": "GEN",
+    "condition": "no slice, vector or deque of more than 2^48 zero-sized items is iterated",
+    "source": "library/alloc/src/collections/vec_deque/mod.rs:3960",
+    "note": "from_iter_ok: building the collection from an iterator does not panic."
+  },
+  {
+    "id": "C0484",
+    "function": "BTreeMap::from_iter",
+    "category": "GEN",
+    "condition": "Ord of the key is panic-free (integers, tuples of integers, String), and it is a total order: the pairs are sorted, and the sort of the library panics for an order that is not total; no slice, vector or deque of more than 2^48 zero-sized items is iterated",
+    "source": "library/alloc/src/collections/btree/map.rs:2561",
+    "note": "from_iter_ok: building the collection from an iterator does not panic."
+  },
+  {
+    "id": "C0485",
+    "function": "String::from_iter(char)",
+    "category": "GEN",
+    "condition": "no slice, vector or deque of more than 2^48 zero-sized items is iterated",
+    "source": "library/alloc/src/string.rs:2448",
+    "note": "from_iter_ok: building the collection from an iterator does not panic."
+  },
+  {
+    "id": "C0486",
+    "function": "Result::from_iter",
+    "category": "GEN",
+    "condition": "none",
+    "source": "library/core/src/result.rs:2120",
+    "note": "Hands the inner collection an iterator whose lower size hint is 0 and stops at the first Err; it is as panic-free as the inner collection."
   }
 ]

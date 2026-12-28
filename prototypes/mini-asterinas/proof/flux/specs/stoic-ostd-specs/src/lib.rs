@@ -3,7 +3,7 @@
 extern crate alloc;
 #[cfg(flux)] extern crate flux_core;
 #[cfg(flux)] extern crate flux_alloc;
-#[cfg(flux)] mod contracts {
+#[cfg(flux)] pub mod contracts {
 use flux_attrs::*;
 use alloc::sync::Arc; use core::ops::{Deref,DerefMut};
 use ostd::sync::{Mutex,MutexGuard,SpinLock,SpinLockGuard,SpinGuardian,PreemptDisabled,LocalIrqDisabled,Waiter,Waker,WaitQueue};
@@ -102,41 +102,44 @@ fn deref(&self)->&<CurrentTask as Deref>::Target;
 }
 use core::ops::Range; use ostd::mm::{VmSpace,Frame,FrameAllocOptions,VmReader,VmWriter,Fallible,Infallible};
 use ostd::mm::vm_space::CursorMut; use ostd::task::atomic_mode::AsAtomicModeGuard;
-// C0179: asterinas/ostd/src/mm/vm_space.rs:314; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105. x86_64; 4096-byte pages; valid cursor invariants.
+// C0179: asterinas/ostd/src/mm/vm_space.rs:314; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105. x86_64; 4096-byte pages; valid cursor invariants. start..end is the range the cursor locks; current is its position; lo..hi is a range that this cursor has unmapped and not mapped again. No other cursor can map into it: the cursor holds the page-table locks of its whole range.
 #[extern_spec(ostd::mm::vm_space)]
-#[refined_by(start:int, current:int, end:int)]
+#[refined_by(start:int, current:int, end:int, lo:int, hi:int)]
 #[invariant(0 <= start && start <= current && current <= end && end <= 140737488355328)]
 #[invariant(start % 4096 == 0 && current % 4096 == 0 && end % 4096 == 0)]
 struct CursorMut<'a>;
 #[extern_spec] impl VmSpace {
-// C0180: asterinas/ostd/src/mm/vm_space.rs:114; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105. aligned, non-empty range within lower 47-bit user half; G::as_atomic_mode_guard panic-free; CPU-local and page-table state initialized. Bounds are conservative: invalid ranges return Err. No Ok guarantee.
+// C0180: asterinas/ostd/src/mm/vm_space.rs:114; asterinas/ostd/src/mm/page_table/cursor/mod.rs:105. G::as_atomic_mode_guard panic-free; CPU-local and page-table state initialized; a frame for each new page-table node can be allocated (OSTD stops with `expect` if not); the guard type converts to an atomic-mode guard without panicking. cursor/mod.rs:113-118 returns Err for an empty range, a range outside the page table and an unaligned range, so a cursor that exists has a valid one. The precondition is not about a panic of this function. The page table of a user space covers the last page below 2^47, and OSTD would map it. A program that runs to the end of that page makes the processor save the return address 2^47, which IRETQ rejects in kernel mode when OSTD returns from an interrupt without asking the kernel. So the kernel must never ask for a cursor that reaches into the last page (MAX_USERSPACE_VADDR = 2^47 - 4096).
 #[no_panic]
-#[sig(fn(&VmSpace, &G, &Range<usize>[@r])->Result<CursorMut[r.start,r.start,r.end],ostd::Error> requires 0 <= r.start && r.start < r.end && r.end <= 140737488351232 && r.start % 4096 == 0 && r.end % 4096 == 0)]
+#[sig(fn(&VmSpace, &G, &Range<usize>[@r])->Result<CursorMut{v: v.start == r.start && v.current == r.start && v.end == r.end && r.start < r.end && v.lo == v.hi},ostd::Error> requires r.end <= 140737488351232)]
 fn cursor_mut<'a,G:AsAtomicModeGuard>(&'a self,guard:&'a G,va:&Range<usize>)->ostd::Result<CursorMut<'a>>;
 // C0181: asterinas/ostd/src/mm/vm_space.rs:80; asterinas/ostd/src/mm/page_table/mod.rs:366. kernel page table initialized with shared kernel nodes; frame allocation available and panic-free.
 #[no_panic]
 fn new()->VmSpace;
+// C0480: asterinas/ostd/src/mm/vm_space.rs:129; asterinas/ostd/src/mm/page_table/mod.rs:334. local interrupts stay disabled (the guard); the address space that was active before may be dropped here, and dropping it does not panic.
+#[no_panic]
+fn activate(self:&alloc::sync::Arc<VmSpace>,irq_guard:&ostd::irq::DisabledLocalIrqGuard);
 }
 #[extern_spec] impl<'a> CursorMut<'a> {
 // C0182: asterinas/ostd/src/mm/vm_space.rs:360. none. Returns the disjoint flusher field; neither the borrow nor flusher operations mutate pt_cursor. Cursor bounds and position are preserved. Source review plus Flux preservation and out-of-range probes; runtime VM regression gate.
 #[no_panic]
-#[sig(fn(s: &mut CursorMut[@c])->&mut ostd::mm::tlb::TlbFlusher<ostd::task::DisabledPreemptGuard> ensures s: CursorMut[c.start,c.current,c.end])]
+#[sig(fn(s: &mut CursorMut[@c])->&mut ostd::mm::tlb::TlbFlusher<ostd::task::DisabledPreemptGuard> ensures s: CursorMut[c.start,c.current,c.end,c.lo,c.hi])]
 fn flusher<'b>(&'b mut self)->&'b mut ostd::mm::tlb::TlbFlusher<'a,ostd::task::DisabledPreemptGuard>;
 // C0183: asterinas/ostd/src/mm/vm_space.rs:355. none.
 #[no_panic]
 #[sig(fn(&CursorMut[@c])->usize[c.current])]
 fn virt_addr(&self)->usize;
-// C0184: asterinas/ostd/src/mm/vm_space.rs:349; asterinas/ostd/src/mm/page_table/cursor/mod.rs:268. page-aligned address within original cursor range. Conservative in-range precondition excludes Err case.
+// C0184: asterinas/ostd/src/mm/vm_space.rs:349; asterinas/ostd/src/mm/page_table/cursor/mod.rs:268. page-aligned address (cursor/mod.rs:269 asserts it). An address outside the cursor range returns Err before anything changes (line 270).
 #[no_panic]
-#[sig(fn(s: &mut CursorMut[@c], va:usize{va % 4096 == 0 && c.start <= va && va < c.end})->Result<(),ostd::Error>[true] ensures s: CursorMut[c.start,va,c.end])]
+#[sig(fn(s: &mut CursorMut[@c], va:usize{va % 4096 == 0})->Result<(),ostd::Error>[#ok] ensures s: CursorMut[c.start, if ok { va } else { c.current }, c.end, c.lo, c.hi], ok => (c.start <= va && va < c.end))]
 fn jump(&mut self,va:usize)->ostd::Result<()>;
-// C0185: asterinas/ostd/src/mm/vm_space.rs:475; asterinas/ostd/src/mm/page_table/cursor/mod.rs:195. page-aligned length <= remaining cursor range; TLB/RCU initialized; frame metadata destructors and cross-CPU callbacks panic-free. May skip past requested end over absent subtrees; do not promise exact advancement.
+// C0185: asterinas/ostd/src/mm/vm_space.rs:475; asterinas/ostd/src/mm/page_table/cursor/mod.rs:195. page-aligned length <= remaining cursor range; TLB/RCU initialized; frame metadata destructors and cross-CPU callbacks panic-free; the TLB flush, the inter-processor interrupt and the deferred free that follow do not panic (not audited). May skip past requested end over absent subtrees; do not promise exact advancement. Afterwards the n bytes from the old position are unmapped.
 #[no_panic]
-#[sig(fn(s: &mut CursorMut[@c], n:usize{n % 4096 == 0 && c.current + n <= c.end})->usize ensures s: CursorMut{v: v.start == c.start && v.end == c.end && c.current+n <= v.current && v.current <= c.end && v.current % 4096 == 0})]
+#[sig(fn(s: &mut CursorMut[@c], n:usize{n % 4096 == 0 && c.current + n <= c.end})->usize ensures s: CursorMut{v: v.start == c.start && v.end == c.end && c.current+n <= v.current && v.current <= c.end && v.current % 4096 == 0 && v.lo == c.current && v.hi == c.current + n})]
 fn unmap(&mut self,n:usize)->usize;
-// C0186: asterinas/ostd/src/mm/vm_space.rs:373; asterinas/ostd/src/mm/page_table/cursor/mod.rs:429. current 4096-byte slot is unmapped; slot within cursor range; page-table frame allocation available and panic-free. Unmapped state is a ledger obligation, not inferred from numeric ghost indices.
+// C0186: asterinas/ostd/src/mm/vm_space.rs:373; asterinas/ostd/src/mm/page_table/cursor/mod.rs:429. page-table frame allocation available and panic-free; a frame for each new page-table node can be allocated. Both documented panics are preconditions now: the slot is inside the cursor range, and it lies in the range this cursor unmapped, so it is not mapped.
 #[no_panic]
-#[sig(fn(s: &mut CursorMut[@c], ostd::mm::UFrame, ostd::mm::PageProperty) requires c.current + 4096 <= c.end ensures s: CursorMut[c.start,c.current+4096,c.end])]
+#[sig(fn(s: &mut CursorMut[@c], ostd::mm::UFrame, ostd::mm::PageProperty) requires c.current + 4096 <= c.end && c.lo <= c.current && c.current + 4096 <= c.hi ensures s: CursorMut{v: v.start == c.start && v.current == c.current+4096 && v.end == c.end && v.lo == v.hi})]
 fn map(&mut self,frame:ostd::mm::UFrame,prop:ostd::mm::PageProperty);
 }
 // C0187: asterinas/ostd/src/mm/io/mod.rs:309. none.
@@ -443,27 +446,31 @@ fn features_mut(&mut self)->Option<&mut XStateFeatures>;
 #[sig(fn(&FpuContext[@v])->FpuContext[v])]
 fn clone(&self)->FpuContext;
 }
+// C0422: asterinas/ostd/src/user.rs:110. exc is true exactly for UserException.
+#[extern_spec(ostd::user)]
+#[refined_by(exc: bool)]
+enum ReturnReason { #[variant(ostd::user::ReturnReason[false])] UserSyscall, #[variant(ostd::user::ReturnReason[true])] UserException, #[variant(ostd::user::ReturnReason[false])] KernelEvent }
 // C0258: asterinas/ostd/src/user.rs:63. rip mirrors the saved user return address.
 #[extern_spec(ostd::user)]
-#[refined_by(rip:int)]
+#[refined_by(rip:int, exc:bool)]
 #[invariant(0 <= rip && rip <= 18446744073709551615)]
 struct UserMode;
 #[extern_spec] impl ostd::user::UserMode {
 // C0259: asterinas/ostd/src/user.rs:75. none.
 #[no_panic]
-#[sig(fn(UserContext[@r])->ostd::user::UserMode[r])]
+#[sig(fn(UserContext[@r])->ostd::user::UserMode{v: v.rip == r})]
 fn new(c:UserContext)->ostd::user::UserMode;
 // C0260: asterinas/ostd/src/user.rs:97. none.
 #[no_panic]
-#[sig(fn(&ostd::user::UserMode[@r])->&UserContext[r])]
+#[sig(fn(&ostd::user::UserMode[@u])->&UserContext[u.rip])]
 fn context(&self)->&UserContext;
 // C0261: asterinas/ostd/src/user.rs:102. none.
 #[no_panic]
 #[sig(fn(s: &mut ostd::user::UserMode)->&mut UserContext ensures s: ostd::user::UserMode)]
 fn context_mut(&mut self)->&mut UserContext;
-// C0262: asterinas/ostd/src/user.rs:90; asterinas/ostd/src/arch/x86/cpu/context/mod.rs:361. the return address is canonical, or IRETQ faults in kernel mode; the caller may sleep; the hooks, which are checked with this crate, are panic-free; no machine check, NMI or reserved exception vector; the page below 2^47 is never mapped, so that OSTD can also return after an interrupt.
+// C0262: asterinas/ostd/src/user.rs:90; asterinas/ostd/src/arch/x86/cpu/context/mod.rs:361. the return address is canonical, or IRETQ faults in kernel mode; the caller may sleep; the hooks, which are checked with this crate, are panic-free; no machine check, NMI or reserved exception vector; the page below 2^47 is never mapped, so that OSTD can also return after an interrupt; not in atomic mode; the hook of the user context before the switch does not panic; the processor raises only faults and traps (OSTD panics on an exception of another class). OSTD stores the exception in the context just before it returns UserException (arch/x86/cpu/context/mod.rs, execute).
 #[no_panic]
-#[sig(fn(s: &mut ostd::user::UserMode[@r],&T)->ostd::user::ReturnReason requires r < 140737488355328 ensures s: ostd::user::UserMode)]
+#[sig(fn(s: &mut ostd::user::UserMode[@u],&T)->ostd::user::ReturnReason[#x] requires u.rip < 140737488355328 ensures s: ostd::user::UserMode{v: x => v.exc})]
 fn execute<T:ostd::user::UserModeHooks>(&mut self,hooks:&T)->ostd::user::ReturnReason;
 }
 #[extern_spec(ostd::irq)]
@@ -512,14 +519,34 @@ fn set_to_none(&self);
 #[no_panic]
 fn set_if_is_none(&self,c:ostd::cpu::CpuId)->Result<(),ostd::cpu::CpuId>;
 }
-#[extern_spec] impl ostd::cpu::CpuId {
-// C0272: asterinas/ostd/src/cpu/id.rs:33. none.
+defs! { fn num_cpus()->int; }
+// C0437: asterinas/ostd/src/cpu/id.rs:15. a CpuId is below ostd::cpu::num_cpus(), which does not change once the kernel runs (the documented invariant of the type).
+#[extern_spec(ostd::cpu)]
+#[refined_by(id:int)]
+#[invariant(0 <= id && id < num_cpus())]
+struct CpuId;
+// C0438: asterinas/ostd/src/util/id_set.rs:55. Into<u32> of the identifier is panic-free (CpuId: a field read).
+#[extern_spec(ostd::util::id_set)]
+#[assoc(fn is_usize(c: Self, v: int) -> bool { true })]
+trait Id {
 #[no_panic]
+#[sig(fn(Self[@c])->usize{v: <Self as ostd::util::id_set::Id>::is_usize(c, v)})]
+fn as_usize(self)->usize where Self:Sized;
+}
+// C0439: asterinas/ostd/src/cpu/id.rs:94. none.
+#[extern_spec(ostd::cpu)]
+#[assoc(fn is_usize(c: ostd::cpu::CpuId, v: int) -> bool { v == c.id })]
+impl ostd::util::id_set::Id for ostd::cpu::CpuId {}
+#[extern_spec] impl ostd::cpu::CpuId {
+// C0272: asterinas/ostd/src/cpu/id.rs:33. none. There is at least one CPU.
+#[no_panic]
+#[sig(fn()->ostd::cpu::CpuId[0])]
 fn bsp()->ostd::cpu::CpuId;
 }
 #[extern_spec(ostd::cpu)]
-// C0273: asterinas/ostd/src/cpu/id.rs:67. none.
+// C0273: asterinas/ostd/src/cpu/id.rs:67. none. Reads a u32.
 #[no_panic]
+#[sig(fn()->usize{v: v == num_cpus() && v <= 4294967295})]
 fn num_cpus()->usize;
 #[extern_spec] impl ostd::mm::PageProperty {
 // C0274: asterinas/ostd/src/mm/page_prop.rs:21. none.
@@ -643,9 +670,25 @@ fn as_bytes(&self)->&[u8] where Self:zerocopy::Immutable;
 #[no_panic]
 fn as_mut_bytes(&mut self)->&mut [u8] where Self:zerocopy::FromBytes;
 }
-#[extern_spec(ostd::mm::frame)] impl<M:ostd::mm::AnyUFrameMeta> From<Frame<M>> for ostd::mm::UFrame {
+#[extern_spec(ostd::mm::frame)] #[assoc(fn from_ok()->bool { true })] impl<M:ostd::mm::AnyUFrameMeta> From<Frame<M>> for ostd::mm::UFrame {
 // C0399: asterinas/ostd/src/mm/frame/mod.rs:330. none.
 #[no_panic]
 fn from(f:Frame<M>)->ostd::mm::UFrame;
+}
+#[extern_spec(spin::once)] impl<T,R:spin::relax::RelaxStrategy> spin::once::Once<T,R> {
+// C0435: registry/spin-0.9.9/src/once.rs:173. the initializer is panic-free, so the cell is never poisoned; the relax strategy only spins; the cell is not poisoned (with panic=abort no earlier panic is survived); the relax strategy does not panic.
+#[no_panic_if(F::no_panic())]
+#[sig(fn(&Self,F)->&T where F:FnOnce()->T)]
+fn call_once<F:FnOnce()->T>(&self,f:F)->&T;
+}
+#[extern_spec(ostd::boot::memory_region)] impl PartialEq for ostd::boot::memory_region::MemoryRegionType {
+// C0436: asterinas/ostd/src/boot/memory_region.rs:13. none. Derived for an enum without fields.
+#[no_panic]
+fn eq(&self,o:&ostd::boot::memory_region::MemoryRegionType)->bool;
+}
+#[extern_spec(ostd::cpu)] trait PinCurrentCpu {
+// C0441: asterinas/ostd/src/cpu/id.rs:128. the CPU-local variable that holds the number is initialised, which OSTD does before it runs any task.
+#[no_panic]
+fn current_cpu(&self)->ostd::cpu::CpuId;
 }
 }

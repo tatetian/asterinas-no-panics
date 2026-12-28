@@ -8,6 +8,7 @@ license.workspace = true
 ostd = { path = "../asterinas/ostd", default-features = false }
 ostd-pod = { path = "../asterinas/ostd/libs/ostd-pod" }
 osdk-frame-allocator = { path = "../asterinas/osdk/deps/frame-allocator" }
+spin = "0.9"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(flux)"] }

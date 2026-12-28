@@ -1,0 +1,113 @@
+The test for contradictory contracts on the final state. 825 impossible calls were planted:
+654 after a simple `let`, 171 at the start of a closure.
+
+  rejected, as they must be                                   817
+  in the trusted function sanitize_fpu, which is not checked    2
+  without an answer                                             6
+
+The six without an answer are in the second half of process::elf::load: after the `let` in
+lines 266, 269, 270, 277 and 303, and in the closure of line 276. With such a call planted,
+even alone, the solver runs into its time limit (15 minutes); the kernel with the call is
+not accepted, and no line is reported. The proof of the unchanged function takes 0.3 s.
+
+How the numbers come about: the run over the whole kernel (LIMIT=900) rejects 630 of the 654
+and 163 of the 171. In `load` the solver ran out of time with all 30 calls planted at once, and
+canary.py counts every call of such a function as accepted. canary_groups.py then planted the
+22 + 8 calls of `load` in groups of four (lines) and two (closures): 16 + 6 rejected. The
+rest was planted one call at a time: line 250 and the closure of line 263 are rejected.
+
+The raw outputs follow. In them, "accepted; TIME LIMIT ..., so this group says nothing" is
+what the current canary_groups.py prints as "WITHOUT AN ANSWER".
+
+=== r7-canary-lines.txt
+full: 216 functions, 633 reports
+total: 633 distinct reports, 1218 s; see mut/canary/out/reports.txt
+solver time limit reached in these functions, so their canaries mean nothing; raise LIMIT: kernel/src/process/elf.rs:145
+654 canaries, 630 rejected, 24 accepted
+kernel/src/process/elf.rs:159: let mut path = path.to_string(); crate::canary();
+kernel/src/process/elf.rs:160: let mut bytes = Vec::new(); crate::canary();
+kernel/src/process/elf.rs:161: let mut program = None; crate::canary();
+kernel/src/process/elf.rs:163: let (_, node) = fs::lookup(cwd, &path, true)?; crate::canary();
+kernel/src/process/elf.rs:164: let mode = node.inner.lock().mode; crate::canary();
+kernel/src/process/elf.rs:167: let state = thread.process.state.lock(); crate::canary();
+kernel/src/process/elf.rs:195: let (interp, arg) = line.split_once(char::is_whitespace).unwrap_or((line, "")); crate::canary();
+kernel/src/process/elf.rs:196: let mut new_args = vec![interp.to_string()]; crate::canary();
+kernel/src/process/elf.rs:205: let vm = AddressSpace::new(); crate::canary();
+kernel/src/process/elf.rs:206: let program = program.ok_or(Error(Errno::ENOEXEC))?; crate::canary();
+kernel/src/process/elf.rs:207: let executable = image(&vm, &program, &bytes, 0x555500000000)?; crate::canary();
+kernel/src/process/elf.rs:209: let (_, node) = fs::lookup(cwd, &interp, true)?; crate::canary();
+kernel/src/process/elf.rs:210: let mode = node.inner.lock().mode; crate::canary();
+kernel/src/process/elf.rs:214: let interpreter = node.head(MAX_EXECUTABLE)?; crate::canary();
+kernel/src/process/elf.rs:234: let mut memory = vm.inner.lock(); crate::canary();
+kernel/src/process/elf.rs:240: let top = 0x7ffffff00000usize; crate::canary();
+kernel/src/process/elf.rs:250: let mut sp = top; crate::canary();
+kernel/src/process/elf.rs:266: let mut random_bytes = [0u8; 16]; crate::canary();
+kernel/src/process/elf.rs:269: let random = sp; crate::canary();
+kernel/src/process/elf.rs:270: let mut words = vec![args.len()]; crate::canary();
+kernel/src/process/elf.rs:277: let state = thread.process.state.lock(); crate::canary();
+kernel/src/process/elf.rs:303: let mut context = UserContext::default(); crate::canary();
+kernel/src/signal.rs:277: let enabled = FpuContext::new().features(); crate::canary();
+kernel/src/signal.rs:282: let bytes = fpu.as_bytes_mut(); crate::canary();
+
+=== r7-canary-lines-elf.txt
+kernel/src/process/elf.rs: 22 planted calls without an answer; testing them 4 at a time
+  lines [159, 160, 161, 163]: 4 rejected, 0 accepted
+  lines [164, 167, 195, 196]: 4 rejected, 0 accepted
+  lines [205, 206, 207, 209]: 4 rejected, 0 accepted
+  lines [210, 214, 234, 240]: 4 rejected, 0 accepted
+  lines [250, 266, 269, 270]: 0 rejected, 4 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+  lines [277, 303]: 0 rejected, 2 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+16 rejected, 6 accepted
+kernel/src/process/elf.rs:250: let mut sp = top; crate::canary();
+kernel/src/process/elf.rs:266: let mut random_bytes = [0u8; 16]; crate::canary();
+kernel/src/process/elf.rs:269: let random = sp; crate::canary();
+kernel/src/process/elf.rs:270: let mut words = vec![args.len()]; crate::canary();
+kernel/src/process/elf.rs:277: let state = thread.process.state.lock(); crate::canary();
+kernel/src/process/elf.rs:303: let mut context = UserContext::default(); crate::canary();
+
+=== r7-canary-lines-elf1.txt
+kernel/src/process/elf.rs: 6 planted calls without an answer; testing them 1 at a time
+  lines [250]: 1 rejected, 0 accepted
+  lines [266]: 0 rejected, 1 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+  lines [269]: 0 rejected, 1 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+  lines [270]: 0 rejected, 1 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+  lines [277]: 0 rejected, 1 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+  lines [303]: 0 rejected, 1 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+1 rejected, 5 accepted
+kernel/src/process/elf.rs:266: let mut random_bytes = [0u8; 16]; crate::canary();
+kernel/src/process/elf.rs:269: let random = sp; crate::canary();
+kernel/src/process/elf.rs:270: let mut words = vec![args.len()]; crate::canary();
+kernel/src/process/elf.rs:277: let state = thread.process.state.lock(); crate::canary();
+kernel/src/process/elf.rs:303: let mut context = UserContext::default(); crate::canary();
+
+=== r7-canary-closures.txt
+full: 216 functions, 166 reports
+total: 166 distinct reports, 1213 s; see mut/canary-closures/out/reports.txt
+solver time limit reached in these functions, so their canaries mean nothing; raise LIMIT: kernel/src/process/elf.rs:145
+171 canaries, 163 rejected, 8 accepted
+kernel/src/process/elf.rs:154: .try_fold(0usize, |total, text| { crate::canary(); total.checked_add(text.len() + 9) })
+kernel/src/process/elf.rs:188: .position(|b| { crate::canary(); *b == b'\n' })
+kernel/src/process/elf.rs:193: .map_err(|_| { crate::canary(); Error(Errno::ENOEXEC) })?
+kernel/src/process/elf.rs:220: .map_err(|error| { crate::canary();
+kernel/src/process/elf.rs:251: let mut push_string = |text: &str| -> Result<usize> { crate::canary();
+kernel/src/process/elf.rs:259: .map(|arg| { crate::canary(); push_string(arg) })
+kernel/src/process/elf.rs:263: .map(|arg| { crate::canary(); push_string(arg) })
+kernel/src/process/elf.rs:276: .map(|thread| { crate::canary();
+
+=== r7-canary-closures-elf.txt
+kernel/src/process/elf.rs: 8 planted calls without an answer; testing them 2 at a time
+  lines [154, 188]: 2 rejected, 0 accepted
+  lines [193, 220]: 2 rejected, 0 accepted
+  lines [251, 259]: 2 rejected, 0 accepted
+  lines [263, 276]: 0 rejected, 2 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+6 rejected, 2 accepted
+kernel/src/process/elf.rs:263: .map(|arg| { crate::canary(); push_string(arg) })
+kernel/src/process/elf.rs:276: .map(|thread| { crate::canary();
+
+=== r7-canary-closures-elf1.txt
+kernel/src/process/elf.rs: 2 planted calls without an answer; testing them 1 at a time
+  lines [263]: 1 rejected, 0 accepted
+  lines [276]: 0 rejected, 1 accepted; TIME LIMIT in ['kernel/src/process/elf.rs:145'], so this group says nothing
+1 rejected, 1 accepted
+kernel/src/process/elf.rs:276: .map(|thread| { crate::canary();
+

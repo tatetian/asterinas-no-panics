@@ -15,7 +15,7 @@ use crate::{
 };
 
 /// Translates the syscall ABI, including signal interruption and restart.
-pub fn dispatch(thread: &Thread, context: &mut UserContext) -> bool {
+pub fn dispatch(thread: &Arc<Thread>, context: &mut UserContext) -> bool {
     let number = context.rax();
     let args = [
         context.rdi(),
@@ -42,12 +42,7 @@ pub fn dispatch(thread: &Thread, context: &mut UserContext) -> bool {
                 .find(|v| signals.mask & (1 << (v.0 - 1)) == 0)
                 .map(|v| v.0)
         };
-        if signal.map_or(false, |sig| {
-            if sig == 0 || sig > 64 {
-                return false;
-            }
-            thread.process.actions.lock()[sig - 1][1] & SA_RESTART != 0
-        }) {
+        if signal.is_some_and(|sig| thread.process.actions.lock()[sig - 1][1] & SA_RESTART != 0) {
             context.set_rip(context.rip() - 2);
             return false;
         }
@@ -85,7 +80,8 @@ fn strings(thread: &Thread, ptr: usize) -> Result<Vec<String>> {
     return_errno!(E2BIG);
 }
 
-fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usize> {
+#[cfg_attr(flux, flux::qualifiers(crate::hints::AtMost6, crate::hints::ShortText))]
+fn call(t: &Arc<Thread>, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usize> {
     let vm = t.vm();
     match n {
         4
@@ -111,25 +107,27 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
         | 439 => files::call(t, n, a),
         35..=38 | 96 | 98 | 100 | 201 | 222..=226 | 228 | 229 | 230 => crate::time::call(t, n, a),
         0 | 1 | 17 | 18 => {
-            let file = t.files().lock().get(a[0])?;
-            let mut buffer = vec![0; a[2].min(1024 * 1024)];
-            if (n == 17 || n == 18) && (a[3] as isize) < 0 {
+            let [fd, buf, byte_count, file_offset, ..] = a;
+            let file = t.files().lock().get(fd)?;
+            let mut buffer = vec![0; byte_count.min(1024 * 1024)];
+            if (n == 17 || n == 18) && (file_offset as isize) < 0 {
                 return_errno!(EINVAL);
             }
-            let offset = (n == 17 || n == 18).then_some(a[3]);
+            let offset = (n == 17 || n == 18).then_some(file_offset);
             if n == 1 || n == 18 {
-                vm.read(a[1], &mut buffer)?;
-                file.write(&buffer, offset)
+                vm.read(buf, &mut buffer)?;
+                file.write(t, &buffer, offset)
             } else {
-                vm.validate(a[1], buffer.len(), 2)?;
-                let count = file.read(&mut buffer, offset)?;
-                vm.write(a[1], buffer.get(..count).ok_or(Error(Errno::EIO))?)?;
+                vm.validate(buf, buffer.len(), 2)?;
+                let count = file.read(t, &mut buffer, offset)?;
+                vm.write(buf, &buffer[..count])?;
                 Ok(count)
             }
         }
         319 => {
-            let name = vm.string(a[0])?;
-            if name.len() > 249 || a[1] & !1 != 0 {
+            let [name_ptr, flags, ..] = a;
+            let name = vm.string(name_ptr)?;
+            if name.len() > 249 || flags & !1 != 0 {
                 return_errno!(EINVAL);
             }
             let node = fs::Node::new(S_IFREG | 0o777);
@@ -144,13 +142,15 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                 }),
                 endpoint: None,
             });
-            t.files().lock().insert(file, a[1] & 1 != 0, 0)
+            t.files().lock().insert(t, file, flags & 1 != 0, 0)
         }
         2 | 257 => {
             let (dirfd, path, flags, mode) = if n == 2 {
-                (-100isize as usize, a[0], a[1], a[2])
+                let [pathname, flags, mode, ..] = a;
+                (-100isize as usize, pathname, flags, mode)
             } else {
-                (a[0], a[1], a[2], a[3])
+                let [dirfd, pathname, flags, mode, ..] = a;
+                (dirfd, pathname, flags, mode)
             };
             let path = vm.string(path)?;
             let cwd = if path.starts_with('/') || dirfd as i32 == -100 {
@@ -159,25 +159,28 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                 t.files().lock().get(dirfd)?.path.clone()
             };
             let mode = mode as u32 & !t.process.fs.lock().umask;
-            let file = File::open(&cwd, &path, flags, mode)?;
-            t.files().lock().insert(file, flags & O_CLOEXEC != 0, 0)
+            let file = File::open(t, &cwd, &path, flags, mode)?;
+            t.files().lock().insert(t, file, flags & O_CLOEXEC != 0, 0)
         }
         3 => {
+            let [fd_number, ..] = a;
             let fd = t
                 .files()
                 .lock()
                 .entries
-                .remove(&a[0])
+                .remove(&fd_number)
                 .ok_or(Error(Errno::EBADF))?;
             fs::locks::close(t.process.pid, Some(fd.file.node.ino));
             Ok(0)
         }
         73 => {
-            let file = t.files().lock().get(a[0])?;
-            fs::locks::call(t, &file, a[1], 0, true)
+            let [fd, operation, ..] = a;
+            let file = t.files().lock().get(fd)?;
+            fs::locks::call(t, &file, operation, 0, true)
         }
         8 => {
-            let file = t.files().lock().get(a[0])?;
+            let [fd, requested_offset, whence, ..] = a;
+            let file = t.files().lock().get(fd)?;
             if file.endpoint.is_some() {
                 return_errno!(ESPIPE);
             }
@@ -185,7 +188,7 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             if state.flags & O_PATH != 0 {
                 return_errno!(EBADF);
             }
-            let base = match a[2] {
+            let base = match whence {
                 0 => 0,
                 1 => state.offset,
                 2 => file.node.inner.lock().size,
@@ -194,68 +197,84 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                 }
             };
             let offset = (base as i64)
-                .checked_add(a[1] as i64)
+                .checked_add(requested_offset as i64)
                 .filter(|v| *v >= 0)
                 .ok_or(Error(Errno::EINVAL))? as usize;
             state.offset = offset;
             Ok(offset)
         }
         9 => {
-            if a[1] == 0 || a[5] % crate::vm::PAGE != 0 || a[3] & 3 == 0 {
+            let [addr, length, prot, map_flags, fd, offset] = a;
+            if length == 0 || offset % crate::vm::PAGE != 0 || map_flags & 3 == 0 {
                 return_errno!(EINVAL);
             }
-            if a[3] & 3 == 3 {
-                if a[3] & 0x20 != 0 {
+            if map_flags & 3 == 3 {
+                if map_flags & 0x20 != 0 {
                     return_errno!(EINVAL);
                 }
-                if a[3] & 0x180000 != 0 {
+                if map_flags & 0x180000 != 0 {
                     return_errno!(EOPNOTSUPP);
                 }
             }
             let mut may_write = true;
-            let file = if a[3] & 0x20 == 0 {
-                let file = t.files().lock().get(a[4])?;
+            let file = if map_flags & 0x20 == 0 {
+                let file = t.files().lock().get(fd)?;
                 let flags = file.state.lock().flags;
                 if flags & O_PATH != 0 {
                     return_errno!(EBADF);
                 }
-                if flags & 3 == 1 || a[3] & 1 != 0 && a[2] & 2 != 0 && flags & 3 == 0 {
+                if flags & 3 == 1 || map_flags & 1 != 0 && prot & 2 != 0 && flags & 3 == 0 {
                     return_errno!(EACCES);
                 }
                 if file.node.inner.lock().mode & S_IFMT != S_IFREG {
                     return_errno!(ENODEV);
                 }
-                may_write = a[3] & 1 == 0 || flags & 3 != 0;
+                may_write = map_flags & 1 == 0 || flags & 3 != 0;
                 Some(file.node.clone())
             } else {
                 None
             };
-            vm.map(a[0], a[1], (a[2] & 7) as u8, a[3], file, a[5], may_write)
+            vm.map(
+                addr,
+                length,
+                (prot & 7) as u8,
+                map_flags,
+                file,
+                offset,
+                may_write,
+            )
         }
         10 => {
-            vm.protect(a[0], a[1], a[2] as u8)?;
+            let [addr, len, prot, ..] = a;
+            vm.protect(addr, len, prot as u8)?;
             Ok(0)
         }
         11 => {
-            vm.unmap(a[0], a[1])?;
+            let [addr, length, ..] = a;
+            vm.unmap(addr, length)?;
             Ok(0)
         }
-        12 => Ok(vm.resize_brk(a[0])),
+        12 => {
+            let [addr, ..] = a;
+            Ok(vm.resize_brk(addr))
+        }
         13..=15 | 34 | 62 | 127 | 128 | 130 | 131 | 200 | 234 => crate::signal::call(t, c, n, a),
         202 => crate::futex::call(t, a),
         273 => {
-            if a[1] != 24 {
+            let [head, len, ..] = a;
+            if len != 24 {
                 return_errno!(EINVAL);
             }
-            t.robust.store(a[0], Ordering::Relaxed);
+            t.robust.store(head, Ordering::Relaxed);
             Ok(0)
         }
         271 => {
-            let old = if a[3] != 0 {
-                if a[4] != 8 {
+            let [_, _, _, sigmask, sigsetsize, ..] = a;
+            let old = if sigmask != 0 {
+                if sigsetsize != 8 {
                     return_errno!(EINVAL);
                 }
-                let mask: u64 = vm.load(a[3])?;
+                let mask: u64 = vm.load(sigmask)?;
                 let mut signals = t.signals.lock();
                 let old = signals.mask;
                 signals.mask = mask & !((1 << 8) | (1 << 18));
@@ -276,7 +295,8 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
         }
         7 | 22 | 16 | 284 | 290 | 293 => files::call(t, n, a),
         19 | 20 | 295 | 296 => {
-            let file = t.files().lock().get(a[0])?;
+            let [fd, iov, iovcnt, offset, ..] = a;
+            let file = t.files().lock().get(fd)?;
             let flags = file.state.lock().flags;
             let positional = n == 295 || n == 296;
             if positional && file.endpoint.is_some() {
@@ -286,13 +306,13 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             if flags & O_PATH != 0 || reading && flags & 3 == 1 || !reading && flags & 3 == 0 {
                 return_errno!(EBADF);
             }
-            if a[2] > 1024 {
+            if iovcnt > 1024 {
                 return_errno!(EINVAL);
             }
             let mut vectors = Vec::new();
             let mut total = 0usize;
-            for i in 0..a[2] {
-                let vector: [usize; 2] = vm.load(a[1] + i * 16)?;
+            for i in 0..iovcnt {
+                let vector: [usize; 2] = vm.load(iov + i * 16)?;
                 total = total
                     .checked_add(vector[1])
                     .filter(|len| *len <= isize::MAX as usize)
@@ -311,7 +331,7 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                     } else {
                         1
                     },
-                    [a[0], v[0], v[1], a[3].wrapping_add(done), 0, 0],
+                    [fd, v[0], v[1], offset.wrapping_add(done), 0, 0],
                 ) {
                     Ok(count) => {
                         done += count;
@@ -326,50 +346,59 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             Ok(done)
         }
         21 => {
-            if a[1] & !7 != 0 {
+            let [pathname, mode, ..] = a;
+            if mode & !7 != 0 {
                 return_errno!(EINVAL);
             }
-            let node = fs::lookup(&t.cwd(), &vm.string(a[0])?, true)?.1;
+            let node = fs::lookup(&t.cwd(), &vm.string(pathname)?, true)?.1;
             let (uid, gid) = {
                 let state = t.process.state.lock();
                 (state.uid[0], state.gid[0])
             };
-            fs::permission(&node.inner.lock(), uid, gid, a[1] as u32)?;
+            fs::permission(&node.inner.lock(), uid, gid, mode as u32)?;
             Ok(0)
         }
         24 => {
             ostd::task::Task::yield_now();
             Ok(0)
         }
-        25 => vm.remap(a[0], a[1], a[2], a[3], a[4]),
+        25 => {
+            let [old_address, old_size, new_size, flags, new_address, ..] = a;
+            vm.remap(old_address, old_size, new_size, flags, new_address)
+        }
         26 | 28 => {
-            if n == 26 && (a[2] & !7 != 0 || a[2] & 5 == 5)
-                || n == 28 && ![0, 1, 2, 3, 4, 8, 9, 14, 15, 16, 17].contains(&a[2])
+            let [addr, length, flags_or_advice, ..] = a;
+            if n == 26 && (flags_or_advice & !7 != 0 || flags_or_advice & 5 == 5)
+                || n == 28 && ![0, 1, 2, 3, 4, 8, 9, 14, 15, 16, 17].contains(&flags_or_advice)
             {
                 return_errno!(EINVAL);
             }
             if n == 26
-                && crate::vm::round(a[1])
+                && crate::vm::round(length)
                     .ok()
-                    .and_then(|len| a[0].checked_add(len))
+                    .and_then(|len| addr.checked_add(len))
                     .is_none_or(|end| end > crate::vm::TOP)
             {
                 return_errno!(ENOMEM);
             }
-            vm.advise(a[0], a[1], n == 28 && a[2] == 4)?;
+            vm.advise(addr, length, n == 28 && flags_or_advice == 4)?;
             Ok(0)
         }
         39 => Ok(t.process.pid as usize),
         186 => Ok(t.tid() as usize),
-        56 => process::clone_task(t, c, a[0], a[1], a[2], a[3], a[4]),
+        56 => {
+            let [flags, stack, parent_tid, child_tid, tls, ..] = a;
+            process::clone_task(t, c, flags, stack, parent_tid, child_tid, tls)
+        }
         57 | 58 => process::clone_task(t, c, if n == 58 { 0x4111 } else { 17 }, 0, 0, 0, 0),
         435 => {
-            if a[1] < 64 {
+            let [cl_args, size, ..] = a;
+            if size < 64 {
                 return_errno!(EINVAL);
             }
             let mut args = [0usize; 11];
-            for (i, value) in args.iter_mut().enumerate().take((a[1] / 8).min(11)) {
-                *value = vm.load(a[0] + i * 8)?;
+            for (i, value) in args.iter_mut().enumerate().take((size / 8).min(11)) {
+                *value = vm.load(cl_args + i * 8)?;
             }
             if args[4] > 64 || args[0] & 255 != 0 || args[0] & 0x18000 != 0 && args[4] != 0 {
                 return_errno!(EINVAL);
@@ -379,23 +408,25 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
         }
         59 | 322 => {
             let (path, argv, envp) = if n == 59 {
-                (vm.string(a[0])?, a[1], a[2])
+                let [pathname, argv, envp, ..] = a;
+                (vm.string(pathname)?, argv, envp)
             } else {
-                if a[4] & !0x1100 != 0 {
+                let [dirfd, pathname, argv, envp, flags, ..] = a;
+                if flags & !0x1100 != 0 {
                     return_errno!(EINVAL);
                 }
-                let name = vm.string(a[1])?;
-                let path = if name.is_empty() && a[4] & 0x1000 != 0 {
-                    t.files().lock().get(a[0])?.path.clone()
+                let name = vm.string(pathname)?;
+                let path = if name.is_empty() && flags & 0x1000 != 0 {
+                    t.files().lock().get(dirfd)?.path.clone()
                 } else {
-                    files::path(t, a[0], a[1])?
+                    files::path(t, dirfd, pathname)?
                 };
-                if a[4] & 0x100 != 0
+                if flags & 0x100 != 0
                     && fs::lookup("/", &path, false)?.1.inner.lock().mode & S_IFMT == S_IFLNK
                 {
                     return_errno!(ELOOP);
                 }
-                (path, a[2], a[3])
+                (path, argv, envp)
             };
             let (space, context) =
                 process::elf::load(&t.cwd(), &path, strings(t, argv)?, strings(t, envp)?)?;
@@ -410,37 +441,40 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             Ok(0)
         }
         61 => {
-            let result = process::wait(t, a[0] as i32, a[1], a[2], false)?;
-            if a[3] != 0 {
-                vm.write(a[3], &[0u8; 144])?;
+            let [pid, wstatus, options, rusage, ..] = a;
+            let result = process::wait(t, pid as i32, wstatus, options, false)?;
+            if rusage != 0 {
+                vm.write(rusage, &[0u8; 144])?;
             }
             Ok(result)
         }
         247 => {
-            if a[1] > i32::MAX as usize {
+            let [idtype, id, infop, options, rusage, ..] = a;
+            if id > i32::MAX as usize {
                 return_errno!(EINVAL);
             }
-            let pid = match a[0] {
+            let pid = match idtype {
                 0 => -1,
-                1 if a[1] != 0 => a[1] as i32,
+                1 if id != 0 => id as i32,
                 2 => {
-                    if a[1] == 0 {
+                    if id == 0 {
                         0
                     } else {
-                        -(a[1] as i32)
+                        -(id as i32)
                     }
                 }
                 _ => {
                     return_errno!(EINVAL);
                 }
             };
-            process::wait(t, pid, a[2], a[3], true)?;
-            if a[4] != 0 {
-                vm.write(a[4], &[0u8; 144])?;
+            process::wait(t, pid, infop, options, true)?;
+            if rusage != 0 {
+                vm.write(rusage, &[0u8; 144])?;
             }
             Ok(0)
         }
         63 => {
+            let [buf, ..] = a;
             let mut data = [0u8; 65 * 6];
             for (i, text) in [
                 "Linux",
@@ -453,46 +487,37 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             .iter()
             .enumerate()
             {
-                let target = data
-                    .get_mut(i * 65..i * 65 + text.len())
-                    .ok_or(Error(Errno::EIO))?;
-                let source = text.as_bytes();
-                if target.len() != source.len() {
-                    return_errno!(EIO);
-                }
-                target.copy_from_slice(source);
+                data[i * 65..i * 65 + text.len()].copy_from_slice(text.as_bytes());
             }
-            vm.write(a[0], &data)?;
+            vm.write(buf, &data)?;
             Ok(0)
         }
         72 => {
+            let [fd, op, arg, ..] = a;
             let files = t.files();
             let mut table = files.lock();
-            let file = table.get(a[0])?;
-            if (5..=7).contains(&a[1]) {
+            let entry = table.entries.get_mut(&fd).ok_or(Error(Errno::EBADF))?;
+            let file = entry.file.clone();
+            if (5..=7).contains(&op) {
                 drop(table);
-                return fs::locks::call(t, &file, a[1], a[2], false);
+                return fs::locks::call(t, &file, op, arg, false);
             }
-            match a[1] {
+            match op {
                 0 | 1030 => {
-                    if a[2] >= t.process.limits.lock()[RLIMIT_NOFILE][0] as usize {
+                    if arg >= t.process.limits.lock()[RLIMIT_NOFILE][0] as usize {
                         return_errno!(EINVAL);
                     }
-                    table.insert(file, a[1] == 1030, a[2])
+                    table.insert(t, file, op == 1030, arg)
                 }
-                1 => Ok(table.entries.get(&a[0]).ok_or(Error(Errno::EBADF))?.cloexec as usize),
+                1 => Ok(entry.cloexec as usize),
                 2 => {
-                    table
-                        .entries
-                        .get_mut(&a[0])
-                        .ok_or(Error(Errno::EBADF))?
-                        .cloexec = a[2] & 1 != 0;
+                    entry.cloexec = arg & 1 != 0;
                     Ok(0)
                 }
                 3 => Ok(file.state.lock().flags),
                 4 => {
                     let mut state = file.state.lock();
-                    state.flags = (state.flags & !0xc00) | (a[2] & 0xc00);
+                    state.flags = (state.flags & !0xc00) | (arg & 0xc00);
                     Ok(0)
                 }
                 _ => {
@@ -501,19 +526,21 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
             }
         }
         79 => {
+            let [buf, size, ..] = a;
             let cwd = t.cwd();
             if t.process.fs.lock().node.inner.lock().links == 0 {
                 return_errno!(ENOENT);
             }
-            if a[1] <= cwd.len() {
+            if size <= cwd.len() {
                 return_errno!(ERANGE);
             }
-            vm.write(a[0], cwd.as_bytes())?;
-            vm.store(a[0] + cwd.len(), &0u8)?;
+            vm.write(buf, cwd.as_bytes())?;
+            vm.store(buf + cwd.len(), &0u8)?;
             Ok(cwd.len() + 1)
         }
         80 => {
-            let (path, node) = fs::lookup(&t.cwd(), &vm.string(a[0])?, true)?;
+            let [pathname, ..] = a;
+            let (path, node) = fs::lookup(&t.cwd(), &vm.string(pathname)?, true)?;
             if node.inner.lock().mode & S_IFMT != S_IFDIR {
                 return_errno!(ENOTDIR);
             }
@@ -529,18 +556,18 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
         }
         110 => Ok(t.process.parent.load(Ordering::Relaxed) as usize),
         158 => {
-            if a[0] == 0x1001 || a[0] == 0x1002 {
-                let address = a[1];
-                if address >= crate::vm::TOP {
+            let [code, addr, ..] = a;
+            if code == 0x1001 || code == 0x1002 {
+                if addr >= crate::vm::TOP {
                     return_errno!(EPERM);
                 }
                 let guard = ostd::irq::disable_local();
                 let mut arch = t.arch.disable_irq().lock();
-                if a[0] == 0x1002 {
-                    arch.fs = FsBase::new(address);
+                if code == 0x1002 {
+                    arch.fs = FsBase::new(addr);
                     arch.fs.load();
                 } else {
-                    arch.gs = GsBase::new(address);
+                    arch.gs = GsBase::new(addr);
                     arch.gs.load(&guard);
                 }
             } else {
@@ -548,7 +575,7 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                     let guard = ostd::irq::disable_local();
                     process::save(&guard);
                     let arch = t.arch.disable_irq().lock();
-                    match a[0] {
+                    match code {
                         0x1003 => arch.fs.addr(),
                         0x1004 => arch.gs.addr(),
                         _ => {
@@ -556,21 +583,23 @@ fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<usiz
                         }
                     }
                 };
-                vm.store(a[1], &value)?;
+                vm.store(addr, &value)?;
             }
             Ok(0)
         }
         218 => {
-            t.clear_tid.store(a[0], Ordering::Relaxed);
+            let [tidptr, ..] = a;
+            t.clear_tid.store(tidptr, Ordering::Relaxed);
             Ok(t.tid() as usize)
         }
         318 => {
-            if a[2] & !7 != 0 {
+            let [buf, buflen, flags, ..] = a;
+            if flags & !7 != 0 {
                 return_errno!(EINVAL);
             }
-            let mut bytes = vec![0u8; a[1].min(1024 * 1024)];
+            let mut bytes = vec![0u8; buflen.min(1024 * 1024)];
             random(&mut bytes)?;
-            vm.write(a[0], &bytes)?;
+            vm.write(buf, &bytes)?;
             Ok(bytes.len())
         }
         _ => {
@@ -585,12 +614,7 @@ pub fn random(bytes: &mut [u8]) -> Result<()> {
         let value = (0..32)
             .find_map(|_| ostd::arch::read_random())
             .ok_or(Error(Errno::EAGAIN))?;
-        let source = value.to_ne_bytes();
-        let source = source.get(..chunk.len()).ok_or(Error(Errno::EIO))?;
-        if source.len() != chunk.len() {
-            return_errno!(EIO);
-        }
-        chunk.copy_from_slice(source);
+        chunk.copy_from_slice(&value.to_ne_bytes()[..chunk.len()]);
     }
     Ok(())
 }

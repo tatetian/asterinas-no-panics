@@ -1,0 +1,138 @@
+== review3_final: 11 reports
+  IN HELPER  bad_o4: line 42: error[E0999]: assertion might fail: a destructor must not panic, and i
+  IN HELPER  bad_o4b: line 48: error[E0999]: assertion might fail: a destructor must not panic, and i
+  IN HELPER  bad_o5: line 59: error[E0999]: assertion might fail: a refined `where` clause on a trai
+== review3_h1: 7 reports
+  IN HELPER  bad_assoc_ops: line 20: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+== review3_h2: 8 reports
+  IN HELPER  bad_assoc_const: line 24: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+== review3_h3: 10 reports
+== review3_h4: 7 reports
+== review3_h5: 5 reports
+  IN HELPER  bad_drop_effect: line 15: error[E0999]: assertion might fail: a destructor must not panic, and i
+  IN HELPER  bad_drop_false: line 21: error[E0999]: assertion might fail: a destructor must not panic, and i
+  IN HELPER  bad_drop_vec: line 21: error[E0999]: assertion might fail: a destructor must not panic, and i
+== review3_h6: 7 reports
+== review3_h7: 2 reports
+  IN HELPER  bad_drop_pre: line 17: error[E0999]: refinement type error: a precondition cannot be proved
+== review3_h8: 5 reports
+  IN HELPER  bad_impl_clause: line 19: error[E0999]: assertion might fail: a refined `where` clause on a trai
+  IN HELPER  bad_impl_clause_out: line 19: error[E0999]: assertion might fail: a refined `where` clause on a trai
+== review3_headline: 14 reports
+  IN HELPER  bad_n7: line 47: error[E0999]: call to core[223e]::num::{impl#11}::ilog2 may panic: Mig
+== review3_i1: 3 reports
+== review3_i2: 6 reports
+  ACCEPTED   bad_ret   <--
+== review3_j1: 16 reports
+== review3_j2: 17 reports
+== review3_j3: 19 reports
+== review3_j4: 22 reports
+  IN HELPER  bad_min_div: line 11: error[E0999]: assertion might fail: possible division with overflow
+  IN HELPER  bad_min_rem: line 13: error[E0999]: assertion might fail: possible remainder with overflow
+== review3_j6: 10 reports
+  ACCEPTED   bad_to_string   <--
+  ACCEPTED   bad_format   <--
+  ACCEPTED   bad_iter_zst   <--
+== review3_k1: 10 reports
+  ACCEPTED   bad_rti_run   <--
+== review3_k2: 13 reports
+  IN HELPER  bad_impl_clause: line 16: error[E0999]: assertion might fail: a refined `where` clause on a trai
+== review3_k3: 14 reports
+== review3_m1: 12 reports
+  IN HELPER  bad_default_body: line 16: error[E0999]: call to core[223e]::num::{impl#11}::ilog2 may panic: Mig
+  IN HELPER  bad_gtb: line 29: error[E0999]: refinement type error: a precondition cannot be proved
+  IN HELPER  bad_gtc: line 29: error[E0999]: refinement type error: a precondition cannot be proved
+  ACCEPTED   bad_md   <--
+== review3_m2: 10 reports
+== review3_m3: 13 reports
+  IN HELPER  bad_outer_call: line 30: error[E0999]: refinement type error: a precondition cannot be proved
+  IN HELPER  bad_outer_pass: line 37: error[E0999]: refinement type error: a precondition cannot be proved
+  IN HELPER  bad_outer_ref: line 41: error[E0999]: internal flux error: crates/flux-middle/src/queries.rs:1
+  IN HELPER  bad_ret: line 51: error[E0999]: call to core[223e]::ops::function::Fn::call may panic: M
+== review3_n1: 39 reports
+== review3_n2: 12 reports
+== review3_p1: 6 reports
+  IN HELPER  bad_gen_const: line 14: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+  IN HELPER  bad_gen_const2: line 16: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+  IN HELPER  bad_table: line 21: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+  IN HELPER  bad_static_from_const: line 23: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+== review3_p2: 3 reports
+== review3_p3: 9 reports
+  ACCEPTED   bad_join   <--
+  ACCEPTED   bad_parse   <--
+  IN HELPER  bad_btree_cmp: line 28: error[E0999]: call to t[bc60]::{impl#5}::cmp may panic: MightPanic(Tra
+== review3_q1: 4 reports
+== review3_r1: 5 reports
+== review2_g1: 22 reports
+  IN HELPER  bad_opaque_job: line 24: error[E0999]: call to core[223e]::ops::function::Fn::call may panic: M
+== review2_g10: 13 reports
+  IN HELPER  bad_outer: line 14: error[E0999]: cannot prove this code safe
+== review2_g11: 10 reports
+  ACCEPTED   bad_btree_ord   <--
+== review2_g12: 10 reports
+  ACCEPTED   bad_btree_ord   <--
+== review2_g13: 11 reports
+== review2_g2: 8 reports
+== review2_g3: 27 reports
+  IN HELPER  bad_static_unwrap: line 21: error[E0999]: refinement type error: a precondition cannot be proved
+  IN HELPER  bad_static_closure: line 23: error[E0999]: assertion might fail: possible out-of-bounds access
+  IN HELPER  bad_static_effect: line 25: error[E0999]: call to core[223e]::num::{impl#11}::ilog2 may panic: Mig
+  IN HELPER  bad_assoc_const: line 33: error[E0999]: internal flux error: crates/flux-refineck/src/checker.rs
+  IN HELPER  bad_static_dyn: line 37: error[E0999]: call to core[223e]::num::{impl#11}::ilog2 may panic: Mig
+  IN HELPER  bad_static_dync: line 37: error[E0999]: call to core[223e]::num::{impl#11}::ilog2 may panic: Mig
+== review2_g4: 20 reports
+== review2_g5: 17 reports
+== review2_g6: 27 reports
+  IN HELPER  bad_param: line 56: error[E0999]: refinement type error: a precondition cannot be proved
+  IN HELPER  bad_param2: line 60: error[E0999]: assertion might fail: a callable parameter cannot become
+  IN HELPER  bad_param3: line 65: error[E0999]: cannot prove this code safe
+== review2_g7: 18 reports
+== review2_g8: 21 reports
+== review2_g9: 18 reports
+== review2_headline: 14 reports
+  IN HELPER  bad_n7: line 47: error[E0999]: call to core[223e]::num::{impl#11}::ilog2 may panic: Mig
+== review2_old_runtime: 14 reports
+== lib_contracts1: 8 reports
+== lib_x1: 11 reports
+== lib_x2: 4 reports
+  ACCEPTED   bad_spec   <--
+== lib_x3: 12 reports
+== probes_dynweak: 7 reports
+== probes_m1: 7 reports
+== probes_m2: 6 reports
+== probes_top: 4 reports
+  IN HELPER  bad_filt: line 7: error[E0999]: cannot determine corresponding unrefined predicate
+== review1_a1: 7 reports
+== review1_a2: 1 reports
+== review1_a2b: 2 reports
+== review1_a2c: 1 reports
+== review1_a3: 6 reports
+== review1_b1: 4 reports
+== review1_b2: 8 reports
+== review1_b2o: 2 reports
+== review1_b3: 8 reports
+== review1_b4: 4 reports
+== review1_b5: 2 reports
+== review1_c1: 4 reports
+== review1_c2: 4 reports
+== review1_c3: 4 reports
+== review1_c4: 12 reports
+== review1_c4y: 3 reports
+== review1_c4z: 8 reports
+== review1_c5: 15 reports
+== review1_c6: 2 reports
+== review1_c7: 7 reports
+== review1_d1: 0 reports
+  ACCEPTED   bad_spec   <--
+  ACCEPTED   bad_plain   <--
+== review1_d2: 5 reports
+== review1_d3: 9 reports
+== review1_d4: 2 reports
+== review1_e1: 7 reports
+== review1_e2: 1 reports
+== review1_e3: 3 reports
+== review1_e4: 1 reports
+== review1_e6: 7 reports
+== review1_e7: 1 reports
+  IN HELPER  bad_table: line 2: error[E0999]: assertion might fail: possible out-of-bounds access
+== review1_e8: 4 reports

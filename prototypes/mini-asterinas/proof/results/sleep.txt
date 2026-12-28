@@ -1,0 +1,2 @@
+kernel, join: 87062 functions, 0 calls under a guard may sleep, 0 atomic entry points may sleep, 212 unresolved calls
+kernel, declared: 87062 functions, 296 calls under a guard may sleep, 11 atomic entry points may sleep, 193 unresolved calls

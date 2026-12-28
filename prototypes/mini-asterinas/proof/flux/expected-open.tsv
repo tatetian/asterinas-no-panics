@@ -1,0 +1,11 @@
+# The lines of the kernel that the check reports, and why each one is open.
+# Columns: file, class, reports on the line, source text of the line.
+# Round 3, after the planted mistakes were run: two lines. Both hand OSTD an address range for a
+# page-table cursor, and both are open for the same rule: the last page below 2^47 is never mapped.
+# The kernel keeps the rule: every system call that maps, moves or grows memory tests `end <= TOP`.
+# P4: an invariant of the memory map ("no area ends above the last user page") that would have to be
+#     proved at each of the about twelve places that change the map. The facts arrive there by routes
+#     that Flux cannot follow: a predicate of `Option::filter`, rounding with a bit mask, a field
+#     behind a lock, a vector of collected tuples.
+vm/mod.rs	P4	1	let mut cursor = self.space.cursor_mut(&guard, &(start..end))?;
+vm/mod.rs	P4	1	let mut cursor = self.space.cursor_mut(&guard, &(base..base + PAGE))?;

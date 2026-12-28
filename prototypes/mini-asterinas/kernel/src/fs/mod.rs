@@ -12,9 +12,12 @@ pub mod stream;
 
 use core::sync::atomic::{AtomicU64, Ordering};
 
-use crate::prelude::*;
+use crate::{prelude::*, process::Thread};
 
 static ROOT: Mutex<BTreeMap<String, Arc<Node>>> = Mutex::new(BTreeMap::new());
+
+/// How much of a file `Node::head` reads: room for an ELF header and 1024 program headers.
+pub const HEAD: usize = 64 * 1024;
 
 static NEXT_INO: AtomicU64 = AtomicU64::new(1);
 
@@ -69,6 +72,8 @@ impl Node {
         })
     }
 
+    /// Returns the number of bytes read, which is at most the length of the buffer.
+    #[cfg_attr(flux, flux::sig(fn(&Self, usize, buffer: &mut [u8][@n]) -> Result<usize{v: v <= n}>))]
     pub fn read(&self, offset: usize, buffer: &mut [u8]) -> Result<usize> {
         let mut inode = self.inner.lock();
         let count = buffer.len().min(inode.size.saturating_sub(offset));
@@ -88,6 +93,21 @@ impl Node {
             inode.times[0] = crate::time::now() + 1_800_000_000_000_000_000;
         }
         Ok(count)
+    }
+
+    /// Reads the start of the file, at most `HEAD` bytes, and refuses a file larger than
+    /// `limit` with `EFBIG`.
+    ///
+    /// The size comes from the file, and a caller can set it to any value with `ftruncate`
+    /// without allocating a page. So no allocation here may depend on it.
+    pub fn head(&self, limit: usize) -> Result<Vec<u8>> {
+        let size = self.inner.lock().size;
+        if size > limit {
+            return_errno!(EFBIG);
+        }
+        let mut bytes = vec![0; size.min(HEAD)];
+        self.read(0, &mut bytes)?;
+        Ok(bytes)
     }
 }
 
@@ -140,6 +160,15 @@ pub fn namespace() -> &'static Mutex<BTreeMap<String, Arc<Node>>> {
     &ROOT
 }
 
+/// The absolute path that is made of `parts`: a `/`, then the parts with a `/` between them.
+#[cfg_attr(flux, flux::sig(fn(&[S]) -> String{path: str_prefix_of("/", path)}))]
+fn rooted<S: core::borrow::Borrow<str>>(parts: &[S]) -> String {
+    let mut path = String::from("/");
+    path.push_str(&parts.join("/"));
+    path
+}
+
+#[cfg_attr(flux, flux::sig(fn(&str, &str) -> Result<String{path: str_prefix_of("/", path)}>))]
 pub fn normalize(cwd: &str, path: &str) -> Result<String> {
     if path.is_empty() {
         return_errno!(ENOENT);
@@ -167,24 +196,24 @@ pub fn normalize(cwd: &str, path: &str) -> Result<String> {
             }
         }
     }
-    Ok(alloc::format!("/{}", parts.join("/")))
+    Ok(rooted(&parts))
 }
 
 /// Resolves components in order, so `..` after a symlink uses its target directory.
+#[cfg_attr(flux, flux::sig(fn(&str, &str, bool) -> Result<(String{path: str_prefix_of("/", path)}, Arc<Node>)>))]
 pub fn lookup(cwd: &str, path: &str, follow: bool) -> Result<(String, Arc<Node>)> {
     let creds = credentials();
     let trailing_slash = path.ends_with('/');
     let absolute = absolute(cwd, path)?;
-    let mut pending = VecDeque::new();
-    for component in absolute.split('/') {
-        if !component.is_empty() {
-            pending.push_back(component.to_string());
-        }
-    }
+    let mut pending: VecDeque<String> = absolute
+        .split('/')
+        .filter(|s| !s.is_empty())
+        .map(ToString::to_string)
+        .collect();
     let mut resolved: Vec<String> = Vec::new();
     let mut links = 0;
     while let Some(component) = pending.pop_front() {
-        let parent = alloc::format!("/{}", resolved.join("/"));
+        let parent = rooted(&resolved);
         let directory = proc::lookup(&parent)?
             .or_else(|| namespace().lock().get(&parent).cloned())
             .ok_or(Error(Errno::ENOENT))?;
@@ -208,7 +237,7 @@ pub fn lookup(cwd: &str, path: &str, follow: bool) -> Result<(String, Arc<Node>)
             return_errno!(ENAMETOOLONG);
         }
         resolved.push(component);
-        let name = alloc::format!("/{}", resolved.join("/"));
+        let name = rooted(&resolved);
         if pending.is_empty()
             && follow
             && let Some(node) = proc::fd_target(&name)?
@@ -224,7 +253,7 @@ pub fn lookup(cwd: &str, path: &str, follow: bool) -> Result<(String, Arc<Node>)
             &mut links,
         )?;
     }
-    let path = alloc::format!("/{}", resolved.join("/"));
+    let path = rooted(&resolved);
     let node = proc::lookup(&path)?
         .or_else(|| namespace().lock().get(&path).cloned())
         .ok_or(Error(Errno::ENOENT))?;
@@ -324,10 +353,9 @@ pub fn permission(inode: &Inode, uid: u32, gid: u32, requested: u32) -> Result<(
     let shift = if uid == inode.uid {
         6
     } else if gid == inode.gid
-        || match crate::process::current() {
-            Some(thread) => thread.process.groups.lock().contains(&inode.gid),
-            None => false,
-        }
+        || crate::process::try_current()
+            .map(|t| t.process.groups.lock().contains(&inode.gid))
+            .unwrap_or(false)
     {
         3
     } else {
@@ -340,11 +368,12 @@ pub fn permission(inode: &Inode, uid: u32, gid: u32, requested: u32) -> Result<(
 }
 
 fn credentials() -> Option<(u32, u32)> {
-    let thread = crate::process::current()?;
+    let thread = crate::process::try_current()?;
     let state = thread.process.state.lock();
     Some((state.uid[1], state.gid[1]))
 }
 
+/// Looks one path component up and, if it is a symbolic link to follow, queues its target.
 fn follow_component(
     name: &str,
     follow: bool,
@@ -369,10 +398,7 @@ fn follow_component(
         if inode.target.is_empty() {
             return_errno!(ENOENT);
         }
-        for component in inode.target.rsplit('/') {
-            if component.is_empty() {
-                continue;
-            }
+        for component in inode.target.split('/').filter(|s| !s.is_empty()).rev() {
             pending.push_front(component.to_string());
         }
     }

@@ -53,7 +53,7 @@ fn stat(t: &Thread, node: &Node, address: usize) -> Result<usize> {
 
 fn ids(t: &Thread, effective: bool) -> (u32, u32) {
     let state = t.process.state.lock();
-    let index = if effective { 1 } else { 0 };
+    let index = usize::from(effective);
     (state.uid[index], state.gid[index])
 }
 
@@ -108,9 +108,11 @@ pub fn call(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 
 fn mknod(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let (name, mode) = if n == 133 {
-        (path(t, -100isize as usize, a[0])?, a[1])
+        let [pathname, mode, ..] = a;
+        (path(t, -100isize as usize, pathname)?, mode)
     } else {
-        (path(t, a[0], a[1])?, a[2])
+        let [dirfd, pathname, mode, ..] = a;
+        (path(t, dirfd, pathname)?, mode)
     };
     let mode = mode as u32;
     if mode & S_IFMT != S_IFIFO && mode & S_IFMT != S_IFREG && mode & S_IFMT != 0 {
@@ -130,11 +132,12 @@ fn mknod(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn statfs(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [path_or_fd, buf, ..] = a;
     let vm = t.vm();
     if n == 137 {
-        node(t, a[0], true)?;
+        node(t, path_or_fd, true)?;
     } else {
-        t.files().lock().get(a[0])?;
+        t.files().lock().get(path_or_fd)?;
     }
     let mut data = [0u64; 15];
     data[0] = 0x858458f6;
@@ -146,22 +149,30 @@ fn statfs(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     data[6] = 1048576;
     data[8] = 255;
     data[9] = 4096;
-    vm.store(a[1], &data)?;
+    vm.store(buf, &data)?;
     Ok(0)
+}
+
+/// What follows the path `directory` in `path`, if `path` is `directory` or lies below it.
+fn below<'a>(path: &'a str, directory: &str) -> Option<&'a str> {
+    path.strip_prefix(directory)
+        .filter(|rest| rest.is_empty() || rest.starts_with('/'))
 }
 
 fn rename(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let (old, new, flags) = if n == 82 {
+        let [oldpath, newpath, ..] = a;
         (
-            path(t, -100isize as usize, a[0])?,
-            path(t, -100isize as usize, a[1])?,
+            path(t, -100isize as usize, oldpath)?,
+            path(t, -100isize as usize, newpath)?,
             0,
         )
     } else {
+        let [olddirfd, oldpath, newdirfd, newpath, flags, ..] = a;
         (
-            path(t, a[0], a[1])?,
-            path(t, a[2], a[3])?,
-            if n == 316 { a[4] } else { 0 },
+            path(t, olddirfd, oldpath)?,
+            path(t, newdirfd, newpath)?,
+            if n == 316 { flags } else { 0 },
         )
     };
     if flags & !3 != 0 || flags == 3 {
@@ -187,8 +198,8 @@ fn rename(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     if flags == 2 && destination.is_none() {
         return_errno!(ENOENT);
     }
-    let old_parent = old.rsplit_once('/').ok_or(Error(Errno::EINVAL))?.0;
-    let new_parent = new.rsplit_once('/').ok_or(Error(Errno::EINVAL))?.0;
+    let old_parent = old.rsplit_once('/').unwrap().0;
+    let new_parent = new.rsplit_once('/').unwrap().0;
     let ids = {
         let state = t.process.state.lock();
         (state.uid[1], state.gid[1])
@@ -220,24 +231,33 @@ fn rename(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     )
 }
 
+#[cfg_attr(
+    flux,
+    flux::qualifiers(crate::hints::AtMost2, crate::hints::AtMost3, crate::hints::AtLeast3)
+)]
 fn utimens(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [dirfd, pathname, times, flags, ..] = a;
     let vm = t.vm();
-    let node = if a[1] == 0 {
-        t.files().lock().get(a[0])?.node.clone()
+    let node = if pathname == 0 {
+        t.files().lock().get(dirfd)?.node.clone()
     } else {
-        fs::lookup("/", &path(t, a[0], a[1])?, a[3] & AT_SYMLINK_NOFOLLOW == 0)?.1
+        fs::lookup(
+            "/",
+            &path(t, dirfd, pathname)?,
+            flags & AT_SYMLINK_NOFOLLOW == 0,
+        )?
+        .1
     };
-    let values = if a[2] == 0 {
+    let values = if times == 0 {
         [[0i64, 0x3fffffff]; 2]
     } else {
-        vm.load::<[[i64; 2]; 2]>(a[2])?
+        vm.load::<[[i64; 2]; 2]>(times)?
     };
     let now = crate::time::now() + 1_800_000_000_000_000_000;
     let mut inode = node.inner.lock();
     for (i, value) in values.iter().enumerate() {
-        let slot = inode.times.get_mut(i).ok_or(Error(Errno::EINVAL))?;
-        *slot = match value[1] {
-            0x3ffffffe => *slot,
+        inode.times[i] = match value[1] {
+            0x3ffffffe => inode.times[i],
             0x3fffffff => now,
             0..1_000_000_000 => (value[0] as u64)
                 .wrapping_mul(1_000_000_000)
@@ -251,15 +271,22 @@ fn utimens(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
     Ok(0)
 }
 
+#[cfg_attr(flux, flux::qualifiers(crate::hints::AtMost112))]
 fn statx(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [dirfd, pathname, flags, mask, statxbuf, ..] = a;
     let vm = t.vm();
-    if a[2] & !0x7900 != 0 || a[2] & 0x6000 == 0x6000 || a[3] & 0x80000000 != 0 {
+    if flags & !0x7900 != 0 || flags & 0x6000 == 0x6000 || mask & 0x80000000 != 0 {
         return_errno!(EINVAL);
     }
-    let node = if a[2] & AT_EMPTY_PATH != 0 && vm.string(a[1])?.is_empty() {
-        t.files().lock().get(a[0])?.node.clone()
+    let node = if flags & AT_EMPTY_PATH != 0 && vm.string(pathname)?.is_empty() {
+        t.files().lock().get(dirfd)?.node.clone()
     } else {
-        fs::lookup("/", &path(t, a[0], a[1])?, a[2] & AT_SYMLINK_NOFOLLOW == 0)?.1
+        fs::lookup(
+            "/",
+            &path(t, dirfd, pathname)?,
+            flags & AT_SYMLINK_NOFOLLOW == 0,
+        )?
+        .1
     };
     let inode = node.inner.lock();
     let mut data = [0u8; 256];
@@ -277,36 +304,33 @@ fn statx(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
         (96, inode.times[2]),
         (112, inode.times[1]),
     ] {
-        put(&mut data, index, &(time / 1_000_000_000).to_ne_bytes())?;
-        put(
-            &mut data,
-            index + 8,
-            &((time % 1_000_000_000) as u32).to_ne_bytes(),
-        )?;
+        data[index..index + 8].copy_from_slice(&(time / 1_000_000_000).to_ne_bytes());
+        data[index + 8..index + 12].copy_from_slice(&((time % 1_000_000_000) as u32).to_ne_bytes());
     }
     drop(inode);
-    vm.write(a[4], &data)?;
+    vm.write(statxbuf, &data)?;
     Ok(0)
 }
 
 fn pipe(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [pipefd, pipe_flags, ..] = a;
     let vm = t.vm();
-    let flags = if n == 293 { a[1] } else { 0 };
+    let flags = if n == 293 { pipe_flags } else { 0 };
     if flags & !(O_CLOEXEC | O_NONBLOCK) != 0 {
         return_errno!(EINVAL);
     }
     let (read, write) = fs::stream::pipe(flags & O_NONBLOCK);
     let files = t.files();
     let mut table = files.lock();
-    let first = table.insert(read, flags & O_CLOEXEC != 0, 0)?;
-    let second = match table.insert(write, flags & O_CLOEXEC != 0, 0) {
+    let first = table.insert(t, read, flags & O_CLOEXEC != 0, 0)?;
+    let second = match table.insert(t, write, flags & O_CLOEXEC != 0, 0) {
         Ok(fd) => fd,
         Err(e) => {
             table.entries.remove(&first);
             return Err(e);
         }
     };
-    if let Err(e) = vm.store(a[0], &[first as u32, second as u32]) {
+    if let Err(e) = vm.store(pipefd, &[first as u32, second as u32]) {
         table.entries.remove(&first);
         table.entries.remove(&second);
         return Err(e);
@@ -315,53 +339,57 @@ fn pipe(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn eventfd(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
-    let flags = if n == 290 { a[1] } else { 0 };
+    let [initval, event_flags, ..] = a;
+    let flags = if n == 290 { event_flags } else { 0 };
     if flags & !(O_CLOEXEC | O_NONBLOCK | 1) != 0 {
         return_errno!(EINVAL);
     }
     t.files().lock().insert(
-        fs::stream::event(a[0] as u32 as u64, flags),
+        t,
+        fs::stream::event(initval as u32 as u64, flags),
         flags & O_CLOEXEC != 0,
         0,
     )
 }
 
 fn ioctl(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [fd, op, argp, ..] = a;
     let vm = t.vm();
-    let file = t.files().lock().get(a[0])?;
+    let file = t.files().lock().get(fd)?;
     if file.state.lock().flags & O_PATH != 0 {
         return_errno!(EBADF);
     }
-    if a[1] == 0x541b
+    if op == 0x541b
         && let Some(endpoint) = &file.endpoint
     {
-        vm.store(a[2], &(endpoint.available() as u32))?;
+        vm.store(argp, &(endpoint.available() as u32))?;
         return Ok(0);
     }
     return_errno!(ENOTTY);
 }
 
 fn poll(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [fds, nfds, timeout, ..] = a;
     let vm = t.vm();
-    if a[1] > 1024 {
+    if nfds > 1024 {
         return_errno!(EINVAL);
     }
     let deadline = if n == 7 {
-        if (a[2] as i32) < 0 {
+        if (timeout as i32) < 0 {
             None
         } else {
-            Some(crate::time::now().saturating_add(a[2] as u32 as u64 * 1_000_000))
+            Some(crate::time::now().saturating_add(timeout as u32 as u64 * 1_000_000))
         }
-    } else if a[2] == 0 {
+    } else if timeout == 0 {
         None
     } else {
-        Some(crate::time::now().saturating_add(crate::time::duration(t, a[2])?))
+        Some(crate::time::now().saturating_add(crate::time::duration(t, timeout)?))
     };
     let wait = crate::wait::Registration::new(deadline);
     loop {
         let mut count = 0;
-        for i in 0..a[1] {
-            let data: [u32; 2] = vm.load(a[0] + i * 8)?;
+        for i in 0..nfds {
+            let data: [u32; 2] = vm.load(fds + i * 8)?;
             let fd = data[0] as i32;
             let events = if fd < 0 {
                 0
@@ -374,70 +402,80 @@ fn poll(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
             if events != 0 {
                 count += 1;
             }
-            vm.store(a[0] + i * 8 + 6, &events)?;
+            vm.store(fds + i * 8 + 6, &events)?;
         }
-        if count != 0 || deadline.map_or(false, |end| crate::time::now() >= end) {
+        if count != 0 || deadline.is_some_and(|end| crate::time::now() >= end) {
             return Ok(count);
         }
         if crate::signal::pending(t) {
             return_errno!(EINTR);
         }
-        wait.wait();
+        wait.wait(t);
     }
 }
 
 fn stat_path(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
-    stat(t, &*node(t, a[0], n == 4)?, a[1])
+    let [pathname, statbuf, ..] = a;
+    stat(t, &*node(t, pathname, n == 4)?, statbuf)
 }
 
 fn stat_fd(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
-    stat(t, &t.files().lock().get(a[0])?.node, a[1])
+    let [fd, statbuf, ..] = a;
+    stat(t, &t.files().lock().get(fd)?.node, statbuf)
 }
 
 fn stat_at(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [dirfd, pathname, statbuf, flags, ..] = a;
     let vm = t.vm();
-    if a[3] & !0x1900 != 0 {
+    if flags & !0x1900 != 0 {
         return_errno!(EINVAL);
     }
-    let name = vm.string(a[1])?;
-    let node = if name.is_empty() && a[3] & 0x1000 != 0 {
-        t.files().lock().get(a[0])?.node.clone()
+    let name = vm.string(pathname)?;
+    let node = if name.is_empty() && flags & 0x1000 != 0 {
+        t.files().lock().get(dirfd)?.node.clone()
     } else {
-        fs::lookup("/", &path(t, a[0], a[1])?, a[3] & AT_SYMLINK_NOFOLLOW == 0)?.1
+        fs::lookup(
+            "/",
+            &path(t, dirfd, pathname)?,
+            flags & AT_SYMLINK_NOFOLLOW == 0,
+        )?
+        .1
     };
-    stat(t, &node, a[2])
+    stat(t, &node, statbuf)
 }
 
 fn dup(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [oldfd, newfd, flags, ..] = a;
     let files = t.files();
     let mut table = files.lock();
-    let file = table.get(a[0])?;
+    let file = table.get(oldfd)?;
     if n == 32 {
-        return table.insert(file, false, 0);
+        return table.insert(t, file, false, 0);
     }
-    if a[1] >= t.process.limits.lock()[RLIMIT_NOFILE][0] as usize {
+    if newfd >= t.process.limits.lock()[RLIMIT_NOFILE][0] as usize {
         return_errno!(EBADF);
     }
-    if n == 292 && (a[0] == a[1] || a[2] & !O_CLOEXEC != 0) {
+    if n == 292 && (oldfd == newfd || flags & !O_CLOEXEC != 0) {
         return_errno!(EINVAL);
     }
-    if a[0] != a[1] {
-        if let Some(fd) = table.entries.get(&a[1]) {
+    if oldfd != newfd {
+        if let Some(fd) = table.entries.get(&newfd) {
             fs::locks::close(t.process.pid, Some(fd.file.node.ino));
         }
         table.entries.insert(
-            a[1],
+            newfd,
             Fd {
                 file,
-                cloexec: n == 292 && a[2] != 0,
+                cloexec: n == 292 && flags != 0,
             },
         );
     }
-    Ok(a[1])
+    Ok(newfd)
 }
 
 fn sync_file(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
-    if t.files().lock().get(a[0])?.state.lock().flags & O_PATH != 0 {
+    let [fd, ..] = a;
+    if t.files().lock().get(fd)?.state.lock().flags & O_PATH != 0 {
         return_errno!(EBADF);
     }
     Ok(0)
@@ -448,11 +486,12 @@ fn sync_all(_t: &Thread, _n: usize, _a: [usize; 6]) -> Result<usize> {
 }
 
 fn truncate(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
-    if (a[1] as isize) < 0 {
+    let [path_or_fd, length, ..] = a;
+    if (length as isize) < 0 {
         return_errno!(EINVAL);
     }
     let file = if n == 77 {
-        Some(t.files().lock().get(a[0])?)
+        Some(t.files().lock().get(path_or_fd)?)
     } else {
         None
     };
@@ -465,7 +504,7 @@ fn truncate(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
         }
         file.node.clone()
     } else {
-        node(t, a[0], true)?
+        node(t, path_or_fd, true)?
     };
     let (uid, gid) = ids(t, true);
     let mut inode = node.inner.lock();
@@ -475,18 +514,19 @@ fn truncate(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     if inode.mode & S_IFMT != S_IFREG {
         return_errno!(EISDIR);
     }
-    if a[1] as u64 > t.process.limits.lock()[RLIMIT_FSIZE][0] {
+    if length as u64 > t.process.limits.lock()[RLIMIT_FSIZE][0] {
         crate::signal::queue(t, 25, 0, 0);
         return_errno!(EFBIG);
     }
-    inode.truncate(a[1])?;
+    inode.truncate(length)?;
     drop(inode);
     crate::vm::invalidate_file(&node)?;
     Ok(0)
 }
 
 fn fchdir(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
-    let file = t.files().lock().get(a[0])?;
+    let [fd, ..] = a;
+    let file = t.files().lock().get(fd)?;
     if file.node.inner.lock().mode & S_IFMT != S_IFDIR {
         return_errno!(ENOTDIR);
     }
@@ -500,9 +540,11 @@ fn fchdir(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
 
 fn mkdir(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let (path, mode) = if n == 83 {
-        (path(t, -100isize as usize, a[0])?, a[1])
+        let [pathname, mode, ..] = a;
+        (path(t, -100isize as usize, pathname)?, mode)
     } else {
-        (path(t, a[0], a[1])?, a[2])
+        let [dirfd, pathname, mode, ..] = a;
+        (path(t, dirfd, pathname)?, mode)
     };
     let mode = mode as u32 & 0o7777 & !t.process.fs.lock().umask;
     fs::create("/", &path, S_IFDIR | mode)?;
@@ -510,24 +552,30 @@ fn mkdir(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn creat(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [pathname, mode, ..] = a;
     let vm = t.vm();
     let file = File::open(
+        t,
         &t.cwd(),
-        &vm.string(a[0])?,
+        &vm.string(pathname)?,
         O_CREAT | O_TRUNC | 1,
-        a[1] as u32 & !t.process.fs.lock().umask,
+        mode as u32 & !t.process.fs.lock().umask,
     )?;
-    t.files().lock().insert(file, false, 0)
+    t.files().lock().insert(t, file, false, 0)
 }
 
 fn unlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
-    if n == 263 && a[2] & !AT_REMOVEDIR != 0 {
+    let [pathname_or_dirfd, pathname, flags, ..] = a;
+    if n == 263 && flags & !AT_REMOVEDIR != 0 {
         return_errno!(EINVAL);
     }
     let (path, directory) = if n == 263 {
-        (path(t, a[0], a[1])?, a[2] & AT_REMOVEDIR != 0)
+        (
+            path(t, pathname_or_dirfd, pathname)?,
+            flags & AT_REMOVEDIR != 0,
+        )
     } else {
-        (path(t, -100isize as usize, a[0])?, n == 84)
+        (path(t, -100isize as usize, pathname_or_dirfd)?, n == 84)
     };
     let (path, node) = fs::lookup("/", &path, false)?;
     if path == "/" {
@@ -553,7 +601,7 @@ fn unlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
         inode.links.saturating_sub(1)
     };
     if directory {
-        let parent = path.rsplit_once('/').ok_or(Error(Errno::EINVAL))?.0;
+        let parent = path.rsplit_once('/').unwrap().0;
         if let Some(parent) = ns.get(if parent.is_empty() { "/" } else { parent }) {
             parent.inner.lock().links -= 1;
         }
@@ -562,16 +610,24 @@ fn unlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn link(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [
+        oldpath_or_dirfd,
+        newpath_or_oldpath,
+        newdirfd,
+        newpath,
+        flags,
+        ..,
+    ] = a;
     let vm = t.vm();
-    if n == 265 && a[4] & !(AT_EMPTY_PATH | AT_SYMLINK_FOLLOW) != 0 {
+    if n == 265 && flags & !(AT_EMPTY_PATH | AT_SYMLINK_FOLLOW) != 0 {
         return_errno!(EINVAL);
     }
-    if n == 265 && a[4] & AT_EMPTY_PATH != 0 && vm.string(a[1])?.is_empty() {
-        let node = t.files().lock().get(a[0])?.node.clone();
+    if n == 265 && flags & AT_EMPTY_PATH != 0 && vm.string(newpath_or_oldpath)?.is_empty() {
+        let node = t.files().lock().get(oldpath_or_dirfd)?.node.clone();
         if node.inner.lock().links == 0 {
             return_errno!(ENOENT);
         }
-        let new = path(t, a[2], a[3])?;
+        let new = path(t, newdirfd, newpath)?;
         let (new, _) = fs::create("/", &new, S_IFREG | 0o644)?;
         fs::namespace().lock().insert(new, node.clone());
         node.inner.lock().links += 1;
@@ -579,15 +635,15 @@ fn link(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     }
     let (old, new, follow) = if n == 86 {
         (
-            path(t, -100isize as usize, a[0])?,
-            path(t, -100isize as usize, a[1])?,
+            path(t, -100isize as usize, oldpath_or_dirfd)?,
+            path(t, -100isize as usize, newpath_or_oldpath)?,
             false,
         )
     } else {
         (
-            path(t, a[0], a[1])?,
-            path(t, a[2], a[3])?,
-            a[4] & AT_SYMLINK_FOLLOW != 0,
+            path(t, oldpath_or_dirfd, newpath_or_oldpath)?,
+            path(t, newdirfd, newpath)?,
+            flags & AT_SYMLINK_FOLLOW != 0,
         )
     };
     let (_, node) = fs::lookup("/", &old, follow)?;
@@ -607,12 +663,13 @@ fn link(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn symlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [target_ptr, linkpath_or_dirfd, linkpath, ..] = a;
     let vm = t.vm();
-    let target = vm.string(a[0])?;
+    let target = vm.string(target_ptr)?;
     let name = if n == 88 {
-        path(t, -100isize as usize, a[1])?
+        path(t, -100isize as usize, linkpath_or_dirfd)?
     } else {
-        path(t, a[1], a[2])?
+        path(t, linkpath_or_dirfd, linkpath)?
     };
     let (_, node) = fs::create("/", &name, S_IFLNK | 0o777)?;
     let mut inode = node.inner.lock();
@@ -622,28 +679,37 @@ fn symlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn readlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [
+        pathname_or_dirfd,
+        buf_or_pathname,
+        bufsiz_or_buf,
+        bufsiz,
+        ..,
+    ] = a;
     let vm = t.vm();
-    if n == 267 && vm.string(a[1])?.is_empty() {
-        let node = t.files().lock().get(a[0])?.node.clone();
+    if n == 267 && vm.string(buf_or_pathname)?.is_empty() {
+        let node = t.files().lock().get(pathname_or_dirfd)?.node.clone();
         let inode = node.inner.lock();
-        if inode.mode & S_IFMT != S_IFLNK || a[3] == 0 {
+        if inode.mode & S_IFMT != S_IFLNK || bufsiz == 0 {
             return_errno!(EINVAL);
         }
-        let count = a[3].min(inode.target.len());
-        vm.write(
-            a[2],
-            inode
-                .target
-                .as_bytes()
-                .get(..count)
-                .ok_or(Error(Errno::EINVAL))?,
-        )?;
+        let target = inode.target.as_bytes();
+        let count = bufsiz.min(target.len());
+        vm.write(bufsiz_or_buf, &target[..count])?;
         return Ok(count);
     }
     let (path, buffer, len) = if n == 89 {
-        (path(t, -100isize as usize, a[0])?, a[1], a[2])
+        (
+            path(t, -100isize as usize, pathname_or_dirfd)?,
+            buf_or_pathname,
+            bufsiz_or_buf,
+        )
     } else {
-        (path(t, a[0], a[1])?, a[2], a[3])
+        (
+            path(t, pathname_or_dirfd, buf_or_pathname)?,
+            bufsiz_or_buf,
+            bufsiz,
+        )
     };
     if len == 0 {
         return_errno!(EINVAL);
@@ -656,20 +722,20 @@ fn readlink(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let target = inode.target.clone();
     drop(inode);
     let count = len.min(target.len());
-    vm.write(
-        buffer,
-        target.as_bytes().get(..count).ok_or(Error(Errno::EINVAL))?,
-    )?;
+    vm.write(buffer, &target.as_bytes()[..count])?;
     Ok(count)
 }
 
 fn chmod(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let (node, mode) = if n == 91 {
-        (t.files().lock().get(a[0])?.node.clone(), a[1])
+        let [fd, mode, ..] = a;
+        (t.files().lock().get(fd)?.node.clone(), mode)
     } else if n == 268 {
-        (fs::lookup("/", &path(t, a[0], a[1])?, true)?.1, a[2])
+        let [dirfd, pathname, mode, ..] = a;
+        (fs::lookup("/", &path(t, dirfd, pathname)?, true)?.1, mode)
     } else {
-        (node(t, a[0], true)?, a[1])
+        let [pathname, mode, ..] = a;
+        (node(t, pathname, true)?, mode)
     };
     let (uid, gid) = ids(t, true);
     let mut inode = node.inner.lock();
@@ -686,15 +752,23 @@ fn chmod(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 
 fn chown(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
     let (node, uid, gid) = if n == 93 {
-        (t.files().lock().get(a[0])?.node.clone(), a[1], a[2])
+        let [fd, owner, group, ..] = a;
+        (t.files().lock().get(fd)?.node.clone(), owner, group)
     } else if n == 260 {
+        let [dirfd, pathname, owner, group, flags, ..] = a;
         (
-            fs::lookup("/", &path(t, a[0], a[1])?, a[4] & AT_SYMLINK_NOFOLLOW == 0)?.1,
-            a[2],
-            a[3],
+            fs::lookup(
+                "/",
+                &path(t, dirfd, pathname)?,
+                flags & AT_SYMLINK_NOFOLLOW == 0,
+            )?
+            .1,
+            owner,
+            group,
         )
     } else {
-        (node(t, a[0], n != 94)?, a[1], a[2])
+        let [pathname, owner, group, ..] = a;
+        (node(t, pathname, n != 94)?, owner, group)
     };
     let (caller, group) = ids(t, true);
     let mut inode = node.inner.lock();
@@ -717,15 +791,17 @@ fn chown(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
 }
 
 fn umask(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [mask, ..] = a;
     let mut state = t.process.fs.lock();
     let old = state.umask;
-    state.umask = a[0] as u32 & 0o777;
+    state.umask = mask as u32 & 0o777;
     Ok(old as usize)
 }
 
 fn getdents(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
+    let [fd, dirp, count, ..] = a;
     let vm = t.vm();
-    let file = t.files().lock().get(a[0])?;
+    let file = t.files().lock().get(fd)?;
     if file.node.inner.lock().mode & S_IFMT != S_IFDIR {
         return_errno!(ENOTDIR);
     }
@@ -764,57 +840,43 @@ fn getdents(t: &Thread, _n: usize, a: [usize; 6]) -> Result<usize> {
     let mut cursor = state.offset;
     let entries = state.directory.get_or_insert(entries).clone();
     for (name, ino, kind) in entries.into_iter().skip(state.offset) {
-        let len = (19 + name.len() + 1 + 7) & !7;
-        if buffer.len() + len > a[2] {
+        let len = (19 + name.len() + 1).next_multiple_of(8);
+        if buffer.len() + len > count {
             if buffer.is_empty() {
                 return_errno!(EINVAL);
             }
             break;
         }
         let at = buffer.len();
-        let end = at.checked_add(len).ok_or(Error(Errno::EINVAL))?;
-        if end > 0x7fff_ffff_ffff_ffff {
-            return_errno!(EINVAL);
-        }
-        buffer.resize(end, 0);
+        buffer.resize(at + len, 0);
         cursor += 1;
-        put(&mut buffer, at, &ino.to_ne_bytes())?;
-        put(&mut buffer, at + 8, &(cursor as u64).to_ne_bytes())?;
-        put(&mut buffer, at + 16, &(len as u16).to_ne_bytes())?;
-        *buffer.get_mut(at + 18).ok_or(Error(Errno::EINVAL))? = kind;
-        put(&mut buffer, at + 19, name.as_bytes())?;
+        buffer[at..at + 8].copy_from_slice(&ino.to_ne_bytes());
+        buffer[at + 8..at + 16].copy_from_slice(&(cursor as u64).to_ne_bytes());
+        buffer[at + 16..at + 18].copy_from_slice(&(len as u16).to_ne_bytes());
+        buffer[at + 18] = kind;
+        buffer[at + 19..at + 19 + name.len()].copy_from_slice(name.as_bytes());
     }
-    vm.write(a[1], &buffer)?;
+    vm.write(dirp, &buffer)?;
     state.offset = cursor;
     Ok(buffer.len())
 }
 
 fn access(t: &Thread, n: usize, a: [usize; 6]) -> Result<usize> {
+    let [dirfd, pathname, mode, flags, ..] = a;
     {
-        if a[2] & !7 != 0 || n == 439 && a[3] & !0x1300 != 0 {
+        if mode & !7 != 0 || n == 439 && flags & !0x1300 != 0 {
             return_errno!(EINVAL);
         }
         let node = fs::lookup(
             "/",
-            &path(t, a[0], a[1])?,
-            n != 439 || a[3] & AT_SYMLINK_NOFOLLOW == 0,
+            &path(t, dirfd, pathname)?,
+            n != 439 || flags & AT_SYMLINK_NOFOLLOW == 0,
         )?
         .1;
-        let (uid, gid) = ids(t, n == 439 && a[3] & 0x200 != 0);
-        fs::permission(&node.inner.lock(), uid, gid, a[2] as u32)?;
+        let (uid, gid) = ids(t, n == 439 && flags & 0x200 != 0);
+        fs::permission(&node.inner.lock(), uid, gid, mode as u32)?;
         Ok(0)
     }
-}
-
-/// Write a fixed-width ABI field after checking its actual destination range.
-fn put(data: &mut [u8], at: usize, bytes: &[u8]) -> Result<()> {
-    let end = at.checked_add(bytes.len()).ok_or(Error(Errno::EINVAL))?;
-    let target = data.get_mut(at..end).ok_or(Error(Errno::EINVAL))?;
-    if target.len() != bytes.len() {
-        return_errno!(EINVAL);
-    }
-    target.copy_from_slice(bytes);
-    Ok(())
 }
 
 fn rename_namespace(
@@ -849,25 +911,25 @@ fn rename_namespace(
             fs::permission(&destination.inner.lock(), ids.0, ids.1, 2)?;
         }
     }
-    let mut moved = Vec::new();
-    for key in ns.keys() {
-        if *key == old
-            || key.starts_with(&alloc::format!("{old}/"))
-            || flags == 2 && (*key == new || key.starts_with(&alloc::format!("{new}/")))
-        {
-            moved.push(key.clone());
-        }
-    }
-    let mut insert = Vec::new();
-    for key in moved {
-        let value = ns.remove(&key).ok_or(Error(Errno::ENOENT))?;
-        let name = if key == old || key.starts_with(&alloc::format!("{old}/")) {
-            alloc::format!("{new}{}", key.strip_prefix(old).unwrap_or(""))
+    // The new name of an entry that moves: what lies at or below `old` goes to `new`, and
+    // with RENAME_EXCHANGE (2) also the other way round.
+    let renamed = |key: &str| -> Option<String> {
+        if let Some(rest) = below(key, &old) {
+            Some(alloc::format!("{new}{rest}"))
+        } else if flags == 2 {
+            below(key, &new).map(|rest| alloc::format!("{old}{rest}"))
         } else {
-            alloc::format!("{old}{}", key.strip_prefix(new).unwrap_or(""))
-        };
-        insert.push((name, value));
-    }
+            None
+        }
+    };
+    let mut insert = Vec::new();
+    ns.retain(|key, value| match renamed(key) {
+        Some(name) => {
+            insert.push((name, value.clone()));
+            false
+        }
+        None => true,
+    });
     if flags != 2
         && let Some(destination) = destination
     {
@@ -882,14 +944,13 @@ fn rename_namespace(
     for parent in [old_parent, new_parent] {
         let path = if parent.is_empty() { "/" } else { parent };
         if let Some(node) = ns.get(path) {
-            let mut links = 2;
-            for (name, child) in ns.iter() {
-                if name.rsplit_once('/').map_or(false, |(p, _)| p == parent)
-                    && child.inner.lock().mode & S_IFMT == S_IFDIR
-                {
-                    links += 1;
-                }
-            }
+            let links = 2 + ns
+                .iter()
+                .filter(|(name, node)| {
+                    name.rsplit_once('/').is_some_and(|(p, _)| p == parent)
+                        && node.inner.lock().mode & S_IFMT == S_IFDIR
+                })
+                .count() as u64;
             node.inner.lock().links = links;
         }
     }

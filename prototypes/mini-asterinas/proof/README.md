@@ -1,39 +1,66 @@
 # Phase 3: the proof
 
-Two tools check the kernel. Both must report nothing.
+Two tools check the kernel.
 
 | Check | Command | Result |
 |---|---|---|
-| no function can panic | `setup.sh`, then in `build/proof`: `python3 minicheck.py . --full --out out --timeout 15` | 203 functions and 17 static initializers, 0 reports |
-| nothing may sleep in atomic mode | `sleep/check.py` | 0 reports; 212 calls could not be resolved, 9 of them under a guard |
+| no function can panic | `setup.sh`, then in `build/proof`: `python3 minicheck.py . --full --out out --expect expected-open.tsv` | 216 functions; 2 reports, which are the two lines of `expected-open.tsv` |
+| nothing may sleep in atomic mode | `sleep/check.py` | 0 reports; 212 calls could not be resolved |
 
-These checks test the result itself. Run them in `build/proof`:
+The first check passes if Flux reports exactly the lines that `flux/expected-open.tsv` lists, with the reason for each. A new report fails it, and so does a
+listed line that is no longer reported. The two open lines ask OSTD for a page-table cursor; what is not proved is that the range stays below the last page of user space.
+
+This is the third attempt. The first one reached "no report" by replacing `unwrap` calls with error returns and is not kept. The chapter
+"Proving It Panic-Free" of the book tells the whole story.
+
+## Checks of the result
+
+Run them in `build/proof`. The outputs of our runs are in `results/`.
 
 * `coverage.py` lists the functions that Flux did not check. The list must be the trusted functions below.
-* `mutants.py` makes 14 mistakes, one at a time, among them bugs 1, 2, 3, 4 and 6. Flux must reject each.
+* `mutants.py` makes 27 mistakes, one at a time, among them bugs 1, 2, 3, 4 and 6. Flux must report a new line for each.
+  In our run 24 are reported with the line and one ends without a proof (the solver gives no answer for the function). One falls on an open line
+  (`top-page`: it breaks the rule that the two open lines are about). One is accepted and must be: it changes a result and cannot panic (`dirent-buffer`).
   `sleep/check.py --mutant` does the same for bug 5.
-* `canary.py` looks for contradictory contracts: 604 impossible calls, of which 602 are rejected and 2 are in a trusted function.
+* `canary.py` looks for contradictory contracts: it plants a call that can never be allowed after every simple `let`. `canary.py --closures` does the same at the start of every closure.
+  If the solver runs into its time limit in a function, `canary.py` names the function and its calls say nothing.
+  `canary_groups.py` then plants the calls of that function a few at a time. In our run 817 of 825 calls are rejected, two are in a trusted function,
+  and six in the second half of `process::elf::load` have no answer even alone (`results/canary.txt`).
 * `probes/run.py` and `contract-tests/run.py` test the basic contracts, with Flux and by running the real functions.
+* `specs/audit.py` checks that every contract has a ledger entry and a source citation that exists.
+* `flux/reviews/regress.sh` checks the programs of the three reviews of the verifier again (below).
 
-`setup.sh` copies the kernel and adds two `extern crate` lines for the contracts. That is the only
-difference from the kernel that is built.
+`setup.sh` copies the kernel and adds two `extern crate` lines for the contracts. There are more differences between the program that is checked and the kernel that is built: the entry point `main` is left out,
+annotations exist only for the verifier, and the verifier uses its own version of the compiler. No tool compares the two programs.
+
+## The verifier
+
+Flux at the revision in `flux/FLUX_REV`, with `flux/flux.patch`: about 1,800 lines in ten files. The patch adds what the kernel needed (closures and function items as callbacks,
+facts about items through the library's iterators, an effect rule for `dyn Fn`), fixes crashes, and closes holes through which Flux accepted programs that panic.
+
+A reviewer attacked the patched verifier three times. `flux/reviews/review1`, `review2` and `review3` hold the request, the report and the programs of each round:
+11, 14 and 9 kinds of safe programs that panic and were accepted. About half of the holes were in our patch and half in Flux as it comes. All are repaired in the patch,
+except those that became written assumptions. The repairs of the third round were not reviewed again. Nobody has shown that no hole is left.
+
+`flux/reviews/regress.sh` runs all programs. What it still lists as accepted must be the programs for these assumptions: specialization (`bad_spec`, `bad_plain` in `review1/d1.rs`), an `Ord` that is not a total order
+(`bad_btree_ord`), the length of a join (`bad_join`), more than 2^48 zero-sized items (`bad_iter_zst`), and conditions that the ledger states only in words (`bad_to_string`, `bad_format`, `bad_parse`).
+Three more names in its list are not acceptances: `bad_ret`, `bad_rti_run` and `bad_md` call a function that is reported.
 
 ## What is assumed
 
-1. **Contracts**: `flux/specs/ledger.json`, one record each with a source citation, a condition that a person has to check, and a
-   category. They are generated by `flux/specs/generate.py`, which reads `core_extra.py`, `ostd_extra.py` and `stage2.py`.
+1. **Contracts**: `flux/specs/ledger.json`, 486 records, each with a source citation, a condition that a person has to check, and a
+   category. They are generated by `flux/specs/generate.py`, which reads `core_extra.py`, `ostd_extra.py` and `stage2.py` to `stage6.py`.
 2. **Trusted functions of the kernel**, which Flux does not check:
 
    | Function | Why |
    |---|---|
-   | `process::thread_of`, `sched::is_idle` | Flux cannot take a contract for methods of `dyn Any` |
-   | `sched::local_rq_with`, `sched::mut_local_rq_with` | Flux crashes on the callback behind `dyn` |
-   | `vm::AddressSpace::activate` | Flux cannot take a contract for a method with an `&Arc<Self>` receiver |
+   | `process::take_exception` | its contract says that an exception is pending if the processor returned because of one; OSTD stores it just before |
    | `signal::sanitize_fpu` | the bytes of the image are not modelled; `panics/repro/sigreturn_fpu.c` and `fpu_kept.c` test it |
    | `main` | the macro of OSTD adds an assertion about the boot context |
 
-3. The standing assumptions of the theorem: no undefined behaviour, a correct compiler, abundant memory, enough stack.
+3. The assumptions of the theorem: no undefined behaviour, a correct compiler, abundant memory, enough stack.
    `panics/repro/exec_many.c` shows a bug that the assumption about memory had hidden.
-4. For the second tool: OSTD's own code behind the unresolved calls does not sleep.
+4. The verifier itself, as described above. It does not check the destructors of other crates, and it takes calls through function pointers and trait objects that come from OSTD not to panic.
+5. For the second tool: OSTD's own code behind the unresolved calls does not sleep.
 
 The paths in the scripts are those of the machine on which the experiment ran; `FLUX_SRC` and `FLUX_SYSROOT` override them.

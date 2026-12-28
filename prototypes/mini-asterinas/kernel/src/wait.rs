@@ -36,15 +36,11 @@ impl Registration {
         }
     }
 
-    pub fn wait(&self) {
-        let thread = crate::process::current();
-        if let Some(thread) = &thread {
-            thread.blocked.store(true, Ordering::Relaxed);
-        }
+    /// Blocks the calling thread `t` until an event or the deadline.
+    pub fn wait(&self, t: &crate::process::Thread) {
+        t.blocked.store(true, Ordering::Relaxed);
         self.waiter.wait();
-        if let Some(thread) = &thread {
-            thread.blocked.store(false, Ordering::Relaxed);
-        }
+        t.blocked.store(false, Ordering::Relaxed);
     }
 }
 

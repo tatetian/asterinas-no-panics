@@ -65,8 +65,15 @@ impl FileTable {
             .ok_or(Error(Errno::EBADF))
     }
 
-    pub fn insert(&mut self, file: Arc<File>, cloexec: bool, minimum: usize) -> Result<usize> {
-        let limit = crate::process::limit(RLIMIT_NOFILE);
+    /// Gives `file` the lowest free descriptor from `minimum`, within the limit of thread `t`.
+    pub fn insert(
+        &mut self,
+        t: &Thread,
+        file: Arc<File>,
+        cloexec: bool,
+        minimum: usize,
+    ) -> Result<usize> {
+        let limit = t.process.limits.lock()[RLIMIT_NOFILE][0] as usize;
         let fd = (minimum..limit)
             .find(|fd| !self.entries.contains_key(fd))
             .ok_or(Error(Errno::EMFILE))?;
@@ -77,18 +84,29 @@ impl FileTable {
 
 impl File {
     /// Retries readiness under a registered wait, preserving nonblocking semantics.
-    #[cfg_attr(flux, flux::sig(fn(&Self, F) -> Result<usize>))]
+    ///
+    /// The annotation says: whatever the operation promises about the count it returns (`p`),
+    /// this function promises about its own result.
+    #[cfg_attr(
+        flux,
+        flux::sig(fn [hrn p: int -> bool](&Self, &Thread, F) -> Result<usize{v: p(v)}>
+            where F: FnMut() -> core::result::Result<usize{v: p(v)}, Error>)
+    )]
     #[cfg_attr(flux, flux::no_panic_if(F::no_panic()))]
-    fn stream_io<F: FnMut() -> Result<usize>>(&self, mut operation: F) -> Result<usize> {
+    fn stream_io<F: FnMut() -> Result<usize>>(
+        &self,
+        t: &Thread,
+        mut operation: F,
+    ) -> Result<usize> {
         let wait = crate::wait::Registration::new(None);
         loop {
             let blocking = self.state.lock().flags & O_NONBLOCK == 0;
             match operation() {
                 Err(Error(Errno::EAGAIN)) if blocking => {
-                    if crate::signal::interrupted() {
+                    if crate::signal::pending(t) {
                         return_errno!(EINTR);
                     }
-                    wait.wait();
+                    wait.wait(t);
                 }
                 result => return result,
             }
@@ -103,7 +121,7 @@ impl File {
     }
 
     /// Resolves and checks a pathname before constructing an open description.
-    pub fn open(cwd: &str, path: &str, flags: usize, mode: u32) -> Result<Arc<Self>> {
+    pub fn open(t: &Thread, cwd: &str, path: &str, flags: usize, mode: u32) -> Result<Arc<Self>> {
         let flags = if flags & O_PATH != 0 {
             flags & (O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
         } else {
@@ -156,7 +174,7 @@ impl File {
             crate::vm::invalidate_file(&node)?;
         }
         let endpoint = if fifo {
-            Some(super::stream::fifo(&node, flags)?)
+            Some(super::stream::fifo(t, &node, flags)?)
         } else {
             None
         };
@@ -172,12 +190,17 @@ impl File {
         }))
     }
 
-    pub fn read(&self, buffer: &mut [u8], offset: Option<usize>) -> Result<usize> {
+    /// Returns the number of bytes read, which is at most the length of the buffer.
+    #[cfg_attr(
+        flux,
+        flux::sig(fn(&Self, &Thread, buffer: &mut [u8][@n], Option<usize>) -> Result<usize{v: v <= n}>)
+    )]
+    pub fn read(&self, t: &Thread, buffer: &mut [u8], offset: Option<usize>) -> Result<usize> {
         if let Some(endpoint) = &self.endpoint {
             if offset.is_some() {
                 return_errno!(ESPIPE);
             }
-            return self.stream_io(|| endpoint.read(buffer));
+            return self.stream_io(t, || endpoint.read(buffer));
         }
         let mut state = self.state.lock();
         if state.flags & O_ACCMODE == 1 || state.flags & O_PATH != 0 {
@@ -205,12 +228,12 @@ impl File {
         Ok(count)
     }
 
-    pub fn write(&self, bytes: &[u8], offset: Option<usize>) -> Result<usize> {
+    pub fn write(&self, t: &Thread, bytes: &[u8], offset: Option<usize>) -> Result<usize> {
         if let Some(endpoint) = &self.endpoint {
             if offset.is_some() {
                 return_errno!(ESPIPE);
             }
-            return self.stream_io(|| endpoint.write(bytes));
+            return self.stream_io(t, || endpoint.write(bytes));
         }
         let mut state = self.state.lock();
         if state.flags & O_ACCMODE == 0 || state.flags & O_PATH != 0 {
@@ -234,11 +257,9 @@ impl File {
         } else {
             offset.unwrap_or(state.offset)
         };
-        let limit = crate::process::limit(RLIMIT_FSIZE);
+        let limit = t.process.limits.lock()[RLIMIT_FSIZE][0] as usize;
         if !bytes.is_empty() && at >= limit {
-            if let Some(thread) = crate::process::current() {
-                crate::signal::queue(&thread, 25, 0, 0);
-            }
+            crate::signal::queue(t, 25, 0, 0);
             return_errno!(EFBIG);
         }
         let count = inode.write(at, &bytes[..bytes.len().min(limit.saturating_sub(at))])?;

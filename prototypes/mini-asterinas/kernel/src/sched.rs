@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 //! Round-robin run queues, derived from OSTD's FIFO scheduler.
 use ostd::{
-    cpu::CpuId,
+    cpu::{CpuId, PinCurrentCpu},
     task::{
-        Task,
+        Task, disable_preempt,
         scheduler::{self, EnqueueFlags, LocalRunQueue, Scheduler, UpdateFlags},
     },
+    util::id_set::Id,
 };
 
 use crate::prelude::*;
@@ -13,9 +14,7 @@ use crate::prelude::*;
 /// Marker for the lowest-priority task, which halts until an interrupt.
 pub struct Idle;
 
-/// Trusted for the same reason as [`crate::process::thread_of`].
-#[cfg_attr(flux, flux::trusted)]
-#[cfg_attr(flux, flux::no_panic)]
+/// Whether a task is the idle task.
 pub fn is_idle(task: &Task) -> bool {
     task.data().is::<Idle>()
 }
@@ -31,9 +30,12 @@ pub fn start_idle() -> Result<()> {
     Ok(())
 }
 
-/// One run queue: every task is assigned to the boot CPU, and no other CPU is started.
+/// Per-CPU run queues with all new tasks assigned to the BSP.
+#[cfg_attr(flux, flux::refined_by())]
 struct SchedulerImpl {
-    queue: SpinLock<RunQueue>,
+    /// One queue per CPU: the verifier checks that a CPU number is always a valid index.
+    #[cfg_attr(flux, flux::field(Vec<SpinLock<RunQueue>>[stoic_ostd_specs::contracts::num_cpus()]))]
+    queues: Vec<SpinLock<RunQueue>>,
 }
 
 /// Runnable tasks, excluding parked tasks.
@@ -44,20 +46,25 @@ struct RunQueue {
 }
 
 pub fn init() {
-    scheduler::inject_scheduler(Box::leak(Box::new(SchedulerImpl {
-        queue: SpinLock::new(RunQueue {
-            current: None,
-            idle: None,
-            ready: VecDeque::new(),
-        }),
-    })));
+    let queues = (0..ostd::cpu::num_cpus())
+        .map(|_| {
+            SpinLock::new(RunQueue {
+                current: None,
+                idle: None,
+                ready: VecDeque::new(),
+            })
+        })
+        .collect();
+    scheduler::inject_scheduler(Box::leak(Box::new(SchedulerImpl { queues })));
     scheduler::enable_preemption_on_cpu();
 }
 
 impl Scheduler for SchedulerImpl {
     fn enqueue(&self, task: Arc<Task>, _: EnqueueFlags) -> Option<CpuId> {
         let cpu = task.schedule_info().cpu.set_if_is_none(CpuId::bsp());
-        let mut queue = self.queue.disable_irq().lock();
+        let mut queue = self.queues[cpu.err().unwrap_or(CpuId::bsp()).as_usize()]
+            .disable_irq()
+            .lock();
         if cpu.is_err()
             && task
                 .schedule_info()
@@ -75,22 +82,18 @@ impl Scheduler for SchedulerImpl {
         None
     }
 
-    /// Trusted: Flux crashes on a callback behind `dyn`. The body takes a spin lock with interrupts
-    /// disabled and calls OSTD's callback once.
-    #[cfg_attr(flux, flux::trusted)]
-    #[cfg_attr(flux, flux::trusted_impl)]
-    #[cfg_attr(flux, flux::no_panic)]
     fn local_rq_with(&self, f: &mut dyn FnMut(&dyn LocalRunQueue)) {
-        f(&*self.queue.disable_irq().lock());
+        let guard = disable_preempt();
+        f(&*self.queues[guard.current_cpu().as_usize()]
+            .disable_irq()
+            .lock());
     }
 
-    /// Trusted: Flux crashes on a callback behind `dyn`. The body takes a spin lock with interrupts
-    /// disabled and calls OSTD's callback once.
-    #[cfg_attr(flux, flux::trusted)]
-    #[cfg_attr(flux, flux::trusted_impl)]
-    #[cfg_attr(flux, flux::no_panic)]
     fn mut_local_rq_with(&self, f: &mut dyn FnMut(&mut dyn LocalRunQueue)) {
-        f(&mut *self.queue.disable_irq().lock());
+        let guard = disable_preempt();
+        f(&mut *self.queues[guard.current_cpu().as_usize()]
+            .disable_irq()
+            .lock());
     }
 }
 

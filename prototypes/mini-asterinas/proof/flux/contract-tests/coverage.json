@@ -1378,8 +1378,10 @@
     "id": "C0182",
     "function": "CursorMut::flusher",
     "host": null,
-    "flux_probes": [],
-    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+    "flux_probes": [
+      "cursor_flusher_state"
+    ],
+    "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
   },
   {
     "id": "C0183",
@@ -1547,279 +1549,447 @@
   },
   {
     "id": "C0205",
-    "function": "UserContext::general_regs_mut",
+    "function": "UserContext model",
     "host": null,
     "flux_probes": [],
-    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
     "id": "C0206",
-    "function": "UserContext::take_exception",
+    "function": "UserContext::default",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0207",
-    "function": "UserContext::rflags",
+    "function": "UserContext::general_regs_mut",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0208",
-    "function": "UserContext::set_rflags",
+    "function": "UserContext::take_exception",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0209",
-    "function": "UserContext::rax",
+    "function": "UserContext::rflags",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0210",
-    "function": "UserContext::rbx",
+    "function": "UserContext::set_rflags",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0211",
-    "function": "UserContext::rcx",
+    "function": "UserContext::rax",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0212",
-    "function": "UserContext::rdx",
+    "function": "UserContext::rbx",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0213",
-    "function": "UserContext::rsi",
+    "function": "UserContext::rcx",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0214",
-    "function": "UserContext::rdi",
+    "function": "UserContext::rdx",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0215",
-    "function": "UserContext::rbp",
+    "function": "UserContext::rsi",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0216",
-    "function": "UserContext::rsp",
+    "function": "UserContext::rdi",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0217",
-    "function": "UserContext::r8",
+    "function": "UserContext::rbp",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0218",
-    "function": "UserContext::r9",
+    "function": "UserContext::rsp",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0219",
-    "function": "UserContext::r10",
+    "function": "UserContext::r8",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0220",
-    "function": "UserContext::r11",
+    "function": "UserContext::r9",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0221",
-    "function": "UserContext::r12",
+    "function": "UserContext::r10",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0222",
-    "function": "UserContext::r13",
+    "function": "UserContext::r11",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0223",
-    "function": "UserContext::r14",
+    "function": "UserContext::r12",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0224",
-    "function": "UserContext::r15",
+    "function": "UserContext::r13",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0225",
-    "function": "UserContext::rip",
+    "function": "UserContext::r14",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0226",
-    "function": "UserContext::set_rsp",
+    "function": "UserContext::r15",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0227",
-    "function": "UserContext::set_rip",
+    "function": "UserContext::rip",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0228",
-    "function": "UserContext::set_rdi",
+    "function": "UserContext::set_rsp",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0229",
-    "function": "UserContext::set_rsi",
+    "function": "UserContext::set_rip",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0230",
-    "function": "UserContext::set_rdx",
+    "function": "UserContext::set_rdi",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0231",
-    "function": "UserContext::set_rax",
+    "function": "UserContext::set_rsi",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0232",
-    "function": "FsBase::new",
+    "function": "UserContext::set_rdx",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0233",
-    "function": "FsBase::addr",
+    "function": "UserContext::set_rax",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0234",
-    "function": "GsBase::new",
+    "function": "UserContext::set_instruction_pointer",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0235",
-    "function": "GsBase::addr",
+    "function": "UserContext::set_stack_pointer",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0236",
-    "function": "UserMode::new",
+    "function": "UserContext::clone",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0237",
-    "function": "UserMode::context",
-    "host": null,
-    "flux_probes": [],
-    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
-  },
-  {
-    "id": "C0238",
-    "function": "UserMode::context_mut",
-    "host": null,
-    "flux_probes": [],
-    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
-  },
-  {
-    "id": "C0239",
-    "function": "irq::disable_local",
+    "function": "FsBase model",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
+    "id": "C0238",
+    "function": "FsBase::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0239",
+    "function": "FsBase::addr",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
     "id": "C0240",
-    "function": "task::disable_preempt",
+    "function": "FsBase::save",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
     "id": "C0241",
-    "function": "HasVmReaderWriter effect model",
+    "function": "FsBase::load",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
     "id": "C0242",
-    "function": "Frame::reader",
+    "function": "FsBase::default",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
     "id": "C0243",
+    "function": "GsBase model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0244",
+    "function": "GsBase::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0245",
+    "function": "GsBase::addr",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0246",
+    "function": "GsBase::save",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0247",
+    "function": "GsBase::load",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0248",
+    "function": "GsBase::default",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0249",
+    "function": "FpuContext model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0250",
+    "function": "FpuContext::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0251",
+    "function": "FpuContext::save",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0252",
+    "function": "FpuContext::load",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0253",
+    "function": "FpuContext::as_bytes",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0254",
+    "function": "FpuContext::as_bytes_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0255",
+    "function": "FpuContext::features",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0256",
+    "function": "FpuContext::features_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0257",
+    "function": "FpuContext::clone",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0258",
+    "function": "UserMode model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0259",
+    "function": "UserMode::new",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0260",
+    "function": "UserMode::context",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0261",
+    "function": "UserMode::context_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0262",
+    "function": "UserMode::execute",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0263",
+    "function": "irq::disable_local",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0264",
+    "function": "task::disable_preempt",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0265",
+    "function": "HasVmReaderWriter effect model",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0266",
+    "function": "Frame::reader",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0267",
     "function": "Frame::writer",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0244",
+    "id": "C0268",
     "function": "VmIo blanket::read_bytes",
     "host": null,
     "flux_probes": [
@@ -1828,7 +1998,7 @@
     "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
   },
   {
-    "id": "C0245",
+    "id": "C0269",
     "function": "VmIo blanket::write_bytes",
     "host": null,
     "flux_probes": [
@@ -1837,93 +2007,919 @@
     "condition_validation": "encoded precondition/effect has paired positive and negative Flux probes"
   },
   {
-    "id": "C0246",
+    "id": "C0270",
     "function": "spin::Once::get",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0247",
+    "id": "C0271",
     "function": "AtomicCpuId::set_to_none",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0248",
+    "id": "C0272",
     "function": "CpuId::bsp",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0249",
+    "id": "C0273",
     "function": "cpu::num_cpus",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0250",
+    "id": "C0274",
     "function": "PageProperty::new_user",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0251",
+    "id": "C0275",
     "function": "boot::boot_info",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
-    "id": "C0252",
+    "id": "C0276",
     "function": "arch::tsc_freq",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0253",
+    "id": "C0277",
     "function": "arch::read_tsc",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
-    "id": "C0254",
+    "id": "C0278",
     "function": "arch::read_random",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
-    "id": "C0255",
+    "id": "C0279",
     "function": "task::inject_pre_schedule_handler",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0256",
+    "id": "C0280",
     "function": "task::inject_post_schedule_handler",
     "host": null,
     "flux_probes": [],
     "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
   },
   {
-    "id": "C0257",
+    "id": "C0281",
     "function": "scheduler::inject_scheduler",
     "host": null,
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   },
   {
-    "id": "C0258",
+    "id": "C0282",
     "function": "task::halt_cpu",
     "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0283",
+    "function": "BTreeMap::Iter::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0284",
+    "function": "BTreeMap::Keys::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0285",
+    "function": "BTreeMap::Values::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0286",
+    "function": "Iterator::any",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0287",
+    "function": "Iterator::position",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0288",
+    "function": "Iterator::find_map",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0289",
+    "function": "Iterator::find",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0290",
+    "function": "Iterator::collect",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0291",
+    "function": "Map::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0292",
+    "function": "Filter::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0293",
+    "function": "FilterMap::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0294",
+    "function": "Take::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0295",
+    "function": "Skip::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0296",
+    "function": "Zip::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0297",
+    "function": "Cloned::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0298",
+    "function": "Copied::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0299",
+    "function": "str::starts_with",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0300",
+    "function": "str::contains",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0301",
+    "function": "str::strip_prefix",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0302",
+    "function": "str::split_once",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0303",
+    "function": "str::trim",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0304",
+    "function": "str::split",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0305",
+    "function": "str::parse",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0306",
+    "function": "str::ends_with",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0307",
+    "function": "str::rsplit_once",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0308",
+    "function": "str::trim_end_matches",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0309",
+    "function": "str::rsplit",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0310",
+    "function": "Option::get_or_insert",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0311",
+    "function": "Option::inspect",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0312",
+    "function": "Option::cloned",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0313",
+    "function": "Option::clone",
+    "host": "options_results + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0314",
+    "function": "slice::contains",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0315",
+    "function": "slice::starts_with",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0316",
+    "function": "slice::fill",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0317",
+    "function": "slice::chunks_mut",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0318",
+    "function": "str::Split::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0319",
+    "function": "str::RSplit::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0320",
+    "function": "array::IntoIter::next",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0321",
+    "function": "slice::IterMut::next",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0322",
+    "function": "slice::ChunksMut::next",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0323",
+    "function": "slice::Iter::any",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0324",
+    "function": "slice::Iter::position",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0325",
+    "function": "&A::eq",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0326",
+    "function": "&A::ne",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0327",
+    "function": "fmt::Write::write_fmt",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0328",
+    "function": "BTreeMap::range",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0329",
+    "function": "BTreeMap::pop_first",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0330",
+    "function": "BTreeMap::first_key_value",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0331",
+    "function": "BTreeMap::entry",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0332",
+    "function": "BTreeMap::retain",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0333",
+    "function": "BTreeMap::clone",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0334",
+    "function": "BTreeMap::Range::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0335",
+    "function": "BTreeMap::IterMut::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0336",
+    "function": "BTreeMap::Range::next_back",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0337",
+    "function": "vec::IntoIter::next",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0338",
+    "function": "VecDeque::Iter::next",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0339",
+    "function": "Vec::into_iter",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0340",
+    "function": "Vec::clone",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0341",
+    "function": "Vec::clear",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0342",
+    "function": "Vec::extend_from_slice",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0343",
+    "function": "Vec::resize",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0344",
+    "function": "VecDeque::push_back",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0345",
+    "function": "VecDeque::push_front",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0346",
+    "function": "VecDeque::pop_front",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0347",
+    "function": "VecDeque::remove",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0348",
+    "function": "VecDeque::iter",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0349",
+    "function": "VecDeque::retain",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0350",
+    "function": "String::from_utf8",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0351",
+    "function": "String::from_utf8_lossy",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0352",
+    "function": "ToString::to_string",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0353",
+    "function": "String::add",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0354",
+    "function": "Arc::downgrade",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0355",
+    "function": "Weak::upgrade",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0356",
+    "function": "fmt::format",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0357",
+    "function": "slice::join",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0358",
+    "function": "String::eq(str)",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0359",
+    "function": "String::ne(str)",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0360",
+    "function": "String::eq(&'a str)",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0361",
+    "function": "String::ne(&'a str)",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0362",
+    "function": "WaitQueue::wake_one",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0363",
+    "function": "TlbFlusher::dispatch_tlb_flush",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0364",
+    "function": "TlbFlusher::sync_tlb_flush",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0365",
+    "function": "Frame::clone",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0366",
+    "function": "ostd::power::poweroff",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0367",
+    "function": "ostd::console::early_print",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0368",
+    "function": "ostd::timer::register_callback_on_cpu",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0369",
+    "function": "ostd::task::scheduler::enable_preemption_on_cpu",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0370",
+    "function": "ostd::log::set_max_level",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0371",
+    "function": "AtomicCpuId::set_if_is_none",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0372",
+    "function": "MemoryRegion::typ",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0373",
+    "function": "MemoryRegion::len",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0374",
+    "function": "VmReader::atomic_load",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0375",
+    "function": "VmWriter::atomic_compare_exchange",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0376",
+    "function": "Iterator::zip",
+    "host": "remaining + slices_and_vectors (trait metadata exercised through supported implementations)",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0377",
+    "function": "str::Chars::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0378",
+    "function": "str::SplitWhitespace::next",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0379",
+    "function": "array::eq",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0380",
+    "function": "core::array::from_fn",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0381",
+    "function": "core::intrinsics::discriminant_value",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0382",
+    "function": "alloc::boxed::box_assume_init_into_vec_unsafe",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0383",
+    "function": "Vec::extend",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0384",
+    "function": "BTreeMap::extend",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0385",
+    "function": "VecDeque::extend",
+    "host": "slices_and_vectors + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0386",
+    "function": "Entry::or_insert_with",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0387",
+    "function": "Cow::into_owned",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0388",
+    "function": "AtomicU32::fetch_add",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0389",
+    "function": "AtomicU32::compare_exchange",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0390",
+    "function": "AtomicU64::compare_exchange",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0391",
+    "function": "AtomicI32::compare_exchange",
+    "host": "remaining + random_structures",
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0392",
+    "function": "osdk_frame_allocator::load_total_free_size",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0393",
+    "function": "PageFlags::from_bits_truncate",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0394",
+    "function": "PageFlags::bitor",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0395",
+    "function": "PageFaultErrorCode::bits",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0396",
+    "function": "FromZeros::new_zeroed",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0397",
+    "function": "IntoBytes::as_bytes",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0398",
+    "function": "IntoBytes::as_mut_bytes",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
+  },
+  {
+    "id": "C0399",
+    "function": "UFrame::from",
+    "host": null,
+    "flux_probes": [],
+    "condition_validation": "no separate encoded-call precondition; see host comparisons or model/implementation probes"
+  },
+  {
+    "id": "C0400",
+    "function": "usize::from_str_radix",
+    "host": "integers + random_structures",
     "flux_probes": [],
     "condition_validation": "condition is an external ledger obligation or model restriction; it is NOT independently enforced by Flux"
   }

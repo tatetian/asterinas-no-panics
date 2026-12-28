@@ -4,7 +4,7 @@ from pathlib import Path
 import os,subprocess,json,re,sys
 root=Path(__file__).resolve().parent.parent
 os.chdir(root)
-env=dict(os.environ,FLUX_SYSROOT=os.environ.get('FLUX_SYSROOT','/root/.flux-patched/sysroot'),CARGO_UNSTABLE_BUILD_STD='core,alloc,compiler_builtins',CARGO_UNSTABLE_BUILD_STD_FEATURES='compiler-builtins-mem',VDSO_LIBRARY_DIR='/root/linux_vdso',CARGO_NET_OFFLINE='true',CARGO_INCREMENTAL='0',RUSTFLAGS='--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb -C debug-assertions=off -C overflow-checks=off',FLUXFLAGS='-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=10',CARGO_TARGET_DIR=str(root/'target-probes'))
+env=dict(os.environ,FLUX_SYSROOT=os.environ.get('FLUX_SYSROOT','/root/.flux-patched3/sysroot'),CARGO_UNSTABLE_BUILD_STD='core,alloc,compiler_builtins',CARGO_UNSTABLE_BUILD_STD_FEATURES='compiler-builtins-mem',VDSO_LIBRARY_DIR='/root/linux_vdso',CARGO_NET_OFFLINE='true',CARGO_INCREMENTAL='0',RUSTFLAGS='--check-cfg cfg(ktest) -C no-redzone=y -C relocation-model=static -C target-feature=+ermsb -C debug-assertions=off -C overflow-checks=off',FLUXFLAGS='-Fcatch-bugs -Fsummary -Ftimings -Ffixpoint-timeout=10',CARGO_TARGET_DIR=str(root/'target-probes'))
 results={}
 for mode in ['positive','negative']:
  src=(root/f'probes/{mode}/lib.rs').read_text()

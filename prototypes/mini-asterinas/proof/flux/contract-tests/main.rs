@@ -122,6 +122,8 @@ macro_rules! atomic {
  }};
 }
 fn remaining() {
+ for r in 0..=40u32 {for t in ["","+","-","0","1","zz","ff","0x1","ffffffffffffffffffffffff"] {let got=std::panic::catch_unwind(||usize::from_str_radix(t,r));assert_eq!(got.is_ok(),(2..=36).contains(&r));}}
+ assert_eq!(usize::from_str_radix("1f",16),Ok(31));
  atomic!(AtomicBool,true);atomic!(AtomicU8,255);atomic!(AtomicU32,u32::MAX);atomic!(AtomicU64,u64::MAX);atomic!(AtomicUsize,usize::MAX);atomic!(AtomicI32,i32::MIN);
  for (a,b) in [(0usize,0usize),(0,1),(4,2),(usize::MAX-1,usize::MAX),(usize::MAX,usize::MAX)] {let mut r=a..b;let old=r.clone();let got=r.next();assert_eq!(got,if a<b{Some(a)}else{None});assert_eq!(r.start,if a<b{a+1}else{a});assert_eq!(r.end,old.end);}
  for (a,b) in [(i32::MIN,i32::MIN+1),(-2,2),(2,-2),(i32::MAX-1,i32::MAX)] {let mut r=a..b;assert_eq!(r.next(),if a<b{Some(a)}else{None});assert_eq!(r.start,if a<b{a+1}else{a});assert_eq!(r.end,b);}

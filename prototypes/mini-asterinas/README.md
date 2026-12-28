@@ -3,7 +3,7 @@
 A small Linux-compatible kernel in safe Rust on OSTD, written to try the design of this book on a
 whole kernel that runs real programs. It is a much smaller rewrite of Asterinas.
 
-* **Size**: 5,949 lines of Rust at the end of Phase 1 and 6,502 at the end of Phase 3, without blank and comment lines.
+* **Size**: 5,949 lines of Rust at the end of Phase 1 and 6,435 at the end of Phase 3 (third attempt), without blank and comment lines (6,979 with them).
   No `unsafe`, except for the entry point that a macro of OSTD generates.
 * **Interface**: 151 x86-64 system calls: files, directories, links, pipes, FIFOs, eventfd, record locks, memory
   mappings with demand paging and copy-on-write, processes, threads, futexes, signals, timers,
@@ -19,7 +19,7 @@ whole kernel that runs real programs. It is a much smaller rewrite of Asterinas.
 The regression list has the programs that concern features of this kernel; a few of them also test
 things it lacks, and those fail. The LTP list has every test of the implemented system calls that
 Asterinas itself enables. The results are the same in three runs, and the same after Phase 3. `NOTES-phase1.md` gives the
-reason for each failure as its author understood it.
+reason for each failure as its author understood it. Its numbers are from before the last round of Phase 1 (63 and 302 passed).
 
 ## The experiment
 

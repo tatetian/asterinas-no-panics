@@ -3,7 +3,7 @@
 #![cfg_attr(flux, feature(allocator_api, allocator_ext, liballoc_internals, slice_concat_trait))]
 extern crate alloc;
 #[cfg(flux)] extern crate flux_core;
-#[cfg(flux)] mod contracts {
+#[cfg(flux)] pub mod contracts {
 use flux_attrs::*;
 use alloc::{vec::Vec, sync::Arc, alloc::{Allocator,AllocatorClone,Global}};
 use core::{ops::{Deref,DerefMut,Index,IndexMut},slice::SliceIndex};
@@ -23,15 +23,15 @@ fn new()->Vec<T>;
 fn with_capacity(n:usize)->Vec<T>;
 }
 #[extern_spec] impl<T,A:Allocator> Vec<T,A> {
-// C0118: library/alloc/src/vec/mod.rs:965; library/alloc/src/raw_vec/mod.rs:524. amortised growth succeeds; allocator is panic-free.
+// C0118: library/alloc/src/vec/mod.rs:965; library/alloc/src/raw_vec/mod.rs:524. amortised growth succeeds; allocator is panic-free; the item type has a size (checked): a vector of zero-sized items can reach usize::MAX items.
 #[no_panic]
-#[sig(fn(s: &mut Vec<T,A>[@n], T) ensures s: Vec<T,A>[n+1])]
+#[sig(fn(s: &mut Vec<T,A>[@n], T) requires T::size_of() > 0 ensures s: Vec<T,A>[n+1])]
 fn push(&mut self,value:T);
 }
 #[extern_spec] impl<T,A:Allocator> Vec<T,A> {
 // C0119: library/alloc/src/vec/mod.rs:3165. none.
 #[no_panic]
-#[sig(fn(&Vec<T,A>[@n])->usize[n])]
+#[sig(fn(&Vec<T,A>[@n])->usize{v: v == n && (T::size_of() > 0 => v <= 281474976710656)})]
 fn len(&self)->usize;
 // C0120: library/alloc/src/vec/mod.rs:3190. none.
 #[no_panic]
@@ -73,13 +73,13 @@ fn deref_mut(&mut self)->&mut [T];
 #[extern_spec] impl<T,I:SliceIndex<[T]>,A:Allocator> Index<I> for Vec<T,A> {
 // C0127: library/alloc/src/vec/mod.rs:4173. index is in bounds (range start <= end <= len).
 #[no_panic]
-#[sig(fn(&Vec<T,A>[@n], {I[@i] | <I as SliceIndex<[T]>>::in_bounds(i,n)})->_)]
+#[sig(fn(&Vec<T,A>[@n], {I[@i] | <I as SliceIndex<[T]>>::in_bounds(i,n)})->&<Vec<T,A> as core::ops::Index<I>>::Output{v: <I as SliceIndex<[T]>>::output_pred(i,n,v)})]
 fn index(&self,i:I)->&I::Output;
 }
 #[extern_spec] impl<T,I:SliceIndex<[T]>,A:Allocator> IndexMut<I> for Vec<T,A> {
 // C0128: library/alloc/src/vec/mod.rs:4182. index is in bounds (range start <= end <= len).
 #[no_panic]
-#[sig(fn(&mut Vec<T,A>[@n], {I[@i] | <I as SliceIndex<[T]>>::in_bounds(i,n)})->_)]
+#[sig(fn(&mut Vec<T,A>[@n], {I[@i] | <I as SliceIndex<[T]>>::in_bounds(i,n)})->&mut <Vec<T,A> as core::ops::Index<I>>::Output{v: <I as SliceIndex<[T]>>::output_pred(i,n,v)})]
 fn index_mut(&mut self,i:I)->&mut I::Output;
 }
 #[extern_spec(alloc::vec)]
@@ -103,43 +103,83 @@ fn deref(&self)->&T;
 fn clone(&self)->Arc<T,A>;
 }
 use alloc::collections::BTreeMap; use core::borrow::Borrow;
+// C0404: library/alloc/src/collections/btree/map.rs:189. keys is the set of the indices of the keys present, and is used only for integer keys, whose index is their value (Ord::exact); len is the number of entries.
+#[extern_spec]
+#[refined_by(keys: Set<K>, len: int)]
+#[invariant(len >= 0)]
+struct BTreeMap<K,V,A:AllocatorClone=Global>;
+#[extern_spec] impl<K,V> BTreeMap<K,V> {
+// C0405: library/alloc/src/collections/btree/map.rs:659. none.
+#[no_panic]
+#[sig(fn()->BTreeMap<K,V>[set_empty(0),0])]
+fn new()->BTreeMap<K,V>;
+}
 #[extern_spec] impl<K,V,A:AllocatorClone> BTreeMap<K,V,A> {
-// C0133: library/alloc/src/collections/btree/map.rs:731. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. No membership or cardinality promise; malformed Ord implementations are outside this conditional contract.
+// C0133: library/alloc/src/collections/btree/map.rs:731. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. Some exactly if the key is present (integer keys).
 #[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m], &Q[@q])->Option<&V>{b: (<K as Ord>::exact() => b == set_is_in(<K as Borrow<Q>>::key(q), m.keys)) && (b => m.len > 0)})]
 fn get<'b,Q:?Sized>(&'b self,key:&Q)->Option<&'b V> where K:Borrow<Q>+Ord,Q:Ord;
-// C0134: library/alloc/src/collections/btree/map.rs:1020. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. No membership or cardinality promise; malformed Ord implementations are outside this conditional contract.
+// C0134: library/alloc/src/collections/btree/map.rs:1020. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. Some exactly if the key is present (integer keys). Keys and size are unchanged.
 #[no_panic]
+#[sig(fn(&mut BTreeMap<K,V,A>[@m], &Q[@q])->Option<&mut V>{b: (<K as Ord>::exact() => b == set_is_in(<K as Borrow<Q>>::key(q), m.keys)) && (b => m.len > 0)})]
 fn get_mut<'b,Q:?Sized>(&'b mut self,key:&Q)->Option<&'b mut V> where K:Borrow<Q>+Ord,Q:Ord;
-// C0135: library/alloc/src/collections/btree/map.rs:993. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. No membership or cardinality promise; malformed Ord implementations are outside this conditional contract.
+// C0135: library/alloc/src/collections/btree/map.rs:993. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. True exactly if the key is present (integer keys).
 #[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m], &Q[@q])->bool{b: (<K as Ord>::exact() => b == set_is_in(<K as Borrow<Q>>::key(q), m.keys)) && (b => m.len > 0)})]
 fn contains_key<'b,Q:?Sized>(&'b self,key:&Q)->bool where K:Borrow<Q>+Ord,Q:Ord;
-// C0136: library/alloc/src/collections/btree/map.rs:1143. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. No membership or cardinality promise; malformed Ord implementations are outside this conditional contract.
+// C0136: library/alloc/src/collections/btree/map.rs:1143. Borrow, stable lawful Ord consistent with the stored tree, allocator operations and removed K destructor are panic-free. Removes the key from the set; Some exactly if it was present (integer keys).
 #[no_panic]
+#[sig(fn(s: &mut BTreeMap<K,V,A>[@m], &Q[@q])->Option<V>[#old] ensures s: BTreeMap<K,V,A>{v: (<K as Ord>::exact() => v.keys == set_difference(m.keys, set_singleton(<K as Borrow<Q>>::key(q)))) && v.len == m.len - (if old { 1 } else { 0 }) && (<K as Ord>::exact() => old == set_is_in(<K as Borrow<Q>>::key(q), m.keys))})]
 fn remove<'b,Q:?Sized>(&'b mut self,key:&Q)->Option<V> where K:Borrow<Q>+Ord,Q:Ord;
-// C0137: library/alloc/src/collections/btree/map.rs:1059; library/alloc/src/collections/btree/map.rs:1515. stable lawful Ord consistent with the stored tree and discarded K destructor are panic-free; allocator operations panic-free; amortised growth succeeds.
+// C0137: library/alloc/src/collections/btree/map.rs:1059; library/alloc/src/collections/btree/map.rs:1515. stable lawful Ord consistent with the stored tree and discarded K destructor are panic-free; allocator operations panic-free; amortised growth succeeds. Adds the key to the set; Some exactly if it was present (integer keys).
 #[no_panic]
+#[sig(fn(s: &mut BTreeMap<K,V,A>[@m], K[@k], V)->Option<V>[#old] ensures s: BTreeMap<K,V,A>{v: (<K as Ord>::exact() => v.keys == set_union(set_singleton(k), m.keys)) && v.len == m.len + (if old { 0 } else { 1 }) && (<K as Ord>::exact() => old == set_is_in(k, m.keys))})]
 fn insert(&mut self,key:K,value:V)->Option<V> where K:Ord;
 // C0328: library/alloc/src/collections/btree/map.rs:1443. the range has one bound (a two-sided range panics if start > end); Ord of the key is panic-free (integers, tuples of integers, String).
-#[no_panic_if(<R as core::ops::RangeBounds<T>>::one_sided())]
-#[sig(fn(&BTreeMap<K,V,A>,R)->alloc::collections::btree_map::Range<K,V>)]
+#[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>,R{r: <R as core::ops::RangeBounds<T>>::ordered(r) && (<R as core::ops::RangeBounds<T>>::one_sided() || <T as Ord>::exact())})->alloc::collections::btree_map::Range<K,V>)]
 fn range<T:?Sized+Ord,R:core::ops::RangeBounds<T>>(&self,range:R)->alloc::collections::btree_map::Range<'_,K,V> where K:Borrow<T>+Ord;
-// C0329: library/alloc/src/collections/btree/map.rs:886. Ord of the key is panic-free (integers, tuples of integers, String).
+// C0329: library/alloc/src/collections/btree/map.rs:886. Ord of the key is panic-free (integers, tuples of integers, String). Some exactly if the map is not empty.
 #[no_panic]
+#[sig(fn(s: &mut BTreeMap<K,V,A>[@m])->Option<(K,V)>[m.len > 0] ensures s: BTreeMap<K,V,A>{v: set_subset(v.keys, m.keys) && v.len == (if m.len > 0 { m.len - 1 } else { 0 })})]
 fn pop_first(&mut self)->Option<(K,V)> where K:Ord;
-// C0330: library/alloc/src/collections/btree/map.rs:824. Ord of the key is panic-free (integers, tuples of integers, String).
+// C0330: library/alloc/src/collections/btree/map.rs:824. Ord of the key is panic-free (integers, tuples of integers, String). Some exactly if the map is not empty.
 #[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m])->Option<(&K,&V)>[m.len > 0])]
 fn first_key_value(&self)->Option<(&K,&V)> where K:Ord;
 // C0331: library/alloc/src/collections/btree/map.rs:1515. Ord of the key is panic-free (integers, tuples of integers, String).
 #[no_panic]
 fn entry(&mut self,key:K)->alloc::collections::btree_map::Entry<'_,K,V,A> where K:Ord;
-// C0332: library/alloc/src/collections/btree/map.rs:1206. the callback and the destructors of removed entries are panic-free; Ord of the key is panic-free (integers, tuples of integers, String).
+// C0332: library/alloc/src/collections/btree/map.rs:1206. the callback and the destructors of removed entries are panic-free; Ord of the key is panic-free (integers, tuples of integers, String). Only removes keys.
 #[no_panic_if(F::no_panic())]
-#[sig(fn(&mut Self,F))]
+#[sig(fn(s: &mut BTreeMap<K,V,A>[@m], F) ensures s: BTreeMap<K,V,A>{v: set_subset(v.keys, m.keys) && v.len <= m.len})]
 fn retain<F:FnMut(&K,&mut V)->bool>(&mut self,f:F) where K:Ord;
+// C0428: library/alloc/src/collections/btree/map.rs:852. Ord of the key is panic-free (integers, tuples of integers, String). The entry may remove its key, so afterwards the map has at most the keys it had.
+#[no_panic]
+#[sig(fn(s: &mut BTreeMap<K,V,A>[@m])->Option<alloc::collections::btree_map::OccupiedEntry<K,V,A>>[m.len > 0] ensures s: BTreeMap<K,V,A>{v: set_subset(v.keys, m.keys) && v.len <= m.len})]
+fn first_entry(&mut self)->Option<alloc::collections::btree_map::OccupiedEntry<'_,K,V,A>> where K:Ord;
+// C0445: library/alloc/src/collections/btree/map.rs:1483. the start of the range is not above its end; Ord of the key is panic-free (integers, tuples of integers, String). The values can change through the iterator, the set of keys cannot.
+#[no_panic]
+#[sig(fn(&mut BTreeMap<K,V,A>,R{r: <R as core::ops::RangeBounds<T>>::ordered(r) && (<R as core::ops::RangeBounds<T>>::one_sided() || <T as Ord>::exact())})->alloc::collections::btree_map::RangeMut<K,V>)]
+fn range_mut<T:?Sized+Ord,R:core::ops::RangeBounds<T>>(&mut self,range:R)->alloc::collections::btree_map::RangeMut<'_,K,V> where K:Borrow<T>+Ord;
+// C0466: library/alloc/src/collections/btree/map.rs:935. Ord of the key is panic-free (integers, tuples of integers, String). As first_entry.
+#[no_panic]
+#[sig(fn(s: &mut BTreeMap<K,V,A>[@m])->Option<alloc::collections::btree_map::OccupiedEntry<K,V,A>>[m.len > 0] ensures s: BTreeMap<K,V,A>{v: set_subset(v.keys, m.keys) && v.len <= m.len})]
+fn last_entry(&mut self)->Option<alloc::collections::btree_map::OccupiedEntry<'_,K,V,A>> where K:Ord;
 }
+use alloc::string::String;
+// C0423: library/alloc/src/string.rs:357. s is the text; no contract here states it, so it is only ever an unknown.
+#[extern_spec]
+#[refined_by(s: str)]
+struct String;
+// C0424: library/alloc/src/str.rs:239. none.
+#[extern_spec(alloc::str)]
+#[assoc(fn key(q: str) -> String { String { s: q } })]
+impl Borrow<str> for String {}
 #[extern_spec(alloc::string)] impl Clone for alloc::string::String {
 // C0138: library/alloc/src/string.rs:2433; library/alloc/src/vec/mod.rs:4110. global allocation available and panic-free.
 #[no_panic]
+#[sig(fn(&alloc::string::String[@s])->alloc::string::String[s])]
 fn clone(&self)->alloc::string::String;
 }
 #[extern_spec] impl<T> alloc::boxed::Box<T> {
@@ -158,17 +198,17 @@ fn strong_count(&self)->usize;
 #[no_panic]
 fn upgrade(&self)->Option<Arc<T,A>> where A:AllocatorClone;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec] impl<'a,K:'a,V:'a> core::iter::Iterator for alloc::collections::btree_map::Iter<'a,K,V> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec] impl<'a,K:'a,V:'a> core::iter::Iterator for alloc::collections::btree_map::Iter<'a,K,V> {
 // C0283: library/alloc/src/collections/btree/map.rs:1749; library/alloc/src/collections/btree/navigate.rs:156. valid safe-library iterator state: remaining length agrees with unvisited tree edges. Source-reviewed: zero length returns None; otherwise traversal has a next edge. No allocation, Ord, Clone, user callback or element destruction. Host mixed-direction/exhaustion checks and Flux positive/negative probes; no cardinality or membership refinement.
 #[no_panic]
 fn next(&mut self)->Option<(&'a K, &'a V)>;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec] impl<'a,K:'a,V:'a> core::iter::Iterator for alloc::collections::btree_map::Keys<'a,K,V> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec] impl<'a,K:'a,V:'a> core::iter::Iterator for alloc::collections::btree_map::Keys<'a,K,V> {
 // C0284: library/alloc/src/collections/btree/map.rs:2020; library/alloc/src/collections/btree/navigate.rs:156. valid safe-library iterator state: remaining length agrees with unvisited tree edges. Source-reviewed: zero length returns None; otherwise traversal has a next edge. No allocation, Ord, Clone, user callback or element destruction. Host mixed-direction/exhaustion checks and Flux positive/negative probes; no cardinality or membership refinement.
 #[no_panic]
 fn next(&mut self)->Option<&'a K>;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec] impl<'a,K:'a,V:'a> core::iter::Iterator for alloc::collections::btree_map::Values<'a,K,V> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec] impl<'a,K:'a,V:'a> core::iter::Iterator for alloc::collections::btree_map::Values<'a,K,V> {
 // C0285: library/alloc/src/collections/btree/map.rs:2092; library/alloc/src/collections/btree/navigate.rs:156. valid safe-library iterator state: remaining length agrees with unvisited tree edges. Source-reviewed: zero length returns None; otherwise traversal has a next edge. No allocation, Ord, Clone, user callback or element destruction. Host mixed-direction/exhaustion checks and Flux positive/negative probes; no cardinality or membership refinement.
 #[no_panic]
 fn next(&mut self)->Option<&'a V>;
@@ -176,14 +216,15 @@ fn next(&mut self)->Option<&'a V>;
 #[extern_spec(alloc::collections::btree_map)] impl<K:Clone,V:Clone,A:AllocatorClone> Clone for BTreeMap<K,V,A> {
 // C0333: library/alloc/src/collections/btree/map.rs:233. the Clone implementation of the item is panic-free (Arc, integers, String and plain records).
 #[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m])->BTreeMap<K,V,A>{v: v.len == m.len && (<K as Ord>::exact() => v.keys == m.keys)})]
 fn clone(&self)->BTreeMap<K,V,A>;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec] impl<'a,K,V> core::iter::Iterator for alloc::collections::btree_map::Range<'a,K,V> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec] impl<'a,K,V> core::iter::Iterator for alloc::collections::btree_map::Range<'a,K,V> {
 // C0334: library/alloc/src/collections/btree/map.rs:2279. valid safe-library iterator state.
 #[no_panic]
 fn next(&mut self)->Option<(&'a K,&'a V)>;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec] impl<'a,K,V> core::iter::Iterator for alloc::collections::btree_map::IterMut<'a,K,V> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec] impl<'a,K,V> core::iter::Iterator for alloc::collections::btree_map::IterMut<'a,K,V> {
 // C0335: library/alloc/src/collections/btree/map.rs:1826. valid safe-library iterator state.
 #[no_panic]
 fn next(&mut self)->Option<(&'a K,&'a mut V)>;
@@ -193,15 +234,19 @@ fn next(&mut self)->Option<(&'a K,&'a mut V)>;
 #[no_panic]
 fn next_back(&mut self)->Option<(&'a K,&'a V)>;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec(alloc::vec)] impl<T,A:Allocator> core::iter::Iterator for alloc::vec::IntoIter<T,A> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec(alloc::vec)] impl<T,A:Allocator> core::iter::Iterator for alloc::vec::IntoIter<T,A> {
 // C0337: library/alloc/src/vec/into_iter.rs:269. valid safe-library iterator state.
 #[no_panic]
 fn next(&mut self)->Option<T>;
 }
-#[assoc(fn next_ok()->bool { true })] #[extern_spec] impl<'a,T> core::iter::Iterator for alloc::collections::vec_deque::Iter<'a,T> {
+#[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] #[extern_spec] impl<'a,T> core::iter::Iterator for alloc::collections::vec_deque::Iter<'a,T> {
 // C0338: library/alloc/src/collections/vec_deque/iter.rs:92. valid safe-library iterator state.
 #[no_panic]
 fn next(&mut self)->Option<&'a T>;
+// C0451: library/alloc/src/collections/vec_deque/iter.rs:124. the callback is panic-free.
+#[no_panic_if(F::no_panic())]
+#[sig(fn(Self,Acc,F)->Acc)]
+fn fold<Acc,F:FnMut(Acc,&'a T)->Acc>(self,accum:Acc,f:F)->Acc;
 }
 #[extern_spec(alloc::vec)] impl<T,A:Allocator> core::iter::IntoIterator for Vec<T,A> {
 // C0339: library/alloc/src/vec/mod.rs:4262. none.
@@ -215,36 +260,61 @@ fn into_iter(self)-><Vec<T,A> as core::iter::IntoIterator>::IntoIter;
 fn clone(&self)->Vec<T,A>;
 }
 #[extern_spec] impl<T:Clone,A:Allocator> Vec<T,A> {
-// C0342: library/alloc/src/vec/mod.rs:3729. the Clone implementation of the item is panic-free (Arc, integers, String and plain records); the source is already in memory.
+// C0342: library/alloc/src/vec/mod.rs:3729. the Clone implementation of the item is panic-free (Arc, integers, String and plain records); the source is already in memory; the item type has a size (checked): a vector of zero-sized items can reach usize::MAX items.
 #[no_panic]
-#[sig(fn(s: &mut Vec<T,A>, &[T]) ensures s: Vec<T,A>)]
+#[sig(fn(s: &mut Vec<T,A>, &[T]) requires T::size_of() > 0 ensures s: Vec<T,A>)]
 fn extend_from_slice(&mut self,other:&[T]);
 // C0343: library/alloc/src/vec/mod.rs:3695. new_len * size_of(T) <= isize::MAX; the Clone implementation of the item is panic-free (Arc, integers, String and plain records).
 #[no_panic]
 #[sig(fn(s: &mut Vec<T,A>, n: usize, T) requires n * T::size_of() <= 9223372036854775807 ensures s: Vec<T,A>[n])]
 fn resize(&mut self,new_len:usize,value:T);
 }
+use alloc::collections::VecDeque;
+// C0409: library/alloc/src/collections/vec_deque/mod.rs:104. len is the number of elements.
+#[extern_spec]
+#[refined_by(len: int)]
+#[invariant(len >= 0)]
+struct VecDeque<T,A:Allocator=Global>;
+#[extern_spec] impl<T> alloc::collections::VecDeque<T> {
+// C0410: library/alloc/src/collections/vec_deque/mod.rs:851. none.
+#[no_panic]
+#[sig(fn()->alloc::collections::VecDeque<T>[0])]
+fn new()->alloc::collections::VecDeque<T>;
+}
 #[extern_spec] impl<T,A:Allocator> alloc::collections::VecDeque<T,A> {
 // C0344: library/alloc/src/collections/vec_deque/mod.rs:2387. amortized growth of a queue already in memory.
 #[no_panic]
+#[sig(fn(s: &mut alloc::collections::VecDeque<T,A>[@n], T) requires T::size_of() > 0 ensures s: alloc::collections::VecDeque<T,A>[n+1])]
 fn push_back(&mut self,value:T);
 // C0345: library/alloc/src/collections/vec_deque/mod.rs:2344. amortized growth of a queue already in memory.
 #[no_panic]
+#[sig(fn(s: &mut alloc::collections::VecDeque<T,A>[@n], T) requires T::size_of() > 0 ensures s: alloc::collections::VecDeque<T,A>[n+1])]
 fn push_front(&mut self,value:T);
-// C0346: library/alloc/src/collections/vec_deque/mod.rs:2244. none.
+// C0346: library/alloc/src/collections/vec_deque/mod.rs:2244. none. Some exactly if the queue is not empty.
 #[no_panic]
+#[sig(fn(s: &mut alloc::collections::VecDeque<T,A>[@n])->Option<T>[n > 0] ensures s: alloc::collections::VecDeque<T,A>[if n > 0 { n-1 } else { 0 }])]
 fn pop_front(&mut self)->Option<T>;
 // C0347: library/alloc/src/collections/vec_deque/mod.rs:2667. none. An index past the end returns None.
 #[no_panic]
+#[sig(fn(s: &mut alloc::collections::VecDeque<T,A>[@n], i:usize)->Option<T>[i < n] ensures s: alloc::collections::VecDeque<T,A>[if i < n { n-1 } else { n }])]
 fn remove(&mut self,index:usize)->Option<T>;
 // C0348: library/alloc/src/collections/vec_deque/mod.rs:1674. none.
 #[no_panic]
 fn iter(&self)->alloc::collections::vec_deque::Iter<'_,T>;
 // C0349: library/alloc/src/collections/vec_deque/mod.rs:2844. the callback and the destructors of removed elements are panic-free.
 #[no_panic_if(F::no_panic())]
-#[sig(fn(&mut Self,F))]
+#[sig(fn(s: &mut alloc::collections::VecDeque<T,A>[@n], F) ensures s: alloc::collections::VecDeque<T,A>{v: v <= n})]
 fn retain<F:FnMut(&T)->bool>(&mut self,f:F);
+// C0411: library/alloc/src/collections/vec_deque/mod.rs:1809. none.
+#[no_panic]
+#[sig(fn(&alloc::collections::VecDeque<T,A>[@n])->usize[n])]
+fn len(&self)->usize;
+// C0412: library/alloc/src/collections/vec_deque/mod.rs:1827. none.
+#[no_panic]
+#[sig(fn(&alloc::collections::VecDeque<T,A>[@n])->bool[n == 0])]
+fn is_empty(&self)->bool;
 }
+defs! { fn string_len(s: str)->int; }
 #[extern_spec] impl alloc::string::String {
 // C0350: library/alloc/src/string.rs:573. none.
 #[no_panic]
@@ -252,6 +322,18 @@ fn from_utf8(vec:Vec<u8>)->Result<alloc::string::String,alloc::string::FromUtf8E
 // C0351: library/alloc/src/string.rs:632. the source is already in memory.
 #[no_panic]
 fn from_utf8_lossy(v:&[u8])->alloc::borrow::Cow<'_,str>;
+// C0459: library/alloc/src/string.rs:1914. none. string_len is not defined further: it only relates len to as_bytes.
+#[no_panic]
+#[sig(fn(&alloc::string::String[@s])->usize{v: v == string_len(s) && v <= 281474976710656})]
+fn len(&self)->usize;
+// C0460: library/alloc/src/string.rs:1489. none.
+#[no_panic]
+#[sig(fn(&alloc::string::String[@s])->&[u8][string_len(s)])]
+fn as_bytes(&self)->&[u8];
+// C0475: library/alloc/src/string.rs:1130. both texts are already in memory. The text grows by the argument.
+#[no_panic]
+#[sig(fn(s: &mut alloc::string::String[@a], &str[@b]) ensures s: alloc::string::String[str_concat(a,b)])]
+fn push_str(&mut self,string:&str);
 }
 #[extern_spec(alloc::string)] impl<T:core::fmt::Display+?Sized> alloc::string::ToString for T {
 // C0352: library/alloc/src/string.rs:3013. every formatted value is an integer, a character, a str, a String, a Cow<str> or a derived Debug of these, whose formatting returns Ok and does not panic.
@@ -273,7 +355,7 @@ fn downgrade(this:&Arc<T,A>)->alloc::sync::Weak<T,A> where A:AllocatorClone;
 #[extern_spec(alloc::fmt)]
 fn format(args:core::fmt::Arguments<'_>)->alloc::string::String;
 #[extern_spec(alloc::slice)] impl<T> [T] {
-// C0357: library/alloc/src/slice.rs:615. the pieces are already in memory, so their total length fits in isize.
+// C0357: library/alloc/src/slice.rs:615. the total length of the joined pieces fits in isize. This is an assumption about the data and is not checked: the pieces may share memory, so that they exist does not bound their sum.
 #[no_panic]
 fn join<Separator>(&self,sep:Separator)-><[T] as alloc::slice::Join<Separator>>::Output where [T]:alloc::slice::Join<Separator>;
 }
@@ -300,7 +382,7 @@ fn box_assume_init_into_vec_unsafe<T,const N:usize>(b:alloc::boxed::Box<core::me
 #[extern_spec(alloc::vec)] impl<T,A:Allocator> core::iter::Extend<T> for Vec<T,A> {
 // C0383: library/alloc/src/vec/mod.rs:4302. into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory.
 #[no_panic_if(<<I as core::iter::IntoIterator>::IntoIter as core::iter::Iterator>::next_ok())]
-#[sig(fn(&mut Self,I))]
+#[sig(fn(&mut Self,I) requires <<I as core::iter::IntoIterator>::IntoIter as core::iter::Iterator>::bounded() && T::size_of() < 16384)]
 fn extend<I:core::iter::IntoIterator<Item=T>>(&mut self,iter:I);
 }
 #[extern_spec(alloc::collections::btree_map)] impl<K:Ord,V,A:AllocatorClone> core::iter::Extend<(K,V)> for BTreeMap<K,V,A> {
@@ -312,7 +394,7 @@ fn extend<I:core::iter::IntoIterator<Item=(K,V)>>(&mut self,iter:I);
 #[extern_spec(alloc::collections::vec_deque)] impl<'a,T:'a+Copy,A:Allocator> core::iter::Extend<&'a T> for alloc::collections::VecDeque<T,A> {
 // C0385: library/alloc/src/collections/vec_deque/mod.rs:4024. into_iter of the argument is panic-free (arrays, vectors and standard adapters); next is panic-free; the items are bounded by data already in memory.
 #[no_panic_if(<<I as core::iter::IntoIterator>::IntoIter as core::iter::Iterator>::next_ok())]
-#[sig(fn(&mut Self,I))]
+#[sig(fn(&mut Self,I) requires <<I as core::iter::IntoIterator>::IntoIter as core::iter::Iterator>::bounded() && T::size_of() < 16384)]
 fn extend<I:core::iter::IntoIterator<Item=&'a T>>(&mut self,iter:I);
 }
 #[extern_spec] impl<'a,K:Ord,V,A:AllocatorClone> alloc::collections::btree_map::Entry<'a,K,V,A> {
@@ -326,4 +408,77 @@ fn or_insert_with<F:FnOnce()->V>(self,default:F)->&'a mut V;
 #[no_panic]
 fn into_owned(self)->B::Owned;
 }
+#[extern_spec] impl<K,V,A:AllocatorClone> BTreeMap<K,V,A> {
+// C0406: library/alloc/src/collections/btree/map.rs:2842. none.
+#[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m])->usize[m.len])]
+fn len(&self)->usize;
+// C0407: library/alloc/src/collections/btree/map.rs:2861. none.
+#[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m])->bool[m.len == 0])]
+fn is_empty(&self)->bool;
+}
+#[extern_spec(alloc::collections::btree_map)] impl<'q,K,Q:?Sized+'q,V,A:AllocatorClone> Index<&'q Q> for BTreeMap<K,V,A> where K:Borrow<Q>+Ord,Q:Ord {
+// C0408: library/alloc/src/collections/btree/map.rs:2659. the key is present, which only an integer key can show; Ord of the key is panic-free (integers, tuples of integers, String).
+#[no_panic]
+#[sig(fn(&BTreeMap<K,V,A>[@m], &Q[@q])->&V requires <K as Ord>::exact() && set_is_in(<K as Borrow<Q>>::key(q), m.keys))]
+fn index<'s>(&'s self,key:&'q Q)->&'s V;
+}
+#[extern_spec] impl<'a,K:Ord,V,A:AllocatorClone> alloc::collections::btree_map::OccupiedEntry<'a,K,V,A> {
+// C0429: library/alloc/src/collections/btree/map/entry.rs:385. none.
+#[no_panic]
+fn key<'s>(&'s self)->&'s K;
+// C0430: library/alloc/src/collections/btree/map/entry.rs:547. none.
+#[no_panic]
+fn get<'s>(&'s self)->&'s V;
+// C0431: library/alloc/src/collections/btree/map/entry.rs:651. the allocator of the map is panic-free; an entry exists only for a key that is present.
+#[no_panic]
+fn remove(self)->V;
+// C0432: library/alloc/src/collections/btree/map/entry.rs:605. none.
+#[no_panic]
+fn into_mut(self)->&'a mut V;
+// C0433: library/alloc/src/collections/btree/map/entry.rs:578. none.
+#[no_panic]
+fn get_mut<'s>(&'s mut self)->&'s mut V;
+}
+#[extern_spec] impl<'a,K:Ord,V,A:AllocatorClone> alloc::collections::btree_map::VacantEntry<'a,K,V,A> {
+// C0434: library/alloc/src/collections/btree/map/entry.rs:426. the allocator of the map is panic-free; Ord of the key is panic-free (integers, tuples of integers, String).
+#[no_panic]
+fn insert(self,value:V)->&'a mut V;
+}
+#[extern_spec] impl<'a,K,V> core::iter::DoubleEndedIterator for alloc::collections::btree_map::RangeMut<'a,K,V> {
+// C0446: library/alloc/src/collections/btree/map.rs:2551. valid safe-library iterator state.
+#[no_panic]
+fn next_back(&mut self)->Option<(&'a K,&'a mut V)>;
+}
+#[extern_spec] #[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] impl<K,V,A:AllocatorClone> core::iter::Iterator for alloc::collections::btree_map::IntoIter<K,V,A> {
+// C0467: library/alloc/src/collections/btree/map.rs:1982. valid safe-library iterator state; freeing an emptied node does not panic.
+#[no_panic]
+fn next(&mut self)->Option<(K,V)>;
+}
+#[extern_spec] #[assoc(fn bounded()->bool { true } fn next_ok()->bool { true })] impl<'a,K,V> core::iter::Iterator for alloc::collections::btree_map::RangeMut<'a,K,V> {
+// C0468: library/alloc/src/collections/btree/map.rs:2524. valid safe-library iterator state.
+#[no_panic]
+fn next(&mut self)->Option<(&'a K,&'a mut V)>;
+}
+#[extern_spec(alloc::string)] impl core::ops::Deref for alloc::string::String {
+// C0473: library/alloc/src/string.rs:2942. none. The same text.
+#[no_panic]
+#[sig(fn(&alloc::string::String[@s])->&str[s])]
+fn deref(&self)->&str;
+}
+#[extern_spec(alloc::string)] #[assoc(fn from_ok()->bool { true })] impl<'a> From<&'a str> for alloc::string::String {
+// C0474: library/alloc/src/string.rs:3350. the text is already in memory. The same text.
+#[no_panic]
+#[sig(fn(&str[@s])->alloc::string::String[s])]
+fn from(s:&'a str)->alloc::string::String;
+}
+#[extern_spec(alloc::vec)] #[assoc(fn collected(v: Vec, exact: bool, n: int)->bool { exact => v == n } fn from_iter_ok()->bool { true } fn fits(bounded: bool, exact: bool, n: int)->bool { T::size_of() < 32768 && (bounded || (exact && n <= 281474976710656)) })] impl<T> core::iter::FromIterator<T> for Vec<T> {
+}
+// C0483: library/alloc/src/collections/vec_deque/mod.rs:3960. no slice, vector or deque of more than 2^48 zero-sized items is iterated. from_iter_ok: building the collection from an iterator does not panic.
+#[extern_spec(alloc::collections)] #[assoc(fn from_iter_ok()->bool { true } fn fits(bounded: bool, exact: bool, n: int)->bool { T::size_of() < 32768 && (bounded || (exact && n <= 281474976710656)) })] impl<T> core::iter::FromIterator<T> for alloc::collections::VecDeque<T> {}
+// C0484: library/alloc/src/collections/btree/map.rs:2561. Ord of the key is panic-free (integers, tuples of integers, String), and it is a total order: the pairs are sorted, and the sort of the library panics for an order that is not total; no slice, vector or deque of more than 2^48 zero-sized items is iterated. from_iter_ok: building the collection from an iterator does not panic.
+#[extern_spec(alloc::collections)] #[assoc(fn from_iter_ok()->bool { true } fn fits(bounded: bool, exact: bool, n: int)->bool { K::size_of() < 8192 && V::size_of() < 8192 && (bounded || (exact && n <= 281474976710656)) })] impl<K:Ord,V> core::iter::FromIterator<(K,V)> for alloc::collections::BTreeMap<K,V> {}
+// C0485: library/alloc/src/string.rs:2448. no slice, vector or deque of more than 2^48 zero-sized items is iterated. from_iter_ok: building the collection from an iterator does not panic.
+#[extern_spec(alloc::string)] #[assoc(fn from_iter_ok()->bool { true } fn fits(bounded: bool, exact: bool, n: int)->bool { (bounded || (exact && n <= 281474976710656)) })] impl core::iter::FromIterator<char> for alloc::string::String {}
 }

@@ -21,6 +21,8 @@ pub struct Pipe {
 }
 
 impl Endpoint {
+    /// Returns the number of bytes read, which is at most the length of the buffer.
+    #[cfg_attr(flux, flux::sig(fn(&Self, bytes: &mut [u8][@n]) -> Result<usize{v: v <= n}>))]
     pub fn read(&self, bytes: &mut [u8]) -> Result<usize> {
         match self {
             Self::Pipe(pipe, writing) => {
@@ -34,12 +36,13 @@ impl Endpoint {
                 if pipe.bytes.is_empty() && pipe.writers != 0 {
                     return_errno!(EAGAIN);
                 }
+                // Copy until the buffer is full or the pipe is empty.
                 let mut count = 0;
                 while count < bytes.len() {
-                    let Some(byte) = pipe.bytes.pop_front() else {
+                    let Some(value) = pipe.bytes.pop_front() else {
                         break;
                     };
-                    bytes[count] = byte;
+                    bytes[count] = value;
                     count += 1;
                 }
                 crate::wait::notify();
@@ -75,7 +78,7 @@ impl Endpoint {
                 if pipe.readers == 0 {
                     return_errno!(EPIPE);
                 }
-                let count = bytes.len().min(65536usize.saturating_sub(pipe.bytes.len()));
+                let count = bytes.len().min(65536 - pipe.bytes.len());
                 if count == 0 || bytes.len() <= 4096 && count < bytes.len() {
                     return_errno!(EAGAIN);
                 }
@@ -84,12 +87,10 @@ impl Endpoint {
                 Ok(count)
             }
             Self::Event(value, _) => {
-                if bytes.len() < 8 {
+                let Some(word) = bytes.first_chunk::<8>() else {
                     return_errno!(EINVAL);
-                }
-                let add = u64::from_ne_bytes(
-                    <[u8; 8]>::try_from(&bytes[..8]).map_err(|_| Error(Errno::EINVAL))?,
-                );
+                };
+                let add = u64::from_ne_bytes(*word);
                 if add == u64::MAX {
                     return_errno!(EINVAL);
                 }
@@ -147,7 +148,7 @@ impl Drop for Endpoint {
     }
 }
 
-pub fn fifo(node: &Node, flags: usize) -> Result<Endpoint> {
+pub fn fifo(t: &Thread, node: &Node, flags: usize) -> Result<Endpoint> {
     let pipe = {
         let mut inode = node.inner.lock();
         inode
@@ -193,10 +194,10 @@ pub fn fifo(node: &Node, flags: usize) -> Result<Endpoint> {
                     break;
                 }
             }
-            if crate::signal::interrupted() {
+            if crate::signal::pending(t) {
                 return_errno!(EINTR);
             }
-            wait.wait();
+            wait.wait(t);
         }
     }
     Ok(endpoint)

@@ -12,8 +12,12 @@ use crate::{
 const UNMASKABLE: u64 = (1 << 8) | (1 << 18);
 
 /// Per-thread pending signals, mask and alternate-stack snapshot.
+#[cfg_attr(flux, flux::refined_by())]
 pub struct Signals {
     pub mask: u64,
+    /// Pending signals as (number, code, value). The verifier checks that every number that
+    /// enters the queue is a valid signal, 1 to 64.
+    #[cfg_attr(flux, flux::field(VecDeque<(usize{n: 1 <= n && n <= 64}, i32, usize)>))]
     pub queue: VecDeque<(usize, i32, usize)>,
     pub alt: [usize; 3],
     pub restore_mask: Option<u64>,
@@ -60,14 +64,6 @@ pub fn pending(t: &Thread) -> bool {
             && (!t.process.stopped.load(Ordering::Acquire)
                 || [SIGKILL, SIGCONT, SIGSTOP].contains(&v.0))
     })
-}
-
-/// Whether the running thread has a signal that must end its wait.
-pub fn interrupted() -> bool {
-    match process::current() {
-        Some(thread) => pending(&thread),
-        None => false,
-    }
 }
 
 /// Selects recipients by PID, TID or process group and checks credentials.
@@ -146,9 +142,6 @@ pub fn deliver(t: &Thread, context: &mut UserContext) {
         let Some((signal, code, value)) = next else {
             return;
         };
-        if signal == 0 || signal > 64 {
-            continue;
-        }
         let action = t.process.actions.lock()[signal - 1];
         if signal == SIGSTOP || action[0] == 0 && (20..=22).contains(&signal) {
             if !t.process.stopped.swap(true, Ordering::AcqRel) {
@@ -260,7 +253,7 @@ fn frame(
     {
         let _guard = ostd::irq::disable_local();
         let mut arch = t.arch.disable_irq().lock();
-        arch.fpu = FpuContext::new();
+        arch.fpu = ostd::arch::cpu::context::FpuContext::new();
         arch.fpu.load();
     }
     c.set_rflags(c.rflags() & !((1 << 10) | (1 << 8)));
@@ -285,13 +278,10 @@ fn sanitize_fpu(fpu: &mut FpuContext) {
     if let (Some(features), Some(enabled)) = (fpu.features_mut(), enabled) {
         *features = *features & enabled;
     }
+    // The image is at least the 512-byte legacy area and the 64-byte XSAVE header.
     let bytes = fpu.as_bytes_mut();
-    if let Some(high_half) = bytes.get_mut(26..28) {
-        high_half.fill(0);
-    }
-    if let Some(rest_of_header) = bytes.get_mut(520..576) {
-        rest_of_header.fill(0);
-    }
+    bytes[26..28].fill(0);
+    bytes[520..576].fill(0);
 }
 
 /// Restores the interrupted user context from its signal frame.
@@ -339,61 +329,48 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
     let vm = t.vm();
     match n {
         13 => {
-            if a[0] == 0 || a[0] > 64 || a[3] != 8 {
+            let [signum, act, oldact, sigsetsize, ..] = a;
+            if signum == 0 || signum > 64 || sigsetsize != 8 {
                 return_errno!(EINVAL);
             }
-            let action: Option<[usize; 4]> = if a[1] != 0 {
-                Some(vm.load(a[1])?)
-            } else {
-                None
-            };
-            if action.is_some() && [SIGKILL, SIGSTOP].contains(&a[0]) {
+            let action: Option<[usize; 4]> = if act != 0 { Some(vm.load(act)?) } else { None };
+            if action.is_some() && [SIGKILL, SIGSTOP].contains(&signum) {
                 return_errno!(EINVAL);
             }
             let old = {
                 let mut actions = t.process.actions.lock();
-                let slot = actions
-                    .get_mut(a[0].checked_sub(1).ok_or(Error(Errno::EINVAL))?)
-                    .ok_or(Error(Errno::EINVAL))?;
-                let old = *slot;
+                let old = actions[signum - 1];
                 if let Some(action) = action {
-                    *slot = action;
+                    actions[signum - 1] = action;
                 }
                 old
             };
-            if a[2] != 0 {
-                vm.store(a[2], &old)?;
+            if oldact != 0 {
+                vm.store(oldact, &old)?;
             }
-            if action.map_or(false, |action| action[0] == 1) {
-                let threads = {
-                    let table = process::THREADS.lock();
-                    let mut threads = Vec::new();
-                    for thread in table.values() {
-                        if thread.process.pid == t.process.pid {
-                            threads.push(thread.clone());
-                        }
-                    }
-                    threads
-                };
+            if action.is_some_and(|action| action[0] == 1) {
+                let threads: Vec<_> = process::THREADS
+                    .lock()
+                    .values()
+                    .filter(|thread| thread.process.pid == t.process.pid)
+                    .cloned()
+                    .collect();
                 for thread in threads {
-                    thread.signals.lock().queue.retain(|v| v.0 != a[0]);
+                    thread.signals.lock().queue.retain(|v| v.0 != signum);
                 }
             }
         }
         14 => {
-            if a[3] != 8 {
+            let [how, set, oldset, sigsetsize, ..] = a;
+            if sigsetsize != 8 {
                 return_errno!(EINVAL);
             }
-            let mask: Option<u64> = if a[1] != 0 {
-                Some(vm.load(a[1])?)
-            } else {
-                None
-            };
+            let mask: Option<u64> = if set != 0 { Some(vm.load(set)?) } else { None };
             let old = {
                 let mut signals = t.signals.lock();
                 let old = signals.mask;
                 if let Some(mask) = mask {
-                    signals.mask = match a[0] {
+                    signals.mask = match how {
                         0 => old | mask,
                         1 => old & !mask,
                         2 => mask,
@@ -404,36 +381,41 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
                 }
                 old
             };
-            if a[2] != 0 {
-                vm.store(a[2], &old)?;
+            if oldset != 0 {
+                vm.store(oldset, &old)?;
             }
         }
         15 => return sigreturn(t, c),
-        62 | 200 => return send(t, a[0] as i32, a[1], n == 200),
+        62 | 200 => {
+            let [pid_or_tid, sig, ..] = a;
+            return send(t, pid_or_tid as i32, sig, n == 200);
+        }
         234 => {
-            if a[0] as i32 <= 0 || a[1] as i32 <= 0 {
+            let [tgid, tid, sig, ..] = a;
+            if tgid as i32 <= 0 || tid as i32 <= 0 {
                 return_errno!(EINVAL);
             }
-            let target = process::THREADS.lock().get(&(a[1] as u32)).cloned();
+            let target = process::THREADS.lock().get(&(tid as u32)).cloned();
             let pid = target
                 .as_ref()
                 .map(|target| target.process.pid)
-                .or_else(|| process::PROCESSES.lock().get(&(a[1] as u32)).map(|p| p.pid))
+                .or_else(|| process::PROCESSES.lock().get(&(tid as u32)).map(|p| p.pid))
                 .ok_or(Error(Errno::ESRCH))?;
-            if pid != a[0] as u32 {
+            if pid != tgid as u32 {
                 return_errno!(ESRCH);
             }
-            return send(t, a[1] as i32, a[2], true);
+            return send(t, tid as i32, sig, true);
         }
         128 => {
-            if a[3] != 8 {
+            let [set, info, timeout, sigsetsize, ..] = a;
+            if sigsetsize != 8 {
                 return_errno!(EINVAL);
             }
-            let mask: u64 = vm.load(a[0])?;
-            let deadline = if a[2] == 0 {
+            let mask: u64 = vm.load(set)?;
+            let deadline = if timeout == 0 {
                 None
             } else {
-                Some(crate::time::now().saturating_add(crate::time::duration(t, a[2])?))
+                Some(crate::time::now().saturating_add(crate::time::duration(t, timeout)?))
             };
             let wait = crate::wait::Registration::new(deadline);
             loop {
@@ -446,71 +428,73 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
                     pos.and_then(|pos| signals.queue.remove(pos))
                 };
                 if let Some((signal, code, value)) = next {
-                    if a[1] != 0 {
+                    if info != 0 {
                         let mut bytes = [0u8; 128];
                         bytes[..4].copy_from_slice(&(signal as u32).to_ne_bytes());
                         bytes[8..12].copy_from_slice(&code.to_ne_bytes());
                         bytes[16..24].copy_from_slice(&value.to_ne_bytes());
-                        vm.write(a[1], &bytes)?;
+                        vm.write(info, &bytes)?;
                     }
                     return Ok(signal);
                 }
-                if deadline.map_or(false, |end| crate::time::now() >= end) {
+                if deadline.is_some_and(|end| crate::time::now() >= end) {
                     return_errno!(EAGAIN);
                 }
                 if pending(t) {
                     return_errno!(EINTR);
                 }
-                wait.wait();
+                wait.wait(t);
             }
         }
         127 => {
-            if a[1] > 8 {
+            let [set, sigsetsize, ..] = a;
+            if sigsetsize > 8 {
                 return_errno!(EINVAL);
             }
-            let mut mask = 0u64;
-            for signal in t.signals.lock().queue.iter() {
-                mask |= 1 << (signal.0 - 1);
-            }
-            vm.write(
-                a[0],
-                mask.to_ne_bytes().get(..a[1]).ok_or(Error(Errno::EINVAL))?,
-            )?;
+            let mask = t
+                .signals
+                .lock()
+                .queue
+                .iter()
+                .fold(0u64, |mask, v| mask | (1 << (v.0 - 1)));
+            vm.write(set, &mask.to_ne_bytes()[..sigsetsize])?;
         }
         34 | 130 => {
+            let [set, sigsetsize, ..] = a;
             if n == 130 {
-                if a[1] != 8 {
+                if sigsetsize != 8 {
                     return_errno!(EINVAL);
                 }
-                let mask: u64 = vm.load(a[0])?;
+                let mask: u64 = vm.load(set)?;
                 let mut signals = t.signals.lock();
                 signals.restore_mask = Some(signals.mask);
                 signals.mask = mask & !UNMASKABLE;
             }
             let wait = crate::wait::Registration::new(None);
             while !pending(t) {
-                wait.wait();
+                wait.wait(t);
             }
             return_errno!(EINTR);
         }
         131 => {
+            let [ss, old_ss, ..] = a;
             let old = t.signals.lock().alt;
             let onstack = old[1] & SS_AUTODISARM == 0
                 && (old[0]..old[0].saturating_add(old[2])).contains(&c.rsp());
-            if a[1] != 0 {
+            if old_ss != 0 {
                 let mut old = old;
                 old[1] = if old[2] == 0 {
                     SS_DISABLE
                 } else {
                     usize::from(onstack) | (old[1] & SS_AUTODISARM)
                 };
-                vm.store(a[1], &old)?;
+                vm.store(old_ss, &old)?;
             }
-            if a[0] != 0 {
+            if ss != 0 {
                 if onstack {
                     return_errno!(EPERM);
                 }
-                let mut alt: [usize; 3] = vm.load(a[0])?;
+                let mut alt: [usize; 3] = vm.load(ss)?;
                 alt[1] &= u32::MAX as usize;
                 if alt[1] & !(SS_AUTODISARM | SS_DISABLE | 1) != 0 {
                     return_errno!(EINVAL);
@@ -532,6 +516,7 @@ pub fn call(t: &Thread, c: &mut UserContext, n: usize, a: [usize; 6]) -> Result<
     Ok(0)
 }
 
+/// Checks the sender's credentials against the recipient's.
 fn may_signal(sender: &Thread, p: &process::Process, signal: usize) -> bool {
     let sender_ids = {
         let state = sender.process.state.lock();
@@ -548,10 +533,12 @@ fn may_signal(sender: &Thread, p: &process::Process, signal: usize) -> bool {
     permitted
 }
 
+/// Performs the side effects of one signal on one recipient and queues it.
+#[cfg_attr(
+    flux,
+    flux::sig(fn(sender: &Thread, thread: &Thread, signal: usize{1 <= signal && signal <= 64}, by_tid: bool))
+)]
 fn send_one(sender: &Thread, thread: &Thread, signal: usize, by_tid: bool) {
-    if signal == 0 || signal > 64 {
-        return;
-    }
     let p = &thread.process;
     if signal == SIGCONT {
         if p.stopped.swap(false, Ordering::AcqRel) {
@@ -577,6 +564,7 @@ fn send_one(sender: &Thread, thread: &Thread, signal: usize, by_tid: bool) {
     );
 }
 
+/// Tells whether a thread is selected by the PID, TID or process group of the request.
 fn recipient_matches(thread: &Thread, pid: i32, pgid: u32, by_tid: bool) -> bool {
     let p = &thread.process;
     if by_tid {
@@ -589,17 +577,12 @@ fn recipient_matches(thread: &Thread, pid: i32, pgid: u32, by_tid: bool) -> bool
         p.state.lock().pgid == if pid == 0 { pgid } else { pid.unsigned_abs() }
     }
 }
+/// Tells whether the signal is masked in this thread while another thread of the process takes it.
 fn prefer_unmasked(thread: &Thread, threads: &[Arc<Thread>], signal: usize) -> bool {
+    let p = &thread.process;
     let masked = signal != 0 && thread.signals.lock().mask & (1 << (signal - 1)) != 0;
-    if !masked {
-        return false;
-    }
-    for other in threads.iter() {
-        if other.process.pid == thread.process.pid
-            && other.signals.lock().mask & (1 << (signal - 1)) == 0
-        {
-            return true;
-        }
-    }
-    false
+    masked
+        && threads.iter().any(|other| {
+            other.process.pid == p.pid && other.signals.lock().mask & (1 << (signal - 1)) == 0
+        })
 }

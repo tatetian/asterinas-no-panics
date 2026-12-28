@@ -28,6 +28,22 @@ mod vm;
 
 mod wait;
 
+/// Hints for the verifier: the shapes of invariants that it does not guess by itself.
+/// "A counter stays within a small array" (2, 3, 6), "the list has its three fixed entries",
+/// "a field number of the archive header is at most 12", "a time stamp of `statx` lies at
+/// offset 112 at most", and "a name of `uname` has at most 64 bytes". A function names the
+/// hints that it needs. They add no assumption; an invariant built from them is still checked.
+#[cfg_attr(flux, flux::defs {
+    local qualifier AtMost2(x: int) { x <= 2 }
+    local qualifier AtMost3(x: int) { x <= 3 }
+    local qualifier AtLeast3(x: int) { x >= 3 }
+    local qualifier AtMost12(x: int) { x <= 12 }
+    local qualifier AtMost112(x: int) { x <= 112 }
+    local qualifier AtMost6(x: int) { x <= 6 }
+    local qualifier ShortText(s: str) { str_len(s) <= 64 }
+})]
+mod hints {}
+
 use prelude::*;
 
 /// The entry point that OSTD calls.
@@ -65,6 +81,6 @@ fn boot() -> Result<()> {
 }
 
 fn fail(error: Error) -> ! {
-    println!("MiniAsterinas: boot failed: error {}", error.0 as i32);
+    println!("MiniAsterinas: boot failed: {:?}", error);
     ostd::power::poweroff(ostd::power::ExitCode::Failure)
 }

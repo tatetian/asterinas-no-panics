@@ -1,0 +1,2318 @@
+diff --git a/crates/flux-infer/src/infer.rs b/crates/flux-infer/src/infer.rs
+index 87f784a..b094a69 100644
+--- a/crates/flux-infer/src/infer.rs
++++ b/crates/flux-infer/src/infer.rs
+@@ -384,6 +384,9 @@ impl<'infcx, 'genv, 'tcx> InferCtxt<'infcx, 'genv, 'tcx> {
+     ) -> Expr {
+         match kind {
+             HoleKind::Pred => self.fresh_kvar(binders),
++            HoleKind::ClosedPred => {
++                self.fresh_kvar(&binders[binders.len().saturating_sub(1)..])
++            }
+             HoleKind::Expr(_) => {
+                 // We only use expression holes to infer early param arguments for opaque types
+                 // at function calls. These should be well-scoped in the current scope, so we ignore
+@@ -1042,6 +1045,25 @@ impl<'a, E: LocEnv> Sub<'a, E> {
+                 }
+             }
+             (BaseTy::Ref(_, ty_a, Mutability::Not), BaseTy::Ref(_, ty_b, Mutability::Not)) => {
++                // The struct behind a shared reference may be unfolded, because a field was read
++                // through the reference. Nothing can have been written through it, so the type
++                // that the struct had before it was unfolded still holds. Compare with that one.
++                // Without this case a closure that captures such a reference crashes the checker
++                // ("incompatible types": an unfolded struct against the struct).
++                if let TyKind::Downcast(_, _, folded, _, _) = ty_a.kind()
++                    && !matches!(ty_b.kind(), TyKind::Downcast(..))
++                {
++                    let folded = folded.clone();
++                    return self.tys(infcx, &folded, ty_b);
++                }
++                // The other direction arises where two paths meet and only one of them has read
++                // a field (and so unfolded the struct).
++                if let TyKind::Downcast(_, _, folded, _, _) = ty_b.kind()
++                    && !matches!(ty_a.kind(), TyKind::Downcast(..))
++                {
++                    let folded = folded.clone();
++                    return self.tys(infcx, ty_a, &folded);
++                }
+                 self.tys(infcx, ty_a, ty_b)
+             }
+             (BaseTy::Tuple(tys_a), BaseTy::Tuple(tys_b)) => {
+@@ -1104,7 +1126,58 @@ impl<'a, E: LocEnv> Sub<'a, E> {
+             | (BaseTy::Char, BaseTy::Char)
+             | (BaseTy::RawPtrMetadata(_), BaseTy::RawPtrMetadata(_)) => Ok(()),
+             (BaseTy::Dynamic(preds_a, _), BaseTy::Dynamic(preds_b, _)) => {
+-                tracked_span_assert_eq!(preds_a.erase_regions(), preds_b.erase_regions());
++                // The two lists must name the same traits with the same arguments. They are not
++                // always equal as written: a callback type such as `dyn FnMut(&T)` binds the
++                // lifetime of its argument, and the trait method and its impl name that binder
++                // differently; and an argument may hold an unknown that stands for a refinement.
++                // So the arguments are related one by one, in both directions: a trait object
++                // can produce values of an argument type and can consume them. Comparing only
++                // the names of the traits is not enough. In `fn take<T>(x: &dyn Src<T>) -> T` the
++                // unknown for `T` would get no lower bound, the solver would make it `false`,
++                // and all code after the call would be accepted.
++                if preds_a.erase_regions() == preds_b.erase_regions() {
++                    return Ok(());
++                }
++                tracked_span_assert_eq!(preds_a.len(), preds_b.len());
++                for (pred_a, pred_b) in iter::zip(preds_a, preds_b) {
++                    match (pred_a.as_ref().skip_binder(), pred_b.as_ref().skip_binder()) {
++                        (
++                            rty::ExistentialPredicate::Trait(trait_a),
++                            rty::ExistentialPredicate::Trait(trait_b),
++                        ) => {
++                            tracked_span_assert_eq!(trait_a.def_id, trait_b.def_id);
++                            tracked_span_assert_eq!(trait_a.args.len(), trait_b.args.len());
++                            for (arg_a, arg_b) in iter::zip(&trait_a.args, &trait_b.args) {
++                                self.generic_args(infcx, Invariant, arg_a, arg_b)?;
++                            }
++                        }
++                        (
++                            rty::ExistentialPredicate::Projection(proj_a),
++                            rty::ExistentialPredicate::Projection(proj_b),
++                        ) => {
++                            tracked_span_assert_eq!(proj_a.def_id, proj_b.def_id);
++                            tracked_span_assert_eq!(proj_a.args.len(), proj_b.args.len());
++                            for (arg_a, arg_b) in iter::zip(&proj_a.args, &proj_b.args) {
++                                self.generic_args(infcx, Invariant, arg_a, arg_b)?;
++                            }
++                            let term_a = proj_a.term.to_ty();
++                            let term_b = proj_b.term.to_ty();
++                            self.tys(infcx, &term_a, &term_b)?;
++                            self.tys(infcx, &term_b, &term_a)?;
++                        }
++                        (
++                            rty::ExistentialPredicate::AutoTrait(def_a),
++                            rty::ExistentialPredicate::AutoTrait(def_b),
++                        ) => {
++                            tracked_span_assert_eq!(def_a, def_b);
++                        }
++                        _ => {
++                            Err(query_bug!(
++                                "incompatible trait objects: `{preds_a:?}` `{preds_b:?}`"
++                            ))?;
++                        }
++                    }
++                }
+                 Ok(())
+             }
+             (BaseTy::Closure(did1, tys_a, _, _), BaseTy::Closure(did2, tys_b, _, _))
+diff --git a/crates/flux-infer/src/projections.rs b/crates/flux-infer/src/projections.rs
+index 79d42c4..d13ac14 100644
+--- a/crates/flux-infer/src/projections.rs
++++ b/crates/flux-infer/src/projections.rs
+@@ -166,7 +166,23 @@ impl<'a, 'infcx, 'genv, 'tcx> Normalizer<'a, 'infcx, 'genv, 'tcx> {
+                 break; // failed: there is some unresolved projection pred!
+             }
+             for p in resolved {
+-                let (_, ctor) = self.normalize_projection_ty(&p.projection_term)?;
++                let (_, mut ctor) = self.normalize_projection_ty(&p.projection_term)?;
++                // The associated type of an impl can be a projection again (`type Item =
++                // I::Item` in the impl for `Filter<I, P>`). Go on until a type is reached;
++                // a projection matches nothing, and the parameters that only this predicate
++                // determines (`'a` and `T` in `I: Iterator<Item = &'a T>`) would stay unknown.
++                for _ in 0..8 {
++                    let BaseTy::Alias(alias_ty) = ctor.as_bty_skipping_binder() else { break };
++                    if !matches!(alias_ty.kind, AliasKind::Projection { .. }) {
++                        break;
++                    }
++                    let (changed, next) =
++                        self.normalize_projection_ty(&alias_ty.to_alias_term())?;
++                    if !changed {
++                        break;
++                    }
++                    ctor = next;
++                }
+                 subst.subset_tys(&p.term, &ctor);
+             }
+             projection_preds = unresolved;
+@@ -390,6 +406,15 @@ impl<'a, 'infcx, 'genv, 'tcx> Normalizer<'a, 'infcx, 'genv, 'tcx> {
+     ) -> QueryResult {
+         let trait_ref = obligation.to_rustc(self.tcx()).trait_ref(self.tcx());
+         let trait_ref = self.tcx().erase_and_anonymize_regions(trait_ref);
++        // A closure such as `|x: &&T| ..` gives an obligation that mentions a lifetime bound
++        // outside it. Lifetimes never decide which impl applies, so erase that one too.
++        let trait_ref = if trait_ref.has_escaping_bound_vars() {
++            rustc_middle::ty::fold_regions(self.tcx(), trait_ref, |_, _| {
++                self.tcx().lifetimes.re_erased
++            })
++        } else {
++            trait_ref
++        };
+         let trait_pred = Obligation::new(
+             self.tcx(),
+             ObligationCause::dummy(),
+@@ -776,6 +801,12 @@ fn normalize_projection_ty_with_rustc<'tcx>(
+     let tcx = genv.tcx();
+     let projection_ty = obligation.to_rustc(tcx).expect_ty();
+     let projection_ty = tcx.erase_and_anonymize_regions(projection_ty);
++    // See `assemble_candidates_from_impls`: a lifetime bound outside the obligation is erased.
++    let projection_ty = if projection_ty.has_escaping_bound_vars() {
++        rustc_middle::ty::fold_regions(tcx, projection_ty, |_, _| tcx.lifetimes.re_erased)
++    } else {
++        projection_ty
++    };
+     let cause = ObligationCause::dummy();
+     let param_env = tcx.param_env(def_id);
+ 
+@@ -923,6 +954,12 @@ fn normalize_alias_reft<'tcx>(
+     let param_env = tcx.param_env(def_id);
+     let trait_ref = alias_reft.to_rustc_trait_ref(tcx);
+     let trait_ref = tcx.erase_and_anonymize_regions(trait_ref);
++    // See `assemble_candidates_from_impls`: a lifetime bound outside the obligation is erased.
++    let trait_ref = if trait_ref.has_escaping_bound_vars() {
++        rustc_middle::ty::fold_regions(tcx, trait_ref, |_, _| tcx.lifetimes.re_erased)
++    } else {
++        trait_ref
++    };
+     let trait_pred = Obligation::new(tcx, ObligationCause::dummy(), param_env, trait_ref);
+ 
+     let impl_source = selcx
+diff --git a/crates/flux-middle/src/builtin_assoc_refts.rs b/crates/flux-middle/src/builtin_assoc_refts.rs
+index 69a7107..5d4b20a 100644
+--- a/crates/flux-middle/src/builtin_assoc_refts.rs
++++ b/crates/flux-middle/src/builtin_assoc_refts.rs
+@@ -123,6 +123,44 @@ impl<'tcx> GlobalEnv<'_, 'tcx> {
+             .unwrap_or_else(|| bug!("missing builtin assoc reft `{name}` for `{def_id:?}`"))
+     }
+ 
++    /// Whether the function item `def_id` with `args` is known not to panic: it is declared so
++    /// (by an attribute, by the crate-wide mode, or by an extern spec), or the item that the
++    /// call resolves to is, or the call graph analysis has inferred it.
++    fn fn_item_no_panic(
++        self,
++        typing_env: rustc_middle::ty::TypingEnv<'tcx>,
++        def_id: DefId,
++        args: &rty::GenericArgs,
++    ) -> bool {
++        use rustc_middle::ty::TypeVisitableExt as _;
++        use crate::rty::GenericArgsExt as _;
++        let tcx = self.tcx();
++        let declared = |did: DefId| {
++            self.fn_sig(did).ok().is_some_and(|sig| {
++                sig.skip_binder_ref()
++                    .skip_binder_ref()
++                    .no_panic()
++                    .is_trivially_true()
++            })
++        };
++        if declared(def_id) {
++            return true;
++        }
++        let rustc_args = tcx.erase_and_anonymize_regions(args.to_rustc(tcx));
++        if rustc_args.has_infer() || rustc_args.has_escaping_bound_vars() {
++            return false;
++        }
++        match rustc_middle::ty::Instance::try_resolve(tcx, typing_env, def_id, rustc_args) {
++            Ok(Some(instance)) => {
++                (instance.def_id() != def_id && declared(instance.def_id()))
++                    || self.inferred_no_panic_key(crate::dep_graph::NodeKey::from_instance(
++                        instance,
++                    )) == crate::PanicSpec::WillNotPanic
++            }
++            _ => false,
++        }
++    }
++
+     /// Returns the body of a builtin associated refinement, or `None` if it cannot be computed
+     /// yet, e.g., `size_of` for a type like `W<T>` whose layout depends on a generic parameter.
+     /// In that case the caller should leave the alias unnormalized.
+@@ -157,6 +195,12 @@ impl<'tcx> GlobalEnv<'_, 'tcx> {
+                         rty::Expr::ff()
+                     }
+                 }
++                // A function item used as a callback, e.g. `.map(ToString::to_string)`.
++                BaseTy::FnDef(def_id, args)
++                    if self.fn_item_no_panic(typing_env, *def_id, args) =>
++                {
++                    rty::Expr::tt()
++                }
+                 _ => rty::Expr::ff(),
+             };
+             Some(rty::Lambda::bind_with_vars(body, List::empty(), rty::Sort::Bool))
+diff --git a/crates/flux-middle/src/rty/expr.rs b/crates/flux-middle/src/rty/expr.rs
+index b4f0280..1c0aa01 100644
+--- a/crates/flux-middle/src/rty/expr.rs
++++ b/crates/flux-middle/src/rty/expr.rs
+@@ -1177,6 +1177,11 @@ pub enum HoleKind {
+     ///
+     /// [`TyKind::Constr`]: super::TyKind::Constr
+     Pred,
++    /// A hole in predicate position whose unknown may mention the variable of the type it
++    /// refines and what is in scope at the call, but not the variables of the types around it.
++    /// It is used for a type nested in a type that stands for a type parameter with a trait
++    /// bound: the trait machinery must be able to take the inner type out of the outer one.
++    ClosedPred,
+     /// A hole used as a refinement argument or index. It will be inferred by generating an evar.
+     /// The expression filling the hole must have the provided sort.
+     ///
+diff --git a/crates/flux-middle/src/rty/mod.rs b/crates/flux-middle/src/rty/mod.rs
+index 9dd15ee..c50af04 100644
+--- a/crates/flux-middle/src/rty/mod.rs
++++ b/crates/flux-middle/src/rty/mod.rs
+@@ -329,7 +329,7 @@ impl Clause {
+         self.kind.clone()
+     }
+ 
+-    fn as_trait_clause(&self) -> Option<Binder<TraitPredicate>> {
++    pub fn as_trait_clause(&self) -> Option<Binder<TraitPredicate>> {
+         let clause = self.kind();
+         if let ClauseKind::Trait(trait_clause) = clause.skip_binder_ref() {
+             Some(clause.rebind(trait_clause.clone()))
+@@ -353,6 +353,38 @@ impl Clause {
+         self.kind.clone().skip_binder()
+     }
+ 
++    /// Like [`Clause::split_off_fn_trait_clauses`], but `None` if an `Fn` trait clause does not
++    /// have exactly one projection predicate for its output.
++    pub fn try_split_off_fn_trait_clauses(
++        genv: GlobalEnv,
++        clauses: &Clauses,
++    ) -> Option<(Vec<Clause>, Vec<Binder<FnTraitPredicate>>)> {
++        let outputs = clauses
++            .iter()
++            .filter_map(|clause| {
++                clause
++                    .as_projection_clause()
++                    .filter(|proj| genv.is_fn_output(proj.projection_def_id()))
++            })
++            .collect_vec();
++        for clause in clauses {
++            if let Some(trait_clause) = clause.as_trait_clause()
++                && genv
++                    .tcx()
++                    .fn_trait_kind_from_def_id(trait_clause.def_id())
++                    .is_some()
++                && outputs
++                    .iter()
++                    .filter(|proj| proj.self_ty() == trait_clause.self_ty())
++                    .count()
++                    != 1
++            {
++                return None;
++            }
++        }
++        Some(Self::split_off_fn_trait_clauses(genv, clauses))
++    }
++
+     /// Group `Fn` trait clauses with their corresponding `FnOnce::Output` projection
+     /// predicate. This assumes there's exactly one corresponding projection predicate and will
+     /// crash otherwise.
+diff --git a/crates/flux-middle/src/rty/refining.rs b/crates/flux-middle/src/rty/refining.rs
+index 1630fdc..65624c9 100644
+--- a/crates/flux-middle/src/rty/refining.rs
++++ b/crates/flux-middle/src/rty/refining.rs
+@@ -111,6 +111,24 @@ impl<'genv, 'tcx> Refiner<'genv, 'tcx> {
+         })
+     }
+ 
++    /// As [`Refiner::with_holes`], with holes of the kind [`rty::HoleKind::ClosedPred`].
++    pub fn with_closed_holes(genv: GlobalEnv<'genv, 'tcx>, def_id: DefId) -> QueryResult<Self> {
++        Self::new_for_item(genv, def_id, |bty| {
++            let sort = bty.sort();
++            let bty = bty.shift_in_escaping(1);
++            let constr = if !sort.is_unit() {
++                rty::SubsetTy::new(
++                    bty,
++                    rty::Expr::nu(),
++                    rty::Expr::hole(rty::HoleKind::ClosedPred),
++                )
++            } else {
++                rty::SubsetTy::trivial(bty, rty::Expr::nu())
++            };
++            rty::Binder::bind_with_sort(constr, sort)
++        })
++    }
++
+     pub fn refine<T: Refine + ?Sized>(&self, t: &T) -> QueryResult<T::Output> {
+         t.refine(self)
+     }
+diff --git a/crates/flux-opt/src/call_graph.rs b/crates/flux-opt/src/call_graph.rs
+index 68fe6a7..b4a4b69 100644
+--- a/crates/flux-opt/src/call_graph.rs
++++ b/crates/flux-opt/src/call_graph.rs
+@@ -9,7 +9,7 @@ use rustc_hir::{
+     def_id::{CrateNum, DefId, LOCAL_CRATE},
+ };
+ use rustc_middle::{
+-    mir::{Location, TerminatorKind, UnwindAction},
++    mir::{Location, TerminatorKind},
+     ty::{EarlyBinder, Instance, InstanceKind, TyCtxt, TypingEnv},
+ };
+ 
+@@ -101,6 +101,49 @@ fn analyze_node<'tcx>(genv: GlobalEnv<'_, 'tcx>, key: NodeKey<'tcx>) -> Node<'tc
+     Node::Leaf(tcx.def_kind(def_id))
+ }
+ 
++/// The implementation of the trait method `method_id` that every trait object runs, if there is
++/// exactly one: the trait has a single implementation, it is written for a bare type parameter
++/// (`impl<T: 'static + ?Sized> Any for T`), and it asks nothing of the parameter but lifetimes and
++/// sizedness. Rust's coherence rules then leave no room for another implementation, in this
++/// crate or in a later one. The result is the method of that implementation, for all `T`.
++fn sole_blanket_impl_method<'tcx>(tcx: TyCtxt<'tcx>, method_id: DefId) -> Option<Instance<'tcx>> {
++    let trait_id = tcx.trait_of_assoc(method_id)?;
++    let impls = tcx.trait_impls_of(trait_id);
++    let [impl_id] = impls.blanket_impls() else { return None };
++    if !impls.non_blanket_impls().is_empty() {
++        return None;
++    }
++    let self_ty = tcx.type_of(*impl_id).instantiate_identity().skip_norm_wip();
++    if !matches!(self_ty.kind(), rustc_middle::ty::TyKind::Param(_)) {
++        return None;
++    }
++    for (clause, _) in tcx.clauses_of(*impl_id).clauses.iter() {
++        if let Some(trait_clause) = clause.as_trait_clause() {
++            let bound = trait_clause.def_id();
++            let sizedness = [
++                rustc_attr_ir::LangItem::Sized,
++                rustc_attr_ir::LangItem::MetaSized,
++                rustc_attr_ir::LangItem::PointeeSized,
++            ];
++            if !sizedness
++                .iter()
++                .any(|item| tcx.lang_items().get(*item) == Some(bound))
++            {
++                return None;
++            }
++        } else if clause.as_type_outlives_clause().is_none()
++            && clause.as_region_outlives_clause().is_none()
++        {
++            return None;
++        }
++    }
++    let impl_method = *tcx.impl_item_implementor_ids(*impl_id).get(&method_id)?;
++    Some(Instance {
++        def: InstanceKind::Item(impl_method),
++        args: rustc_middle::ty::GenericArgs::identity_for_item(tcx, impl_method),
++    })
++}
++
+ fn is_method_in_trait<'tcx>(tcx: TyCtxt<'tcx>, def_id: DefId) -> bool {
+     let def_kind = tcx.def_kind(def_id);
+     if matches!(def_kind, DefKind::AssocFn) {
+@@ -158,6 +201,30 @@ fn callees_in_body<'tcx>(
+                         let callee_args = callee_args.no_bound_vars().unwrap();
+                         match Instance::try_resolve(tcx, typing_env, *callee_def_id, callee_args) {
+                             Ok(Some(instance)) => {
++                                // `FnOnce::call_once` on a closure that is `Fn` or `FnMut`
++                                // resolves to a shim whose only action is to call the closure.
++                                // The shim has no body to walk; the closure has.
++                                let instance = match instance.def {
++                                    InstanceKind::Shim(rustc_middle::ty::ShimKind::ClosureOnce { .. }) => {
++                                        match instance.args.type_at(0).kind() {
++                                            rustc_middle::ty::TyKind::Closure(def_id, args) => {
++                                                Instance {
++                                                    def: InstanceKind::Item(*def_id),
++                                                    args: *args,
++                                                }
++                                            }
++                                            _ => instance,
++                                        }
++                                    }
++                                    // A call through a trait object. If the trait has one
++                                    // implementation, written for every type, each object runs
++                                    // that one (`Any::type_id`).
++                                    InstanceKind::Virtual(method_id, _) => {
++                                        sole_blanket_impl_method(tcx, method_id)
++                                            .unwrap_or(instance)
++                                    }
++                                    _ => instance,
++                                };
+                                 CallSiteKind::Resolved { callee: NodeKey::from_instance(instance) }
+                             }
+                             _ => CallSiteKind::Unresolved { def_id: *callee_def_id },
+@@ -166,11 +233,10 @@ fn callees_in_body<'tcx>(
+                     _ => CallSiteKind::DynamicDispatch,
+                 }
+             }
+-            TerminatorKind::Assert { unwind, .. }
+-                if !matches!(unwind, UnwindAction::Unreachable) =>
+-            {
+-                CallSiteKind::SynthesizedPanic
+-            }
++            // A failing `Assert` enters the panic machinery whatever its unwind action is.
++            // With `panic = "abort"` every unwind action is `Unreachable`; the panic still
++            // happens.
++            TerminatorKind::Assert { .. } => CallSiteKind::SynthesizedPanic,
+             _ => continue,
+         };
+         call_sites.push(CallSite { location, kind });
+diff --git a/crates/flux-opt/src/lib.rs b/crates/flux-opt/src/lib.rs
+index e751cd4..339d931 100644
+--- a/crates/flux-opt/src/lib.rs
++++ b/crates/flux-opt/src/lib.rs
+@@ -1,5 +1,6 @@
+ #![feature(rustc_private)]
+ 
++extern crate rustc_attr_ir;
+ extern crate rustc_data_structures;
+ extern crate rustc_hir;
+ extern crate rustc_middle;
+@@ -49,6 +50,10 @@ pub fn inferred_no_panic<'tcx>(genv: GlobalEnv<'_, 'tcx>) -> UnordMap<NodeKey<'t
+     while let Some(key) = queue.pop_front() {
+         let Some(callers) = graph.callers.get(&key) else { continue };
+         for &caller in callers {
++            // See `initial_spec`: what such a function calls is checked where it is called.
++            if declared_no_panic(genv, caller) {
++                continue;
++            }
+             if specs[&caller] == PanicSpec::WillNotPanic {
+                 specs.insert(caller, PanicSpec::MightPanic(PanicReason::Transitive));
+                 queue.push_back(caller);
+@@ -69,7 +74,20 @@ fn initial_spec<'tcx>(
+ ) -> PanicSpec {
+     match node {
+         Node::ExternalCrate => genv.inferred_no_panic_external(key),
++        // A function of another crate that has no body to walk (an intrinsic, a foreign
++        // function), with a contract that says that it does not panic.
++        Node::Leaf(_) if !key.def_id().is_local() && genv.no_panic(key.def_id()) => {
++            PanicSpec::WillNotPanic
++        }
+         Node::Leaf(_) => PanicSpec::MightPanic(PanicReason::NoMIRAvailable),
++        // A function or closure of the crate under check that is declared not to panic (by an
++        // attribute or by the crate-wide mode) is the type checker's business: every operation
++        // in its body that can panic is checked there and reported there. This is also how the
++        // checker treats a direct call of such a function. Without this case, a closure that
++        // reaches a library function for which no extern spec applies is judged by the syntax
++        // of everything it calls, and `|end| now() >= end` "may panic" because `now` contains
++        // a division, although the division is proved.
++        Node::Analyzed { .. } if declared_no_panic(genv, key) => PanicSpec::WillNotPanic,
+         Node::Analyzed { call_sites } => {
+             for site in call_sites {
+                 let reason = match site.kind {
+@@ -84,3 +102,29 @@ fn initial_spec<'tcx>(
+         }
+     }
+ }
++
++/// A function or closure of the crate under check that is declared not to panic, without a
++/// condition. A function with `no_panic_if(cond)` is not such a function: its body is checked
++/// only under `cond`, so a caller must not take it to be panic-free whatever it passes. (In
++/// the crate-wide mode `genv.no_panic` is true for every local item, also for these.)
++fn declared_no_panic<'tcx>(genv: GlobalEnv<'_, 'tcx>, key: NodeKey<'tcx>) -> bool {
++    let def_id = key.def_id();
++    if !def_id.is_local() || !genv.no_panic(def_id) {
++        return false;
++    }
++    // A closure is checked with its function.
++    let root = genv.tcx().typeck_root_def_id(def_id);
++    if !genv.def_kind(root).is_fn_like() {
++        return true;
++    }
++    match genv.fn_sig(root) {
++        Ok(fn_sig) => {
++            fn_sig
++                .skip_binder_ref()
++                .skip_binder_ref()
++                .no_panic()
++                .is_trivially_true()
++        }
++        Err(_) => false,
++    }
++}
+diff --git a/crates/flux-refineck/src/checker.rs b/crates/flux-refineck/src/checker.rs
+index 562f292..49668f9 100644
+--- a/crates/flux-refineck/src/checker.rs
++++ b/crates/flux-refineck/src/checker.rs
+@@ -23,7 +23,7 @@ use flux_middle::{
+         GenericArgsExt as _, Int, IntTy, Mutability, PolyFnSig, PtrKind, RefineArgs, RefineArgsExt,
+         Region::ReErased,
+         Sort, SubsetTyCtor, Ty, TyKind, Uint, UintTy, VariantIdx,
+-        fold::TypeFoldable,
++        fold::{TypeFoldable, TypeSuperVisitable, TypeVisitable, TypeVisitor},
+         refining::{Refine, Refiner},
+     },
+ };
+@@ -44,12 +44,15 @@ use rustc_data_structures::{
+     unord::{UnordMap, UnordSet},
+ };
+ use rustc_hash::FxHashMap;
+-use rustc_hir::def_id::{DefId, LocalDefId};
++use rustc_hir::{
++    def::DefKind,
++    def_id::{DefId, LocalDefId},
++};
+ use rustc_index::{IndexSlice, bit_set::DenseBitSet};
+ use rustc_infer::infer::TyCtxtInferExt;
+ use rustc_middle::{
+     mir::{Promoted, SwitchTargets},
+-    ty::{TyCtxt, TypeSuperVisitable as _, TypeVisitable as _, TypingMode},
++    ty::{TyCtxt, TypeSuperVisitable as _, TypeVisitable as _, TypeVisitableExt as _, TypingMode},
+ };
+ use rustc_span::{
+     DUMMY_SP, Span, Symbol,
+@@ -302,6 +305,39 @@ pub(crate) fn trait_impl_subtyping<'genv, 'tcx>(
+     let sub_sig = SubFn::Poly(impl_method_id, impl_sig, impl_method_args);
+ 
+     check_fn_subtyping(&mut infcx, &mut TypeEnv::empty(), sub_sig, &trait_fn_sig, span)?;
++
++    // The `where` clauses of the two methods are not compared with each other. So neither may
++    // say more about a callable than Rust does: a caller that knows only the trait would rely
++    // on one clause, and the body of the impl on the other.
++    for id in [trait_method_id, impl_method_id] {
++        let written = genv.predicates_of(id)?.skip_binder();
++        let plain = genv
++            .lower_predicates_of(id)?
++            .refine(&Refiner::default_for_item(genv, id)?)?;
++        if written.predicates != plain.predicates {
++            infcx.at(span).check_pred(
++                Expr::ff(),
++                ConstrReason::Assert(
++                    "a refined `where` clause on a trait method or on its implementation is not supported",
++                ),
++            );
++        }
++    }
++    // The places where a value is dropped are not checked against the effect of its
++    // destructor. So a destructor of this crate must not panic, without a condition.
++    if tcx.is_lang_item(impl_trait_ref.def_id, LangItem::Drop)
++        && !genv
++            .fn_sig(impl_method_id)?
++            .skip_binder_ref()
++            .skip_binder_ref()
++            .no_panic()
++            .is_trivially_true()
++    {
++        infcx.at(span).check_pred(
++            Expr::ff(),
++            ConstrReason::Assert("a destructor must not panic, and its effect cannot have a condition"),
++        );
++    }
+     Ok(Some(root_ctxt))
+ }
+ 
+@@ -655,25 +691,38 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+                     .with_span(terminator_span)?;
+                 let ret = match kind {
+                     mir::CallKind::FnDef { resolved_id, resolved_args, .. } => {
+-                        let fn_sig = self.genv.fn_sig(*resolved_id).with_span(terminator_span)?;
+-                        let generic_args = instantiate_args_for_fun_call(
+-                            self.genv,
+-                            self.checker_id.root_id().to_def_id(),
+-                            *resolved_id,
+-                            &resolved_args.lowered,
+-                        )
+-                        .with_span(terminator_span)?;
+-                        self.check_call(
++                        if let Some(output) = self.check_direct_closure_call(
+                             infcx,
+                             env,
+                             terminator_span,
+-                            Some(location),
+-                            Some(*resolved_id),
+-                            fn_sig,
+-                            &generic_args,
++                            location,
++                            *resolved_id,
++                            &resolved_args.lowered,
+                             &actuals,
+-                        )?
+-                        .output
++                        )? {
++                            output
++                        } else {
++                            let fn_sig =
++                                self.genv.fn_sig(*resolved_id).with_span(terminator_span)?;
++                            let generic_args = instantiate_args_for_fun_call(
++                                self.genv,
++                                self.checker_id.root_id().to_def_id(),
++                                *resolved_id,
++                                &resolved_args.lowered,
++                            )
++                            .with_span(terminator_span)?;
++                            self.check_call(
++                                infcx,
++                                env,
++                                terminator_span,
++                                Some(location),
++                                Some(*resolved_id),
++                                fn_sig,
++                                &generic_args,
++                                &actuals,
++                            )?
++                            .output
++                        }
+                     }
+                     mir::CallKind::FnPtr { operand, .. } => {
+                         let ty = self
+@@ -736,10 +785,12 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+         env: &mut TypeEnv,
+         span: Span,
+     ) -> Result {
++        let mut returned = None;
+         let obligations = infcx
+             .at(span)
+             .ensure_resolved_evars(|infcx| {
+                 let ret_place_ty = env.lookup_place(infcx, Place::RETURN)?;
++                returned = Some(ret_place_ty.clone());
+                 let output = self
+                     .fn_sig
+                     .output
+@@ -753,6 +804,11 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+             })
+             .with_span(span)?;
+ 
++        // A closure that is returned can be called by the caller, with any arguments.
++        if let Some(returned) = returned {
++            self.open_callables_in(infcx, &returned, false, span)?;
++        }
++
+         self.check_coroutine_obligations(infcx, obligations)
+     }
+ 
+@@ -798,12 +854,31 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+             None => rty::List::empty(),
+         };
+ 
++        // The `where` clauses of the callee and of the impl around it. Those of the
++        // impl must be looked at too: in `impl<B, F> S<F> where F: Fn(usize) -> B`, the clause
++        // is the only thing that says what `B` is. Without it the unknown that stands for the
++        // refinement of `B` has no lower bound, the solver makes it `false`, and the code that
++        // uses the result of the call is accepted whatever it does.
+         let clauses = match callee_def_id {
+             Some(callee_def_id) => {
+-                genv.predicates_of(callee_def_id)
+-                    .with_span(span)?
+-                    .predicates()
+-                    .instantiate(tcx, &generic_args, &early_refine_args)
++                let mut clauses = vec![];
++                let mut next = Some(callee_def_id);
++                while let Some(def_id) = next {
++                    let predicates = genv.predicates_of(def_id).with_span(span)?;
++                    clauses.extend(
++                        predicates
++                            .predicates()
++                            .instantiate(tcx, &generic_args, &early_refine_args)
++                            .iter()
++                            .cloned(),
++                    );
++                    // A trait as parent only says `Self: Trait`, which the call itself shows.
++                    next = predicates
++                        .skip_binder_ref()
++                        .parent
++                        .filter(|parent| matches!(genv.def_kind(*parent), DefKind::Impl { .. }));
++                }
++                crate::rty::List::from_vec(clauses)
+             }
+             None => crate::rty::List::empty(),
+         };
+@@ -818,6 +893,31 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+             self.check_fn_trait_clause(infcx, fn_trait_pred, span)?;
+         }
+ 
++        // The implementations that the bounds of the callee rest on have clauses too.
++        if let Some(callee_def_id) = callee_def_id {
++            let mut bounds = vec![];
++            for clause in &clauses {
++                if let Some(trait_pred) = clause.as_trait_clause() {
++                    bounds.push(trait_pred.skip_binder().trait_ref);
++                }
++            }
++            // A method of a trait that is called as such (`Iterator::count`): `Self: Trait`.
++            if let Some(trait_id) = tcx.trait_of_assoc(callee_def_id)
++                && tcx.fn_trait_kind_from_def_id(trait_id).is_none()
++            {
++                let count = tcx.generics_of(trait_id).count();
++                if let Some(trait_args) = generic_args.get(..count) {
++                    bounds.push(rty::TraitRef {
++                        def_id: trait_id,
++                        args: rty::List::from_slice(trait_args),
++                    });
++                }
++            }
++            for bound in &bounds {
++                self.check_impl_behind(infcx, bound, span, 0)?;
++            }
++        }
++
+         // Instantiate function signature and normalize it
+         let late_refine_args = vec![];
+         let fn_sig = if callee_def_id.is_some() {
+@@ -857,7 +957,28 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+                 .map(|key| genv.inferred_no_panic_key(key))
+                 .unwrap_or(PanicSpec::MightPanic(PanicReason::NotInCallGraph));
+ 
+-            let inferred_panic_expr = if callee_inferred_spec == PanicSpec::WillNotPanic {
++            // A call through `dyn Fn`, `dyn FnMut` or `dyn FnOnce`. There is no body to look at.
++            // The rule is the one of a declared effect bound on the type: every value of such a
++            // type does not panic when it is called. Where a value of the crate under check is
++            // turned into such an object, `check_unsize_cast` enforces the bound. Objects that
++            // come from other crates are an assumption about those crates.
++            let is_fn_trait_method = tcx
++                .trait_of_assoc(callee_def_id)
++                .is_some_and(|trait_id| tcx.fn_trait_kind_from_def_id(trait_id).is_some());
++            let self_is_dyn = match generic_args.first() {
++                Some(GenericArg::Ty(ty)) => {
++                    matches!(ty.as_bty_skipping_existentials(), Some(BaseTy::Dynamic(..)))
++                }
++                Some(GenericArg::Base(ctor)) => {
++                    matches!(ctor.as_bty_skipping_binder(), BaseTy::Dynamic(..))
++                }
++                _ => false,
++            };
++            let dyn_callback = is_fn_trait_method && self_is_dyn;
++
++            let inferred_panic_expr = if callee_inferred_spec == PanicSpec::WillNotPanic
++                || dyn_callback
++            {
+                 Expr::tt()
+             } else {
+                 Expr::ff()
+@@ -908,6 +1029,64 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+         })
+     }
+ 
++    /// A call `g(x)` of a closure that the function holds as a value reaches us as
++    /// `Fn::call(&g, (x,))` (or `call_mut`, `call_once`). The generic signature of that method
++    /// says nothing about `x`, so nothing constrained the refinement variables of the closure's
++    /// parameters: they were solved to `false` and the body of the closure was accepted without
++    /// being checked. Here the call is checked against the template of the closure instead, like
++    /// a call of a function with that signature. Returns `None` if this is not such a call.
++    #[expect(clippy::too_many_arguments)]
++    fn check_direct_closure_call(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        env: &mut TypeEnv,
++        span: Span,
++        location: Location,
++        resolved_id: DefId,
++        resolved_args: &[flux_rustc_bridge::ty::GenericArg],
++        actuals: &[Ty],
++    ) -> Result<Option<Ty>> {
++        let genv = self.genv;
++        let tcx = genv.tcx();
++        let Some(trait_id) = tcx.trait_of_assoc(resolved_id) else { return Ok(None) };
++        if tcx.fn_trait_kind_from_def_id(trait_id).is_none() {
++            return Ok(None);
++        }
++        let Some(flux_rustc_bridge::ty::GenericArg::Ty(self_ty)) = resolved_args.first() else {
++            return Ok(None);
++        };
++        let flux_rustc_bridge::ty::TyKind::Closure(closure_id, _) = self_ty.kind() else {
++            return Ok(None);
++        };
++        let Some(poly_sig) = self.inherited.closures.get(closure_id).cloned() else {
++            return Ok(None);
++        };
++        let [_, tupled] = actuals else { return Ok(None) };
++        let tupled = infcx.unpack(tupled);
++        let TyKind::Indexed(BaseTy::Tuple(fields), _) = tupled.kind() else { return Ok(None) };
++        let args = fields.to_vec();
++        if !genv.no_panic(*closure_id) {
++            infcx.at(span).check_pred(
++                Expr::implies(self.fn_sig.no_panic(), Expr::ff()),
++                ConstrReason::NoPanic(
++                    *closure_id,
++                    PanicSpec::MightPanic(PanicReason::NotInCallGraph),
++                ),
++            );
++        }
++        let call = self.check_call(
++            infcx,
++            env,
++            span,
++            Some(location),
++            None,
++            EarlyBinder(poly_sig),
++            &[],
++            &args,
++        )?;
++        Ok(Some(call.output))
++    }
++
+     fn check_coroutine_obligations(
+         &mut self,
+         infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
+@@ -968,15 +1147,34 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+         poly_fn_trait_pred: &Binder<FnTraitPredicate>,
+         span: Span,
+     ) -> Result {
+-        let self_ty = poly_fn_trait_pred
++        let mut self_ty = poly_fn_trait_pred
+             .skip_binder_ref()
+             .self_ty
+-            .as_bty_skipping_existentials();
++            .as_bty_skipping_existentials()
++            .cloned();
++        // `&F`, `&mut F` and `Box<F>` are callable when `F` is, with the same signature.
++        loop {
++            let inner = match &self_ty {
++                Some(BaseTy::Ref(_, inner, _)) => inner.as_bty_skipping_existentials().cloned(),
++                Some(BaseTy::Adt(adt_def, args)) if adt_def.is_box() => {
++                    args.box_args().0.as_bty_skipping_existentials().cloned()
++                }
++                _ => break,
++            };
++            self_ty = inner;
++        }
+         let oblig_sig = poly_fn_trait_pred.map_ref(|fn_trait_pred| fn_trait_pred.fndef_sig());
+-        match self_ty {
++        match self_ty.as_ref() {
+             Some(BaseTy::Closure(def_id, _, _, _)) => {
+                 let Some(poly_sig) = self.inherited.closures.get(def_id).cloned() else {
+-                    span_bug!(span, "missing template for closure {def_id:?}");
++                    // The closure is named in a type before its value is made, as in
++                    // `thru(at9, |x| ..)`, where `at9::<{closure}>` becomes a pointer first.
++                    // Its template does not exist yet, so the clause cannot be checked here.
++                    infcx.at(span).check_pred(
++                        Expr::ff(),
++                        ConstrReason::Assert("a closure that is used before it is made"),
++                    );
++                    return Ok(());
+                 };
+                 check_fn_subtyping(
+                     infcx,
+@@ -991,15 +1189,21 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+                 // Generates "function subtyping" obligations between the (super-type) `oblig_sig` in the `fn_trait_pred`
+                 // and the (sub-type) corresponding to the signature of `def_id + args`.
+                 // See `tests/neg/surface/fndef00.rs`
+-                let sub_sig = self.genv.fn_sig(*def_id).with_span(span)?;
++                let (def_id, args) = match self.resolve_fn_item(*def_id, args, span)? {
++                    Some(resolved) => resolved,
++                    None => (*def_id, args.clone()),
++                };
++                let sub_sig = self.genv.fn_sig(def_id).with_span(span)?;
+                 check_fn_subtyping(
+                     infcx,
+                     &mut TypeEnv::empty(),
+-                    SubFn::Poly(*def_id, sub_sig, args.clone()),
++                    SubFn::Poly(def_id, sub_sig, args.clone()),
+                     &oblig_sig,
+                     span,
+                 )
+                 .with_span(span)?;
++                // The `where` clauses of the function that is passed.
++                self.check_item_clauses(infcx, def_id, &args, span)?;
+             }
+             Some(BaseTy::FnPtr(sub_sig)) => {
+                 check_fn_subtyping(
+@@ -1028,7 +1232,526 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+                 )
+                 .with_span(span)?;
+             }
+-            _ => {}
++            _ => {
++                // A callable of another kind (a trait object, an opaque type). Nothing relates
++                // its signature to the one that the callee expects, so the unknowns in that
++                // signature would have no lower bound, and the solver would make them `false`.
++                // Refuse it.
++                infcx.at(span).check_pred(
++                    Expr::ff(),
++                    ConstrReason::Assert("a callable of this type is not supported here"),
++                );
++            }
++        }
++        Ok(())
++    }
++
++    /// A closure leaves the part of the program in which its uses can be followed: it becomes
++    /// a trait object, is returned, or goes into a call through a bound that cannot be resolved
++    /// to an implementation. From then on it may be called with any arguments of the plain
++    /// types. So its template is checked against the signature without refinements, which makes
++    /// the body of the closure hold for all arguments.
++    fn open_closure(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        closure: &BaseTy,
++        span: Span,
++    ) -> Result {
++        let BaseTy::Closure(closure_id, _, args, _) = closure else { return Ok(()) };
++        let Some(template) = self.inherited.closures.get(closure_id).cloned() else {
++            infcx.at(span).check_pred(
++                Expr::ff(),
++                ConstrReason::Assert("a closure whose uses cannot be followed"),
++            );
++            return Ok(());
++        };
++        let closure_args = args.as_closure();
++        let ty = closure_args.sig_as_fn_ptr_ty();
++        let flux_rustc_bridge::ty::TyKind::FnPtr(poly_sig) = ty.kind() else {
++            span_bug!(span, "closure: expected fn_ptr ty, found {ty:?}");
++        };
++        let poly_sig = poly_sig.unpack_closure_sig();
++        let default_sig = self.refine_default(&poly_sig).with_span(span)?;
++        check_fn_subtyping(
++            infcx,
++            &mut TypeEnv::empty(),
++            SubFn::Mono(template),
++            &default_sig,
++            span,
++        )
++        .with_span(span)?;
++        Ok(())
++    }
++
++    /// A function item, like a closure in `open_closure`: its contract is checked against the
++    /// signature without refinements, so a precondition on an argument is reported, and its
++    /// `where` clauses are checked as at a call.
++    fn open_fn_item(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        def_id: DefId,
++        args: &rty::GenericArgs,
++        span: Span,
++    ) -> Result {
++        let genv = self.genv;
++        let tcx = genv.tcx();
++        let rustc_args = tcx.mk_args_from_iter(args.iter().map(|arg| arg.to_rustc(tcx)));
++        let rustc_sig = tcx
++            .fn_sig(def_id)
++            .instantiate(tcx, rustc_args)
++            .skip_norm_wip();
++        let Ok(plain_sig) = rustc_sig.lower(tcx) else {
++            infcx.at(span).check_pred(
++                Expr::ff(),
++                ConstrReason::Assert("a function whose uses cannot be followed"),
++            );
++            return Ok(());
++        };
++        let default_sig = self.refine_default(&plain_sig).with_span(span)?;
++        let (def_id, args) = match self.resolve_fn_item(def_id, args, span)? {
++            Some(resolved) => resolved,
++            None => (def_id, args.clone()),
++        };
++        let sub_sig = SubFn::Poly(def_id, genv.fn_sig(def_id).with_span(span)?, args.clone());
++        check_fn_subtyping(infcx, &mut TypeEnv::empty(), sub_sig, &default_sig, span)
++            .with_span(span)?;
++        self.check_item_clauses(infcx, def_id, &args, span)
++    }
++
++    /// The `where` clauses of the function `def_id`, and of the impl around it, at the generic
++    /// arguments `args`, checked as `check_call` checks them. A function that is used as a
++    /// value (it becomes a pointer, or it is passed as a callback) is called later with these
++    /// arguments, and nothing else looks at its clauses: in `thru(at9, |x| a[x])`, where
++    /// `at9<F: Fn(usize) -> u8>` calls `f(9)`, the clause of `at9` is the only place that says
++    /// what the closure is called with.
++    fn check_item_clauses(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        def_id: DefId,
++        args: &rty::GenericArgs,
++        span: Span,
++    ) -> Result {
++        let genv = self.genv;
++        let tcx = genv.tcx();
++        // The clauses of a constructor are those of its type.
++        let mut def_id = def_id;
++        while matches!(genv.def_kind(def_id), DefKind::Ctor(..) | DefKind::Variant) {
++            def_id = tcx.parent(def_id);
++        }
++        infcx.push_evar_scope();
++        let refine_args = infcx
++            .instantiate_refine_args(def_id, args)
++            .with_span(span)?;
++        let mut clauses = vec![];
++        let mut next = Some(def_id);
++        while let Some(def_id) = next {
++            let predicates = genv.predicates_of(def_id).with_span(span)?;
++            clauses.extend(
++                predicates
++                    .predicates()
++                    .instantiate(tcx, args, &refine_args)
++                    .iter()
++                    .cloned(),
++            );
++            next = predicates
++                .skip_binder_ref()
++                .parent
++                .filter(|parent| matches!(genv.def_kind(*parent), DefKind::Impl { .. }));
++        }
++        let clauses = crate::rty::List::from_vec(clauses);
++        let (clauses, fn_clauses) = Clause::split_off_fn_trait_clauses(genv, &clauses);
++        infcx
++            .at(span)
++            .check_non_closure_clauses(&clauses, ConstrReason::Call)
++            .with_span(span)?;
++        for fn_trait_pred in &fn_clauses {
++            self.check_fn_trait_clause(infcx, fn_trait_pred, span)?;
++        }
++        for clause in &clauses {
++            if let Some(trait_pred) = clause.as_trait_clause() {
++                self.check_impl_behind(infcx, &trait_pred.skip_binder().trait_ref, span, 0)?;
++            }
++        }
++        infcx.pop_evar_scope().with_span(span)?;
++        Ok(())
++    }
++
++    /// Whether the function or closure `def_id` does not panic, whatever it is called with: the
++    /// effect analysis says so, or its contract says so without a condition. (The analysis
++    /// takes a function of this crate that is declared so without a condition at its word;
++    /// its body is checked.)
++    fn callable_never_panics(&self, def_id: DefId) -> std::result::Result<(), PanicSpec> {
++        let genv = self.genv;
++        let inferred = genv.inferred_no_panic_key(flux_middle::dep_graph::NodeKey::Item(def_id));
++        if inferred == PanicSpec::WillNotPanic {
++            return Ok(());
++        }
++        if matches!(genv.def_kind(def_id), DefKind::Fn | DefKind::AssocFn)
++            && genv.fn_sig(def_id).is_ok_and(|fn_sig| {
++                fn_sig
++                    .skip_binder_ref()
++                    .skip_binder_ref()
++                    .no_panic()
++                    .is_trivially_true()
++            })
++        {
++            return Ok(());
++        }
++        Err(inferred)
++    }
++
++    /// Calls through function pointers and trait objects are taken not to panic: there is no
++    /// body to look at where the call is. So what becomes a pointer or an object must not
++    /// panic. This is demanded without a condition: the pointer may be made in a function that
++    /// is itself allowed to panic, in the initializer of a `static`, or in a promoted value,
++    /// and be called from anywhere.
++    fn demand_never_panics(
++        &self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        def_id: DefId,
++        span: Span,
++    ) {
++        if let Err(spec) = self.callable_never_panics(def_id) {
++            infcx
++                .at(span)
++                .check_pred(Expr::ff(), ConstrReason::NoPanic(def_id, spec));
++        }
++    }
++
++    /// The callables in `t` leave the part of the program in which their uses can be followed
++    /// (see `open_closure`). Closures and function items must then hold for all arguments of
++    /// the plain types.
++    ///
++    /// With `hidden`, the value becomes a trait object, which also hides its type. Then the
++    /// callables in it must not panic; a function pointer must have a type without refinements
++    /// (nobody behind the object knows its preconditions); and a type parameter that is
++    /// callable is refused, because the function may have been promised refined arguments for
++    /// it.
++    fn open_callables_in<T: TypeVisitable>(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        t: &T,
++        hidden: bool,
++        span: Span,
++    ) -> Result {
++        let tcx = self.genv.tcx();
++        for callable in callables_in(t) {
++            match &callable {
++                BaseTy::Closure(def_id, ..) => {
++                    self.open_closure(infcx, &callable, span)?;
++                    if hidden {
++                        self.demand_never_panics(infcx, *def_id, span);
++                    }
++                }
++                BaseTy::FnDef(def_id, args) => {
++                    self.open_fn_item(infcx, *def_id, args, span)?;
++                    if hidden {
++                        self.demand_never_panics(infcx, *def_id, span);
++                    }
++                }
++                BaseTy::FnPtr(sig) if hidden => {
++                    let plain = callable.to_rustc(tcx).lower(tcx).ok();
++                    let default = match plain {
++                        Some(plain) => Some(self.refine_default(&plain).with_span(span)?),
++                        None => None,
++                    };
++                    if let Some(default) = default
++                        && let TyKind::Indexed(BaseTy::FnPtr(default_sig), _) = default.kind()
++                    {
++                        check_fn_subtyping(
++                            infcx,
++                            &mut TypeEnv::empty(),
++                            SubFn::Mono(sig.clone()),
++                            default_sig,
++                            span,
++                        )
++                        .with_span(span)?;
++                    } else {
++                        infcx.at(span).check_pred(
++                            Expr::ff(),
++                            ConstrReason::Assert("a callable of this type is not supported here"),
++                        );
++                    }
++                }
++                BaseTy::Param(param_ty) if hidden => {
++                    let root = self.checker_id.root_id().to_def_id();
++                    let callable_param = all_predicates_of(tcx, root).any(|(clause, _)| {
++                        matches!(
++                            clause.kind().skip_binder(),
++                            rustc_middle::ty::ClauseKind::Trait(pred)
++                                if is_callable_trait(tcx, pred.def_id())
++                                    && matches!(
++                                        pred.self_ty().kind(),
++                                        rustc_middle::ty::Param(p) if p.index == param_ty.index
++                                    )
++                        )
++                    });
++                    if callable_param {
++                        infcx.at(span).check_pred(
++                            Expr::ff(),
++                            ConstrReason::Assert(
++                                "a callable parameter cannot become a trait object",
++                            ),
++                        );
++                    }
++                }
++                // An opaque type or an associated type may stand for a callable, and nothing
++                // here says which.
++                BaseTy::Alias(..) if hidden => {
++                    infcx.at(span).check_pred(
++                        Expr::ff(),
++                        ConstrReason::Assert(
++                            "a value of an opaque or associated type cannot become a trait object",
++                        ),
++                    );
++                }
++                _ => {}
++            }
++        }
++        Ok(())
++    }
++
++    /// A trait method that is used as a value, as `Div::div` in `apply(Div::div, x, y)`, stands
++    /// for the method of the impl that it resolves to. The effect of the value is taken from
++    /// that method (`fn_item_no_panic`), so its contract must be taken from there too: the
++    /// precondition `b > 0` is on the impl for `u64`, not on the trait.
++    fn resolve_fn_item(
++        &self,
++        def_id: DefId,
++        args: &rty::GenericArgs,
++        span: Span,
++    ) -> Result<Option<(DefId, rty::GenericArgs)>> {
++        use rustc_middle::ty::TypeVisitableExt as _;
++        let genv = self.genv;
++        let tcx = genv.tcx();
++        if tcx.trait_of_assoc(def_id).is_none() {
++            return Ok(None);
++        }
++        let caller_id = self.checker_id.root_id().to_def_id();
++        let typing_env = rustc_middle::ty::TypingEnv::post_analysis(tcx, caller_id);
++        let rustc_args = tcx.erase_and_anonymize_regions(
++            tcx.mk_args_from_iter(args.iter().map(|arg| arg.to_rustc(tcx))),
++        );
++        if rustc_args.has_infer() || rustc_args.has_escaping_bound_vars() {
++            return Ok(None);
++        }
++        let Ok(Some(instance)) =
++            rustc_middle::ty::Instance::try_resolve(tcx, typing_env, def_id, rustc_args)
++        else {
++            return Ok(None);
++        };
++        let resolved_id = instance.def_id();
++        if resolved_id == def_id
++            || !matches!(instance.def, rustc_middle::ty::InstanceKind::Item(_))
++            || !matches!(genv.def_kind(resolved_id), DefKind::AssocFn)
++        {
++            return Ok(None);
++        }
++        let lowered = instance
++            .args
++            .lower(tcx)
++            .map_err(|_| query_bug!("arguments of a resolved method"))
++            .with_span(span)?;
++        let generics = genv.generics_of(resolved_id).with_span(span)?;
++        let refiner = Refiner::default_for_item(genv, caller_id).with_span(span)?;
++        let mut resolved_args = vec![];
++        for (idx, arg) in lowered.iter().enumerate() {
++            let param = generics.param_at(idx, genv).with_span(span)?;
++            resolved_args.push(refiner.refine_generic_arg(&param, arg).with_span(span)?);
++        }
++        Ok(Some((resolved_id, rty::List::from_vec(resolved_args))))
++    }
++
++    /// The source of an unsize cast, as a reference.
++    ///
++    /// If the target is a trait object, the methods behind it are checked for the plain type of
++    /// the value. Through a `&mut` they may write any value of that type, so no fact about the
++    /// place may survive the cast: a strong pointer becomes a reference to the type without
++    /// refinements, and a reference that is already there must point to such a type. The same
++    /// holds for a shared reference to a type with interior mutability.
++    fn unsize_source(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        env: &mut TypeEnv,
++        span: Span,
++        operand: &Operand<'tcx>,
++        src: &Ty,
++        dst: &ty::Ty,
++    ) -> InferResult<Ty> {
++        let to_dyn = is_ref_to_dyn(dst);
++        if let TyKind::Ptr(PtrKind::Mut(re), path) = src.kind() {
++            let bound = if to_dyn {
++                // The plain type of the place, from the type that the compiler gives the
++                // operand. (The current type of the place will not do as a start: it may hold
++                // strong pointers, as in `D(&mut i)`, and these must become references to
++                // plain types too.)
++                let plain = match operand {
++                    Operand::Copy(place) | Operand::Move(place) => {
++                        match place.ty(self.genv, &self.body.local_decls)?.ty.kind() {
++                            ty::TyKind::Ref(_, pointee, _) => Some(self.refine_default(pointee)?),
++                            _ => None,
++                        }
++                    }
++                    Operand::Constant(_) => None,
++                };
++                let Some(plain) = plain else {
++                    Err(query_bug!("unsupported unsize cast from `{src:?}` to `{dst:?}`"))?
++                };
++                PtrToRefBound::Ty(plain)
++            } else {
++                PtrToRefBound::Identity
++            };
++            return env.ptr_to_ref(&mut infcx.at(span), ConstrReason::Other, *re, path, bound);
++        }
++        if to_dyn && let TyKind::Indexed(BaseTy::Ref(_, pointee, mutbl), _) = src.kind() {
++            // A shared reference is treated like a mutable one. The pointee can be changed
++            // through it wherever it holds a `Cell` or the like, at any depth: behind another
++            // reference, in a `Vec`, a `Box`, an `Arc`. `Freeze` sees only the top level.
++            let _ = mutbl;
++            // The plain type is made from the type that the compiler knows, so that it has
++            // no refinement at any depth: not in the items of a `Vec` either, or in what an
++            // `Arc` points to.
++            let tcx = self.genv.tcx();
++            match pointee.to_rustc(tcx).lower(tcx) {
++                Ok(plain) => {
++                    let plain = self.refine_default(&plain)?;
++                    infcx
++                        .at(span)
++                        .subtyping(&plain, pointee, ConstrReason::Other)?;
++                }
++                Err(_) => {
++                    infcx.at(span).check_pred(
++                        Expr::ff(),
++                        ConstrReason::Assert("a value of this type cannot become a trait object"),
++                    );
++                }
++            }
++        }
++        Ok(src.clone())
++    }
++
++    /// The bound `trait_ref` (as in `Map<I, F>: Iterator`) of a callee holds because of an
++    /// implementation, and the implementation has `where` clauses of its own
++    /// (`F: FnMut(I::Item) -> B`). The callee is checked once, for all types; it calls the
++    /// methods of the implementation, and these call the closure. So the clauses of the
++    /// implementation must hold at the refined types of this call, like those of the callee
++    /// itself. They are instantiated and checked here, and so are the implementations behind
++    /// them, to a fixed depth.
++    ///
++    /// Two things go wrong without this. A closure that reaches its caller only through such
++    /// an implementation is never checked: the unknowns for its parameters have no lower
++    /// bound and become `false`. And a type parameter of the implementation that a callable
++    /// makes values of (`impl<T, F: FnMut(T) -> T> Step for Acc<T, F>`) keeps only the facts
++    /// of the values that the caller put in.
++    ///
++    /// Where the implementation cannot be found, the closures in the bound are opened
++    /// (`open_closure`).
++    fn check_impl_behind(
++        &mut self,
++        infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
++        trait_ref: &rty::TraitRef,
++        span: Span,
++        depth: usize,
++    ) -> Result {
++        let genv = self.genv;
++        let tcx = genv.tcx();
++        if !mentions_callable(trait_ref) {
++            return Ok(());
++        }
++        let caller_id = self.checker_id.root_id().to_def_id();
++        let trait_id = trait_ref.def_id;
++        let rustc_trait_ref = tcx.erase_and_anonymize_regions(trait_ref.to_rustc(tcx));
++        let resolved = if depth <= 8
++            && tcx.fn_trait_kind_from_def_id(trait_id).is_none()
++            && !rustc_trait_ref.has_non_region_infer()
++            && !rustc_trait_ref.has_escaping_bound_vars()
++        {
++            flux_rustc_bridge::lowering::resolve_trait_ref_impl_id(tcx, caller_id, rustc_trait_ref)
++                .and_then(|(impl_id, impl_args)| Some((impl_id, impl_args.lower(tcx).ok()?)))
++        } else {
++            None
++        };
++        let Some((impl_id, impl_args)) = resolved else {
++            // Traits that the compiler implements itself and that run no code. `Clone` is not
++            // one of them: the `clone` of a tuple or of a closure calls the `clone` of each part.
++            // Nor is `Copy`, which brings `Clone` with it.
++            let builtin = [
++                LangItem::Sized,
++                LangItem::MetaSized,
++                LangItem::PointeeSized,
++                LangItem::Tuple,
++                LangItem::Destruct,
++                LangItem::Unpin,
++            ];
++            if tcx.trait_is_auto(trait_id)
++                || builtin
++                    .iter()
++                    .any(|item| tcx.lang_items().get(*item) == Some(trait_id))
++            {
++                return Ok(());
++            }
++            return self.open_callables_in(infcx, trait_ref, false, span);
++        };
++
++        // The implementation at this call: its parameters with unknown refinements, made
++        // equal to those of the bound.
++        let impl_generics = genv.generics_of(impl_id).with_span(span)?;
++        // The unknowns are closed (see `HoleKind::ClosedPred`): the types go into the
++        // normalizer, which cannot match a type that mentions a variable bound outside it.
++        let refiner = Refiner::with_closed_holes(genv, caller_id).with_span(span)?;
++        let mut args = vec![];
++        for (idx, arg) in impl_args.iter().enumerate() {
++            let param = impl_generics.param_at(idx, genv).with_span(span)?;
++            args.push(refiner.refine_generic_arg(&param, arg).with_span(span)?);
++        }
++        let args = infcx.instantiate_generic_args(&args);
++        let refine_args = infcx
++            .instantiate_refine_args(impl_id, &args)
++            .with_span(span)?;
++        let impl_trait_ref = genv
++            .impl_trait_ref(impl_id)
++            .with_span(span)?
++            .instantiate(tcx, &args, &refine_args);
++        for (bound_arg, impl_arg) in iter::zip(&trait_ref.args, &impl_trait_ref.args) {
++            let bound_arg = bound_arg
++                .deeply_normalize(&mut infcx.at(span))
++                .with_span(span)?;
++            let impl_arg = impl_arg
++                .deeply_normalize(&mut infcx.at(span))
++                .with_span(span)?;
++            infcx
++                .at(span)
++                .subtyping_generic_args(
++                    rustc_middle::ty::Variance::Invariant,
++                    &bound_arg,
++                    &impl_arg,
++                    ConstrReason::Call,
++                )
++                .with_span(span)?;
++        }
++
++        let clauses = genv
++            .predicates_of(impl_id)
++            .with_span(span)?
++            .predicates()
++            .instantiate(tcx, &args, &refine_args);
++        let Some((clauses, fn_clauses)) = Clause::try_split_off_fn_trait_clauses(genv, &clauses)
++        else {
++            // A callable bound without a result type. Not understood: open the closures.
++            return self.open_callables_in(infcx, trait_ref, false, span);
++        };
++        infcx
++            .at(span)
++            .check_non_closure_clauses(&clauses, ConstrReason::Call)
++            .with_span(span)?;
++        for fn_trait_pred in &fn_clauses {
++            self.check_fn_trait_clause(infcx, fn_trait_pred, span)?;
++        }
++        for clause in &clauses {
++            if let Some(trait_pred) = clause.as_trait_clause() {
++                let inner = trait_pred.skip_binder().trait_ref;
++                self.check_impl_behind(infcx, &inner, span, depth + 1)?;
++            }
+         }
+         Ok(())
+     }
+@@ -1374,6 +2097,20 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+                 let from = self
+                     .check_operand(infcx, env, stmt_span, op)
+                     .with_span(stmt_span)?;
++                // A closure in a value that becomes a trait object can be called by whoever
++                // holds the object, with any arguments.
++                let from = if let CastKind::PointerCoercion(mir::PointerCast::Unsize) = kind {
++                    // First the strong pointer becomes a reference: only then the type of
++                    // the value that it points to is at hand.
++                    let from = self
++                        .unsize_source(infcx, env, stmt_span, op, &from, to)
++                        .with_span(stmt_span)?;
++                    let to_dyn = is_ref_to_dyn(to);
++                    self.open_callables_in(infcx, &from, to_dyn, stmt_span)?;
++                    from
++                } else {
++                    from
++                };
+                 self.check_cast(infcx, env, stmt_span, *kind, &from, to)
+                     .with_span(stmt_span)
+             }
+@@ -1555,7 +2292,7 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+     }
+ 
+     fn check_cast(
+-        &self,
++        &mut self,
+         infcx: &mut InferCtxt<'_, 'genv, 'tcx>,
+         env: &mut TypeEnv,
+         stmt_span: Span,
+@@ -1640,14 +2377,48 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+             CastKind::FloatToInt
+             | CastKind::IntToFloat
+             | CastKind::FloatToFloat
+-            | CastKind::PointerCoercion(mir::PointerCast::ClosureFnPointer)
+             | CastKind::PointerWithExposedProvenance => self.refine_default(to)?,
++            CastKind::PointerCoercion(mir::PointerCast::ClosureFnPointer) => {
++                // A closure becomes a function pointer. Whoever holds the pointer may call it
++                // with any arguments of the plain type, so the closure must accept them: its
++                // template is checked against the signature of the pointer. Without this the
++                // unknowns for the closure's parameters have no lower bound, the solver makes
++                // them `false`, and the body of the closure is accepted without being checked.
++                let to = self.refine_default(to)?;
++                let TyKind::Indexed(BaseTy::FnPtr(super_sig), _) = to.kind() else {
++                    tracked_span_bug!("invalid cast from `{from:?}` to `{to:?}`")
++                };
++                let Some(BaseTy::Closure(closure_id, ..)) = from.as_bty_skipping_existentials()
++                else {
++                    tracked_span_bug!("invalid cast from `{from:?}` to `{to:?}`")
++                };
++                let Some(poly_sig) = self.inherited.closures.get(closure_id).cloned() else {
++                    tracked_span_bug!("missing template for closure {closure_id:?}")
++                };
++                check_fn_subtyping(
++                    infcx,
++                    &mut TypeEnv::empty(),
++                    SubFn::Mono(poly_sig),
++                    super_sig,
++                    stmt_span,
++                )?;
++                // Calls through function pointers are taken not to panic (there is no body
++                // to look at where the call is). So what becomes a pointer must not panic.
++                self.demand_never_panics(infcx, *closure_id, stmt_span);
++                to
++            }
+             CastKind::PointerCoercion(mir::PointerCast::ReifyFnPointer(_)) => {
+                 let (TyKind::Indexed(BaseTy::FnDef(def_id, args), _), RustTy::FnPtr(_)) =
+                     (from.kind(), to.kind())
+                 else {
+                     tracked_span_bug!("invalid cast from `{from:?}` to `{to:?}`")
+                 };
++                // Calls through function pointers are taken not to panic, so a function that
++                // becomes a pointer must not panic, whatever its arguments are.
++                self.demand_never_panics(infcx, *def_id, stmt_span);
++                // Its `where` clauses are checked here, as at a call: nothing else will.
++                self.check_item_clauses(infcx, *def_id, args, stmt_span)
++                    .map_err(|err| query_bug!("clauses of a function that becomes a pointer: {err:?}"))?;
+                 // Check the fn has no early-bound refinement params (own or from a parent),
+                 // which cannot be instantiated when calling through a fn pointer; these
+                 // include strg-references, or refinement params that occur in clauses
+@@ -1712,6 +2483,38 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+         if let ty::TyKind::Ref(_, deref_ty, _) = dst.kind()
+             && let ty::TyKind::Dynamic(..) = deref_ty.kind()
+         {
++            // A value becomes a trait object. `unsize_source` and `open_callables_in` have dealt
++            // with the facts about the place and with the callables in the value. One case is
++            // left. If the trait is `Fn`, `FnMut` or `FnOnce`, or has one of them above it, a
++            // call through the object is a call of the value itself and is taken not to panic
++            // (see `check_call`). Then the value must be a closure or a function item, which
++            // were looked at; nothing is known about any other callable.
++            if let ty::TyKind::Dynamic(preds, _) = deref_ty.kind()
++                && preds.iter().any(|pred| {
++                    matches!(
++                        pred.skip_binder_ref(),
++                        ty::ExistentialPredicate::Trait(trait_ref)
++                            if is_callable_trait(self.genv.tcx(), trait_ref.def_id)
++                    )
++                })
++            {
++                let pointee = match src.kind() {
++                    TyKind::Indexed(BaseTy::Ref(_, pointee, _), _) => Some(pointee.clone()),
++                    _ => None,
++                };
++                let known = matches!(
++                    pointee
++                        .as_ref()
++                        .and_then(|ty| ty.as_bty_skipping_existentials()),
++                    Some(BaseTy::FnDef(..) | BaseTy::Closure(..))
++                );
++                if !known {
++                    infcx.at(span).check_pred(
++                        Expr::ff(),
++                        ConstrReason::Assert("a callable of this type cannot become a trait object"),
++                    );
++                }
++            }
+             return Ok(self.refine_default(dst)?);
+         }
+ 
+@@ -1774,6 +2577,50 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+         constant: &ConstOperand<'tcx>,
+     ) -> QueryResult<Ty> {
+         use rustc_middle::mir::Const;
++        // The initializer of a `const` item, of an associated constant and of an inline
++        // `const { .. }` is not checked: the compiler evaluates it, so it cannot panic when the
++        // kernel runs. But it can hold something that is called later: a closure whose body
++        // nobody checked, or a pointer to a function that panics. Such a constant is refused.
++        // (A promoted value has a body that is checked. A function item is a constant of its
++        // own type and holds nothing.)
++        let (holds_checked_body, cst_ty) = match constant.const_ {
++            Const::Ty(ty, _) => (true, ty),
++            Const::Val(_, ty) => (false, ty),
++            Const::Unevaluated(uneval, ty) => (uneval.promoted.is_some(), ty),
++        };
++        // Only plain data is accepted: numbers, text, and references, arrays, tuples and
++        // types of other crates that are made of these all the way down. Refused are a
++        // callable or a trait object at any depth (also in a field), a type that is not
++        // known here (a parameter, an associated type), and a type of this crate with fields:
++        // its invariant and the types of its fields were not checked for this value.
++        // A reference to a `static` is a constant too. The initializer of a static of this
++        // crate is checked like a function body, so it is not refused here.
++        let names_static = matches!(
++            constant.const_,
++            Const::Val(
++                rustc_middle::mir::ConstValue::Scalar(rustc_middle::mir::interpret::Scalar::Ptr(ptr, _)),
++                _,
++            ) if matches!(
++                self.genv.tcx().try_get_global_alloc(ptr.provenance.alloc_id()),
++                Some(rustc_middle::mir::interpret::GlobalAlloc::Static(_))
++            )
++        );
++        if !holds_checked_body
++            && !names_static
++            && !matches!(cst_ty.kind(), rustc_middle::ty::FnDef(..))
++        {
++            let tcx = self.genv.tcx();
++            let typing_env = rustc_middle::ty::TypingEnv::post_analysis(
++                tcx,
++                self.checker_id.root_id().to_def_id(),
++            );
++            let mut seen = rustc_data_structures::fx::FxHashSet::default();
++            if !const_is_plain_data(tcx, typing_env, cst_ty, &mut seen, 0) {
++                return Err(query_bug!(
++                    "a constant of type `{cst_ty:?}` is not supported: its initializer is not checked, and the type can hold a callable, a trait object or a value with an invariant"
++                ));
++            }
++        }
+         match constant.const_ {
+             Const::Ty(ty, cst) => self.check_ty_const(constant, cst, ty)?,
+             Const::Val(val, ty) => self.check_const_val(val, ty)?,
+@@ -1822,6 +2669,18 @@ impl<'ck, 'genv, 'tcx, M: Mode> Checker<'ck, 'genv, 'tcx, M> {
+                     && ref_ty.is_str()
+                     && let Some(data) = val.try_get_slice_bytes_for_diagnostics(self.genv.tcx())
+                 {
++                    // The text goes to the solver as it is, and the solver has its own reading
++                    // of it: a backslash starts an escape sequence, a quote ends the literal,
++                    // and `str_len` counts characters where Rust counts bytes. Only a literal
++                    // on which the two readings agree may carry its text: printable ASCII
++                    // without `"` and `\`. Any other literal is a `&str` about which nothing
++                    // is known.
++                    let plain = data
++                        .iter()
++                        .all(|byte| (0x20..0x7f).contains(byte) && *byte != b'"' && *byte != b'\\');
++                    if !plain {
++                        return Ok(None);
++                    }
+                     let str = String::from_utf8_lossy(data);
+                     let idx = Expr::constant(Constant::Str(Symbol::intern(&str)));
+                     Ok(Some(Ty::mk_ref(ReErased, Ty::indexed(BaseTy::Str, idx), Mutability::Not)))
+@@ -2101,14 +2960,77 @@ fn raw_ptr_with_size<'genv, 'tcx>(
+     Ok(ty)
+ }
+ 
++/// The types in `t`, at any depth, that can be called: closures, function items, function
++/// pointers, and type parameters (which may stand for one of these).
++fn callables_in<T: TypeVisitable>(t: &T) -> Vec<BaseTy> {
++    struct Collector(Vec<BaseTy>);
++    impl TypeVisitor for Collector {
++        fn visit_bty(&mut self, bty: &BaseTy) -> std::ops::ControlFlow<!> {
++            if let BaseTy::Closure(..)
++            | BaseTy::FnDef(..)
++            | BaseTy::FnPtr(..)
++            | BaseTy::Param(..)
++            | BaseTy::Alias(..) = bty
++            {
++                self.0.push(bty.clone());
++            }
++            // The visitor does not look into a closure. What it captured is part of the value:
++            // a closure that holds another one, or a struct with one.
++            if let BaseTy::Closure(_, upvars, ..) = bty {
++                for upvar in upvars {
++                    let _ = upvar.visit_with(self);
++                }
++            }
++            bty.super_visit_with(self)
++        }
++    }
++    let mut collector = Collector(vec![]);
++    let _ = t.visit_with(&mut collector);
++    collector.0
++}
++
++/// Whether the target of a cast is a reference to a trait object.
++fn is_ref_to_dyn(ty: &ty::Ty) -> bool {
++    matches!(ty.kind(), ty::TyKind::Ref(_, deref_ty, _) if matches!(deref_ty.kind(), ty::TyKind::Dynamic(..)))
++}
++
++/// Whether the trait is `Fn`, `FnMut` or `FnOnce`, or has one of them as a supertrait.
++fn is_callable_trait(tcx: TyCtxt, trait_id: DefId) -> bool {
++    rustc_type_ir::Interner::supertrait_def_ids(tcx, trait_id)
++        .any(|def_id| tcx.fn_trait_kind_from_def_id(def_id).is_some())
++}
++
++/// Whether a type in `t` can be called or can hide something that can be: a closure, a
++/// function, a function pointer, a type parameter, a trait object, an opaque type.
++fn mentions_callable<T: TypeVisitable>(t: &T) -> bool {
++    struct Finder;
++    impl TypeVisitor for Finder {
++        type BreakTy = ();
++        fn visit_bty(&mut self, bty: &BaseTy) -> std::ops::ControlFlow<()> {
++            match bty {
++                BaseTy::Closure(..)
++                | BaseTy::FnDef(..)
++                | BaseTy::FnPtr(..)
++                | BaseTy::Param(..)
++                | BaseTy::Dynamic(..)
++                | BaseTy::Alias(..)
++                | BaseTy::Coroutine(..) => std::ops::ControlFlow::Break(()),
++                _ => bty.super_visit_with(self),
++            }
++        }
++    }
++    t.visit_with(&mut Finder).is_break()
++}
++
+ fn instantiate_args_for_fun_call(
+     genv: GlobalEnv,
+     caller_id: DefId,
+     callee_id: DefId,
+     args: &ty::GenericArgs,
+ ) -> QueryResult<Vec<rty::GenericArg>> {
+-    let params_in_clauses = collect_params_in_clauses(genv, callee_id);
++    let params_in_clauses = collect_params_in_clauses(genv, callee_id, args);
+     let assumed_parametric_params = genv.assume_parametric_params(callee_id);
++    let bounds = param_bounds(genv, callee_id, args);
+ 
+     let hole_refiner = Refiner::new_for_item(genv, caller_id, |bty| {
+         let sort = bty.sort();
+@@ -2129,19 +3051,167 @@ fn instantiate_args_for_fun_call(
+             let param = callee_generics.param_at(idx, genv)?;
+             let is_parametric = !params_in_clauses.contains(&idx)
+                 || assumed_parametric_params.contains(&(idx as u32));
+-            let refiner = if is_parametric { &hole_refiner } else { &default_refiner };
+-            refiner.refine_generic_arg(&param, arg)
++            if is_parametric {
++                return hole_refiner.refine_generic_arg(&param, arg);
++            }
++            // A parameter with a trait bound. The implementations behind the bound are known
++            // here; where they are parametric, the facts about the inner types can stay.
++            if let ty::GenericArg::Ty(ty) = arg
++                && let Some(traits) = bounds.traits.get(&idx)
++                && !bounds.elsewhere.contains(&idx)
++                && let Some(refined) = refine_through_impls(genv, caller_id, traits, ty, 0)?
++            {
++                return Ok(adapt_generic_arg(&param, refined));
++            }
++            default_refiner.refine_generic_arg(&param, arg)
+         })
+         .collect()
+ }
+ 
++/// How the type parameters of an item occur in its `where` clauses (those that Flux does not
++/// ignore).
++struct ParamBounds {
++    /// The traits that bound a parameter directly, as in `I: Iterator`.
++    traits: FxHashMap<usize, Vec<DefId>>,
++    /// The parameters that occur in a clause in any other place, as in `I::Item: Default`, in
++    /// `Vec<I>: Clone` or in the arguments of a trait.
++    elsewhere: UnordSet<usize>,
++}
++
++fn param_bounds(genv: GlobalEnv, def_id: DefId, args: &ty::GenericArgs) -> ParamBounds {
++    let tcx = genv.tcx();
++    struct Collector<'a> {
++        params: &'a mut UnordSet<usize>,
++    }
++    impl rustc_middle::ty::TypeVisitor<TyCtxt<'_>> for Collector<'_> {
++        fn visit_ty(&mut self, t: rustc_middle::ty::Ty) {
++            if let rustc_middle::ty::Param(param_ty) = t.kind() {
++                self.params.insert(param_ty.index as usize);
++            }
++            t.super_visit_with(self);
++        }
++    }
++    let mut bounds = ParamBounds { traits: FxHashMap::default(), elsewhere: UnordSet::new() };
++    let span = tcx.def_span(def_id);
++    for idx in params_under_static(tcx, def_id) {
++        bounds.elsewhere.insert(idx);
++    }
++    for (clause, _) in all_predicates_of(tcx, def_id) {
++        if clause_is_ignored(genv, clause, span, args) {
++            continue;
++        }
++        if let Some(trait_pred) = clause.as_trait_clause()
++            && let trait_pred = trait_pred.skip_binder()
++            && let rustc_middle::ty::Param(param_ty) = trait_pred.self_ty().kind()
++        {
++            bounds
++                .traits
++                .entry(param_ty.index as usize)
++                .or_default()
++                .push(trait_pred.def_id());
++            for arg in trait_pred.trait_ref.args.iter().skip(1) {
++                arg.visit_with(&mut Collector { params: &mut bounds.elsewhere });
++            }
++        } else {
++            clause.visit_with(&mut Collector { params: &mut bounds.elsewhere });
++        }
++    }
++    bounds
++}
++
++/// The refined form of the type `ty` that stands for a type parameter with the bounds `traits`.
++///
++/// Flux gives such a type no refinements: Rust picks the implementations of the traits by the
++/// plain type, and their methods may make new values, about which the refinements of the caller
++/// say nothing. But the implementation is known at the call. Take `I: Iterator` and the type
++/// `slice::Iter<'a, T>`. The implementation `impl<'a, T> Iterator for Iter<'a, T>` has no bound
++/// on `T`, so it is parametric in `T`: every `T` that its methods hand out was put in by whoever
++/// made the iterator. A callee that is generic in `I` gets its values of `T` only through these
++/// methods, so it is parametric in `T` too, and the facts about `T` may be kept.
++///
++/// The function looks up the implementation of each trait, and builds the type from the type
++/// that the implementation is written for. A parameter of the implementation without a bound
++/// gets the type of the caller with holes, which become unknowns to be inferred. A parameter with
++/// bounds is treated in the same way, one level down (`Enumerate<I>` with `I: Iterator`). All
++/// other parts get no refinement; in particular the type itself keeps none, because the methods
++/// change it (the number of items left in an iterator).
++///
++/// `None` if the rule does not apply: more than one trait, a trait with parameters, a type that
++/// is not fully known, or no implementation that is written out in the source.
++fn refine_through_impls(
++    genv: GlobalEnv,
++    caller_id: DefId,
++    traits: &[DefId],
++    ty: &ty::Ty,
++    depth: usize,
++) -> QueryResult<Option<rty::GenericArg>> {
++    let tcx = genv.tcx();
++    let [trait_id] = traits else { return Ok(None) };
++    if depth > 8 || tcx.generics_of(*trait_id).count() != 1 {
++        return Ok(None);
++    }
++    let rustc_ty = tcx.erase_and_anonymize_regions(ty.to_rustc(tcx));
++    if rustc_ty.has_non_region_param() || rustc_ty.has_non_region_infer() || rustc_ty.has_aliases()
++    {
++        return Ok(None);
++    }
++    let trait_ref = rustc_middle::ty::TraitRef::new(tcx, *trait_id, [rustc_ty]);
++    let Some((impl_id, impl_args)) =
++        flux_rustc_bridge::lowering::resolve_trait_ref_impl_id(tcx, caller_id, trait_ref)
++    else {
++        return Ok(None);
++    };
++    let Ok(impl_args) = impl_args.lower(tcx) else { return Ok(None) };
++    let impl_generics = genv.generics_of(impl_id)?;
++    let in_clauses = collect_params_in_clauses(genv, impl_id, &impl_args);
++    let bounds = param_bounds(genv, impl_id, &impl_args);
++    let blocked = params_made_by_callables(genv, impl_id, &impl_args);
++    let hole_refiner = Refiner::with_closed_holes(genv, caller_id)?;
++    let default_refiner = Refiner::default_for_item(genv, caller_id)?;
++    let mut args = vec![];
++    for (idx, arg) in impl_args.iter().enumerate() {
++        let param = impl_generics.param_at(idx, genv)?;
++        let refined = match arg {
++            _ if blocked.contains(&idx) => default_refiner.refine_generic_arg(&param, arg)?,
++            ty::GenericArg::Ty(_) if !in_clauses.contains(&idx) => {
++                hole_refiner.refine_generic_arg(&param, arg)?
++            }
++            ty::GenericArg::Ty(inner)
++                if let Some(traits) = bounds.traits.get(&idx)
++                    && !bounds.elsewhere.contains(&idx)
++                    && let Some(refined) =
++                        refine_through_impls(genv, caller_id, traits, inner, depth + 1)? =>
++            {
++                adapt_generic_arg(&param, refined)
++            }
++            _ => default_refiner.refine_generic_arg(&param, arg)?,
++        };
++        args.push(refined);
++    }
++    let self_arg = genv
++        .impl_trait_ref(impl_id)?
++        .map(|trait_ref| trait_ref.args[0].clone())
++        .instantiate(tcx, &args, &[]);
++    Ok(Some(self_arg))
++}
++
++/// Gives a refined type the form that the parameter expects.
++fn adapt_generic_arg(param: &rty::GenericParamDef, arg: rty::GenericArg) -> rty::GenericArg {
++    match (&param.kind, arg) {
++        (rty::GenericParamDefKind::Type { .. }, rty::GenericArg::Base(ctor)) => {
++            rty::GenericArg::Ty(ctor.to_ty())
++        }
++        (_, arg) => arg,
++    }
++}
++
+ fn instantiate_args_for_constructor(
+     genv: GlobalEnv,
+     caller_id: DefId,
+     adt_id: DefId,
+     args: &ty::GenericArgs,
+ ) -> QueryResult<Vec<rty::GenericArg>> {
+-    let params_in_clauses = collect_params_in_clauses(genv, adt_id);
++    let params_in_clauses = collect_params_in_clauses(genv, adt_id, args);
+ 
+     let adt_generics = genv.generics_of(adt_id)?;
+     let hole_refiner = Refiner::with_holes(genv, caller_id)?;
+@@ -2157,7 +3227,11 @@ fn instantiate_args_for_constructor(
+         .collect()
+ }
+ 
+-fn collect_params_in_clauses(genv: GlobalEnv, def_id: DefId) -> UnordSet<usize> {
++fn collect_params_in_clauses(
++    genv: GlobalEnv,
++    def_id: DefId,
++    args: &ty::GenericArgs,
++) -> UnordSet<usize> {
+     let tcx = genv.tcx();
+     struct Collector {
+         params: UnordSet<usize>,
+@@ -2175,48 +3249,361 @@ fn collect_params_in_clauses(genv: GlobalEnv, def_id: DefId) -> UnordSet<usize>
+ 
+     let span = genv.tcx().def_span(def_id);
+     for (clause, _) in all_predicates_of(tcx, def_id) {
+-        if let Some(trait_pred) = clause.as_trait_clause() {
+-            let trait_id = trait_pred.def_id();
+-            let ignore = [
+-                LangItem::MetaSized,
+-                LangItem::Sized,
+-                LangItem::Tuple,
+-                LangItem::Copy,
+-                LangItem::Destruct,
+-            ];
+-            if ignore
+-                .iter()
+-                .any(|lang_item| tcx.require_lang_item(*lang_item, span) == trait_id)
++        if clause_is_ignored(genv, clause, span, args) {
++            continue;
++        }
++        clause.visit_with(&mut vis);
++    }
++    for idx in params_under_static(tcx, def_id) {
++        vis.params.insert(idx);
++    }
++    vis.params
++}
++
++/// The type parameters of `def_id` that Rust takes to be `'static` although no clause of the
++/// item says `T: 'static`. Such a parameter can be inspected through `Any`, so the item is not
++/// parametric in it. Rust derives the bound from the types in the signature of a function and
++/// in the header of an impl (also of the impl around a method):
++///
++/// * `T` occurs below a `&'static` reference or in a `'static` trait object;
++/// * `T` is an argument of a struct that demands it (`struct Ctx<T: 'static>`, or
++///   `struct Ctx<'a, T: 'a>` used as `Ctx<'static, T>`);
++/// * the same with a lifetime `'a` in place of `'static`, when `'a: 'static` follows in one of
++///   these ways (`&'static &'a u8`) or is written in a `where` clause.
++///
++/// This is computed on the syntax of the types, and it errs on the side of "is static".
++fn params_under_static(tcx: TyCtxt, def_id: DefId) -> Vec<usize> {
++    use rustc_middle::ty::{self, Region, TypeSuperVisitable, TypeVisitable, TypeVisitor};
++    struct Collector<'tcx> {
++        tcx: TyCtxt<'tcx>,
++        params: Vec<usize>,
++        /// The regions that are known to outlive `'static`.
++        statics: Vec<Region<'tcx>>,
++        under_static: bool,
++        changed: bool,
++        env_id: DefId,
++        depth: usize,
++    }
++    impl<'tcx> Collector<'tcx> {
++        fn is_static(&self, region: Region<'tcx>) -> bool {
++            region.is_static() || self.statics.contains(&region)
++        }
++        fn under<T: TypeVisitable<TyCtxt<'tcx>>>(&mut self, t: &T) {
++            let old = std::mem::replace(&mut self.under_static, true);
++            t.visit_with(self);
++            self.under_static = old;
++        }
++        fn outlives(&mut self, clause: ty::Clause<'tcx>) {
++            match clause.kind().skip_binder() {
++                ty::ClauseKind::TypeOutlives(rustc_type_ir::OutlivesClause(ty, region))
++                    if self.is_static(region) =>
++                {
++                    self.under(&ty);
++                }
++                ty::ClauseKind::RegionOutlives(rustc_type_ir::OutlivesClause(longer, region))
++                    if self.is_static(region) =>
++                {
++                    self.under(&longer);
++                }
++                _ => {}
++            }
++        }
++    }
++    impl<'tcx> TypeVisitor<TyCtxt<'tcx>> for Collector<'tcx> {
++        fn visit_region(&mut self, region: Region<'tcx>) {
++            if self.under_static
++                && !region.is_static()
++                && !region.is_erased()
++                && !self.statics.contains(&region)
+             {
+-                continue;
++                self.statics.push(region);
++                self.changed = true;
+             }
+-
+-            if tcx.fn_trait_kind_from_def_id(trait_id).is_some() {
+-                continue;
++        }
++        fn visit_ty(&mut self, t: ty::Ty<'tcx>) {
++            match t.kind() {
++                ty::Param(param_ty) if self.under_static => {
++                    let idx = param_ty.index as usize;
++                    if !self.params.contains(&idx) {
++                        self.params.push(idx);
++                        self.changed = true;
++                    }
++                }
++                ty::Ref(region, inner, _) => {
++                    self.visit_region(*region);
++                    if self.is_static(*region) {
++                        self.under(inner);
++                    } else {
++                        inner.visit_with(self);
++                    }
++                    return;
++                }
++                ty::Dynamic(preds, region) => {
++                    self.visit_region(*region);
++                    if self.is_static(*region) {
++                        self.under(preds);
++                    } else {
++                        preds.visit_with(self);
++                    }
++                    return;
++                }
++                ty::Adt(adt_def, args) => {
++                    // What the type demands of its arguments, at these arguments.
++                    for (clause, _) in all_predicates_of(self.tcx, adt_def.did()) {
++                        let clause = ty::EarlyBinder::bind(self.tcx, *clause)
++                            .instantiate(self.tcx, args)
++                            .skip_norm_wip();
++                        self.outlives(clause);
++                    }
++                }
++                // An associated type that an impl can resolve may stand for a type that
++                // demands `'static`, as `type Out = &'static T`, and Rust takes implied bounds
++                // from the resolved type. `I::Item` for a parameter `I` cannot be resolved here.
++                ty::Alias(_, alias) if !matches!(alias.kind, ty::AliasTyKind::Opaque { .. }) => {
++                    // What the type resolves to is asked of the compiler, in the environment
++                    // of the item and with the lifetimes kept: `<W<T> as Proj>::Out` becomes
++                    // `&'static T`, and `<[T] as Index<I>>::Output` under `where [T]: Index<I>`
++                    // stays as it is. If the compiler gives no answer, everything in the
++                    // type counts as static.
++                    let resolved =
++                        if self.depth < 8 { resolved_alias(self.tcx, self.env_id, t) } else { None };
++                    match resolved {
++                        Some(resolved) if resolved != t => {
++                            self.depth += 1;
++                            self.visit_ty(resolved);
++                            self.depth -= 1;
++                            return;
++                        }
++                        Some(_) => {}
++                        None => {
++                            self.under(&alias.args);
++                            return;
++                        }
++                    }
++                }
++                _ => {}
+             }
+-            if tcx.get_diagnostic_item(sym::Hash) == Some(trait_id) {
+-                continue;
++            t.super_visit_with(self);
++        }
++    }
++    let mut vis = Collector {
++        tcx,
++        params: vec![],
++        statics: vec![],
++        under_static: false,
++        changed: true,
++        env_id: def_id,
++        depth: 0,
++    };
++    while vis.changed {
++        vis.changed = false;
++        let mut next = Some(def_id);
++        while let Some(def_id) = next {
++            match tcx.def_kind(def_id) {
++                DefKind::Fn | DefKind::AssocFn => {
++                    let sig = tcx.fn_sig(def_id).instantiate_identity().skip_norm_wip();
++                    tcx.liberate_late_bound_regions(def_id, sig)
++                        .inputs_and_output
++                        .visit_with(&mut vis);
++                }
++                DefKind::Impl { .. } => {
++                    tcx.type_of(def_id)
++                        .instantiate_identity()
++                        .skip_norm_wip()
++                        .visit_with(&mut vis);
++                    if let Some(trait_ref) = tcx.impl_opt_trait_ref(def_id) {
++                        trait_ref
++                            .instantiate_identity()
++                            .skip_norm_wip()
++                            .visit_with(&mut vis);
++                    }
++                }
++                _ => {}
+             }
+-            if tcx.get_diagnostic_item(sym::Eq) == Some(trait_id) {
+-                continue;
++            // The `where` clauses that are written on the item.
++            for (clause, _) in tcx.clauses_of(def_id).clauses {
++                vis.outlives(*clause);
+             }
++            next = tcx.generics_of(def_id).parent;
+         }
+-        if let Some(proj_pred) = clause.as_projection_clause() {
+-            let assoc_id = proj_pred.item_def_id();
+-            if genv.is_fn_output(assoc_id) {
+-                continue;
++    }
++    vis.params
++}
++
++/// The type that an associated type stands for in the environment of the item `env_id`, with
++/// lifetimes kept; the type itself if it cannot be resolved there; `None` if the compiler
++/// gives no clear answer.
++fn resolved_alias<'tcx>(
++    tcx: TyCtxt<'tcx>,
++    env_id: DefId,
++    t: rustc_middle::ty::Ty<'tcx>,
++) -> Option<rustc_middle::ty::Ty<'tcx>> {
++    use rustc_infer::infer::TyCtxtInferExt as _;
++    use rustc_middle::ty::{self, TypeVisitableExt as _};
++    if t.has_escaping_bound_vars() || t.has_infer() {
++        return None;
++    }
++    let infcx = tcx.infer_ctxt().build(ty::TypingMode::non_body_analysis());
++    let ocx = rustc_trait_selection::traits::ObligationCtxt::new(&infcx);
++    let cause = rustc_middle::traits::ObligationCause::dummy();
++    let resolved = ocx
++        .deeply_normalize(&cause, tcx.param_env(env_id), ty::Unnormalized::new_wip(t))
++        .ok()?;
++    if !matches!(
++        ocx.evaluate_obligations_error_on_ambiguity(),
++        rustc_infer::traits::TraitErrors::NoErrors
++    ) {
++        return None;
++    }
++    if resolved.has_infer() {
++        return None;
++    }
++    Some(resolved)
++}
++
++/// The type parameters of the impl `impl_id` of which a callable can make values: those in an
++/// `Fn`, `FnMut` or `FnOnce` clause of the impl, as `T` in `F: FnMut(T) -> T`. Such a parameter
++/// may keep the facts of the caller only if the clause is checked at the call, with the
++/// callable that the caller passes (`Checker::check_impl_behind`). That check understands
++/// closures, functions and function pointers, and it needs the result type of the clause. For
++/// every other clause the parameters in it are returned here, and get no refinement.
++fn params_made_by_callables(
++    genv: GlobalEnv,
++    impl_id: DefId,
++    impl_args: &ty::GenericArgs,
++) -> UnordSet<usize> {
++    let tcx = genv.tcx();
++    struct Collector<'a> {
++        params: &'a mut UnordSet<usize>,
++    }
++    impl rustc_middle::ty::TypeVisitor<TyCtxt<'_>> for Collector<'_> {
++        fn visit_ty(&mut self, t: rustc_middle::ty::Ty) {
++            if let rustc_middle::ty::Param(param_ty) = t.kind() {
++                self.params.insert(param_ty.index as usize);
+             }
++            t.super_visit_with(self);
+         }
+-        if let Some(outlives_pred) = clause.as_type_outlives_clause() {
+-            // We skip outlives bounds if they are not 'static. A 'static bound means the type
+-            // implements `Any` which makes it unsound to instantiate the argument with refinements.
+-            if outlives_pred.skip_binder().1 != tcx.lifetimes.re_static {
+-                continue;
++    }
++    let understood = |self_ty: rustc_middle::ty::Ty| {
++        if let rustc_middle::ty::Param(param_ty) = self_ty.kind()
++            && let Some(ty::GenericArg::Ty(arg)) = impl_args.get(param_ty.index as usize)
++        {
++            matches!(
++                arg.kind(),
++                ty::TyKind::Closure(..) | ty::TyKind::FnDef(..) | ty::TyKind::FnPtr(..)
++            )
++        } else {
++            false
++        }
++    };
++    let clauses = all_predicates_of(tcx, impl_id).collect_vec();
++    let mut blocked = UnordSet::new();
++    for (clause, _) in &clauses {
++        let Some(trait_pred) = clause.as_trait_clause() else { continue };
++        if tcx.fn_trait_kind_from_def_id(trait_pred.def_id()).is_none() {
++            continue;
++        }
++        let self_ty = trait_pred.skip_binder().self_ty();
++        let outputs = clauses
++            .iter()
++            .filter(|(other, _)| {
++                other.as_projection_clause().is_some_and(|proj| {
++                    genv.is_fn_output(proj.item_def_id()) && proj.skip_binder().self_ty() == self_ty
++                })
++            })
++            .count();
++        if understood(self_ty) && outputs == 1 {
++            continue;
++        }
++        clause.visit_with(&mut Collector { params: &mut blocked });
++        for (other, _) in &clauses {
++            if other
++                .as_projection_clause()
++                .is_some_and(|proj| proj.skip_binder().self_ty() == self_ty)
++            {
++                other.visit_with(&mut Collector { params: &mut blocked });
+             }
+         }
+-        clause.visit_with(&mut vis);
+     }
+-    vis.params
++    blocked
++}
++
++/// The clauses that say nothing about how a callee can come by a value of a type parameter.
++///
++/// `Copy`, `Eq` and `Hash` are among them only for a parameter that stands for a type whose
++/// implementations of these traits (and of `Clone` and `PartialEq`, which they bring along) are
++/// the compiler's: numbers, `bool`, `char`, references to such types. For any other type these
++/// traits run code of the program, which can make a value (`clone`) or change one through a
++/// `Cell` (`eq`, `hash`). `args` are the types that the parameters stand for.
++fn clause_is_ignored<'tcx>(
++    genv: GlobalEnv<'_, 'tcx>,
++    clause: &rustc_middle::ty::Clause<'tcx>,
++    span: Span,
++    args: &ty::GenericArgs,
++) -> bool {
++    let tcx = genv.tcx();
++    if let Some(trait_pred) = clause.as_trait_clause() {
++        let trait_id = trait_pred.def_id();
++        let ignore = [LangItem::MetaSized, LangItem::Sized, LangItem::Tuple, LangItem::Destruct];
++        if ignore
++            .iter()
++            .any(|lang_item| tcx.require_lang_item(*lang_item, span) == trait_id)
++        {
++            return true;
++        }
++
++        if tcx.fn_trait_kind_from_def_id(trait_id).is_some() {
++            return true;
++        }
++        let is_copy = tcx.require_lang_item(LangItem::Copy, span) == trait_id;
++        let compares = tcx.get_diagnostic_item(sym::Hash) == Some(trait_id)
++            || tcx.get_diagnostic_item(sym::Eq) == Some(trait_id);
++        if is_copy || compares {
++            fn plain(ty: &ty::Ty, through_refs: bool) -> bool {
++                match ty.kind() {
++                    ty::TyKind::Bool
++                    | ty::TyKind::Char
++                    | ty::TyKind::Int(_)
++                    | ty::TyKind::Uint(_)
++                    | ty::TyKind::Float(_)
++                    | ty::TyKind::Str
++                    | ty::TyKind::Never => true,
++                    // Copying a shared reference copies the pointer, whatever it points to.
++                    // Comparing or hashing it goes to the type behind it.
++                    ty::TyKind::Ref(_, inner, Mutability::Not) => {
++                        through_refs || plain(inner, false)
++                    }
++                    ty::TyKind::Tuple(tys) => tys.iter().all(|ty| plain(ty, through_refs)),
++                    ty::TyKind::Array(inner, _) | ty::TyKind::Slice(inner) => {
++                        plain(inner, through_refs)
++                    }
++                    _ => false,
++                }
++            }
++            return matches!(
++                trait_pred.skip_binder().self_ty().kind(),
++                rustc_middle::ty::Param(param_ty)
++                    if matches!(
++                        args.get(param_ty.index as usize),
++                        Some(ty::GenericArg::Ty(ty)) if plain(ty, is_copy)
++                    )
++            );
++        }
++    }
++    if let Some(proj_pred) = clause.as_projection_clause() {
++        let assoc_id = proj_pred.item_def_id();
++        if genv.is_fn_output(assoc_id) {
++            return true;
++        }
++    }
++    if let Some(outlives_pred) = clause.as_type_outlives_clause() {
++        // We skip outlives bounds if they are not 'static. A 'static bound means the type
++        // implements `Any` which makes it unsound to instantiate the argument with refinements.
++        if outlives_pred.skip_binder().1 != tcx.lifetimes.re_static {
++            return true;
++        }
++    }
++    false
+ }
+ 
+ fn all_predicates_of(
+@@ -2497,3 +3884,43 @@ pub(crate) mod errors {
+         }
+     }
+ }
++
++/// Whether a constant of this type is plain data, see `check_constant`.
++fn const_is_plain_data<'tcx>(
++    tcx: rustc_middle::ty::TyCtxt<'tcx>,
++    typing_env: rustc_middle::ty::TypingEnv<'tcx>,
++    ty: rustc_middle::ty::Ty<'tcx>,
++    seen: &mut rustc_data_structures::fx::FxHashSet<rustc_middle::ty::Ty<'tcx>>,
++    depth: usize,
++) -> bool {
++    use rustc_middle::ty;
++    if depth > 24 {
++        return false;
++    }
++    match ty.kind() {
++        ty::Bool | ty::Char | ty::Int(_) | ty::Uint(_) | ty::Float(_) | ty::Str | ty::Never => true,
++        ty::Ref(_, inner, _) | ty::RawPtr(inner, _) | ty::Slice(inner) | ty::Array(inner, _) => {
++            const_is_plain_data(tcx, typing_env, *inner, seen, depth + 1)
++        }
++        ty::Tuple(tys) => {
++            tys.iter()
++                .all(|t| const_is_plain_data(tcx, typing_env, t, seen, depth + 1))
++        }
++        ty::Adt(adt, args) => {
++            if !seen.insert(ty) {
++                return true;
++            }
++            if adt.did().is_local() && adt.all_fields().next().is_some() {
++                return false;
++            }
++            adt.all_fields().all(|field| {
++                let fty = field.ty(tcx, *args);
++                let fty = tcx
++                    .try_normalize_erasing_regions(typing_env, fty)
++                    .unwrap_or_else(|_| field.ty(tcx, *args).skip_norm_wip());
++                const_is_plain_data(tcx, typing_env, fty, seen, depth + 1)
++            })
++        }
++        _ => false,
++    }
++}
+diff --git a/crates/flux-refineck/src/lib.rs b/crates/flux-refineck/src/lib.rs
+index 1a9e096..df50dd6 100644
+--- a/crates/flux-refineck/src/lib.rs
++++ b/crates/flux-refineck/src/lib.rs
+@@ -12,6 +12,7 @@ extern crate rustc_infer;
+ extern crate rustc_middle;
+ extern crate rustc_mir_dataflow;
+ extern crate rustc_span;
++extern crate rustc_trait_selection;
+ extern crate rustc_type_ir;
+ 
+ mod checker;

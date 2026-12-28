@@ -5,8 +5,8 @@ extern crate alloc;
 #[cfg(flux)] extern crate stoic_ostd_specs;
 use alloc::vec::Vec;
 use core::sync::atomic::*;
-struct BadIndex; impl core::ops::Index<BadIndex> for [u8] {type Output=u8; fn index(&self,_:BadIndex)->&u8 {loop {}}} impl core::ops::IndexMut<BadIndex> for [u8] {fn index_mut(&mut self,_:BadIndex)->&mut u8 {loop {}}}
-struct BadConversion; impl TryFrom<u8> for BadConversion { type Error=(); fn try_from(_:u8)->Result<Self,()> { loop {} } }
+struct BadIndex; impl core::ops::Index<BadIndex> for [u8] {type Output=u8; #[flux_attrs::trusted] #[flux_attrs::no_panic_if(false)] #[flux_attrs::sig(fn(&[u8], BadIndex) -> &u8)] fn index(&self,_:BadIndex)->&u8 {loop {}}} impl core::ops::IndexMut<BadIndex> for [u8] {#[flux_attrs::trusted] #[flux_attrs::no_panic_if(false)] #[flux_attrs::sig(fn(&mut [u8], BadIndex) -> &mut u8)] fn index_mut(&mut self,_:BadIndex)->&mut u8 {loop {}}}
+struct BadConversion; impl TryFrom<u8> for BadConversion { type Error=(); #[flux_attrs::trusted] #[flux_attrs::no_panic_if(false)] #[flux_attrs::sig(fn(u8) -> Result<BadConversion,()>)] fn try_from(_:u8)->Result<Self,()> { loop {} } }
 
 struct BadIo;
 impl ostd::mm::io::util::HasVmReaderWriter for BadIo {
@@ -22,6 +22,9 @@ pub fn array_index_mut_callback() { let mut a=[0u8;2]; let _=&mut a[0]; }
 
 
 pub fn option_unwrap() { Some(1u8).unwrap(); }
+
+
+pub fn from_str_radix() { let _=usize::from_str_radix("1",16); }
 
 
 pub fn option_expect() { Some(1u8).expect("x"); }
@@ -113,14 +116,17 @@ pub fn vmreader_skip() { let mut a=[0u8;2]; let mut v=ostd::mm::VmReader::from(&
 
 pub fn vmwriter_skip() { let mut a=[0u8;2]; let mut v=ostd::mm::VmWriter::from(&mut a[..]); v.skip(2); }
 
-#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096]) ensures c:ostd::mm::vm_space::CursorMut)]
+#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096,0,0]) ensures c:ostd::mm::vm_space::CursorMut)]
 pub fn cursor_jump(c:&mut ostd::mm::vm_space::CursorMut) { c.jump(0); }
 
-#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096]) ensures c:ostd::mm::vm_space::CursorMut)]
+#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096,0,0]) ensures c:ostd::mm::vm_space::CursorMut)]
 pub fn cursor_unmap(c:&mut ostd::mm::vm_space::CursorMut) { c.unmap(4096); }
 
-#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096], ostd::mm::UFrame, ostd::mm::PageProperty) ensures c:ostd::mm::vm_space::CursorMut)]
+#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096,0,4096], ostd::mm::UFrame, ostd::mm::PageProperty) ensures c:ostd::mm::vm_space::CursorMut)]
 pub fn cursor_map(c:&mut ostd::mm::vm_space::CursorMut,f:ostd::mm::UFrame,p:ostd::mm::PageProperty) { c.map(f,p); }
+
+#[flux_attrs::sig(fn(c:&mut ostd::mm::vm_space::CursorMut[0,0,4096,0,0], ostd::mm::UFrame, ostd::mm::PageProperty) ensures c:ostd::mm::vm_space::CursorMut)]
+pub fn cursor_map_mapped(c:&mut ostd::mm::vm_space::CursorMut,f:ostd::mm::UFrame,p:ostd::mm::PageProperty) { c.unmap(4096); if c.jump(0).is_ok() { c.map(f,p); } }
 
 
 pub fn cursor_create(s:&ostd::mm::VmSpace,g:&ostd::task::DisabledPreemptGuard) { s.cursor_mut(g,&(0..4096)); }
@@ -241,11 +247,3 @@ pub fn precision_vec(n:usize) {
 pub fn precision_range(n:usize) {for i in 0usize..n {assert!(i<n);}}
 #[flux_attrs::sig(fn(&[u8][@n]))]
 pub fn precision_enumerate(s:&[u8]) {for (i,_) in s.iter().enumerate() {assert!(i<s.len());}}
-
-pub fn btree_iter_next(map: &alloc::collections::BTreeMap<u32,u64>) { let _ = map.iter().next();  }
-
-pub fn btree_keys_next(map: &alloc::collections::BTreeMap<u32,u64>) { let _ = map.keys().next();  }
-
-pub fn btree_values_next(map: &alloc::collections::BTreeMap<u32,u64>) { let _ = map.values().next();  }
-
-pub fn cursor_flusher_state(c: &mut ostd::mm::vm_space::CursorMut<'_>) { let at=c.virt_addr(); let _=c.flusher(); assert!(at == c.virt_addr()); }

@@ -33,10 +33,11 @@ pub fn wake(t: &Thread, addr: usize, count: usize, private: bool, bits: u32) -> 
 }
 
 pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
-    let operation = a[1] & 127;
-    let private = a[1] & FUTEX_PRIVATE_FLAG != 0;
+    let [uaddr, op, val, timeout_or_val2, uaddr2, val3] = a;
+    let operation = op & 127;
+    let private = op & FUTEX_PRIVATE_FLAG != 0;
     let bits = if operation == FUTEX_WAIT_BITSET || operation == FUTEX_WAKE_BITSET {
-        a[5] as u32
+        val3 as u32
     } else {
         u32::MAX
     };
@@ -44,15 +45,15 @@ pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
         return_errno!(EINVAL);
     }
     let vm = t.vm();
-    let key = vm.futex_key(a[0], private)?;
+    let key = vm.futex_key(uaddr, private)?;
     match operation {
         FUTEX_WAIT | FUTEX_WAIT_BITSET => {
-            let deadline = if a[3] != 0 {
-                let duration = crate::time::duration(t, a[3])?;
+            let deadline = if timeout_or_val2 != 0 {
+                let duration = crate::time::duration(t, timeout_or_val2)?;
                 Some(if operation == FUTEX_WAIT {
                     crate::time::now().saturating_add(duration)
                 } else {
-                    duration.saturating_sub(if a[1] & FUTEX_CLOCK_REALTIME != 0 {
+                    duration.saturating_sub(if op & FUTEX_CLOCK_REALTIME != 0 {
                         1_800_000_000_000_000_000
                     } else {
                         0
@@ -65,7 +66,7 @@ pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
             let woken = Arc::new(AtomicBool::new(false));
             {
                 let mut waiters = WAITERS.lock();
-                if vm.atomic_word(a[0], None)? != a[2] as u32 {
+                if vm.atomic_word(uaddr, None)? != val as u32 {
                     return_errno!(EAGAIN);
                 }
                 waiters.push(Entry {
@@ -78,15 +79,13 @@ pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
                 if woken.load(Ordering::Acquire) {
                     break Ok(0);
                 }
-                if let Some(end) = deadline
-                    && crate::time::now() >= end
-                {
+                if deadline.is_some_and(|end| crate::time::now() >= end) {
                     break Err(Error(Errno::ETIMEDOUT));
                 }
                 if crate::signal::pending(t) {
                     break Err(Error(Errno::EINTR));
                 }
-                wait.wait();
+                wait.wait(t);
             };
             WAITERS
                 .lock()
@@ -97,14 +96,14 @@ pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
                 result
             }
         }
-        FUTEX_WAKE | FUTEX_WAKE_BITSET => wake(t, a[0], a[2], private, bits),
+        FUTEX_WAKE | FUTEX_WAKE_BITSET => wake(t, uaddr, val, private, bits),
         FUTEX_REQUEUE | FUTEX_CMP_REQUEUE => {
-            if (a[2] as i32) < 0 || (a[3] as i32) < 0 {
+            if (val as i32) < 0 || (timeout_or_val2 as i32) < 0 {
                 return_errno!(EINVAL);
             }
-            let second = vm.futex_key(a[4], private)?;
+            let second = vm.futex_key(uaddr2, private)?;
             let mut waiters = WAITERS.lock();
-            if operation == FUTEX_CMP_REQUEUE && vm.atomic_word(a[0], None)? != a[5] as u32 {
+            if operation == FUTEX_CMP_REQUEUE && vm.atomic_word(uaddr, None)? != val3 as u32 {
                 return_errno!(EAGAIN);
             }
             let mut done = 0;
@@ -113,13 +112,13 @@ pub fn call(t: &Thread, a: [usize; 6]) -> Result<usize> {
                 if entry.key != key {
                     return true;
                 }
-                if done < a[2] {
+                if done < val {
                     entry.woken.store(true, Ordering::Release);
                     crate::wait::notify();
                     done += 1;
                     return false;
                 }
-                if moved < a[3] {
+                if moved < timeout_or_val2 {
                     entry.key = second;
                     moved += 1;
                 }

@@ -1,0 +1,2 @@
+199 functions and 17 initializers of statics checked
+not checked: main, sanitize_fpu, take_exception

@@ -243,3 +243,5 @@ _z='registry/zerocopy-0.8.66/src/lib.rs'
 block(K,'(zerocopy)] trait FromZeros {',[m('FromZeros::new_zeroed',at(_z,'fn new_zeroed('),'fn new_zeroed()->Self where Self:Sized;',category='GEN',condition=ZC)])
 block(K,'(zerocopy)] trait IntoBytes {',[m('IntoBytes::as_bytes',at(_z,'fn as_bytes('),'fn as_bytes(&self)->&[u8] where Self:zerocopy::Immutable;',category='GEN',condition=ZC),m('IntoBytes::as_mut_bytes',at(_z,'fn as_mut_bytes('),'fn as_mut_bytes(&mut self)->&mut [u8] where Self:zerocopy::FromBytes;',category='GEN',condition=ZC)])
 block(K,'(ostd::mm::frame)] impl<M:ostd::mm::AnyUFrameMeta> From<Frame<M>> for ostd::mm::UFrame {',[m('UFrame::from',q('mm/frame/mod.rs','From<Frame<M>> for UFrame'),'fn from(f:Frame<M>)->ostd::mm::UFrame;')])
+# Found when the closure `field` of fs/cpio.rs became a function: Flux had not checked its body as a closure.
+block('flux-core',"] impl usize {",[m('usize::from_str_radix',at(C+'num/mod.rs','pub const fn from_str_radix('),'fn from_str_radix(src:&str,radix:u32)->Result<usize,core::num::ParseIntError>;',sig='fn(&str,u32{r: 2 <= r && r <= 36})->Result<usize,core::num::ParseIntError>',condition='2 <= radix <= 36')])

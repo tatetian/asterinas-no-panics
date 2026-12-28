@@ -1,0 +1,4 @@
+full: 216 functions, 2 reports
+open lines as expected: 2 (tool limits 0, proof limits 2)
+kernel/src/vm/mod.rs:220:26: refinement type error: a precondition cannot be proved
+kernel/src/vm/mod.rs:342:26: refinement type error: a precondition cannot be proved

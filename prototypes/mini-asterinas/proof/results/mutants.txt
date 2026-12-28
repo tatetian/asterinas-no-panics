@@ -1,0 +1,61 @@
+# Output of mutants.py on the final state: 26 mistakes in one run.
+clone-tls (bug 1)            REJECTED
+    NOT EXPECTED  process/mod.rs: arch.fs = FsBase::new(tls);
+arch-prctl                   REJECTED
+    NOT EXPECTED  syscall/mod.rs: arch.fs = FsBase::new(addr);
+    NOT EXPECTED  syscall/mod.rs: arch.gs = GsBase::new(addr);
+sigreturn-fpu (bug 2)        REJECTED
+    NOT EXPECTED  signal.rs: arch.fpu = fpu;
+exec-size (bug 3)            REJECTED
+    NOT EXPECTED  fs/mod.rs: let mut bytes = vec![0; size];
+proc-self-at-boot (bug 4)    REJECTED
+    NOT EXPECTED  fs/proc.rs: let t = process::try_current().unwrap();
+return-address (bug 6)       REJECTED
+    NOT EXPECTED  process/mod.rs: let reason = user.execute(&*thread);
+top-page                     ON AN OPEN LINE
+    
+futex-alignment              REJECTED
+    NOT EXPECTED  vm/mod.rs: Ok(reader.atomic_load()?)
+    NOT EXPECTED  vm/mod.rs: Ok(writer.atomic_compare_exchange(&reader, old, new)?.0)
+map-without-unmap            REJECTED
+    NOT EXPECTED  vm/mod.rs: cursor.map(
+fault-signal-number          REJECTED
+    NOT EXPECTED  process/mod.rs: if raise_fault(&thread, 65, 128, 0) {
+queue-signal-bound           REJECTED
+    NOT EXPECTED  signal.rs: signals.queue.push_back((signal, code, value));
+callback-is_some_and         REJECTED
+    NOT EXPECTED  syscall/files.rs: if new.rsplit('/').next().is_some_and(|name| name.as_bytes()[255] > 0) {
+callback-is_none_or          REJECTED
+    NOT EXPECTED  syscall/mod.rs: .is_none_or(|end| [0usize; 4][end] > crate::vm::TOP)
+clock-division               REJECTED
+    NOT EXPECTED  time.rs: let nanos = ((ticks as u128 * 1_000_000_000) / ostd::arch::tsc_freq() as u128) as u64;
+timer-slots                  REJECTED
+    NOT EXPECTED  time.rs: let mut timers = process.timer.disable_irq().lock();
+pipe-read-count              REJECTED
+    NOT EXPECTED  fs/stream.rs: }
+segment-copy                 REJECTED
+    NOT EXPECTED  process/elf.rs: vm.write(va + done, &piece[..count + 1])?;
+signal-through-find          REJECTED
+    NOT EXPECTED  syscall/mod.rs: if signal.is_some_and(|sig| thread.process.actions.lock()[sig][1] & SA_RESTART != 0) {
+uname-buffer                 REJECTED
+    NOT EXPECTED  syscall/mod.rs: data[i * 65..i * 65 + text.len()].copy_from_slice(text.as_bytes());
+uname-long-name              NO PROOF
+    TIME LIMIT  kernel/src/syscall/mod.rs:84: the solver gave up on this function, so nothing is known about it; raise --timeout
+path-not-rooted              REJECTED
+    NOT EXPECTED  fs/mod.rs: path
+path-other-separator         REJECTED
+    NOT EXPECTED  syscall/files.rs: let parent = path.rsplit_once(':').unwrap().0;
+queues-one-short             REJECTED
+    NOT EXPECTED  sched.rs: scheduler::inject_scheduler(Box::leak(Box::new(SchedulerImpl { queues })));
+dirent-buffer                ACCEPTED, CANNOT PANIC
+    
+pipe-read-index              REJECTED
+    NOT EXPECTED  fs/stream.rs: bytes[count + 1] = value;
+archive-field                REJECTED
+    NOT EXPECTED  fs/cpio.rs: let text = core::str::from_utf8(&header[6 + i * 8..14 + i * 8])
+# The mistake that was added after this run, and the one without an answer, run again alone:
+dirent-buffer-short          REJECTED
+    NOT EXPECTED  syscall/files.rs: buffer[at + 18] = kind;
+    NOT EXPECTED  syscall/files.rs: buffer[at + 19..at + 19 + name.len()].copy_from_slice(name.as_bytes());
+uname-long-name              NO PROOF
+    TIME LIMIT  kernel/src/syscall/mod.rs:84: the solver gave up on this function, so nothing is known about it; raise --timeout

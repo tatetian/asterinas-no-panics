@@ -4,7 +4,7 @@
 extern crate alloc;
 #[cfg(flux)] extern crate flux_core;
 #[cfg(flux)] extern crate flux_alloc;
-#[cfg(flux)] mod contracts {
+#[cfg(flux)] pub mod contracts {
 use flux_attrs::*;
 use core::sync::atomic::*;
 // C0142: library/core/src/sync/atomic.rs:465. none.
