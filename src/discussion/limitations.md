@@ -158,6 +158,8 @@ are expressible only through element types (`Vec<T{..}>`), which covers "every e
 satisfies P" and nothing relational: "sorted", "no duplicates", "`map[k]` exists for every
 `k` in `set`" are out of reach. Sites that depend on such facts must be restructured
 (return `Option`, use an API with a precise contract) or trusted.
+A third way, to prove them with a second verifier, is proposed
+[at the end of this section](#proved-elsewhere-a-proposed-escape-hatch).
 In the census sample only 4 of 165 sites were of this kind (J7 "membership"), but that
 understates their weight: in both subsystems we verified in place, facts of this shape
 were the hard part of the module's own logic. Their fates differed. That queued
@@ -199,6 +201,69 @@ for OSTD, and this design extends it to the rest of the image. The lint that for
 `unsafe` is not set in ten library crates under `kernel/libs`, and a lint can be
 overridden locally, so the absence of `unsafe` is a property the gate must check and
 not one the build guarantees.
+
+### Proved elsewhere: a proposed escape hatch
+
+The limits above raise a fair question. If refinement types cannot state a fact, does the
+approach fail there? Today the design has two answers. Change the code so that the fact is
+not needed, or trust the function and record that in the ledger. Neither is a proof.
+
+We propose a third answer. It is not built.
+
+**Flux does not have to prove everything. It has to know every contract.**
+The verifier checks one function at a time, and it knows a callee only by its contract.
+So a function can be in one of three states:
+
+* *proved*: Flux checks the body against the contract;
+* *trusted*: nobody checks the body, and the ledger lists the contract as an assumption;
+* *proved elsewhere*: a more expressive verifier checks the body against the same contract.
+
+The third state is new. It works like this.
+
+1. **The hard invariant is confined to a small module**, such as the map of memory areas
+   or the ring buffer.
+2. **A more expressive verifier proves that module.** Verus is the natural candidate. It
+   can state invariants with quantifiers, such as "no two areas overlap". It can be asked
+   to prove that a function does not unwind
+   ([`no_unwind`](https://verus-lang.github.io/verus/guide/reference-unwind-sig.html)).
+   And Asterinas already uses it to verify parts of OSTD
+   ([vostd](https://github.com/asterinas/vostd)).
+3. **The public contract of the module stays simple**: conditions on arguments and results
+   that both tools can express. The Flux signature is generated from the Verus one, so
+   that the two cannot drift apart.
+4. **Flux proves the rest of the kernel against that contract**, as it does now.
+5. **The ledger records the entry as proved by the other tool**, with a pointer to that
+   proof. The gate counts such entries and keeps them few.
+
+Rust treats `unsafe` in the same way, and the framekernel treats OSTD in the same way:
+a simple, automatic discipline for most of the code, and a small, audited region where a
+stronger argument is made once.
+
+**What it does not cover.** The escape hatch extends the first pillar, facts about values.
+Facts about context and structure keep their own techniques. In the
+[pattern suite](../appendix/pattern-suite.md), Verus proved none of those idioms as the
+kernel writes them either.
+
+**How often it is needed.** Probably rarely. In MiniAsterinas
+[two call sites](../experiment/proof.md#the-two-lines-that-are-open) need it, and both fail
+because of one restriction of Flux that could also be lifted. So the order of work is: lift
+the accidental limits of Flux first, and use the escape hatch for what remains.
+
+**Risks.**
+
+* *A contract that means different things in the two tools.* This would be a hole that no
+  tool reports. It is the reason for generating one signature from the other, and for
+  planting mistakes on both sides of the boundary.
+* *Unwinding.* Verus lets a function unwind unless its signature says otherwise. Every
+  exported function needs `no_unwind`, or Verus proves less than Flux assumes.
+* *Two compilers.* Flux and Verus are each tied to their own version of the Rust compiler.
+  The [theorem](../overview/theorem.md) asks that the checked program is the program that
+  ships. With two verifiers this has to be shown twice.
+* *More to trust.* The second verifier and the generator of signatures join the tool chain
+  that assumption A7 covers.
+
+**A first experiment.** Prove the memory-area map of MiniAsterinas in Verus, export its
+contract to Flux, and see whether both open lines close.
 
 ## Automated
 

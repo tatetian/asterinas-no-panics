@@ -195,6 +195,13 @@ set there is an entry in that map". Is there a decidable extension (for instance
 set-valued indices with membership and inclusion) that covers kernel idioms such as id
 tables, without giving up predictability?
 
+**A second verifier behind a contract.** Where no such extension exists, a module could be
+proved by a more expressive verifier and used by the rest of the kernel through a simple
+contract ([Limitations](limitations.md#proved-elsewhere-a-proposed-escape-hatch)). Which
+contracts can both tools express? Can one signature be generated from the other, so that
+they cannot disagree? And does the argument for composing proofs still hold when two tools
+with different models of Rust share a boundary?
+
 **Relational facts across locks.** The design declares them unprovable. Ownership-transfer
 protocols (a token obtained under lock A that authorises an access under lock B) could
 recover some of them while staying within Rust's type system.
