@@ -1,0 +1,4 @@
+
+thread 'main' (3504116) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p17_dyn_coercion_cell.rs:7:68:
+attempt to divide by zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

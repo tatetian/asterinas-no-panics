@@ -1,5 +1,5 @@
-abort : {'functions': 9652, 'total_bytes': 1022423, 'ge_4k': 27, 'ge_8k': 15, 'ge_16k': 7, 'largest': 35448}
-unwind: {'functions': 10848, 'total_bytes': 1259840, 'ge_4k': 27, 'ge_8k': 14, 'ge_16k': 12, 'largest': 54120}
+abort : {'functions': 10815, 'total_bytes': 1055951, 'ge_4k': 27, 'ge_8k': 15, 'ge_16k': 7, 'largest': 35448}
+unwind: {'functions': 12909, 'total_bytes': 1323672, 'ge_4k': 27, 'ge_8k': 14, 'ge_16k': 12, 'largest': 54120}
 --- largest frames, abort
     35448  <alloc::vec::Vec<ostd::sync::spin::SpinLock<aster_core::sched::sched_class::PerCpuClassRqSet, ostd::sync::guard::LocalIr
     24664  ostd::arch::boot::finish_memory_regions
@@ -31,4 +31,4 @@ unwind: {'functions': 10848, 'total_bytes': 1259840, 'ge_4k': 27, 'ge_8k': 14, '
   +  2112    4328 ->   6440  aster_core::process::execve::do_execve_no_return
   +  2064    3672 ->   5736  aster_core::process::clone::clone_child
   +  1920    1576 ->   3496  aster_core::process::process::init_proc::spawn_init_process
-functions in both: 8883  grew: 1373  shrank: 709
+functions with a unique name in both: 8227  grew: 1297  shrank: 653

@@ -298,5 +298,265 @@
    "panicked": true,
    "message": "attempt to divide by zero"
   }
+ },
+ "p16_dyn_coercion_mut": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p17_dyn_coercion_cell": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p18_direct_method": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p19_generic_method": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible division by zero",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
+ },
+ "p20_closure_direct_call": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 1 but the index is 9"
+  }
+ },
+ "p21_closure_to_fn_pointer": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 4 but the index is 7"
+  }
+ },
+ "p22_closure_in_field": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 4 but the index is 7"
+  }
+ },
+ "p23_constant_attribute": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 64 but the index is 94"
+  }
+ },
+ "p24_axiom_in_defs": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 1 but the index is 9"
+  }
+ },
+ "p25_closure_through_bound": {
+  "refine": {
+   "exit": 1,
+   "errors": 1,
+   "first": "assertion might fail: possible out-of-bounds access",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 1,
+   "errors": 2,
+   "first": "call to core[223e]::ops::function::Fn::call may panic: MightPanic(NotInCallGraph)",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "index out of bounds: the len is 1 but the index is 9"
+  }
+ },
+ "p26_extern_spec_default": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "called `Option::unwrap()` on a `None` value"
+  }
+ },
+ "p27_panic_condition_on_entry": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "called `Option::unwrap()` on a `None` value"
+  }
+ },
+ "p28_invariant_on_trusted_result": {
+  "refine": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "no_panic": {
+   "exit": 0,
+   "errors": 0,
+   "first": "",
+   "crash": false
+  },
+  "runtime": {
+   "compiled": true,
+   "exit": 101,
+   "panicked": true,
+   "message": "attempt to divide by zero"
+  }
  }
 }

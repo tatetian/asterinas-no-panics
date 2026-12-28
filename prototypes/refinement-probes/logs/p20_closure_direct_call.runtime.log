@@ -1,0 +1,4 @@
+
+thread 'main' (3504354) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p20_closure_direct_call.rs:2:67:
+index out of bounds: the len is 1 but the index is 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,4 @@
+
+thread 'main' (3504208) panicked at /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p18_direct_method.rs:5:75:
+attempt to divide by zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

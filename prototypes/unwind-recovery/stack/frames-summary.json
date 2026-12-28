@@ -1,15 +1,15 @@
 {
  "abort": {
-  "functions": 9652,
-  "total_bytes": 1022423,
+  "functions": 10815,
+  "total_bytes": 1055951,
   "ge_4k": 27,
   "ge_8k": 15,
   "ge_16k": 7,
   "largest": 35448
  },
  "unwind": {
-  "functions": 10848,
-  "total_bytes": 1259840,
+  "functions": 12909,
+  "total_bytes": 1323672,
   "ge_4k": 27,
   "ge_8k": 14,
   "ge_16k": 12,
@@ -104,11 +104,6 @@
   [
    "aster_core::init::on_first_process_startup",
    344,
-   1352
-  ],
-  [
-   "aster_core::init::main",
-   456,
    1352
   ],
   [
@@ -215,6 +210,11 @@
    "<aster_virtio::transport::pci::device::VirtioPciModernTransport>::new",
    712,
    1128
+  ],
+  [
+   "<aster_core::fs::fs_impls::sysfs::inode::SysFsInode as aster_core::fs::utils::systree_inode::SysTreeInodeTy>::new_attr",
+   120,
+   536
   ]
  ]
 }

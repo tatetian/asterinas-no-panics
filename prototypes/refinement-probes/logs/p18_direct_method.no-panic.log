@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible division by zero
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p18_direct_method.rs:5:75
+  |
+5 | pub fn div(cfg: &mut Cfg, bytes: usize) -> usize { cfg.block_size.zero(); bytes / cfg.block_size }
+  |                                                                           ^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1

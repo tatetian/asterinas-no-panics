@@ -1,0 +1,9 @@
+error[E0999]: assertion might fail: possible out-of-bounds access
+ --> /root/Workspace/asterinas-no-panic/no-panic/prototypes/refinement-probes/p25_closure_through_bound.rs:3:64
+  |
+3 | pub fn first_after(v: &[u8], i: usize) -> u8 { call(|j: usize| v[j], i) }
+  |                                                                ^^^^
+
+error: aborting due to 1 previous error
+
+Error: process exited unsuccessfully: exit status: 1
